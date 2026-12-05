@@ -1,22 +1,5 @@
 [
  {
-  "address": "Apartment for sale with 2 bedrooms in Weevil Lane, Gosport, Hampshire, PO12 at £150,000",
-  "postcode": "PO12",
-  "price": 150000,
-  "price_qualifier": null,
-  "type": "Apartment/Flat",
-  "link": "https://chartersestateagents.co.uk/property-for-sale/2-bedroom-apartment-for-sale-in-weevil-lane-gosport-hampshire-po12/cgs250203/",
-  "image": null,
-  "desc": "Discover this apartment for sale in Weevil Lane, Gosport, Hampshire, PO12 with 2 bedrooms for £150,000. Book your viewing with Charters today.",
-  "source": "Charters",
-  "beds": 2,
-  "status": null,
-  "price_reduced": true,
-  "previous_price": 155000,
-  "first_seen": "2026-08-08T10:56:10Z",
-  "lastmod": "2026-11-27T14:00:05.639Z"
- },
- {
   "address": "Trinity Gate, Epsom Road, Guildford",
   "postcode": "GU1 3TY",
   "price": 425000,
@@ -34,21 +17,38 @@
   "lastmod": "2026-11-07T15:40:12+00:00"
  },
  {
-  "address": "Farnham, Surrey, Surrey",
-  "postcode": "GU9 7PD",
-  "price": 340000,
+  "address": "Headley, Hampshire",
+  "postcode": "GU26 6LQ",
+  "price": 595000,
   "price_qualifier": null,
-  "type": "Accommodation",
-  "link": "https://www.wpr.co.uk/properties/sale/surrey/surrey/farnham-surrey-9/",
-  "image": "https://tpjcdn.co.uk/warren-powell.iomart.thepropertyjungle.com/resize/FRN260632/0/0.jpg",
-  "desc": "A well-presented two-bedroom end-of-terrace property, ideally situated in a quiet yet convenient location with excellent access to local schools, shops and road links. The ground floor accommodation comprises a modern kitchen with French doors opening directly onto the rear garden, alongside a spacious dual-aspect living/dining room, which also benefits from direct garden access. Upstairs, there are two generous double bedrooms, both featuring fitted wardrobes, together with a family bathroom. Externally, the enclosed rear garden is predominantly laid to lawn and features a patio area, providi",
+  "type": "House",
+  "link": "https://www.wpr.co.uk/properties/sale/uncategorized/uncategorized/headley-hampshire/",
+  "image": "https://tpjcdn.co.uk/warren-powell.iomart.thepropertyjungle.com/resize/GRY230208/0/0.jpg",
+  "desc": "Detached three-bedroom bungalow situated on a plot of just under a quarter of an acre at the end of a country lane, with scope to improve or extend",
   "source": "Warren Powell Richards",
-  "beds": 2,
+  "beds": 3,
   "status": null,
   "price_reduced": true,
-  "previous_price": 350000,
-  "first_seen": "2026-08-09T05:33:02Z",
-  "lastmod": "2026-11-27T12:47:10+00:00"
+  "previous_price": 895000,
+  "first_seen": "2026-08-08T12:09:52Z",
+  "lastmod": "2026-12-04T16:45:52+00:00"
+ },
+ {
+  "address": "House for sale with 4 bedrooms in Paget Street, Southampton, Hampshire, SO14 at £290,000",
+  "postcode": "SO14",
+  "price": 290000,
+  "price_qualifier": null,
+  "type": null,
+  "link": "https://chartersestateagents.co.uk/property-for-sale/4-bedroom-house-for-sale-in-paget-street-southampton-hampshire-so14/sou251079/",
+  "image": null,
+  "desc": "Discover this house for sale in Paget Street, Southampton, Hampshire, SO14 with 4 bedrooms for £290,000. Book your viewing with Charters today.",
+  "source": "Charters",
+  "beds": 4,
+  "status": null,
+  "price_reduced": true,
+  "previous_price": 300000,
+  "first_seen": "2026-08-08T12:32:39Z",
+  "lastmod": "2026-12-03T16:00:05.402Z"
  },
  {
   "address": "Four Marks, Alton, Hampshire, Alton",
@@ -100,23 +100,6 @@
   "previous_price": 350000,
   "first_seen": "2026-08-14T06:33:42Z",
   "lastmod": "2026-10-26T00:03:44+00:00"
- },
- {
-  "address": "Kingsley Road, Eversley, Hampshire, RG27 0NA",
-  "postcode": "RG27 0NA",
-  "price": 650000,
-  "price_qualifier": null,
-  "type": "Residence",
-  "link": "https://www.mackenziesmith.co.uk/property/kingsley-road-eversley-hampshire-rg27-0na/",
-  "image": "https://assets.reapit.net/mck/live/pictures/YAT/26/YAT260097_95.jpg",
-  "desc": "Kingsley Road, Eversley, Hampshire, RG27 0NA offered by Mackenzie Smith estate agents. View this property & much more with Mackenzie Smith. Book Kingsley Road, Eversley, Hampshire, RG27 0NA to view.",
-  "source": "Mackenzie Smith",
-  "beds": null,
-  "status": null,
-  "price_reduced": true,
-  "previous_price": 675000,
-  "first_seen": "2026-08-15T05:25:24Z",
-  "lastmod": "2026-10-26T00:03:12+00:00"
  },
  {
   "address": "Buying Property",
@@ -1034,7 +1017,7 @@
   "price_reduced": false,
   "previous_price": null,
   "first_seen": "2026-08-05T17:10:16Z",
-  "lastmod": "2026-12-02T19:50:55+00:00"
+  "lastmod": "2026-12-05T12:50:51+00:00"
  },
  {
   "address": "Abbey Street, Providence Place Abbey Street, GU9, Farnham",
@@ -1051,7 +1034,7 @@
   "price_reduced": false,
   "previous_price": null,
   "first_seen": "2026-08-05T17:10:27Z",
-  "lastmod": "2026-12-02T19:50:55+00:00"
+  "lastmod": "2026-12-05T12:50:49+00:00"
  },
  {
   "address": "Downing Street, Farnham, GU9",
@@ -1068,7 +1051,7 @@
   "price_reduced": false,
   "previous_price": null,
   "first_seen": "2026-08-05T17:11:10Z",
-  "lastmod": "2026-12-03T19:51:04+00:00"
+  "lastmod": "2026-12-05T12:50:51+00:00"
  },
  {
   "address": "39 Alfred Road, Farnham, GU9",
@@ -1085,7 +1068,7 @@
   "price_reduced": false,
   "previous_price": null,
   "first_seen": "2026-08-05T17:11:31Z",
-  "lastmod": "2026-12-03T19:51:05+00:00"
+  "lastmod": "2026-12-05T12:50:51+00:00"
  },
  {
   "address": "Beacon Close, Farnham, GU10, Farnham",
@@ -1098,11 +1081,11 @@
   "desc": "A wonderful three bedroom family home with an exceptional garden",
   "source": "Andrew Lodge",
   "beds": 3,
-  "status": "Sold STC",
+  "status": null,
   "price_reduced": false,
   "previous_price": null,
   "first_seen": "2026-08-05T17:11:53Z",
-  "lastmod": "2026-12-02T19:50:56+00:00"
+  "lastmod": "2026-12-05T12:50:51+00:00"
  },
  {
   "address": "Longhope Drive, Farnham, GU10, Farnham",
@@ -1119,7 +1102,7 @@
   "price_reduced": false,
   "previous_price": null,
   "first_seen": "2026-08-05T17:12:15Z",
-  "lastmod": "2026-12-02T19:50:55+00:00"
+  "lastmod": "2026-12-05T12:50:51+00:00"
  },
  {
   "address": "Pankridge Street, Crondall, GU10, Farnham",
@@ -1136,7 +1119,7 @@
   "price_reduced": false,
   "previous_price": null,
   "first_seen": "2026-08-05T17:12:25Z",
-  "lastmod": "2026-12-02T19:50:56+00:00"
+  "lastmod": "2026-12-05T12:50:51+00:00"
  },
  {
   "address": "Kiln Lane, Lower Bourne, GU10, Farnham",
@@ -1153,7 +1136,7 @@
   "price_reduced": false,
   "previous_price": null,
   "first_seen": "2026-08-05T17:12:36Z",
-  "lastmod": "2026-12-02T19:50:56+00:00"
+  "lastmod": "2026-12-05T12:50:51+00:00"
  },
  {
   "address": "Clare Mead, Rowledge, GU10, Farnham",
@@ -1221,7 +1204,7 @@
   "price_reduced": false,
   "previous_price": null,
   "first_seen": "2026-08-05T17:13:30Z",
-  "lastmod": "2026-12-02T19:50:55+00:00"
+  "lastmod": "2026-12-05T12:50:50+00:00"
  },
  {
   "address": "Mount Pleasant, Farnham, GU9",
@@ -1306,7 +1289,7 @@
   "price_reduced": false,
   "previous_price": null,
   "first_seen": "2026-08-05T17:14:35Z",
-  "lastmod": "2026-11-30T14:51:02+00:00"
+  "lastmod": "2026-12-05T12:50:49+00:00"
  },
  {
   "address": "Old Compton Lane, Farnham, GU9",
@@ -1323,7 +1306,7 @@
   "price_reduced": false,
   "previous_price": null,
   "first_seen": "2026-08-05T17:14:57Z",
-  "lastmod": "2026-12-03T19:51:04+00:00"
+  "lastmod": "2026-12-05T12:50:49+00:00"
  },
  {
   "address": "Blighton Lane, The Sands, GU10, Farnham",
@@ -1340,7 +1323,7 @@
   "price_reduced": false,
   "previous_price": null,
   "first_seen": "2026-08-05T17:15:19Z",
-  "lastmod": "2026-12-03T19:51:04+00:00"
+  "lastmod": "2026-12-05T12:50:49+00:00"
  },
  {
   "address": "St. Johns Road, Farnham, GU9",
@@ -1374,7 +1357,7 @@
   "price_reduced": false,
   "previous_price": null,
   "first_seen": "2026-08-05T17:15:52Z",
-  "lastmod": "2026-12-03T19:50:52+00:00"
+  "lastmod": "2026-12-05T12:50:50+00:00"
  },
  {
   "address": "Waverley Lane, Farnham, GU9",
@@ -1391,7 +1374,7 @@
   "price_reduced": false,
   "previous_price": null,
   "first_seen": "2026-08-05T17:16:03Z",
-  "lastmod": "2026-11-30T14:51:02+00:00"
+  "lastmod": "2026-12-05T12:50:50+00:00"
  },
  {
   "address": "Santina Close, Farnham, GU9",
@@ -1408,7 +1391,7 @@
   "price_reduced": false,
   "previous_price": null,
   "first_seen": "2026-08-05T17:16:14Z",
-  "lastmod": "2026-11-30T14:51:02+00:00"
+  "lastmod": "2026-12-05T12:50:50+00:00"
  },
  {
   "address": "Broomleaf Road, Farnham, GU9",
@@ -1425,7 +1408,7 @@
   "price_reduced": false,
   "previous_price": null,
   "first_seen": "2026-08-05T17:16:26Z",
-  "lastmod": "2026-11-30T14:51:02+00:00"
+  "lastmod": "2026-12-05T12:50:50+00:00"
  },
  {
   "address": "Old Compton Lane, Farnham, GU9",
@@ -1442,7 +1425,7 @@
   "price_reduced": false,
   "previous_price": null,
   "first_seen": "2026-08-05T17:16:37Z",
-  "lastmod": "2026-12-01T20:20:44+00:00"
+  "lastmod": "2026-12-05T12:50:50+00:00"
  },
  {
   "address": "Towns End Gardens, Farnham, GU9",
@@ -1459,7 +1442,7 @@
   "price_reduced": false,
   "previous_price": null,
   "first_seen": "2026-08-05T17:16:48Z",
-  "lastmod": "2026-12-01T20:20:45+00:00"
+  "lastmod": "2026-12-05T12:50:50+00:00"
  },
  {
   "address": "Bowling Alley, Crondall, GU10, Farnham",
@@ -1493,7 +1476,7 @@
   "price_reduced": false,
   "previous_price": null,
   "first_seen": "2026-08-05T17:17:09Z",
-  "lastmod": "2026-12-02T19:50:56+00:00"
+  "lastmod": "2026-12-05T12:50:50+00:00"
  },
  {
   "address": "Property",
@@ -1885,23 +1868,6 @@
   "previous_price": null,
   "first_seen": "2026-08-05T17:33:10Z",
   "lastmod": "2025-11-13T13:09:40+00:00"
- },
- {
-  "address": "Property",
-  "postcode": "KT3 3TY",
-  "price": 100000,
-  "price_qualifier": null,
-  "type": "Bungalow",
-  "link": "https://curchods.com/display/cnm230291/",
-  "image": null,
-  "desc": null,
-  "source": "Curchods",
-  "beds": 3,
-  "status": "Let Agreed",
-  "price_reduced": false,
-  "previous_price": null,
-  "first_seen": "2026-08-05T17:33:21Z",
-  "lastmod": "2025-11-13T13:09:36+00:00"
  },
  {
   "address": "Property",
@@ -2938,7 +2904,7 @@
   "price_reduced": false,
   "previous_price": null,
   "first_seen": "2026-08-05T19:01:35Z",
-  "lastmod": "2026-12-03T19:51:08+00:00"
+  "lastmod": "2026-12-05T12:50:51+00:00"
  },
  {
   "address": "Heron Close, Farnham, GU9",
@@ -2989,7 +2955,7 @@
   "price_reduced": false,
   "previous_price": null,
   "first_seen": "2026-08-05T19:03:12Z",
-  "lastmod": "2026-12-02T19:50:54+00:00"
+  "lastmod": "2026-12-05T12:50:49+00:00"
  },
  {
   "address": "Haslemere, Surrey, Surrey",
@@ -3057,7 +3023,7 @@
   "price_reduced": false,
   "previous_price": null,
   "first_seen": "2026-08-05T19:16:21Z",
-  "lastmod": "2026-12-03T11:45:44+00:00"
+  "lastmod": "2026-12-04T13:46:03+00:00"
  },
  {
   "address": "Twycross Road, Godalming, Surrey, Godalming",
@@ -3108,7 +3074,7 @@
   "price_reduced": false,
   "previous_price": null,
   "first_seen": "2026-08-05T19:16:53Z",
-  "lastmod": "2026-11-23T10:46:36+00:00"
+  "lastmod": "2026-11-30T10:45:50+00:00"
  },
  {
   "address": "Farnham, Hampshire, Hampshire",
@@ -3125,7 +3091,7 @@
   "price_reduced": false,
   "previous_price": null,
   "first_seen": "2026-08-05T19:17:03Z",
-  "lastmod": "2026-11-23T10:46:37+00:00"
+  "lastmod": "2026-11-30T10:45:49+00:00"
  },
  {
   "address": "Godalming, Surrey, Surrey",
@@ -3397,7 +3363,7 @@
   "price_reduced": false,
   "previous_price": null,
   "first_seen": "2026-08-05T19:21:38Z",
-  "lastmod": "2026-12-03T15:45:47+00:00"
+  "lastmod": "2026-12-04T13:46:03+00:00"
  },
  {
   "address": "Farnham, Surrey, Surrey",
@@ -3448,7 +3414,7 @@
   "price_reduced": false,
   "previous_price": null,
   "first_seen": "2026-08-05T19:22:10Z",
-  "lastmod": "2026-11-30T10:45:55+00:00"
+  "lastmod": "2026-12-04T18:47:16+00:00"
  },
  {
   "address": "Alton, Hampshire, Hampshire",
@@ -4927,7 +4893,7 @@
   "price_reduced": false,
   "previous_price": null,
   "first_seen": "2026-08-07T05:44:42Z",
-  "lastmod": "2026-12-03T19:50:52+00:00"
+  "lastmod": "2026-12-05T12:50:50+00:00"
  },
  {
   "address": "Longdown Close, Lower Bourne, GU10, Farnham",
@@ -4944,7 +4910,7 @@
   "price_reduced": false,
   "previous_price": null,
   "first_seen": "2026-08-07T05:45:14Z",
-  "lastmod": "2026-12-03T19:50:53+00:00"
+  "lastmod": "2026-12-05T12:50:50+00:00"
  },
  {
   "address": "Weydon Lane, Farnham, GU9",
@@ -4961,7 +4927,7 @@
   "price_reduced": false,
   "previous_price": null,
   "first_seen": "2026-08-07T05:45:45Z",
-  "lastmod": "2026-12-03T19:50:52+00:00"
+  "lastmod": "2026-12-05T12:50:50+00:00"
  },
  {
   "address": "Burnt Hill Road, Lower Bourne, GU10, Farnham",
@@ -5403,7 +5369,7 @@
   "price_reduced": false,
   "previous_price": null,
   "first_seen": "2026-08-07T06:08:25Z",
-  "lastmod": "2026-11-23T10:46:37+00:00"
+  "lastmod": "2026-11-30T10:45:49+00:00"
  },
  {
   "address": "Godalming, Surrey, Surrey",
@@ -8106,7 +8072,7 @@
   "price_reduced": false,
   "previous_price": null,
   "first_seen": "2026-08-08T05:42:29Z",
-  "lastmod": "2026-11-27T14:00:05.639Z"
+  "lastmod": "2026-12-03T16:00:05.402Z"
  },
  {
   "address": "House for sale with 5 bedrooms in Gloucester View, Southsea, Hampshire, PO5 at £450,000",
@@ -8123,7 +8089,7 @@
   "price_reduced": false,
   "previous_price": null,
   "first_seen": "2026-08-08T05:42:40Z",
-  "lastmod": "2026-11-27T14:00:05.639Z"
+  "lastmod": "2026-12-03T16:00:05.402Z"
  },
  {
   "address": "Apartment for sale with 2 bedrooms in Northlands Road, Banister Park, Southampton, Hampshire, SO15 at £190,000",
@@ -8140,7 +8106,7 @@
   "price_reduced": false,
   "previous_price": null,
   "first_seen": "2026-08-08T05:43:24Z",
-  "lastmod": "2026-11-27T14:00:05.639Z"
+  "lastmod": "2026-12-03T16:00:05.402Z"
  },
  {
   "address": "House for sale with 2 bedrooms in Campion Road, Curbridge, Southampton, Hampshire, SO30 at £300,000",
@@ -8157,7 +8123,7 @@
   "price_reduced": false,
   "previous_price": null,
   "first_seen": "2026-08-08T05:43:35Z",
-  "lastmod": "2026-11-27T14:00:05.639Z"
+  "lastmod": "2026-12-03T16:00:05.402Z"
  },
  {
   "address": "House for sale with 4 bedrooms in Norfolk Road, Shirley, Southampton, Hampshire, SO15 at £440,000",
@@ -8174,7 +8140,7 @@
   "price_reduced": false,
   "previous_price": null,
   "first_seen": "2026-08-08T05:43:46Z",
-  "lastmod": "2026-11-27T14:00:05.639Z"
+  "lastmod": "2026-12-03T16:00:05.402Z"
  },
  {
   "address": "House for sale with 2 bedrooms in Albert Street, Gosport, Hampshire, PO12 at £195,000",
@@ -8191,7 +8157,7 @@
   "price_reduced": false,
   "previous_price": null,
   "first_seen": "2026-08-08T05:43:57Z",
-  "lastmod": "2026-11-27T14:00:05.639Z"
+  "lastmod": "2026-12-03T16:00:05.402Z"
  },
  {
   "address": "House for sale with 4 bedrooms in Newlands Avenue, Shirley, Southampton, Hampshire, SO15 at £430,000",
@@ -8208,7 +8174,7 @@
   "price_reduced": false,
   "previous_price": null,
   "first_seen": "2026-08-08T05:44:19Z",
-  "lastmod": "2026-11-27T14:00:05.639Z"
+  "lastmod": "2026-12-03T16:00:05.402Z"
  },
  {
   "address": "Apartment for sale with 2 bedrooms in Micheldever Station, Winchester, Hampshire, SO21 at £275,000",
@@ -8225,7 +8191,7 @@
   "price_reduced": false,
   "previous_price": null,
   "first_seen": "2026-08-08T05:44:41Z",
-  "lastmod": "2026-11-27T14:00:05.639Z"
+  "lastmod": "2026-12-03T16:00:05.402Z"
  },
  {
   "address": "Apartment for sale with 1 bedrooms in West Park Road, Southampton, Hampshire, SO15 at £77,000",
@@ -8242,7 +8208,7 @@
   "price_reduced": false,
   "previous_price": null,
   "first_seen": "2026-08-08T05:45:36Z",
-  "lastmod": "2026-11-27T14:00:05.639Z"
+  "lastmod": "2026-12-03T16:00:05.402Z"
  },
  {
   "address": "Chalcraft Close, Liphook",
@@ -8718,7 +8684,7 @@
   "price_reduced": false,
   "previous_price": null,
   "first_seen": "2026-08-08T06:14:17Z",
-  "lastmod": "2026-12-04T05:52:43+00:00"
+  "lastmod": "2026-12-05T13:51:03+00:00"
  },
  {
   "address": "Ballfield Road, Godalming",
@@ -8735,7 +8701,7 @@
   "price_reduced": false,
   "previous_price": null,
   "first_seen": "2026-08-08T06:14:28Z",
-  "lastmod": "2026-12-04T05:52:43+00:00"
+  "lastmod": "2026-12-05T13:51:03+00:00"
  },
  {
   "address": "Harvest Hill, Godalming",
@@ -8752,7 +8718,7 @@
   "price_reduced": false,
   "previous_price": null,
   "first_seen": "2026-08-08T06:14:49Z",
-  "lastmod": "2026-12-04T05:52:43+00:00"
+  "lastmod": "2026-12-05T13:51:02+00:00"
  },
  {
   "address": "Alfold Road, Cranleigh",
@@ -8769,7 +8735,7 @@
   "price_reduced": false,
   "previous_price": null,
   "first_seen": "2026-08-08T06:17:19Z",
-  "lastmod": "2026-12-04T05:52:26+00:00"
+  "lastmod": "2026-12-05T13:50:46+00:00"
  },
  {
   "address": "Woodyers Farm, Barnett Lane, Guildford, Surrey, GU5 0RX",
@@ -9007,7 +8973,7 @@
   "price_reduced": false,
   "previous_price": null,
   "first_seen": "2026-08-08T10:32:05Z",
-  "lastmod": "2026-12-02T11:46:26+00:00"
+  "lastmod": "2026-12-04T11:45:59+00:00"
  },
  {
   "address": "Alton, Hampshire, Hampshire",
@@ -9054,11 +9020,11 @@
   "desc": "A beautifully presented three-bedroom detached bungalow, ideally positioned with a high degree of privacy at one end of a sought-after cul-de-sac just a short stroll from the heart of Grayshott village.",
   "source": "Warren Powell Richards",
   "beds": 3,
-  "status": "Under Offer",
+  "status": null,
   "price_reduced": false,
   "previous_price": null,
   "first_seen": "2026-08-08T10:34:15Z",
-  "lastmod": "2026-12-03T10:46:28+00:00"
+  "lastmod": "2026-12-04T15:47:34+00:00"
  },
  {
   "address": "Alton, Hampshire, Hampshire",
@@ -9789,7 +9755,7 @@
   "price_reduced": false,
   "previous_price": null,
   "first_seen": "2026-08-08T10:51:44Z",
-  "lastmod": "2026-11-27T14:00:05.639Z"
+  "lastmod": "2026-12-03T16:00:05.402Z"
  },
  {
   "address": "House for sale with 3 bedrooms in Southampton Road, Cadnam, Southampton, Hampshire, SO40 at £595,000",
@@ -9806,7 +9772,7 @@
   "price_reduced": false,
   "previous_price": null,
   "first_seen": "2026-08-08T10:51:55Z",
-  "lastmod": "2026-11-27T14:00:05.639Z"
+  "lastmod": "2026-12-03T16:00:05.402Z"
  },
  {
   "address": "House for sale with 4 bedrooms in Marshall Square, Banister Park, Southampton, Hampshire, SO15 at £485,000",
@@ -9823,7 +9789,7 @@
   "price_reduced": false,
   "previous_price": null,
   "first_seen": "2026-08-08T10:52:06Z",
-  "lastmod": "2026-11-27T14:00:05.639Z"
+  "lastmod": "2026-12-03T16:00:05.402Z"
  },
  {
   "address": "House for sale with 3 bedrooms in Elmhurst Road, Gosport, Hampshire, PO12 at £235,000",
@@ -9840,7 +9806,7 @@
   "price_reduced": false,
   "previous_price": null,
   "first_seen": "2026-08-08T10:52:28Z",
-  "lastmod": "2026-11-27T14:00:05.639Z"
+  "lastmod": "2026-12-03T16:00:05.402Z"
  },
  {
   "address": "Apartment for sale with 1 bedrooms in Admiralty Road, Portsmouth, Hampshire, PO1 at £170,000",
@@ -9857,7 +9823,7 @@
   "price_reduced": false,
   "previous_price": null,
   "first_seen": "2026-08-08T10:53:13Z",
-  "lastmod": "2026-11-27T14:00:05.639Z"
+  "lastmod": "2026-12-03T16:00:05.402Z"
  },
  {
   "address": "Apartment for sale with 1 bedrooms in North Square, Knowle, Fareham, Hampshire, PO17 at £140,000",
@@ -9874,7 +9840,7 @@
   "price_reduced": false,
   "previous_price": null,
   "first_seen": "2026-08-08T10:53:35Z",
-  "lastmod": "2026-11-27T14:00:05.639Z"
+  "lastmod": "2026-12-03T16:00:05.402Z"
  },
  {
   "address": "House for sale with 3 bedrooms in Montrose Close, Whitehill, Bordon, Hampshire, GU35 at £340,000",
@@ -9891,7 +9857,7 @@
   "price_reduced": false,
   "previous_price": null,
   "first_seen": "2026-08-08T10:53:46Z",
-  "lastmod": "2026-11-27T14:00:05.639Z"
+  "lastmod": "2026-12-03T16:00:05.402Z"
  },
  {
   "address": "Bungalow for sale with 3 bedrooms in Rownhams Lane, North Baddesley, Southampton, Hampshire, SO52 at £500,000",
@@ -9908,7 +9874,7 @@
   "price_reduced": false,
   "previous_price": null,
   "first_seen": "2026-08-08T10:54:08Z",
-  "lastmod": "2026-11-27T14:00:05.639Z"
+  "lastmod": "2026-12-03T16:00:05.402Z"
  },
  {
   "address": "House for sale with 3 bedrooms in West Road, Barton Stacey, Winchester, Hampshire, SO21 at £645,000",
@@ -9925,7 +9891,7 @@
   "price_reduced": false,
   "previous_price": null,
   "first_seen": "2026-08-08T10:54:30Z",
-  "lastmod": "2026-11-27T14:00:05.639Z"
+  "lastmod": "2026-12-03T16:00:05.402Z"
  },
  {
   "address": "Apartment for sale with 2 bedrooms in Stoney Lane, Winchester, Hampshire, SO22 at £350,000",
@@ -9942,7 +9908,7 @@
   "price_reduced": false,
   "previous_price": null,
   "first_seen": "2026-08-08T10:54:41Z",
-  "lastmod": "2026-11-27T14:00:05.639Z"
+  "lastmod": "2026-12-03T16:00:05.402Z"
  },
  {
   "address": "House for sale with 3 bedrooms in Hazel Court, Winchester, Hampshire, SO22 at £550,000",
@@ -9959,7 +9925,24 @@
   "price_reduced": false,
   "previous_price": null,
   "first_seen": "2026-08-08T10:54:52Z",
-  "lastmod": "2026-11-27T14:00:05.639Z"
+  "lastmod": "2026-12-03T16:00:05.402Z"
+ },
+ {
+  "address": "Apartment for sale with 2 bedrooms in Weevil Lane, Gosport, Hampshire, PO12 at £150,000",
+  "postcode": "PO12",
+  "price": 150000,
+  "price_qualifier": null,
+  "type": "Apartment/Flat",
+  "link": "https://chartersestateagents.co.uk/property-for-sale/2-bedroom-apartment-for-sale-in-weevil-lane-gosport-hampshire-po12/cgs250203/",
+  "image": null,
+  "desc": "Discover this apartment for sale in Weevil Lane, Gosport, Hampshire, PO12 with 2 bedrooms for £150,000. Book your viewing with Charters today.",
+  "source": "Charters",
+  "beds": 2,
+  "status": null,
+  "price_reduced": false,
+  "previous_price": null,
+  "first_seen": "2026-08-08T10:56:10Z",
+  "lastmod": "2026-12-03T16:00:05.402Z"
  },
  {
   "address": "House for sale with 4 bedrooms in Kings Barton At Monarchs Mead, Andover Road, Winchester, Hamsphire, SO22 at £850,000",
@@ -9976,7 +9959,7 @@
   "price_reduced": false,
   "previous_price": null,
   "first_seen": "2026-08-08T10:56:54Z",
-  "lastmod": "2026-11-27T14:00:05.639Z"
+  "lastmod": "2026-12-03T16:00:05.402Z"
  },
  {
   "address": "House for sale with 3 bedrooms in Orchard Road, Havant, Hampshire, PO9 at £365,000",
@@ -9993,7 +9976,7 @@
   "price_reduced": false,
   "previous_price": null,
   "first_seen": "2026-08-08T10:57:50Z",
-  "lastmod": "2026-11-27T14:00:05.639Z"
+  "lastmod": "2026-12-03T16:00:05.402Z"
  },
  {
   "address": "House for sale with 5 bedrooms in Legion Lane, Kings Worthy, Winchester, Hampshire, SO23 at £975,000",
@@ -10010,7 +9993,7 @@
   "price_reduced": false,
   "previous_price": null,
   "first_seen": "2026-08-08T10:58:45Z",
-  "lastmod": "2026-11-27T14:00:05.639Z"
+  "lastmod": "2026-12-03T16:00:05.402Z"
  },
  {
   "address": "Overton Close, Aldershot, Hampshire, GU11 3RP",
@@ -10027,7 +10010,7 @@
   "price_reduced": false,
   "previous_price": null,
   "first_seen": "2026-08-08T11:07:15Z",
-  "lastmod": "2026-12-03T18:42:31+00:00"
+  "lastmod": "2026-12-05T06:59:23+00:00"
  },
  {
   "address": "Shackleton Close, Ash Vale, Guildford, Surrey, GU12 5SB",
@@ -10044,7 +10027,7 @@
   "price_reduced": false,
   "previous_price": null,
   "first_seen": "2026-08-08T11:07:26Z",
-  "lastmod": "2026-12-03T18:42:30+00:00"
+  "lastmod": "2026-12-05T06:59:21+00:00"
  },
  {
   "address": "Thirsk Court, Aldershot, Hampshire, GU12 4HF",
@@ -10061,7 +10044,7 @@
   "price_reduced": false,
   "previous_price": null,
   "first_seen": "2026-08-08T11:07:37Z",
-  "lastmod": "2026-12-03T18:42:31+00:00"
+  "lastmod": "2026-12-05T06:59:22+00:00"
  },
  {
   "address": "Elvetham Crescent, Fleet, Hampshire, GU51 1BU",
@@ -10078,7 +10061,7 @@
   "price_reduced": false,
   "previous_price": null,
   "first_seen": "2026-08-08T11:07:48Z",
-  "lastmod": "2026-12-03T18:42:31+00:00"
+  "lastmod": "2026-12-05T06:59:23+00:00"
  },
  {
   "address": "Randell Close, Blackwater, Camberley, GU17 9HF",
@@ -10095,24 +10078,24 @@
   "price_reduced": false,
   "previous_price": null,
   "first_seen": "2026-08-08T11:08:00Z",
-  "lastmod": "2026-12-03T18:42:30+00:00"
+  "lastmod": "2026-12-05T06:59:22+00:00"
  },
  {
-  "address": "Aldershot Road, Church Crookham, Fleet, Hampshire, GU52 8JS",
-  "postcode": "GU52 8JS",
-  "price": 560000,
+  "address": "Winchfield Close, Fleet, Hampshire, GU51 1EQ",
+  "postcode": "GU51 1EQ",
+  "price": 485000,
   "price_qualifier": null,
   "type": "Residence",
-  "link": "https://www.mackenziesmith.co.uk/property/aldershot-road-church-crookham-fleet-hampshire-gu52-8js/",
-  "image": "https://assets.reapit.net/mck/live/pictures/FLT/24/FLT240149_27.jpg",
-  "desc": "Aldershot Road, Church Crookham, Fleet, Hampshire, GU52 8JS offered by Mackenzie Smith estate agents. View this property & much more with Mackenzie Smith. Book Aldershot Road, Church Crookham, Fleet, Hampshire, GU52 8JS to view.",
+  "link": "https://www.mackenziesmith.co.uk/property/winchfield-close-fleet-hampshire-gu51-1eq/",
+  "image": "https://assets.reapit.net/mck/live/pictures/FLT/24/FLT240170_07.jpg",
+  "desc": "Winchfield Close, Fleet, Hampshire, GU51 1EQ offered by Mackenzie Smith estate agents. View this property & much more with Mackenzie Smith. Book Winchfield Close, Fleet, Hampshire, GU51 1EQ to view.",
   "source": "Mackenzie Smith",
   "beds": null,
   "status": null,
   "price_reduced": false,
   "previous_price": null,
-  "first_seen": "2026-08-08T11:08:11Z",
-  "lastmod": "2026-12-03T18:42:31+00:00"
+  "first_seen": "2026-08-08T11:08:22Z",
+  "lastmod": "2026-12-05T06:59:22+00:00"
  },
  {
   "address": "Thackhams Lane, Hartley Wintney, Hampshire, RG27 8HW",
@@ -10129,7 +10112,7 @@
   "price_reduced": false,
   "previous_price": null,
   "first_seen": "2026-08-08T11:08:44Z",
-  "lastmod": "2026-12-03T18:42:30+00:00"
+  "lastmod": "2026-12-05T06:59:20+00:00"
  },
  {
   "address": "Sturt road, Haslemere",
@@ -10261,11 +10244,11 @@
   "desc": "Estate Agents in Guildford, Haslemere &amp; Liphook",
   "source": "Clarke Gammon",
   "beds": 4,
-  "status": "Sold STC",
+  "status": null,
   "price_reduced": false,
   "previous_price": null,
   "first_seen": "2026-08-08T11:12:23Z",
-  "lastmod": "2026-10-30T13:35:46+00:00"
+  "lastmod": "2026-12-04T09:52:23+00:00"
  },
  {
   "address": "Canada Way, Liphook",
@@ -11013,7 +10996,7 @@
   "price_reduced": false,
   "previous_price": null,
   "first_seen": "2026-08-08T12:15:23Z",
-  "lastmod": "2026-11-30T10:45:55+00:00"
+  "lastmod": "2026-12-04T17:45:47+00:00"
  },
  {
   "address": "Haslemere, Surrey, Surrey",
@@ -11761,7 +11744,7 @@
   "price_reduced": false,
   "previous_price": null,
   "first_seen": "2026-08-08T12:28:37Z",
-  "lastmod": "2026-11-27T14:00:05.639Z"
+  "lastmod": "2026-12-03T16:00:05.402Z"
  },
  {
   "address": "House for sale with 2 bedrooms in Cecil Avenue, Shirley, Southampton, Hampshire, SO16 at £260,000",
@@ -11778,7 +11761,7 @@
   "price_reduced": false,
   "previous_price": null,
   "first_seen": "2026-08-08T12:28:48Z",
-  "lastmod": "2026-11-27T14:00:05.639Z"
+  "lastmod": "2026-12-03T16:00:05.402Z"
  },
  {
   "address": "House for sale with 3 bedrooms in New Road, Swanmore, Southampton, Hampshire, SO32 at £455,000",
@@ -11795,24 +11778,7 @@
   "price_reduced": false,
   "previous_price": null,
   "first_seen": "2026-08-08T12:30:39Z",
-  "lastmod": "2026-11-27T14:00:05.639Z"
- },
- {
-  "address": "House for sale with 4 bedrooms in Paget Street, Southampton, Hampshire, SO14 at £300,000",
-  "postcode": "SO14",
-  "price": 300000,
-  "price_qualifier": null,
-  "type": null,
-  "link": "https://chartersestateagents.co.uk/property-for-sale/4-bedroom-house-for-sale-in-paget-street-southampton-hampshire-so14/sou251079/",
-  "image": null,
-  "desc": "Discover this house for sale in Paget Street, Southampton, Hampshire, SO14 with 4 bedrooms for £300,000. Book your viewing with Charters today.",
-  "source": "Charters",
-  "beds": 4,
-  "status": null,
-  "price_reduced": false,
-  "previous_price": null,
-  "first_seen": "2026-08-08T12:32:39Z",
-  "lastmod": "2026-11-27T14:00:05.639Z"
+  "lastmod": "2026-12-03T16:00:05.402Z"
  },
  {
   "address": "House for sale with 3 bedrooms in The Redan, Gosport, Hampshire, PO12 at £290,000",
@@ -11825,11 +11791,11 @@
   "desc": "Discover this house for sale in The Redan, Gosport, Hampshire, PO12 with 3 bedrooms for £290,000. Book your viewing with Charters today.",
   "source": "Charters",
   "beds": 3,
-  "status": "Sold STC",
+  "status": null,
   "price_reduced": false,
   "previous_price": null,
   "first_seen": "2026-08-08T12:32:50Z",
-  "lastmod": "2026-11-27T14:00:05.639Z"
+  "lastmod": "2026-12-03T16:00:05.402Z"
  },
  {
   "address": "House for sale with 2 bedrooms in Prince Albert Road, Southsea, Hampshire, PO4 at £240,000",
@@ -11846,7 +11812,7 @@
   "price_reduced": false,
   "previous_price": null,
   "first_seen": "2026-08-08T12:33:01Z",
-  "lastmod": "2026-11-27T14:00:05.639Z"
+  "lastmod": "2026-12-03T16:00:05.402Z"
  },
  {
   "address": "Bungalow for sale with 3 bedrooms in Tichborne Down, Alresford, Hampshire, SO24 at £425,000",
@@ -11863,7 +11829,7 @@
   "price_reduced": false,
   "previous_price": null,
   "first_seen": "2026-08-08T12:33:12Z",
-  "lastmod": "2026-11-27T14:00:05.639Z"
+  "lastmod": "2026-12-03T16:00:05.402Z"
  },
  {
   "address": "House for sale with 3 bedrooms in Boldrewood Road, Southampton, Hampshire, SO16 at £600,000",
@@ -11880,7 +11846,7 @@
   "price_reduced": false,
   "previous_price": null,
   "first_seen": "2026-08-08T12:33:34Z",
-  "lastmod": "2026-11-27T14:00:05.639Z"
+  "lastmod": "2026-12-03T16:00:05.402Z"
  },
  {
   "address": "House for sale with 3 bedrooms in Mountbatten Park, Hoe Lane, North Baddesley, Hampshire, SO52 at £515,000",
@@ -11897,7 +11863,7 @@
   "price_reduced": false,
   "previous_price": null,
   "first_seen": "2026-08-08T12:33:45Z",
-  "lastmod": "2026-11-27T14:00:05.639Z"
+  "lastmod": "2026-12-03T16:00:05.402Z"
  },
  {
   "address": "Apartment for sale with 2 bedrooms in The Canalside, Gunwharf Quays, Portsmouth, Hampshire, PO1 at £330,000",
@@ -11914,7 +11880,7 @@
   "price_reduced": false,
   "previous_price": null,
   "first_seen": "2026-08-08T12:33:56Z",
-  "lastmod": "2026-11-27T14:00:05.639Z"
+  "lastmod": "2026-12-03T16:00:05.402Z"
  },
  {
   "address": "Apartment for sale with 2 bedrooms in Gunwharf Quays, Portsmouth, Hampshire, PO1 at £750,000",
@@ -12033,7 +11999,7 @@
   "price_reduced": false,
   "previous_price": null,
   "first_seen": "2026-08-08T12:39:03Z",
-  "lastmod": "2026-12-03T18:42:29+00:00"
+  "lastmod": "2026-12-05T06:59:19+00:00"
  },
  {
   "address": "Burke Place, Wellesley, Aldershot, Hampshire, GU11 4BS",
@@ -12050,7 +12016,7 @@
   "price_reduced": false,
   "previous_price": null,
   "first_seen": "2026-08-08T12:39:14Z",
-  "lastmod": "2026-12-03T18:42:30+00:00"
+  "lastmod": "2026-12-05T06:59:20+00:00"
  },
  {
   "address": "Holly Road, Aldershot, Hampshire, GU12 4SE",
@@ -12067,7 +12033,7 @@
   "price_reduced": false,
   "previous_price": null,
   "first_seen": "2026-08-08T12:39:25Z",
-  "lastmod": "2026-12-03T18:42:30+00:00"
+  "lastmod": "2026-12-05T06:59:20+00:00"
  },
  {
   "address": "Elms Road, Hook, Hampshire, RG27 9YL",
@@ -12084,7 +12050,7 @@
   "price_reduced": false,
   "previous_price": null,
   "first_seen": "2026-08-08T12:39:36Z",
-  "lastmod": "2026-12-03T18:42:30+00:00"
+  "lastmod": "2026-12-05T06:59:21+00:00"
  },
  {
   "address": "Bowling Green Drive, Hook, Hampshire, RG27 9TZ",
@@ -12101,7 +12067,7 @@
   "price_reduced": false,
   "previous_price": null,
   "first_seen": "2026-08-08T12:39:47Z",
-  "lastmod": "2026-12-03T18:42:30+00:00"
+  "lastmod": "2026-12-05T06:59:20+00:00"
  },
  {
   "address": "Woodcot Gardens, Farnborough, Hampshire, GU14 9RD",
@@ -12118,7 +12084,7 @@
   "price_reduced": false,
   "previous_price": null,
   "first_seen": "2026-08-08T12:40:09Z",
-  "lastmod": "2026-12-03T18:42:29+00:00"
+  "lastmod": "2026-12-05T06:59:19+00:00"
  },
  {
   "address": "Coppice Square, Aldershot, Hampshire, GU12 4GD",
@@ -12135,7 +12101,7 @@
   "price_reduced": false,
   "previous_price": null,
   "first_seen": "2026-08-08T12:40:20Z",
-  "lastmod": "2026-12-03T18:42:29+00:00"
+  "lastmod": "2026-12-05T06:59:18+00:00"
  },
  {
   "address": "Queens Road, Aldershot, Hampshire, GU11 3JE",
@@ -12152,7 +12118,7 @@
   "price_reduced": false,
   "previous_price": null,
   "first_seen": "2026-08-08T12:40:31Z",
-  "lastmod": "2026-12-03T18:42:28+00:00"
+  "lastmod": "2026-12-05T06:59:17+00:00"
  },
  {
   "address": "Alexander House, 50 Station Road, Aldershot, Hampshire, GU11 1BG",
@@ -12169,7 +12135,7 @@
   "price_reduced": false,
   "previous_price": null,
   "first_seen": "2026-08-08T12:40:42Z",
-  "lastmod": "2026-12-03T18:42:28+00:00"
+  "lastmod": "2026-12-05T06:59:16+00:00"
  },
  {
   "address": "Albion Place, Hartley Wintney, Hampshire, RG27 8RL",
@@ -12186,7 +12152,7 @@
   "price_reduced": false,
   "previous_price": null,
   "first_seen": "2026-08-08T12:40:53Z",
-  "lastmod": "2026-12-03T18:42:28+00:00"
+  "lastmod": "2026-12-05T06:59:16+00:00"
  },
  {
   "address": "Church Lane, Dogmersfield, Hook, Hampshire, RG27 8SZ",
@@ -12203,7 +12169,7 @@
   "price_reduced": false,
   "previous_price": null,
   "first_seen": "2026-08-08T12:41:04Z",
-  "lastmod": "2026-12-03T18:42:29+00:00"
+  "lastmod": "2026-12-05T06:59:17+00:00"
  },
  {
   "address": "Farnborough Road, Farnborough, Hampshire, GU14 7JH",
@@ -12220,7 +12186,7 @@
   "price_reduced": false,
   "previous_price": null,
   "first_seen": "2026-08-08T12:41:15Z",
-  "lastmod": "2026-12-03T18:42:29+00:00"
+  "lastmod": "2026-12-05T06:59:17+00:00"
  },
  {
   "address": "Badshot Lea Road, Badshot Lea, Farnham, Surrey, GU9 9LT",
@@ -12237,7 +12203,7 @@
   "price_reduced": false,
   "previous_price": null,
   "first_seen": "2026-08-08T12:41:26Z",
-  "lastmod": "2026-12-03T18:42:29+00:00"
+  "lastmod": "2026-12-05T06:59:18+00:00"
  },
  {
   "address": "Abbey Way, Farnborough, Hampshire, GU14 7DD",
@@ -12254,7 +12220,7 @@
   "price_reduced": false,
   "previous_price": null,
   "first_seen": "2026-08-08T12:41:37Z",
-  "lastmod": "2026-12-03T18:42:29+00:00"
+  "lastmod": "2026-12-05T06:59:18+00:00"
  },
  {
   "address": "Hound Green Close, Hound Green, Hook, Hampshire, RG27 8LG",
@@ -12271,7 +12237,7 @@
   "price_reduced": false,
   "previous_price": null,
   "first_seen": "2026-08-08T12:41:48Z",
-  "lastmod": "2026-12-03T18:42:29+00:00"
+  "lastmod": "2026-12-05T06:59:19+00:00"
  },
  {
   "address": "Halimote Road, Aldershot, Hampshire, GU11 1JP",
@@ -12288,7 +12254,7 @@
   "price_reduced": false,
   "previous_price": null,
   "first_seen": "2026-08-08T12:41:59Z",
-  "lastmod": "2026-12-03T18:42:28+00:00"
+  "lastmod": "2026-12-05T06:59:15+00:00"
  },
  {
   "address": "Woodland Walk, Aldershot, Hampshire, GU12 4FQ",
@@ -12305,7 +12271,7 @@
   "price_reduced": false,
   "previous_price": null,
   "first_seen": "2026-08-08T12:42:10Z",
-  "lastmod": "2026-12-03T18:42:27+00:00"
+  "lastmod": "2026-12-05T06:59:15+00:00"
  },
  {
   "address": "Willow Way, Farnham, Surrey, GU9 0NU",
@@ -12322,7 +12288,7 @@
   "price_reduced": false,
   "previous_price": null,
   "first_seen": "2026-08-08T12:42:21Z",
-  "lastmod": "2026-12-03T18:42:27+00:00"
+  "lastmod": "2026-12-05T06:59:15+00:00"
  },
  {
   "address": "Belmont Close, Farnborough, Hampshire, GU14 8RU",
@@ -12339,7 +12305,7 @@
   "price_reduced": false,
   "previous_price": null,
   "first_seen": "2026-08-08T12:42:32Z",
-  "lastmod": "2026-12-03T18:42:27+00:00"
+  "lastmod": "2026-12-05T06:59:14+00:00"
  },
  {
   "address": "Queens Road, Aldershot, Hampshire, GU11 3LA",
@@ -12356,7 +12322,7 @@
   "price_reduced": false,
   "previous_price": null,
   "first_seen": "2026-08-08T12:42:43Z",
-  "lastmod": "2026-12-03T18:42:28+00:00"
+  "lastmod": "2026-12-05T06:59:15+00:00"
  },
  {
   "address": "Firacre Road, Ash Vale, Guildford, Surrey, GU12 5JT",
@@ -12373,7 +12339,7 @@
   "price_reduced": false,
   "previous_price": null,
   "first_seen": "2026-08-08T12:42:54Z",
-  "lastmod": "2026-12-03T18:42:26+00:00"
+  "lastmod": "2026-12-05T06:59:13+00:00"
  },
  {
   "address": "Cripley Road, Farnborough, Hampshire, GU14 9QB",
@@ -12390,7 +12356,7 @@
   "price_reduced": false,
   "previous_price": null,
   "first_seen": "2026-08-08T12:43:05Z",
-  "lastmod": "2026-12-03T18:42:27+00:00"
+  "lastmod": "2026-12-05T06:59:14+00:00"
  },
  {
   "address": "Park Lane, Camberley, Surrey, GU15 3FU",
@@ -12407,7 +12373,7 @@
   "price_reduced": false,
   "previous_price": null,
   "first_seen": "2026-08-08T12:43:15Z",
-  "lastmod": "2026-12-03T18:42:26+00:00"
+  "lastmod": "2026-12-05T06:59:13+00:00"
  },
  {
   "address": "Elston Road, Aldershot, Hampshire, GU12 4HZ",
@@ -12424,7 +12390,7 @@
   "price_reduced": false,
   "previous_price": null,
   "first_seen": "2026-08-08T12:43:37Z",
-  "lastmod": "2026-12-03T18:42:26+00:00"
+  "lastmod": "2026-12-05T06:59:11+00:00"
  },
  {
   "address": "Kings Road, Fleet, Hampshire, GU51 3DU",
@@ -12441,7 +12407,7 @@
   "price_reduced": false,
   "previous_price": null,
   "first_seen": "2026-08-08T12:43:49Z",
-  "lastmod": "2026-12-03T18:42:26+00:00"
+  "lastmod": "2026-12-05T06:59:11+00:00"
  },
  {
   "address": "Westwood Lane, Normandy, Guildford, Surrey, GU3 2ES",
@@ -12475,7 +12441,7 @@
   "price_reduced": false,
   "previous_price": null,
   "first_seen": "2026-08-08T12:44:11Z",
-  "lastmod": "2026-12-03T18:42:26+00:00"
+  "lastmod": "2026-12-05T06:59:12+00:00"
  },
  {
   "address": "Oxenden Road, Tongham, Farnham, Surrey, GU10 1AR",
@@ -12492,7 +12458,7 @@
   "price_reduced": false,
   "previous_price": null,
   "first_seen": "2026-08-08T12:44:22Z",
-  "lastmod": "2026-12-03T18:42:26+00:00"
+  "lastmod": "2026-12-05T06:59:13+00:00"
  },
  {
   "address": "Farm Road, Aldershot, Hampshire, GU12 4UQ",
@@ -12509,7 +12475,7 @@
   "price_reduced": false,
   "previous_price": null,
   "first_seen": "2026-08-08T12:44:33Z",
-  "lastmod": "2026-12-03T18:42:26+00:00"
+  "lastmod": "2026-12-05T06:59:12+00:00"
  },
  {
   "address": "Frensham Close, Yateley, Hampshire, GU46 6QA",
@@ -12713,7 +12679,7 @@
   "price_reduced": false,
   "previous_price": null,
   "first_seen": "2026-08-08T12:48:56Z",
-  "lastmod": "2026-10-30T13:35:15+00:00"
+  "lastmod": "2026-12-04T10:57:38+00:00"
  },
  {
   "address": "Grayswood Road, Haslemere",
@@ -13257,7 +13223,7 @@
   "price_reduced": false,
   "previous_price": null,
   "first_seen": "2026-08-09T05:29:20Z",
-  "lastmod": "2026-12-03T18:45:58+00:00"
+  "lastmod": "2026-12-04T17:45:47+00:00"
  },
  {
   "address": "Haslemere, Surrey, Surrey",
@@ -13440,11 +13406,11 @@
   "desc": "This well-presented ground floor flat, offered for sale with no onward chain, is situated in a modern development which enjoys a riverside setting, just a short walk of historic Godalming",
   "source": "Warren Powell Richards",
   "beds": 1,
-  "status": "Under Offer",
+  "status": null,
   "price_reduced": false,
   "previous_price": null,
   "first_seen": "2026-08-09T05:31:38Z",
-  "lastmod": "2026-11-23T10:46:39+00:00"
+  "lastmod": "2026-11-30T10:45:50+00:00"
  },
  {
   "address": "Elstead, Godalming, Surrey, Godalming",
@@ -13478,7 +13444,7 @@
   "price_reduced": false,
   "previous_price": null,
   "first_seen": "2026-08-09T05:32:20Z",
-  "lastmod": "2026-11-23T10:46:37+00:00"
+  "lastmod": "2026-11-30T10:45:49+00:00"
  },
  {
   "address": "Farnham, Surrey, Surrey",
@@ -13500,6 +13466,23 @@
  {
   "address": "Farnham, Surrey, Surrey",
   "postcode": "GU9 7PD",
+  "price": 340000,
+  "price_qualifier": null,
+  "type": "Accommodation",
+  "link": "https://www.wpr.co.uk/properties/sale/surrey/surrey/farnham-surrey-9/",
+  "image": "https://tpjcdn.co.uk/warren-powell.iomart.thepropertyjungle.com/resize/FRN260632/0/0.jpg",
+  "desc": "A well-presented two-bedroom end-of-terrace property, ideally situated in a quiet yet convenient location with excellent access to local schools, shops and road links. The ground floor accommodation comprises a modern kitchen with French doors opening directly onto the rear garden, alongside a spacious dual-aspect living/dining room, which also benefits from direct garden access. Upstairs, there are two generous double bedrooms, both featuring fitted wardrobes, together with a family bathroom. Externally, the enclosed rear garden is predominantly laid to lawn and features a patio area, providi",
+  "source": "Warren Powell Richards",
+  "beds": 2,
+  "status": null,
+  "price_reduced": false,
+  "previous_price": null,
+  "first_seen": "2026-08-09T05:33:02Z",
+  "lastmod": "2026-11-30T10:45:49+00:00"
+ },
+ {
+  "address": "Farnham, Surrey, Surrey",
+  "postcode": "GU9 7PD",
   "price": 249000,
   "price_qualifier": null,
   "type": "Apartment",
@@ -13512,7 +13495,7 @@
   "price_reduced": false,
   "previous_price": null,
   "first_seen": "2026-08-09T05:33:45Z",
-  "lastmod": "2026-11-23T10:46:38+00:00"
+  "lastmod": "2026-11-30T10:45:50+00:00"
  },
  {
   "address": "Farnham, Surrey, Surrey",
@@ -13564,23 +13547,6 @@
   "previous_price": null,
   "first_seen": "2026-08-09T05:39:13Z",
   "lastmod": "2025-11-19T11:11:25+00:00"
- },
- {
-  "address": "Property",
-  "postcode": "GU10 4PP",
-  "price": 100000,
-  "price_qualifier": null,
-  "type": null,
-  "link": "https://curchods.com/display/bwl230161/",
-  "image": null,
-  "desc": "Award Winning Estate Agents in Surrey and South West London",
-  "source": "Curchods",
-  "beds": 2,
-  "status": "Let Agreed",
-  "price_reduced": false,
-  "previous_price": null,
-  "first_seen": "2026-08-09T05:39:24Z",
-  "lastmod": "2025-11-19T11:11:22+00:00"
  },
  {
   "address": "Property",
@@ -15212,7 +15178,7 @@
   "price_reduced": false,
   "previous_price": null,
   "first_seen": "2026-08-10T05:51:00Z",
-  "lastmod": "2026-11-23T10:46:37+00:00"
+  "lastmod": "2026-11-30T10:45:49+00:00"
  },
  {
   "address": "Farnham, Surrey, Surrey",
@@ -15229,7 +15195,7 @@
   "price_reduced": false,
   "previous_price": null,
   "first_seen": "2026-08-10T05:51:11Z",
-  "lastmod": "2026-11-23T10:46:36+00:00"
+  "lastmod": "2026-11-30T10:45:49+00:00"
  },
  {
   "address": "Holybourne, Alton, Hampshire, Alton",
@@ -15280,7 +15246,7 @@
   "price_reduced": false,
   "previous_price": null,
   "first_seen": "2026-08-10T05:52:04Z",
-  "lastmod": "2026-11-16T11:45:50+00:00"
+  "lastmod": "2026-12-04T14:01:06+00:00"
  },
  {
   "address": "Four Marks, Alton, Hampshire, Alton",
@@ -18170,7 +18136,7 @@
   "price_reduced": false,
   "previous_price": null,
   "first_seen": "2026-08-12T06:00:26Z",
-  "lastmod": "2026-11-23T10:46:37+00:00"
+  "lastmod": "2026-11-30T10:45:49+00:00"
  },
  {
   "address": "Godalming, Surrey, Surrey",
@@ -18183,11 +18149,11 @@
   "desc": "Once a popular village pub - now converted and extended - is this move-in ready four bedroom semi-detached property in a prime location just a stones throw from historic Godalming town",
   "source": "Warren Powell Richards",
   "beds": 4,
-  "status": "Under Offer",
+  "status": null,
   "price_reduced": false,
   "previous_price": null,
   "first_seen": "2026-08-12T06:00:36Z",
-  "lastmod": "2026-11-23T10:46:41+00:00"
+  "lastmod": "2026-11-30T10:45:51+00:00"
  },
  {
   "address": "Peasmarsh, Guildford, Surrey, Guildford",
@@ -18204,7 +18170,7 @@
   "price_reduced": false,
   "previous_price": null,
   "first_seen": "2026-08-12T06:01:30Z",
-  "lastmod": "2026-11-23T10:46:41+00:00"
+  "lastmod": "2026-11-30T10:45:51+00:00"
  },
  {
   "address": "Alton, Hampshire, Hampshire",
@@ -18272,7 +18238,7 @@
   "price_reduced": false,
   "previous_price": null,
   "first_seen": "2026-08-12T06:05:20Z",
-  "lastmod": "2026-11-23T10:46:36+00:00"
+  "lastmod": "2026-11-30T10:45:49+00:00"
  },
  {
   "address": "Bordon, Hampshire, Hampshire",
@@ -18289,7 +18255,7 @@
   "price_reduced": false,
   "previous_price": null,
   "first_seen": "2026-08-12T06:05:52Z",
-  "lastmod": "2026-11-16T11:45:50+00:00"
+  "lastmod": "2026-11-30T10:45:48+00:00"
  },
  {
   "address": "Farnham, Surrey, Surrey",
@@ -21743,23 +21709,6 @@
   "lastmod": "2026-11-16T11:45:49+00:00"
  },
  {
-  "address": "Market Square, Alton, Hampshire, Alton",
-  "postcode": "GU34 1EN",
-  "price": 70000,
-  "price_qualifier": null,
-  "type": "Accommodation",
-  "link": "https://www.wpr.co.uk/properties/sale/alton/alton/market-square-alton-hampshire-3/",
-  "image": "http://warren-powell.iomart.thepropertyjungle.com/resize/ALT230123/0/0.jpg",
-  "desc": "Flooded with natural light, an advantageously located second floor 1 double bedroom retirement apartment featuring a refitted kitchen and shower room, and a southerly aspect over Westbrooke Gardens opposite",
-  "source": "Warren Powell Richards",
-  "beds": 1,
-  "status": null,
-  "price_reduced": false,
-  "previous_price": null,
-  "first_seen": "2026-08-14T06:05:58Z",
-  "lastmod": "2026-09-29T10:47:09+00:00"
- },
- {
   "address": "Alton, Hampshire",
   "postcode": "GU34 1EN",
   "price": 1300000,
@@ -23202,7 +23151,7 @@
   "price_reduced": false,
   "previous_price": null,
   "first_seen": "2026-08-15T04:56:34Z",
-  "lastmod": "2026-11-23T18:46:27+00:00"
+  "lastmod": "2026-12-04T11:45:59+00:00"
  },
  {
   "address": "Alton, Hampshire, Hampshire",
@@ -23271,6 +23220,23 @@
   "previous_price": null,
   "first_seen": "2026-08-15T04:57:59Z",
   "lastmod": "2026-12-03T15:45:45+00:00"
+ },
+ {
+  "address": "Beech, Alton, Hampshire, Alton",
+  "postcode": "GU34 1EN",
+  "price": 400000,
+  "price_qualifier": null,
+  "type": "Accommodation",
+  "link": "https://www.wpr.co.uk/properties/sale/alton/alton/beech-alton-hampshire-2/",
+  "image": "http://warren-powell.iomart.thepropertyjungle.com/resize/ALT210201/0/0.jpg",
+  "desc": "A rare opportunity to acquire a 0.5 acre (0.2 hectare) single building plot for an Arts and Crafts style detached 4 double bedroom house in a lovely, lightly wooded village setting with the benefit of planning permission.",
+  "source": "Warren Powell Richards",
+  "beds": null,
+  "status": "Under Offer",
+  "price_reduced": false,
+  "previous_price": null,
+  "first_seen": "2026-08-15T04:58:20Z",
+  "lastmod": "2026-09-01T07:46:08+00:00"
  },
  {
   "address": "Ackender Road, Alton, Hampshire, Alton",
@@ -24810,14 +24776,14 @@
   "type": "House",
   "link": "https://www.wpr.co.uk/properties/sale/surrey/surrey/godalming-surrey-31/",
   "image": "https://tpjcdn.co.uk/warren-powell.iomart.thepropertyjungle.com/resize/GOD260206/0/0.jpg",
-  "desc": "Character two bedroom mid terraced cottage requiring some refurbishment and within walking distance of Godalming. Offered to market chain free",
+  "desc": "Character two bedroom mid terraced cottage requiring some refurbishment and within walking distance of Godalming. Offered to market via SECURE SALE",
   "source": "Warren Powell Richards",
   "beds": 2,
-  "status": null,
+  "status": "Under Offer",
   "price_reduced": false,
   "previous_price": null,
   "first_seen": "2026-08-16T04:58:49Z",
-  "lastmod": "2026-12-03T14:46:27+00:00"
+  "lastmod": "2026-12-04T13:46:03+00:00"
  },
  {
   "address": "Property",
@@ -27231,7 +27197,7 @@
   "price_reduced": false,
   "previous_price": null,
   "first_seen": "2026-08-19T05:47:47Z",
-  "lastmod": "2026-12-04T05:52:26+00:00"
+  "lastmod": "2026-12-05T13:50:46+00:00"
  },
  {
   "address": "Griggs Meadow, Dunsfold",
@@ -27299,7 +27265,7 @@
   "price_reduced": false,
   "previous_price": null,
   "first_seen": "2026-08-20T05:05:44Z",
-  "lastmod": "2026-11-23T10:46:36+00:00"
+  "lastmod": "2026-11-30T10:45:49+00:00"
  },
  {
   "address": "Property",
@@ -27945,7 +27911,7 @@
   "price_reduced": false,
   "previous_price": null,
   "first_seen": "2026-08-22T04:58:52Z",
-  "lastmod": "2026-11-23T10:46:38+00:00"
+  "lastmod": "2026-11-30T10:45:49+00:00"
  },
  {
   "address": "Property",
@@ -28429,6 +28395,23 @@
   "price": 425000,
   "price_qualifier": null,
   "type": null,
+  "link": "https://www.mackenziesmith.co.uk/property/ash-road-aldershot-hampshire-gu12-4ez/",
+  "image": "https://www.mackenziesmith.co.uk/wp-content/uploads/2024/09/Mackenzie-Smith-Site-Preview.jpg",
+  "desc": "Looking at Buying Property? Mackenzie Smith are the leading independent estate agents in Hampshire & Surrey - find your new home today.",
+  "source": "Mackenzie Smith",
+  "beds": null,
+  "status": null,
+  "price_reduced": false,
+  "previous_price": null,
+  "first_seen": "2026-08-26T05:30:05Z",
+  "lastmod": "2026-10-26T00:02:57+00:00"
+ },
+ {
+  "address": "Buying Property",
+  "postcode": "GU51 4PA",
+  "price": 425000,
+  "price_qualifier": null,
+  "type": null,
   "link": "https://www.mackenziesmith.co.uk/property/kingfisher-walk-ash-guildford-surrey-gu12-6rf-2/",
   "image": "https://www.mackenziesmith.co.uk/wp-content/uploads/2024/09/Mackenzie-Smith-Site-Preview.jpg",
   "desc": "Looking at Buying Property? Mackenzie Smith are the leading independent estate agents in Hampshire & Surrey - find your new home today.",
@@ -28744,7 +28727,7 @@
   "price_reduced": false,
   "previous_price": null,
   "first_seen": "2026-08-27T16:19:51Z",
-  "lastmod": "2026-12-04T05:52:22+00:00"
+  "lastmod": "2026-12-05T13:50:41+00:00"
  },
  {
   "address": "Printing House Square, Martyr Road, Guildford",
@@ -28761,7 +28744,7 @@
   "price_reduced": false,
   "previous_price": null,
   "first_seen": "2026-08-27T16:20:12Z",
-  "lastmod": "2026-12-04T05:52:21+00:00"
+  "lastmod": "2026-12-05T13:50:40+00:00"
  },
  {
   "address": "Waterland Farm, Knowle Lane",
@@ -29458,7 +29441,7 @@
   "price_reduced": false,
   "previous_price": null,
   "first_seen": "2026-09-02T09:38:28Z",
-  "lastmod": "2026-12-04T05:52:26+00:00"
+  "lastmod": "2026-12-05T13:50:46+00:00"
  },
  {
   "address": "Loxwood Road, Rudgwick, Horsham, West Sussex, RH12 3DR",
@@ -29492,7 +29475,7 @@
   "price_reduced": false,
   "previous_price": null,
   "first_seen": "2026-09-03T09:02:00Z",
-  "lastmod": "2026-11-23T10:46:38+00:00"
+  "lastmod": "2026-11-30T10:45:50+00:00"
  },
  {
   "address": "Gostrode Lane, Chiddingfold, Godalming, Surrey, GU8 4SR",
@@ -29675,11 +29658,11 @@
   "desc": "A bright and spacious detached 3 bedroom home, benefiting from a garage and stunning views, in the popular Charterhouse area",
   "source": "Warren Powell Richards",
   "beds": 3,
-  "status": "Under Offer",
+  "status": null,
   "price_reduced": false,
   "previous_price": null,
   "first_seen": "2026-09-05T08:26:44Z",
-  "lastmod": "2026-11-25T10:46:07+00:00"
+  "lastmod": "2026-11-30T10:45:51+00:00"
  },
  {
   "address": "Property",
@@ -30376,7 +30359,7 @@
   "price_reduced": false,
   "previous_price": null,
   "first_seen": "2026-09-09T09:13:09Z",
-  "lastmod": "2026-11-23T14:00:52+00:00"
+  "lastmod": "2026-11-30T10:45:49+00:00"
  },
  {
   "address": "Property",
@@ -30444,7 +30427,7 @@
   "price_reduced": false,
   "previous_price": null,
   "first_seen": "2026-09-09T09:52:02Z",
-  "lastmod": "2026-12-04T05:52:42+00:00"
+  "lastmod": "2026-12-05T13:51:02+00:00"
  },
  {
   "address": "Snowdenham Lane, Bramley",
@@ -30478,7 +30461,7 @@
   "price_reduced": false,
   "previous_price": null,
   "first_seen": "2026-09-10T09:05:53Z",
-  "lastmod": "2026-11-24T17:45:43+00:00"
+  "lastmod": "2026-11-30T10:45:49+00:00"
  },
  {
   "address": "Godalming, Surrey, Surrey",
@@ -30869,7 +30852,7 @@
   "price_reduced": false,
   "previous_price": null,
   "first_seen": "2026-09-14T10:49:32Z",
-  "lastmod": "2026-12-04T05:52:14+00:00"
+  "lastmod": "2026-12-05T13:50:32+00:00"
  },
  {
   "address": "Rydes Hill Road, Guildford",
@@ -30886,7 +30869,7 @@
   "price_reduced": false,
   "previous_price": null,
   "first_seen": "2026-09-14T10:49:54Z",
-  "lastmod": "2026-12-04T05:52:20+00:00"
+  "lastmod": "2026-12-05T13:50:39+00:00"
  },
  {
   "address": "Farnham, Surrey, Surrey",
@@ -30903,7 +30886,7 @@
   "price_reduced": false,
   "previous_price": null,
   "first_seen": "2026-09-15T09:38:39Z",
-  "lastmod": "2026-11-23T10:46:38+00:00"
+  "lastmod": "2026-11-30T10:45:49+00:00"
  },
  {
   "address": "Farnham, Surrey, Surrey",
@@ -30920,7 +30903,7 @@
   "price_reduced": false,
   "previous_price": null,
   "first_seen": "2026-09-15T09:38:50Z",
-  "lastmod": "2026-11-23T10:46:37+00:00"
+  "lastmod": "2026-11-30T10:45:49+00:00"
  },
  {
   "address": "Wrecclesham, Farnham, Surrey, Farnham",
@@ -30937,7 +30920,7 @@
   "price_reduced": false,
   "previous_price": null,
   "first_seen": "2026-09-15T09:40:56Z",
-  "lastmod": "2026-11-23T10:46:38+00:00"
+  "lastmod": "2026-11-30T10:45:49+00:00"
  },
  {
   "address": "Axford, Basingstoke, Hampshire, Basingstoke",
@@ -31039,7 +31022,7 @@
   "price_reduced": false,
   "previous_price": null,
   "first_seen": "2026-09-15T10:20:28Z",
-  "lastmod": "2026-12-04T05:52:43+00:00"
+  "lastmod": "2026-12-05T13:51:03+00:00"
  },
  {
   "address": "Lindford, Hampshire",
@@ -31141,7 +31124,7 @@
   "price_reduced": false,
   "previous_price": null,
   "first_seen": "2026-09-17T10:22:00Z",
-  "lastmod": "2026-12-04T05:52:43+00:00"
+  "lastmod": "2026-12-05T13:51:03+00:00"
  },
  {
   "address": "Godalming, Surrey, Surrey",
@@ -32164,23 +32147,6 @@
   "lastmod": "2026-10-26T00:03:26+00:00"
  },
  {
-  "address": "Fernhill Road, Farnborough, Hampshire, GU14 9EE",
-  "postcode": "GU14 9EE",
-  "price": 200000,
-  "price_qualifier": null,
-  "type": "Residence",
-  "link": "https://www.mackenziesmith.co.uk/property/fernhill-road-farnborough-hampshire-gu14-9ee/",
-  "image": "https://assets.reapit.net/mck/live/pictures/FBO/25/FBO250426_20.jpg",
-  "desc": "Fernhill Road, Farnborough, Hampshire, GU14 9EE offered by Mackenzie Smith estate agents. View this property & much more with Mackenzie Smith. Book Fernhill Road, Farnborough, Hampshire, GU14 9EE to view.",
-  "source": "Mackenzie Smith",
-  "beds": null,
-  "status": null,
-  "price_reduced": false,
-  "previous_price": null,
-  "first_seen": "2026-09-19T09:25:10Z",
-  "lastmod": "2026-10-26T00:03:25+00:00"
- },
- {
   "address": "Elm Grove Road, Farnborough, Hampshire, GU14 7RD",
   "postcode": "GU14 7RD",
   "price": 325000,
@@ -32548,11 +32514,11 @@
   "desc": "An attractive and well-presented 4 bedroom detached family home, originally built in the 1930s, and occupying a delightful and private plot in this highly popular and convenient location.",
   "source": "Andrew Lodge",
   "beds": 4,
-  "status": null,
+  "status": "Sold STC",
   "price_reduced": false,
   "previous_price": null,
   "first_seen": "2026-09-20T09:13:25Z",
-  "lastmod": "2026-12-02T19:50:56+00:00"
+  "lastmod": "2026-12-05T12:50:51+00:00"
  },
  {
   "address": "Westover Road, Fleet, Hampshire, GU51 3DG",
@@ -32878,6 +32844,40 @@
   "lastmod": "2026-10-26T00:03:39+00:00"
  },
  {
+  "address": "Exchange Close, Aldershot, Hampshire, GU11 2FD",
+  "postcode": "GU11 2FD",
+  "price": 210000,
+  "price_qualifier": null,
+  "type": "Residence",
+  "link": "https://www.mackenziesmith.co.uk/property/exchange-close-aldershot-hampshire-gu11-2fd-3/",
+  "image": "https://assets.reapit.net/mck/live/pictures/ALD/25/ALD250195_12.jpg",
+  "desc": "Exchange Close, Aldershot, Hampshire, GU11 2FD offered by Mackenzie Smith estate agents. View this property & much more with Mackenzie Smith. Book Exchange Close, Aldershot, Hampshire, GU11 2FD to view.",
+  "source": "Mackenzie Smith",
+  "beds": null,
+  "status": null,
+  "price_reduced": false,
+  "previous_price": null,
+  "first_seen": "2026-09-20T09:58:51Z",
+  "lastmod": "2026-10-26T00:03:39+00:00"
+ },
+ {
+  "address": "Coombe Drive, Fleet, Hampshire, GU51 3DY",
+  "postcode": "GU51 3DY",
+  "price": 725000,
+  "price_qualifier": null,
+  "type": "Residence",
+  "link": "https://www.mackenziesmith.co.uk/property/coombe-drive-fleet-hampshire-gu51-3dy/",
+  "image": "https://assets.reapit.net/mck/live/pictures/FLT/25/FLT250368_43.jpg",
+  "desc": "Coombe Drive, Fleet, Hampshire, GU51 3DY offered by Mackenzie Smith estate agents. View this property & much more with Mackenzie Smith. Book Coombe Drive, Fleet, Hampshire, GU51 3DY to view.",
+  "source": "Mackenzie Smith",
+  "beds": null,
+  "status": null,
+  "price_reduced": false,
+  "previous_price": null,
+  "first_seen": "2026-09-20T09:59:02Z",
+  "lastmod": "2026-10-26T00:03:39+00:00"
+ },
+ {
   "address": "Local area around Waverley",
   "postcode": null,
   "price": 1695000,
@@ -32909,7 +32909,7 @@
   "price_reduced": false,
   "previous_price": null,
   "first_seen": "2026-09-22T10:19:21Z",
-  "lastmod": "2026-12-04T05:52:24+00:00"
+  "lastmod": "2026-12-05T13:50:43+00:00"
  },
  {
   "address": "Elstead Road, Seale",
@@ -32926,7 +32926,7 @@
   "price_reduced": false,
   "previous_price": null,
   "first_seen": "2026-09-22T10:20:14Z",
-  "lastmod": "2026-12-04T05:52:22+00:00"
+  "lastmod": "2026-12-05T13:50:41+00:00"
  },
  {
   "address": "Sydenham Road, Guildford",
@@ -32943,7 +32943,7 @@
   "price_reduced": false,
   "previous_price": null,
   "first_seen": "2026-09-22T10:22:10Z",
-  "lastmod": "2026-12-04T05:52:14+00:00"
+  "lastmod": "2026-12-05T13:50:33+00:00"
  },
  {
   "address": "Alton, Hampshire, Hampshire",
@@ -33810,7 +33810,7 @@
   "price_reduced": false,
   "previous_price": null,
   "first_seen": "2026-09-26T09:51:42Z",
-  "lastmod": "2026-11-27T14:00:05.639Z"
+  "lastmod": "2026-12-03T16:00:05.402Z"
  },
  {
   "address": "Kings Road, Haslemere",
@@ -33844,7 +33844,7 @@
   "price_reduced": false,
   "previous_price": null,
   "first_seen": "2026-09-27T09:55:06Z",
-  "lastmod": "2026-12-03T19:50:47+00:00"
+  "lastmod": "2026-12-05T12:50:51+00:00"
  },
  {
   "address": "Apartment for sale with 2 bedrooms in Bowke House, Buttercup Road, Winchester, SO22 at £365,000",
@@ -34864,7 +34864,7 @@
   "price_reduced": false,
   "previous_price": null,
   "first_seen": "2026-09-30T10:22:36Z",
-  "lastmod": "2026-12-03T19:50:47+00:00"
+  "lastmod": "2026-12-05T12:50:51+00:00"
  },
  {
   "address": "Haslemere",
@@ -35343,6 +35343,23 @@
   "lastmod": "2026-10-09T11:00:02.677Z"
  },
  {
+  "address": "Ainger Close, Aldershot, Hampshire, GU12 4SS",
+  "postcode": "GU12 4SS",
+  "price": 400000,
+  "price_qualifier": null,
+  "type": "Residence",
+  "link": "https://www.mackenziesmith.co.uk/property/ainger-close-aldershot-hampshire-gu12-4ss-2/",
+  "image": "https://assets.reapit.net/mck/live/pictures/AVA/24/AVA240063_30.jpg",
+  "desc": "Ainger Close, Aldershot, Hampshire, GU12 4SS offered by Mackenzie Smith estate agents. View this property & much more with Mackenzie Smith. Book Ainger Close, Aldershot, Hampshire, GU12 4SS to view.",
+  "source": "Mackenzie Smith",
+  "beds": null,
+  "status": null,
+  "price_reduced": false,
+  "previous_price": null,
+  "first_seen": "2026-09-30T11:11:50Z",
+  "lastmod": "2026-12-05T06:59:22+00:00"
+ },
+ {
   "address": "Woolmer Lane, Liphook",
   "postcode": "GU27 2LA",
   "price": 740000,
@@ -35425,7 +35442,7 @@
   "price_reduced": false,
   "previous_price": null,
   "first_seen": "2026-10-01T11:23:22Z",
-  "lastmod": "2026-11-30T10:45:56+00:00"
+  "lastmod": "2026-12-04T13:46:03+00:00"
  },
  {
   "address": "Lower Bourne, Farnham, Surrey, Farnham",
@@ -36479,7 +36496,7 @@
   "price_reduced": false,
   "previous_price": null,
   "first_seen": "2026-10-03T09:51:22Z",
-  "lastmod": "2026-12-03T19:50:49+00:00"
+  "lastmod": "2026-12-05T12:50:51+00:00"
  },
  {
   "address": "Littleworth Road, The Sands, GU10, Farnham",
@@ -36496,7 +36513,7 @@
   "price_reduced": false,
   "previous_price": null,
   "first_seen": "2026-10-03T09:52:58Z",
-  "lastmod": "2026-12-03T19:50:47+00:00"
+  "lastmod": "2026-12-05T12:50:51+00:00"
  },
  {
   "address": "Maisonette for sale with 1 bedrooms in St. Marys Close, Alton, Hampshire, GU34 at £89,500",
@@ -36853,7 +36870,7 @@
   "price_reduced": false,
   "previous_price": null,
   "first_seen": "2026-10-08T12:27:31Z",
-  "lastmod": "2026-12-04T05:52:43+00:00"
+  "lastmod": "2026-12-05T13:51:03+00:00"
  },
  {
   "address": "Hindhead, Surrey, Surrey",
@@ -36938,7 +36955,7 @@
   "price_reduced": false,
   "previous_price": null,
   "first_seen": "2026-10-11T11:29:41Z",
-  "lastmod": "2026-12-03T18:42:28+00:00"
+  "lastmod": "2026-12-05T06:59:16+00:00"
  },
  {
   "address": "House for sale with 3 bedrooms in Dumas Drive, Whiteley, Fareham, Hampshire, PO15 at £450,000",
@@ -37104,11 +37121,11 @@
   "desc": "Situated in a quiet no-through road, this 3 bedroom chalet style family home offers versatile accommodation arranged over two floors, complemented by generous off-road parking, a double car port and an enclosed rear garden.The ground floor provides a flexible layout, ideal for modern family living. Upon entering the property, the entrance hallway leads to a front aspect family room on the right, while to the left is a ground floor bedroom with an en-suite shower room. A separate ground floor bathroom adds further convenience.The front aspect living room is a bright and spacious reception room,",
   "source": "Andrew Lodge",
   "beds": 3,
-  "status": null,
+  "status": "Sold STC",
   "price_reduced": false,
   "previous_price": null,
   "first_seen": "2026-10-15T08:59:16Z",
-  "lastmod": "2026-12-02T19:50:55+00:00"
+  "lastmod": "2026-12-05T12:50:50+00:00"
  },
  {
   "address": "Alton, Hampshire, Hampshire",
@@ -37176,7 +37193,7 @@
   "price_reduced": false,
   "previous_price": null,
   "first_seen": "2026-10-15T09:57:35Z",
-  "lastmod": "2026-12-04T05:52:43+00:00"
+  "lastmod": "2026-12-05T13:51:03+00:00"
  },
  {
   "address": "Tilford Road, Farnham, GU9",
@@ -37193,7 +37210,7 @@
   "price_reduced": false,
   "previous_price": null,
   "first_seen": "2026-10-16T09:00:58Z",
-  "lastmod": "2026-12-02T19:50:55+00:00"
+  "lastmod": "2026-12-05T12:50:50+00:00"
  },
  {
   "address": "West End Grove, Farnham, GU9",
@@ -37210,7 +37227,7 @@
   "price_reduced": false,
   "previous_price": null,
   "first_seen": "2026-10-16T09:02:30Z",
-  "lastmod": "2026-12-03T19:50:46+00:00"
+  "lastmod": "2026-12-05T12:50:50+00:00"
  },
  {
   "address": "Property",
@@ -37298,23 +37315,6 @@
   "lastmod": "2025-12-12T12:09:19+00:00"
  },
  {
-  "address": "Chestnut Avenue, Haslemere",
-  "postcode": "GU1 4SJ",
-  "price": 4300000,
-  "price_qualifier": null,
-  "type": "Residence",
-  "link": "https://grantley.co.uk/property/chestnut-avenue-haslemere-6/",
-  "image": "https://grantley.co.uk/wp-content/uploads/2026/10/u4GXz6fcDkOOVQaYiHy7pg.jpg",
-  "desc": "Leading Property Agents in Surrey, West Sussex and Hampshire",
-  "source": "Grantley",
-  "beds": null,
-  "status": "Let Agreed",
-  "price_reduced": false,
-  "previous_price": null,
-  "first_seen": "2026-10-17T09:19:33Z",
-  "lastmod": "2026-12-04T05:52:31+00:00"
- },
- {
   "address": "Alton, Hampshire, Hampshire",
   "postcode": "GU34 1EN",
   "price": 350000,
@@ -37346,7 +37346,7 @@
   "price_reduced": false,
   "previous_price": null,
   "first_seen": "2026-10-19T10:16:24Z",
-  "lastmod": "2026-11-27T14:00:05.639Z"
+  "lastmod": "2026-12-03T16:00:05.402Z"
  },
  {
   "address": "Vine Lane, Boundstone, GU10, Farnham",
@@ -37363,7 +37363,7 @@
   "price_reduced": false,
   "previous_price": null,
   "first_seen": "2026-10-20T09:23:36Z",
-  "lastmod": "2026-12-02T19:50:54+00:00"
+  "lastmod": "2026-12-05T12:50:50+00:00"
  },
  {
   "address": "Property",
@@ -37414,7 +37414,7 @@
   "price_reduced": false,
   "previous_price": null,
   "first_seen": "2026-10-21T10:04:10Z",
-  "lastmod": "2026-12-03T18:42:26+00:00"
+  "lastmod": "2026-12-05T06:59:12+00:00"
  },
  {
   "address": "Bentworth, Alton, Hampshire, Alton",
@@ -37465,7 +37465,7 @@
   "price_reduced": false,
   "previous_price": null,
   "first_seen": "2026-10-22T10:32:58Z",
-  "lastmod": "2026-12-04T05:52:16+00:00"
+  "lastmod": "2026-12-05T13:50:35+00:00"
  },
  {
   "address": "Properties Archive - Trueman & Grundy",
@@ -37482,7 +37482,7 @@
   "price_reduced": false,
   "previous_price": null,
   "first_seen": "2026-10-23T09:22:14Z",
-  "lastmod": "2026-12-03T17:12:57+00:00"
+  "lastmod": "2026-12-04T18:13:17+00:00"
  },
  {
   "address": "Longdown Close, Lower Bourne, Farnham, Surrey, GU10 3JN",
@@ -37499,7 +37499,7 @@
   "price_reduced": false,
   "previous_price": null,
   "first_seen": "2026-10-23T09:22:34Z",
-  "lastmod": "2026-12-03T13:51:36+00:00"
+  "lastmod": "2026-12-04T13:50:48+00:00"
  },
  {
   "address": "West Street, Farnham, Surrey, GU9 7EN",
@@ -37533,7 +37533,7 @@
   "price_reduced": false,
   "previous_price": null,
   "first_seen": "2026-10-23T09:22:55Z",
-  "lastmod": "2026-12-03T13:51:36+00:00"
+  "lastmod": "2026-12-04T13:50:48+00:00"
  },
  {
   "address": "Upper Hale Road, Farnham, GU9 0NJ",
@@ -37550,7 +37550,7 @@
   "price_reduced": false,
   "previous_price": null,
   "first_seen": "2026-10-23T09:23:05Z",
-  "lastmod": "2026-12-03T13:51:36+00:00"
+  "lastmod": "2026-12-04T13:50:48+00:00"
  },
  {
   "address": "Chilworth Road, Albury, Guildford, Surrey, GU5 9BE",
@@ -37567,7 +37567,7 @@
   "price_reduced": false,
   "previous_price": null,
   "first_seen": "2026-10-23T09:23:15Z",
-  "lastmod": "2026-12-03T13:51:36+00:00"
+  "lastmod": "2026-12-04T13:50:48+00:00"
  },
  {
   "address": "River Hill, Binsted, Alton, Hampshire, GU34 4PQ",
@@ -37584,7 +37584,7 @@
   "price_reduced": false,
   "previous_price": null,
   "first_seen": "2026-10-23T09:23:36Z",
-  "lastmod": "2026-12-03T13:51:35+00:00"
+  "lastmod": "2026-12-04T13:50:47+00:00"
  },
  {
   "address": "Crondall Lane, Farnham, Surrey, GU9 7BQ",
@@ -37601,7 +37601,7 @@
   "price_reduced": false,
   "previous_price": null,
   "first_seen": "2026-10-23T09:23:46Z",
-  "lastmod": "2026-12-03T13:51:35+00:00"
+  "lastmod": "2026-12-04T13:50:47+00:00"
  },
  {
   "address": "Lynch Road, Farnham, Surrey, GU9 8BZ",
@@ -37618,7 +37618,7 @@
   "price_reduced": false,
   "previous_price": null,
   "first_seen": "2026-10-23T09:24:06Z",
-  "lastmod": "2026-12-03T13:51:35+00:00"
+  "lastmod": "2026-12-04T13:50:47+00:00"
  },
  {
   "address": "Green Lane, Badshot Lea, Farnham, GU9 9JJ",
@@ -37635,7 +37635,7 @@
   "price_reduced": false,
   "previous_price": null,
   "first_seen": "2026-10-23T09:24:17Z",
-  "lastmod": "2026-12-03T13:51:35+00:00"
+  "lastmod": "2026-12-04T13:50:47+00:00"
  },
  {
   "address": "High Street, Rowledge, Farnham, Surrey, GU10 4BS",
@@ -37669,7 +37669,7 @@
   "price_reduced": false,
   "previous_price": null,
   "first_seen": "2026-10-23T09:24:37Z",
-  "lastmod": "2026-12-03T13:51:35+00:00"
+  "lastmod": "2026-12-04T13:50:47+00:00"
  },
  {
   "address": "Fullers Road, Rowledge, Farnham, GU10 4BP",
@@ -37686,7 +37686,7 @@
   "price_reduced": false,
   "previous_price": null,
   "first_seen": "2026-10-23T09:24:47Z",
-  "lastmod": "2026-12-03T13:51:36+00:00"
+  "lastmod": "2026-12-04T13:50:47+00:00"
  },
  {
   "address": "Bishops Mead, Farnham, Surrey, GU9 7DU",
@@ -37703,7 +37703,7 @@
   "price_reduced": false,
   "previous_price": null,
   "first_seen": "2026-10-23T09:25:08Z",
-  "lastmod": "2026-12-03T13:51:35+00:00"
+  "lastmod": "2026-12-04T13:50:47+00:00"
  },
  {
   "address": "Boundstone Road, Farnham, Surrey, GU10 4TW",
@@ -37720,7 +37720,7 @@
   "price_reduced": false,
   "previous_price": null,
   "first_seen": "2026-10-23T09:25:18Z",
-  "lastmod": "2026-12-03T13:51:34+00:00"
+  "lastmod": "2026-12-04T13:50:46+00:00"
  },
  {
   "address": "Broadwell Road, Farnham, Surrey, GU10 4QH",
@@ -37737,7 +37737,7 @@
   "price_reduced": false,
   "previous_price": null,
   "first_seen": "2026-10-23T09:25:28Z",
-  "lastmod": "2026-12-03T13:51:34+00:00"
+  "lastmod": "2026-12-04T13:50:46+00:00"
  },
  {
   "address": "Shortfield Common Road, Frensham, Farnham, Surrey, GU10 3BW",
@@ -37754,7 +37754,7 @@
   "price_reduced": false,
   "previous_price": null,
   "first_seen": "2026-10-23T09:25:39Z",
-  "lastmod": "2026-12-03T13:51:34+00:00"
+  "lastmod": "2026-12-04T13:50:46+00:00"
  },
  {
   "address": "Upper Old Park Lane, Farnham, Surrey, GU9 0AR",
@@ -37771,7 +37771,7 @@
   "price_reduced": false,
   "previous_price": null,
   "first_seen": "2026-10-23T09:25:49Z",
-  "lastmod": "2026-12-03T13:51:34+00:00"
+  "lastmod": "2026-12-04T13:50:46+00:00"
  },
  {
   "address": "Firgrove Hill, Farnham, GU9 8FR",
@@ -37788,7 +37788,7 @@
   "price_reduced": false,
   "previous_price": null,
   "first_seen": "2026-10-23T09:25:59Z",
-  "lastmod": "2026-12-03T13:51:34+00:00"
+  "lastmod": "2026-12-04T13:50:46+00:00"
  },
  {
   "address": "Reeve Drive, Farnham, Surrey, GU9 0FH",
@@ -37805,7 +37805,7 @@
   "price_reduced": false,
   "previous_price": null,
   "first_seen": "2026-10-23T09:26:09Z",
-  "lastmod": "2026-12-03T13:51:34+00:00"
+  "lastmod": "2026-12-04T13:50:46+00:00"
  },
  {
   "address": "Wire Cut, Frensham, Farnham, Surrey, GU10 3DG",
@@ -37822,7 +37822,7 @@
   "price_reduced": false,
   "previous_price": null,
   "first_seen": "2026-10-23T09:26:19Z",
-  "lastmod": "2026-12-03T13:51:34+00:00"
+  "lastmod": "2026-12-04T13:50:46+00:00"
  },
  {
   "address": "Farnham Road, Holt Pound, Farnham, GU10 4LA",
@@ -37839,7 +37839,7 @@
   "price_reduced": false,
   "previous_price": null,
   "first_seen": "2026-10-23T09:26:30Z",
-  "lastmod": "2026-12-03T13:51:35+00:00"
+  "lastmod": "2026-12-04T13:50:46+00:00"
  },
  {
   "address": "Shortheath Road, Farnham, Surrey, GU9 8SH",
@@ -37856,7 +37856,7 @@
   "price_reduced": false,
   "previous_price": null,
   "first_seen": "2026-10-23T09:26:40Z",
-  "lastmod": "2026-12-03T13:51:35+00:00"
+  "lastmod": "2026-12-04T13:50:46+00:00"
  },
  {
   "address": "Lake Lane, Dockenfield, Farnham, Surrey, GU10 4JB",
@@ -37873,7 +37873,7 @@
   "price_reduced": false,
   "previous_price": null,
   "first_seen": "2026-10-23T09:26:50Z",
-  "lastmod": "2026-12-03T13:51:33+00:00"
+  "lastmod": "2026-12-04T13:50:45+00:00"
  },
  {
   "address": "Hale House Lane, Churt, Farnham, Surrey, GU10 2LJ",
@@ -37890,7 +37890,7 @@
   "price_reduced": false,
   "previous_price": null,
   "first_seen": "2026-10-23T09:27:00Z",
-  "lastmod": "2026-12-03T13:51:34+00:00"
+  "lastmod": "2026-12-04T13:50:46+00:00"
  },
  {
   "address": "Winchester Road, Chawton, Alton, Hampshire, GU34 1SL",
@@ -37907,7 +37907,7 @@
   "price_reduced": false,
   "previous_price": null,
   "first_seen": "2026-10-23T09:27:10Z",
-  "lastmod": "2026-12-03T13:51:34+00:00"
+  "lastmod": "2026-12-04T13:50:45+00:00"
  },
  {
   "address": "Timber Close, The Hart, Farnham, Surrey, GU9 7HE",
@@ -37924,7 +37924,7 @@
   "price_reduced": false,
   "previous_price": null,
   "first_seen": "2026-10-23T09:27:21Z",
-  "lastmod": "2026-12-03T13:51:34+00:00"
+  "lastmod": "2026-12-04T13:50:46+00:00"
  },
  {
   "address": "Cambridge Road East, Farnborough, GU14 6QX",
@@ -37941,7 +37941,7 @@
   "price_reduced": false,
   "previous_price": null,
   "first_seen": "2026-10-23T09:27:31Z",
-  "lastmod": "2026-12-03T13:51:33+00:00"
+  "lastmod": "2026-12-04T13:50:45+00:00"
  },
  {
   "address": "Abbots Ride, Farnham, Surrey, GU9 8HZ",
@@ -37975,7 +37975,7 @@
   "price_reduced": false,
   "previous_price": null,
   "first_seen": "2026-10-23T09:27:51Z",
-  "lastmod": "2026-12-03T13:51:33+00:00"
+  "lastmod": "2026-12-04T13:50:45+00:00"
  },
  {
   "address": "Newmans Court, Farnham, Surrey, GU9 0SJ",
@@ -37992,7 +37992,7 @@
   "price_reduced": false,
   "previous_price": null,
   "first_seen": "2026-10-23T09:28:01Z",
-  "lastmod": "2026-12-03T13:51:33+00:00"
+  "lastmod": "2026-12-04T13:50:45+00:00"
  },
  {
   "address": "Old Church Lane, Farnham, GU9 8HQ",
@@ -38009,7 +38009,7 @@
   "price_reduced": false,
   "previous_price": null,
   "first_seen": "2026-10-23T09:28:12Z",
-  "lastmod": "2026-12-03T13:51:34+00:00"
+  "lastmod": "2026-12-04T13:50:45+00:00"
  },
  {
   "address": "Lower Church Lane, Farnham, GU9 7PS",
@@ -38077,7 +38077,7 @@
   "price_reduced": false,
   "previous_price": null,
   "first_seen": "2026-10-23T09:28:53Z",
-  "lastmod": "2026-11-26T13:50:30+00:00"
+  "lastmod": "2026-12-04T13:50:45+00:00"
  },
  {
   "address": "Aldershot, Surrey, Surrey",
@@ -38094,7 +38094,7 @@
   "price_reduced": false,
   "previous_price": null,
   "first_seen": "2026-10-23T09:36:23Z",
-  "lastmod": "2026-11-23T10:46:36+00:00"
+  "lastmod": "2026-11-30T10:45:50+00:00"
  },
  {
   "address": "Fernhurst, Haslemere, Surrey, Haslemere",
@@ -38366,7 +38366,7 @@
   "price_reduced": false,
   "previous_price": null,
   "first_seen": "2026-10-25T09:38:09Z",
-  "lastmod": "2026-12-03T13:51:35+00:00"
+  "lastmod": "2026-12-04T13:50:47+00:00"
  },
  {
   "address": "Grove End Road, Farnham, GU9 8RD",
@@ -38383,7 +38383,7 @@
   "price_reduced": false,
   "previous_price": null,
   "first_seen": "2026-10-26T10:11:51Z",
-  "lastmod": "2026-11-30T13:50:31+00:00"
+  "lastmod": "2026-12-04T13:50:45+00:00"
  },
  {
   "address": "High Street, Dorking",
@@ -38910,7 +38910,7 @@
   "price_reduced": false,
   "previous_price": null,
   "first_seen": "2026-10-27T10:52:15Z",
-  "lastmod": "2026-12-04T05:52:15+00:00"
+  "lastmod": "2026-12-05T13:50:33+00:00"
  },
  {
   "address": "Weydon Hill Road, Farnham, GU9",
@@ -38927,7 +38927,7 @@
   "price_reduced": false,
   "previous_price": null,
   "first_seen": "2026-10-28T10:27:12Z",
-  "lastmod": "2026-12-03T19:51:08+00:00"
+  "lastmod": "2026-12-05T12:50:50+00:00"
  },
  {
   "address": "South Street, Farnham, Surrey, GU9 7RU",
@@ -39046,7 +39046,7 @@
   "price_reduced": false,
   "previous_price": null,
   "first_seen": "2026-10-28T11:34:19Z",
-  "lastmod": "2026-12-04T05:52:32+00:00"
+  "lastmod": "2026-12-05T13:50:52+00:00"
  },
  {
   "address": "Village Street, Sheet, Nr. Petersfield",
@@ -39063,7 +39063,7 @@
   "price_reduced": false,
   "previous_price": null,
   "first_seen": "2026-10-28T11:37:51Z",
-  "lastmod": "2026-12-04T05:52:37+00:00"
+  "lastmod": "2026-12-05T13:50:57+00:00"
  },
  {
   "address": "Westbourne Place, Farnham, Surrey, GU9 8EF",
@@ -39182,7 +39182,7 @@
   "price_reduced": false,
   "previous_price": null,
   "first_seen": "2026-10-29T11:58:23Z",
-  "lastmod": "2026-12-04T05:52:38+00:00"
+  "lastmod": "2026-12-05T13:50:58+00:00"
  },
  {
   "address": "Jubilee Lane, Farnham, Surrey, GU10 4SZ",
@@ -39284,7 +39284,7 @@
   "price_reduced": false,
   "previous_price": null,
   "first_seen": "2026-10-31T10:51:56Z",
-  "lastmod": "2026-11-27T14:00:05.639Z"
+  "lastmod": "2026-12-03T16:00:05.402Z"
  },
  {
   "address": "Bungalow for sale with 2 bedrooms in Trevose Crescent, Chandler's Ford, Hampshire, SO53 at £425,000",
@@ -39301,7 +39301,7 @@
   "price_reduced": false,
   "previous_price": null,
   "first_seen": "2026-10-31T10:53:00Z",
-  "lastmod": "2026-11-27T14:00:05.639Z"
+  "lastmod": "2026-12-03T16:00:05.402Z"
  },
  {
   "address": "Cypress Grove, Ash Vale, Guildford, Surrey, GU12 5QW",
@@ -39352,6 +39352,23 @@
   "price_reduced": false,
   "previous_price": null,
   "first_seen": "2026-10-31T11:01:22Z",
+  "lastmod": "2026-10-26T00:03:38+00:00"
+ },
+ {
+  "address": "Laurel Gardens, Aldershot, Hampshire, GU11 3TQ",
+  "postcode": "GU11 3TQ",
+  "price": 600000,
+  "price_qualifier": null,
+  "type": "Residence",
+  "link": "https://www.mackenziesmith.co.uk/property/laurel-gardens-aldershot-hampshire-gu11-3tq/",
+  "image": "https://assets.reapit.net/mck/live/pictures/ALD/25/ALD250200_03.jpg",
+  "desc": "Laurel Gardens, Aldershot, Hampshire, GU11 3TQ offered by Mackenzie Smith estate agents. View this property & much more with Mackenzie Smith. Book Laurel Gardens, Aldershot, Hampshire, GU11 3TQ to view.",
+  "source": "Mackenzie Smith",
+  "beds": null,
+  "status": null,
+  "price_reduced": false,
+  "previous_price": null,
+  "first_seen": "2026-10-31T11:01:33Z",
   "lastmod": "2026-10-26T00:03:38+00:00"
  },
  {
@@ -40035,23 +40052,6 @@
   "lastmod": "2026-10-26T00:03:28+00:00"
  },
  {
-  "address": "Kingsley Road, Eversley, Hampshire, RG27 0NA",
-  "postcode": "RG27 0NA",
-  "price": 725000,
-  "price_qualifier": null,
-  "type": "Residence",
-  "link": "https://www.mackenziesmith.co.uk/property/kingsley-road-eversley-hampshire-rg27-0na-2/",
-  "image": "https://assets.reapit.net/mck/live/pictures/YAT/25/YAT250227_68.jpg",
-  "desc": "Kingsley Road, Eversley, Hampshire, RG27 0NA offered by Mackenzie Smith estate agents. View this property & much more with Mackenzie Smith. Book Kingsley Road, Eversley, Hampshire, RG27 0NA to view.",
-  "source": "Mackenzie Smith",
-  "beds": null,
-  "status": null,
-  "price_reduced": false,
-  "previous_price": null,
-  "first_seen": "2026-11-02T13:00:13Z",
-  "lastmod": "2026-10-26T00:03:27+00:00"
- },
- {
   "address": "Greenleas Close, Yateley, Hampshire, GU46 7SL",
   "postcode": "GU46 7SL",
   "price": 435000,
@@ -40134,7 +40134,7 @@
   "price_reduced": false,
   "previous_price": null,
   "first_seen": "2026-11-02T13:31:56Z",
-  "lastmod": "2026-12-04T05:52:42+00:00"
+  "lastmod": "2026-12-05T13:51:02+00:00"
  },
  {
   "address": "Crown Lane, Badshot Lea, Farnham, Surrey, GU9 9JP",
@@ -40950,7 +40950,7 @@
   "price_reduced": false,
   "previous_price": null,
   "first_seen": "2026-11-03T12:58:01Z",
-  "lastmod": "2026-12-04T05:52:43+00:00"
+  "lastmod": "2026-12-05T13:51:03+00:00"
  },
  {
   "address": "Walnut Tree Close, Guildford",
@@ -40967,7 +40967,7 @@
   "price_reduced": false,
   "previous_price": null,
   "first_seen": "2026-11-03T13:01:11Z",
-  "lastmod": "2026-12-04T05:52:19+00:00"
+  "lastmod": "2026-12-05T13:50:38+00:00"
  },
  {
   "address": "Union Road, Farnham, GU9 7PT",
@@ -41477,7 +41477,7 @@
   "price_reduced": false,
   "previous_price": null,
   "first_seen": "2026-11-05T12:07:43Z",
-  "lastmod": "2026-12-03T19:51:07+00:00"
+  "lastmod": "2026-12-05T12:50:51+00:00"
  },
  {
   "address": "West Street, Farnham, Surrey, GU9 7EN",
@@ -41494,7 +41494,7 @@
   "price_reduced": false,
   "previous_price": null,
   "first_seen": "2026-11-05T12:10:38Z",
-  "lastmod": "2026-12-03T13:51:36+00:00"
+  "lastmod": "2026-12-04T13:50:48+00:00"
  },
  {
   "address": "House for sale with 3 bedrooms in Montfort Place, Botley Road, Romsey, Hampshire, SO51 at £649,995",
@@ -41511,7 +41511,7 @@
   "price_reduced": false,
   "previous_price": null,
   "first_seen": "2026-11-05T12:41:24Z",
-  "lastmod": "2026-11-27T14:00:05.639Z"
+  "lastmod": "2026-12-03T16:00:05.402Z"
  },
  {
   "address": "Buying Property",
@@ -41647,7 +41647,7 @@
   "price_reduced": false,
   "previous_price": null,
   "first_seen": "2026-11-06T11:56:43Z",
-  "lastmod": "2026-12-02T19:50:54+00:00"
+  "lastmod": "2026-12-05T12:50:51+00:00"
  },
  {
   "address": "Passfield, Liphook, Hampshire, Liphook",
@@ -41834,7 +41834,7 @@
   "price_reduced": false,
   "previous_price": null,
   "first_seen": "2026-11-07T11:06:50Z",
-  "lastmod": "2026-12-03T13:51:36+00:00"
+  "lastmod": "2026-12-04T13:50:48+00:00"
  },
  {
   "address": "Buying Property",
@@ -41851,23 +41851,6 @@
   "price_reduced": false,
   "previous_price": null,
   "first_seen": "2026-11-07T11:40:55Z",
-  "lastmod": "2026-10-26T00:03:00+00:00"
- },
- {
-  "address": "Buying Property",
-  "postcode": "GU51 4PA",
-  "price": 425000,
-  "price_qualifier": null,
-  "type": null,
-  "link": "https://www.mackenziesmith.co.uk/property/burke-place-wellesley-aldershot-hampshire-gu11-4bs-3/",
-  "image": "https://www.mackenziesmith.co.uk/wp-content/uploads/2024/09/Mackenzie-Smith-Site-Preview.jpg",
-  "desc": "Looking at Buying Property? Mackenzie Smith are the leading independent estate agents in Hampshire & Surrey - find your new home today.",
-  "source": "Mackenzie Smith",
-  "beds": null,
-  "status": null,
-  "price_reduced": false,
-  "previous_price": null,
-  "first_seen": "2026-11-07T11:41:27Z",
   "lastmod": "2026-10-26T00:03:00+00:00"
  },
  {
@@ -41988,23 +41971,6 @@
   "previous_price": null,
   "first_seen": "2026-11-07T12:02:17Z",
   "lastmod": "2026-10-30T13:34:37+00:00"
- },
- {
-  "address": "Dunsfold, Godalming, Surrey, Godalming",
-  "postcode": "GU7 1AU",
-  "price": 600000,
-  "price_qualifier": null,
-  "type": "House",
-  "link": "https://www.wpr.co.uk/properties/sale/godalming/godalming/dunsfold-godalming-surrey/",
-  "image": "https://tpjcdn.co.uk/warren-powell.iomart.thepropertyjungle.com/resize/GOD250145/0/0.jpg",
-  "desc": "An immaculately presented detached bungalow, set in a quiet cul-de-sac",
-  "source": "Warren Powell Richards",
-  "beds": 2,
-  "status": "Under Offer",
-  "price_reduced": false,
-  "previous_price": null,
-  "first_seen": "2026-11-08T11:29:45Z",
-  "lastmod": "2026-11-30T10:45:51+00:00"
  },
  {
   "address": "Buying Property",
@@ -43041,7 +43007,7 @@
   "price_reduced": false,
   "previous_price": null,
   "first_seen": "2026-11-11T12:32:47Z",
-  "lastmod": "2026-12-03T18:42:30+00:00"
+  "lastmod": "2026-12-05T06:59:21+00:00"
  },
  {
   "address": "Hammersley Drive, Ash, Guildford, Surrey, GU12 6FP",
@@ -43058,7 +43024,7 @@
   "price_reduced": false,
   "previous_price": null,
   "first_seen": "2026-11-11T12:37:19Z",
-  "lastmod": "2026-12-03T18:42:27+00:00"
+  "lastmod": "2026-12-05T06:59:14+00:00"
  },
  {
   "address": "Haslemere, Surrey, Surrey",
@@ -43156,11 +43122,11 @@
   "desc": "A well-presented and wonderfully modern four-bedroom detached family home situated within the popular Kilnwood Vale development. Situated on a coveted corner plot, the property offers a practical and flexible layout with approximately 1,770 sq ft of accommodation. The ground floor comprises a welcoming entrance hallway, a stylish fitted kitchen with integrated appliances, and bright living and dining spaces that enjoy access to the private rear garden. There is also a useful ground-floor cloakroom within the entrance hallway and a separate laundry area off of the dining space. Upstairs, the pr",
   "source": "Warren Powell Richards",
   "beds": 4,
-  "status": "Under Offer",
+  "status": null,
   "price_reduced": false,
   "previous_price": null,
   "first_seen": "2026-11-13T12:18:33Z",
-  "lastmod": "2026-11-23T10:46:36+00:00"
+  "lastmod": "2026-11-30T10:45:50+00:00"
  },
  {
   "address": "Kings Road Haslemere, Surrey",
@@ -43245,7 +43211,7 @@
   "price_reduced": false,
   "previous_price": null,
   "first_seen": "2026-11-16T12:32:42Z",
-  "lastmod": "2026-12-03T19:51:08+00:00"
+  "lastmod": "2026-12-05T12:50:51+00:00"
  },
  {
   "address": "Property",
@@ -43401,23 +43367,6 @@
   "lastmod": "2026-11-16T12:39:08+00:00"
  },
  {
-  "address": "Phoenix House, West Byfleet",
-  "postcode": null,
-  "price": null,
-  "price_qualifier": null,
-  "type": "Apartment/Flat",
-  "link": "https://seymours-estates.co.uk/property/phoenix-house-west-byfleet-surrey-kt14-2698260/",
-  "image": "https://api.seymours.gatsby.propertystream.co.uk/content/uploads/2024/07/d5e56837-a738-4dd7-8c0c-a5e0eddbf87dL01.jpg",
-  "desc": "An exceptional one-bedroom apartment located in the vibrant heart of West Byfleet village. Perfect for commuters, it is just a short walk to West Byfleet station, offering fast direct journeys to London Waterloo. The apartment features an entrance hallway, an open-plan living area with a modern kitchen and built-in appliances, a double bedroom, and a separate three-piece bathroom suite. Additionally, the property includes one parking space in the car park at the rear of the building.",
-  "source": "Seymours (Godalming)",
-  "beds": 1,
-  "status": null,
-  "price_reduced": false,
-  "previous_price": null,
-  "first_seen": "2026-11-16T13:30:24Z",
-  "lastmod": "2026-11-16T12:39:08+00:00"
- },
- {
   "address": "Station Approach, Woking",
   "postcode": null,
   "price": null,
@@ -43445,11 +43394,11 @@
   "desc": "Once a popular village pub - now converted and extended - is this move-in ready three bedroom semi-detached property in a prime location just a stones throw from historic Godalming town",
   "source": "Warren Powell Richards",
   "beds": 3,
-  "status": "Under Offer",
+  "status": null,
   "price_reduced": false,
   "previous_price": null,
   "first_seen": "2026-11-17T13:17:35Z",
-  "lastmod": "2026-11-23T10:46:41+00:00"
+  "lastmod": "2026-11-30T10:45:50+00:00"
  },
  {
   "address": "Property",
@@ -43483,7 +43432,7 @@
   "price_reduced": false,
   "previous_price": null,
   "first_seen": "2026-11-17T13:58:46Z",
-  "lastmod": "2026-12-04T05:52:43+00:00"
+  "lastmod": "2026-12-05T13:51:03+00:00"
  },
  {
   "address": "Wardley Green, Milland, Liphook",
@@ -43500,7 +43449,7 @@
   "price_reduced": false,
   "previous_price": null,
   "first_seen": "2026-11-17T14:00:46Z",
-  "lastmod": "2026-12-04T05:52:40+00:00"
+  "lastmod": "2026-12-05T13:51:00+00:00"
  },
  {
   "address": "Willow Way Woking, Surrey",
@@ -43585,7 +43534,7 @@
   "price_reduced": false,
   "previous_price": null,
   "first_seen": "2026-11-18T13:53:39Z",
-  "lastmod": "2026-12-04T05:52:42+00:00"
+  "lastmod": "2026-12-05T13:51:02+00:00"
  },
  {
   "address": "2 bedroom apartment for sale in Farnham Surrey",
@@ -43619,7 +43568,7 @@
   "price_reduced": false,
   "previous_price": null,
   "first_seen": "2026-11-19T12:37:23Z",
-  "lastmod": "2026-12-03T19:50:54+00:00"
+  "lastmod": "2026-12-05T12:50:50+00:00"
  },
  {
   "address": "Monkshanger, Farnham, GU9",
@@ -43636,7 +43585,7 @@
   "price_reduced": false,
   "previous_price": null,
   "first_seen": "2026-11-20T12:37:01Z",
-  "lastmod": "2026-12-02T19:50:55+00:00"
+  "lastmod": "2026-12-05T12:50:51+00:00"
  },
  {
   "address": "Hogs Back, Seale, GU10, Farnham",
@@ -43653,7 +43602,7 @@
   "price_reduced": false,
   "previous_price": null,
   "first_seen": "2026-11-20T12:41:02Z",
-  "lastmod": "2026-12-03T19:51:06+00:00"
+  "lastmod": "2026-12-05T12:50:51+00:00"
  },
  {
   "address": "Property",
@@ -43874,7 +43823,7 @@
   "price_reduced": false,
   "previous_price": null,
   "first_seen": "2026-11-26T13:48:46Z",
-  "lastmod": "2026-11-25T18:12:55+00:00"
+  "lastmod": "2026-12-04T18:13:17+00:00"
  },
  {
   "address": "Dene Lane, Lower Bourne, Farnham, Surrey, GU10 3PW",
@@ -44418,7 +44367,7 @@
   "price_reduced": false,
   "previous_price": null,
   "first_seen": "2026-11-26T14:45:40Z",
-  "lastmod": "2026-12-04T05:52:42+00:00"
+  "lastmod": "2026-12-05T13:51:02+00:00"
  },
  {
   "address": "Malthouse Meadows, Liphook",
@@ -44435,7 +44384,7 @@
   "price_reduced": false,
   "previous_price": null,
   "first_seen": "2026-11-26T14:49:45Z",
-  "lastmod": "2026-12-04T05:52:37+00:00"
+  "lastmod": "2026-12-05T13:50:57+00:00"
  },
  {
   "address": "43 Shortheath Road, Farnham, Surrey, GU9 8SH",
@@ -44489,40 +44438,6 @@
   "lastmod": "2026-11-27T13:42:38+00:00"
  },
  {
-  "address": "Whitelands, PIckhurst Road Chiddingfold",
-  "postcode": null,
-  "price": null,
-  "price_qualifier": null,
-  "type": "Land/Plot",
-  "link": "https://seymours-estates.co.uk/property/pickhurst-road-chiddingfold-gu8-a32dc869-d8b4-429c-9d91-cf2c9793965f/",
-  "image": "https://api.seymours.gatsby.propertystream.co.uk/content/uploads/2026/08/elevatedfront.jpg",
-  "desc": "&lt;p class=&quot;room&quot;&gt;&lt;p&gt;&lt;strong&gt;Seymours in Godalming&lt;/strong&gt; are delighted to present this exceptional detached country residence, offering over &lt;strong&gt;2,700 sq ft&lt;/strong&gt; of beautifully appointed accommodation together with a self-contained annexe, extensive garaging and magnificent gardens, all set within a peaceful rural setting on the edge of the highly sought-after Surrey village of &lt;strong&gt;Chiddingfold&lt;/strong&gt;.&lt;/p&gt;&lt;p&gt;This impressive family home is currently undergoing complete redecoration throughout and will be availa",
-  "source": "Seymours (Godalming)",
-  "beds": 4,
-  "status": null,
-  "price_reduced": false,
-  "previous_price": null,
-  "first_seen": "2026-11-27T14:28:39Z",
-  "lastmod": "2026-11-27T13:39:24+00:00"
- },
- {
-  "address": "Acacia Wood Road Hindhead",
-  "postcode": null,
-  "price": null,
-  "price_qualifier": null,
-  "type": "Land/Plot",
-  "link": "https://seymours-estates.co.uk/property/wood-road-hindhead-gu26-8fdc6e98-8c25-401d-b48a-bb77e12063c8/",
-  "image": "https://api.seymours.gatsby.propertystream.co.uk/content/uploads/2026/06/1361588-24-68dfd767d9566-ARW-scaled.jpg",
-  "desc": "&lt;p class=&quot;room&quot;&gt;&lt;p&gt;A beautifully presented detached five-bedroom family home, offered to the rental market partly furnished, occupying a secluded position at the end of a long private driveway. The property benefits from ample driveway parking and a private, south-facing rear garden.&lt;/p&gt;&lt;p&gt;Enjoying an exceptionally private setting in the heart of Hindhead, the property is within walking distance of Grovers Gardens and surrounding woodland, while also offering convenient access to the A3.&lt;/p&gt;&lt;p&gt;The spacious accommodation is arranged over three floor",
-  "source": "Seymours (Godalming)",
-  "beds": 5,
-  "status": null,
-  "price_reduced": false,
-  "previous_price": null,
-  "first_seen": "2026-11-27T14:28:49Z",
-  "lastmod": "2026-11-27T13:39:24+00:00"
- },
- {
   "address": "Grayshott, Hindhead, Hampshire, Hindhead",
   "postcode": "GU26 6LQ",
   "price": 750000,
@@ -44537,7 +44452,7 @@
   "price_reduced": false,
   "previous_price": null,
   "first_seen": "2026-11-28T13:05:02Z",
-  "lastmod": "2026-12-02T11:46:27+00:00"
+  "lastmod": "2026-12-04T09:46:58+00:00"
  },
  {
   "address": "Burnt Hill Road, Farnham, Surrey, GU10 4RZ",
@@ -44554,7 +44469,7 @@
   "price_reduced": false,
   "previous_price": null,
   "first_seen": "2026-11-29T13:08:52Z",
-  "lastmod": "2026-12-03T13:51:36+00:00"
+  "lastmod": "2026-12-04T13:50:48+00:00"
  },
  {
   "address": "Thurstons Estate, Binsted, Alton, Hampshire, GU34 4PD",
@@ -44571,7 +44486,7 @@
   "price_reduced": false,
   "previous_price": null,
   "first_seen": "2026-11-29T13:09:02Z",
-  "lastmod": "2026-12-03T13:51:36+00:00"
+  "lastmod": "2026-12-04T13:50:48+00:00"
  },
  {
   "address": "Sandrock Hill Road, Farnham, Surrey, GU10 4RJ",
@@ -44588,7 +44503,7 @@
   "price_reduced": false,
   "previous_price": null,
   "first_seen": "2026-11-29T13:11:24Z",
-  "lastmod": "2026-12-03T13:51:35+00:00"
+  "lastmod": "2026-12-04T13:50:47+00:00"
  },
  {
   "address": "Ford Lane, Farnham, Surrey, GU10 4SH",
@@ -44605,7 +44520,7 @@
   "price_reduced": false,
   "previous_price": null,
   "first_seen": "2026-11-29T13:11:55Z",
-  "lastmod": "2026-12-03T13:51:35+00:00"
+  "lastmod": "2026-12-04T13:50:47+00:00"
  },
  {
   "address": "Hawthorn Road, Woking",
@@ -44860,7 +44775,7 @@
   "price_reduced": false,
   "previous_price": null,
   "first_seen": "2026-12-03T03:54:33Z",
-  "lastmod": "2026-12-02T17:46:14+00:00"
+  "lastmod": "2026-12-04T16:45:52+00:00"
  },
  {
   "address": "Fernhurst, Haslemere, West Sussex, Haslemere",
@@ -44878,40 +44793,6 @@
   "previous_price": null,
   "first_seen": "2026-12-03T03:55:27Z",
   "lastmod": "2026-12-02T16:45:43+00:00"
- },
- {
-  "address": "Send Road, Woking",
-  "postcode": null,
-  "price": null,
-  "price_qualifier": null,
-  "type": "Development",
-  "link": "https://seymours-estates.co.uk/property/send-road-woking-surrey-gu23-2605391/",
-  "image": "https://api.seymours.gatsby.propertystream.co.uk/content/uploads/2021/05/9e0b7c89-252b-4204-9a9d-d9e8f5a5d3bdL01-1.jpg",
-  "desc": "Set within a secluded development, a lovely two bedroom apartment, offering spacious accommodation arranged over two floors. One of the properties unique features is the spiral staircase leading to the upper bedroom. On the first floor there is a entrance hall, with guest WC and a large generous living / dining space with semi open plan kitchen and doble bedroom with fitted wardrobes. Hamilton Mews is an attractively designed development located close to local shops and approximately two miles from Woking centre. There are excellent road links, with the A3 and M25.",
-  "source": "Seymours (Godalming)",
-  "beds": 2,
-  "status": null,
-  "price_reduced": false,
-  "previous_price": null,
-  "first_seen": "2026-12-03T04:27:41Z",
-  "lastmod": "2026-12-02T23:09:42+00:00"
- },
- {
-  "address": "Pembroke Road, Woking",
-  "postcode": null,
-  "price": null,
-  "price_qualifier": null,
-  "type": "Apartment/Flat",
-  "link": "https://seymours-estates.co.uk/property/pembroke-road-woking-surrey-gu22-2255800/",
-  "image": "https://api.seymours.gatsby.propertystream.co.uk/content/uploads/2015/11/2311528b-264b-402b-8b2d-accffd693046L01-1.jpg",
-  "desc": "Modern first floor apartment positioned in a sought after location on the favoured south side of Woking within walking distance of the mainline station. Accommodation comprises two double bedrooms, en-suite shower to master, guest bathroom, sitting/dining room accessing balcony and a kitchen/breakfast room. Ideally located for Woking&amp;#8217;s extensive range of shopping, entertainment and leisure facilities. Woking Station is within easy reach offering a direct service into London Waterloo, while local roads provide the motorist with access to the M25 for routes into London and to the south",
-  "source": "Seymours (Godalming)",
-  "beds": 2,
-  "status": null,
-  "price_reduced": false,
-  "previous_price": null,
-  "first_seen": "2026-12-03T04:27:52Z",
-  "lastmod": "2026-12-02T23:09:42+00:00"
  },
  {
   "address": "High Street, Woking",
@@ -45254,295 +45135,6 @@
   "lastmod": "2026-12-03T15:13:04+00:00"
  },
  {
-  "address": "Shophouse Lane, Albury",
-  "postcode": null,
-  "price": null,
-  "price_qualifier": null,
-  "type": "Land/Plot",
-  "link": "https://seymours-estates.co.uk/property/shophouse-lane-albury-gu5-2715568/",
-  "image": "https://api.seymours.gatsby.propertystream.co.uk/content/uploads/2025/06/ddd5ff3e-fafa-41e6-9b9d-45c53b980a0dL01-1.jpg",
-  "desc": "Fully Furnished. A truly outstanding 5 bedroom detached country house nestled in the heart of the Surrey Hills. The property has its own private entrance and driveway up to the magnificent property surrounded by woodland and ample land. The entrance is approached via a large driveway and leads into stunning downstairs accommodation boasting two large and characterful reception rooms with large oak feature fireplace, dining room and large open plan oak kitchen with high end integrated appliances, utility room and study. The first floor boasts five bedrooms and five bathrooms with master ensuite",
-  "source": "Seymours (Godalming)",
-  "beds": 5,
-  "status": null,
-  "price_reduced": false,
-  "previous_price": null,
-  "first_seen": "2026-12-04T06:14:14Z",
-  "lastmod": "2026-12-03T23:24:22+00:00"
- },
- {
-  "address": "Guildford Park Road, Guildford",
-  "postcode": null,
-  "price": null,
-  "price_qualifier": null,
-  "type": "Cottage",
-  "link": "https://seymours-estates.co.uk/property/guildford-park-road-guildford-gu2-2654268/",
-  "image": "https://api.seymours.gatsby.propertystream.co.uk/content/uploads/2023/01/81ad9112-5192-4bdc-93ce-48c42e044a52L01-1.jpg",
-  "desc": "A well presented Victorian cottage within a short walk of the main line station and Guildford town centre. Comprises: sitting room, dining room, well fitted kitchen with appliances, utility cupboard, two double bedrooms with built in wardrobes; lovely bathroom with separate shower cubicle, enclosed rear garden, gas central heating, permit parking.",
-  "source": "Seymours (Godalming)",
-  "beds": 2,
-  "status": null,
-  "price_reduced": false,
-  "previous_price": null,
-  "first_seen": "2026-12-04T06:14:24Z",
-  "lastmod": "2026-12-03T23:24:00+00:00"
- },
- {
-  "address": "Station View, Guildford",
-  "postcode": null,
-  "price": null,
-  "price_qualifier": null,
-  "type": "Apartment/Flat",
-  "link": "https://seymours-estates.co.uk/property/station-view-guildford-gu1-2690984/",
-  "image": "https://api.seymours.gatsby.propertystream.co.uk/content/uploads/2024/03/8a7badd4-8c7f-4d77-ae52-004ea67dd4bcL01-1.jpg",
-  "desc": "The Mint – A stunning, two double bedroom, two bathroom, brand new apartment situated within walking distance to Guildford Train Station and High Street. Finished to a very high standard, this property also benefits from a large balcony, residents gym, cinema/meeting hire and work spaces. Viewings are highly recommended.",
-  "source": "Seymours (Godalming)",
-  "beds": 2,
-  "status": null,
-  "price_reduced": false,
-  "previous_price": null,
-  "first_seen": "2026-12-04T06:14:35Z",
-  "lastmod": "2026-12-03T23:24:00+00:00"
- },
- {
-  "address": "West End Cottages, Ripley",
-  "postcode": null,
-  "price": null,
-  "price_qualifier": null,
-  "type": "Cottage",
-  "link": "https://seymours-estates.co.uk/property/west-end-cottages-ripley-surrey-gu23-2710052/",
-  "image": "https://api.seymours.gatsby.propertystream.co.uk/content/uploads/2025/03/2f13253d-6e44-40f2-a023-658955a967a7L01.jpg",
-  "desc": "Unfurnished. A beautifully presented and redecorated two double bedroom house set in the heart of Ripley Village. The property has a driveway and front garden which leads into an entrance hall. There is a large open plan reception room with new kitchen and bi folding doors leading to a beautiful rear garden with patio and shed. The downstairs has a separate dining room/office and a cloakroom. Upstairs comprises two double bedrooms with fitted wardrobes and a master ensuite with a separate family bathroom. Ample storage throughout. There are two allocated parking spaces with a side gate leading",
-  "source": "Seymours (Godalming)",
-  "beds": 2,
-  "status": null,
-  "price_reduced": false,
-  "previous_price": null,
-  "first_seen": "2026-12-04T06:14:45Z",
-  "lastmod": "2026-12-03T23:24:00+00:00"
- },
- {
-  "address": "12a Worplesdon Road, Guildford",
-  "postcode": null,
-  "price": null,
-  "price_qualifier": null,
-  "type": "Apartment/Flat",
-  "link": "https://seymours-estates.co.uk/property/12a-worplesdon-road-guildford-gu2-2691451/",
-  "image": "https://api.seymours.gatsby.propertystream.co.uk/content/uploads/2024/04/86c1632a-ad77-4ee0-9123-11043d2f72b7L01.jpg",
-  "desc": "A beautifully presented two-double-bedroom split-level apartment, finished to a high standard throughout and conveniently situated in the Woodbridge Hill area of Guildford. Arranged over two floors, the first floor comprises a spacious entrance hallway, a separate cloakroom, a generous living room and a modern fitted kitchen complete with appliances and ample storage space. Upstairs, the property benefits from two well-proportioned double bedrooms, both featuring their own en-suite bathrooms, providing comfortable and practical accommodation. The apartment is conveniently located on Worplesdon",
-  "source": "Seymours (Godalming)",
-  "beds": 2,
-  "status": null,
-  "price_reduced": false,
-  "previous_price": null,
-  "first_seen": "2026-12-04T06:14:56Z",
-  "lastmod": "2026-12-03T23:23:58+00:00"
- },
- {
-  "address": "Hanson Close, Guildford",
-  "postcode": null,
-  "price": null,
-  "price_qualifier": null,
-  "type": null,
-  "link": "https://seymours-estates.co.uk/property/hanson-close-guildford-surrey-gu4-2697675/",
-  "image": "https://api.seymours.gatsby.propertystream.co.uk/content/uploads/2024/07/21c19e7c-d2f8-4966-b032-ab703c593813L01.jpg",
-  "desc": "UNFURNISHED extremely smart and well presented two bedroom home in Weybrook park, Burpham. Ideally located for access to A3 and a short drive from town centre. Comprises: stunning fitted kitchen with all appliances, spacious sitting room with door to the garden, master bedroom with built in wardrobes, further single bedroom, modern bathroom with shower, private garden with patio and lawn, single garage, gas central heating and double glazing throughout. EPC rating D/58.",
-  "source": "Seymours (Godalming)",
-  "beds": 2,
-  "status": null,
-  "price_reduced": false,
-  "previous_price": null,
-  "first_seen": "2026-12-04T06:15:06Z",
-  "lastmod": "2026-12-03T23:23:58+00:00"
- },
- {
-  "address": "Devoil Close, Guildford",
-  "postcode": null,
-  "price": null,
-  "price_qualifier": null,
-  "type": null,
-  "link": "https://seymours-estates.co.uk/property/devoil-close-guildford-surrey-gu4-2663474/",
-  "image": "https://api.seymours.gatsby.propertystream.co.uk/content/uploads/2023/05/e829e136-65ad-4564-9822-3c411488e46fL01-1.jpg",
-  "desc": "Unfurnished. A beautifully presented large one double bedroom house set in the heart of Burpham Village on the edge of Guildford Town Centre. The property benefits from an open plan living space with a recently fitted shaker style kitchen and access onto a large private garden with gate access to allocated parking. Upstairs has a bright and airy double bedroom with a built in wardrobe and a recently fitted bathroom with a modern white suite. Close to local amentities, A3 and M25, Guildford Town centre and mainline stations. EPC rating D.",
-  "source": "Seymours (Godalming)",
-  "beds": 1,
-  "status": null,
-  "price_reduced": false,
-  "previous_price": null,
-  "first_seen": "2026-12-04T06:15:17Z",
-  "lastmod": "2026-12-03T23:23:36+00:00"
- },
- {
-  "address": "Stamford House, Guildford",
-  "postcode": null,
-  "price": null,
-  "price_qualifier": null,
-  "type": "Development",
-  "link": "https://seymours-estates.co.uk/property/stamford-house-guildford-gu1-2700024/",
-  "image": "https://api.seymours.gatsby.propertystream.co.uk/content/uploads/2024/09/477a9581-25a7-485a-a4c0-bc9476b102eeL01-1.jpg",
-  "desc": "A brand new boutique development set in the heart of historic Guildford Town Centre. The apartment comprises of one large double bedroom, spacious reception room with open plan brand new kitchen with high end integrated appliances and brand new bathroom with shower. Minutes from mainline stations, amenities and close proximity to the A3 and M25. Viewings are highly recommended.",
-  "source": "Seymours (Godalming)",
-  "beds": 1,
-  "status": null,
-  "price_reduced": false,
-  "previous_price": null,
-  "first_seen": "2026-12-04T06:15:27Z",
-  "lastmod": "2026-12-03T23:23:35+00:00"
- },
- {
-  "address": "Bury Fields House, Guildford",
-  "postcode": null,
-  "price": null,
-  "price_qualifier": null,
-  "type": "Apartment/Flat",
-  "link": "https://seymours-estates.co.uk/property/bury-fields-house-guildford-surrey-gu2-2630644/",
-  "image": "https://api.seymours.gatsby.propertystream.co.uk/content/uploads/2022/02/b39dde6d-1f9e-4473-b76b-65e63c91e18bL01.jpg",
-  "desc": "Unfurnished. A beautifully presented and prestigous one double bedroom apartment set in the heart of Guildford Town Centre. The property has a secure gated entry and opens into a very well maintained communal entrance. There is a hallway leading into a generous open plan kitchen with high end integrated appliances and reception room with ample dining space. The generous double bedroom has a light and airy feel and the spacious contemporary bathroom has a stunning white suite and the property has underfloor heating throughout. Residents allocated parking. Minutes from the Town centre, mainline ",
-  "source": "Seymours (Godalming)",
-  "beds": 1,
-  "status": null,
-  "price_reduced": false,
-  "previous_price": null,
-  "first_seen": "2026-12-04T06:15:38Z",
-  "lastmod": "2026-12-03T23:23:34+00:00"
- },
- {
-  "address": "53 Vernon Way, Guildford",
-  "postcode": null,
-  "price": null,
-  "price_qualifier": null,
-  "type": null,
-  "link": "https://seymours-estates.co.uk/property/vernon-way-guildford-surrey-gu2-2713064/",
-  "image": "https://api.seymours.gatsby.propertystream.co.uk/content/uploads/2025/05/50b0adf1-6a87-4497-9166-9e36594a5219L01.jpg",
-  "desc": "Fully Furnished. A very well presented double bedroom with private shower room set within close proximity to Guildford Town Centre, Royal Surrey Hospital and the University of Surrey. The property has private access to a small courtyard area with use of a shared rear and front garden. There is a shared large kitchen with high end integrated appliances and a generous shared reception room. On street parking and excellent bus routes. All bills included.",
-  "source": "Seymours (Godalming)",
-  "beds": 1,
-  "status": null,
-  "price_reduced": false,
-  "previous_price": null,
-  "first_seen": "2026-12-04T06:15:48Z",
-  "lastmod": "2026-12-03T23:23:34+00:00"
- },
- {
-  "address": "Guildford Park Avenue, Guildford",
-  "postcode": null,
-  "price": null,
-  "price_qualifier": null,
-  "type": "Town House",
-  "link": "https://seymours-estates.co.uk/property/guildford-park-avenue-guildford-surrey-gu2-2729363/",
-  "image": "https://api.seymours.gatsby.propertystream.co.uk/content/uploads/2026/03/c3339961-94be-440f-9202-ec8921981f5fL01.jpg",
-  "desc": "ROOM TO LET &amp;#8211; SINGLE OCCUPANCY ONLY *** STUDENT PROPERTY 2026/2027 *** A spacious and well-maintained four-bedroom end-of-terrace townhouse, ideally located at the end of a peaceful cul-de-sac. Just a short walk from the mainline station, Guildford High Street, and the University of Surrey, this property offers both convenience and comfort across three well-proportioned floors. The ground floor comprises an inviting entrance hall, a guest cloakroom, one bedroom, and a large storage room—perfect for practical living. On the first floor, you&amp;#8217;ll find a bright and generously si",
-  "source": "Seymours (Godalming)",
-  "beds": 1,
-  "status": null,
-  "price_reduced": false,
-  "previous_price": null,
-  "first_seen": "2026-12-04T06:15:59Z",
-  "lastmod": "2026-12-03T23:23:34+00:00"
- },
- {
-  "address": "Station View, Guildford",
-  "postcode": null,
-  "price": null,
-  "price_qualifier": null,
-  "type": "Land/Plot",
-  "link": "https://seymours-estates.co.uk/property/station-view-guildford-gu1-2720144/",
-  "image": "https://api.seymours.gatsby.propertystream.co.uk/content/uploads/2025/08/db9a1dce-55b2-4c5b-a04f-539451631a60L01.jpg",
-  "desc": "Ideally located next to Guildford train station and only moments from the Guildford Highstreet, The Mint offers light and spacious and beautifully designed apartments. Well apportioned open plan kitchens with dining and living space. Furnished | Parking By Negotiation | Co-Working Spaces |On-site Resident Service Team | Moments from Guildford Station | Award-Winning Professional Landlord. Photographs for marketing purposes only.",
-  "source": "Seymours (Godalming)",
-  "beds": 1,
-  "status": null,
-  "price_reduced": false,
-  "previous_price": null,
-  "first_seen": "2026-12-04T06:16:10Z",
-  "lastmod": "2026-12-03T23:23:33+00:00"
- },
- {
-  "address": "Bury Street, Guildford",
-  "postcode": null,
-  "price": null,
-  "price_qualifier": null,
-  "type": "Apartment/Flat",
-  "link": "https://seymours-estates.co.uk/property/bury-street-guildford-surrey-gu2-2732780/",
-  "image": "https://api.seymours.gatsby.propertystream.co.uk/content/uploads/2026/06/3416b68d-8c55-46d4-a65a-2c0679c0ab48L01.jpg",
-  "desc": "**BILLS &amp;#038; WIFI INCLUDED***Inside you will find a cosy double or king-sized bed, custom storage, a sleek open-plan kitchen, and a beautifully designed en-suite bathroom. Bespoke wardrobes, built-in bedside tables, and smart under-bed storage make every inch of your fully furnished studio work hard for you. Selected Premium Studios have either a Juliette or full balcony &amp;#8211; Where a full balcony is included a balcony set consisting of table and chairs are also provided. Planning to work from your studio? A cleverly integrated desk and chair ensure you&amp;#8217;ve got the perfect",
-  "source": "Seymours (Godalming)",
-  "beds": 1,
-  "status": null,
-  "price_reduced": false,
-  "previous_price": null,
-  "first_seen": "2026-12-04T06:16:20Z",
-  "lastmod": "2026-12-03T23:23:31+00:00"
- },
- {
-  "address": "11 London Road, Guildford Property for lettings - Seymours",
-  "postcode": null,
-  "price": null,
-  "price_qualifier": null,
-  "type": "Apartment/Flat",
-  "link": "https://seymours-estates.co.uk/property/london-road-guildford-surrey-gu1-2675222/",
-  "image": "https://api.seymours.gatsby.propertystream.co.uk/content/uploads/2023/12/098f8bf6-376f-40a3-914c-228d02c0d77cL01-1.jpg",
-  "desc": "Furnished. A well-presented studio apartment located in the heart of Guildford town centre, just a short walk from both mainline stations, local shops, restaurants and amenities. The property offers an open-plan living and sleeping area, a modern fitted kitchen with appliances and a contemporary shower room. Further benefits include a fold-away double bed, allowing the space to be used efficiently, along with neutral decor throughout. Ideally suited to a single professional looking for convenient town centre living with excellent transport links to London and easy access to the A3 and M25.",
-  "source": "Seymours (Godalming)",
-  "beds": null,
-  "status": null,
-  "price_reduced": false,
-  "previous_price": null,
-  "first_seen": "2026-12-04T06:16:31Z",
-  "lastmod": "2026-12-03T23:23:07+00:00"
- },
- {
-  "address": "17-23 Market Street, GuildfordProperty for lettings - Seymours",
-  "postcode": null,
-  "price": null,
-  "price_qualifier": null,
-  "type": "Apartment/Flat",
-  "link": "https://seymours-estates.co.uk/property/17-23-market-street-guildford-surrey-gu1-2731494/",
-  "image": "https://api.seymours.gatsby.propertystream.co.uk/content/uploads/2026/05/76a4a64e-e5de-4c65-9c43-4e4ee07c0122L01-1.jpg",
-  "desc": "Unfurnished. A brand-new studio apartment finished to a high specification and ideally positioned in the heart of Guildford town centre, moments from shops, restaurants and excellent transport links. The property offers a bright and spacious open-plan living, sleeping and kitchen area, thoughtfully designed to maximise space and comfort. The contemporary kitchen features modern units and integrated appliances, whilst the stylish bathroom is finished to an excellent standard. Benefiting from a completely new interior throughout, this apartment provides low-maintenance, modern living in a prime ",
-  "source": "Seymours (Godalming)",
-  "beds": null,
-  "status": null,
-  "price_reduced": false,
-  "previous_price": null,
-  "first_seen": "2026-12-04T06:16:41Z",
-  "lastmod": "2026-12-03T23:23:07+00:00"
- },
- {
-  "address": "Quarry Street, GuildfordProperty for lettings - Seymours",
-  "postcode": null,
-  "price": null,
-  "price_qualifier": null,
-  "type": "Apartment/Flat",
-  "link": "https://seymours-estates.co.uk/property/quarry-street-guildford-gu1-2671582/",
-  "image": "https://api.seymours.gatsby.propertystream.co.uk/content/uploads/2023/10/1ecb871e-704e-499f-9fb5-875b94a2eeaaL01-1.jpg",
-  "desc": "The property is ideally situated within the heart of the historic Guildford Town Centre and its prime retail and leisure facilities along with being walking distance of the Mainline Station, providing fast journeys direct to London Waterloo (Zone 1). The properties have been finished to a very high standard and provide spacious accommodation with premium Quickstep Desert Oak Brushed Grey or Patina Classic Oak hard flooring throughout. All rooms benefit from Danish Nordlux LED lighting. The kitchens provide integrated appliances with Bosch induction hob and oven finished with high-end London Qu",
-  "source": "Seymours (Godalming)",
-  "beds": null,
-  "status": null,
-  "price_reduced": false,
-  "previous_price": null,
-  "first_seen": "2026-12-04T06:16:52Z",
-  "lastmod": "2026-12-03T23:23:06+00:00"
- },
- {
-  "address": "Wykford Place, GuildfordProperty for lettings - Seymours",
-  "postcode": null,
-  "price": null,
-  "price_qualifier": null,
-  "type": "Development",
-  "link": "https://seymours-estates.co.uk/property/wykford-place-guildford-gu2-2718957/",
-  "image": "https://api.seymours.gatsby.propertystream.co.uk/content/uploads/2025/07/07a84397-628b-4a4b-9402-c29a1442c4baL01-1.jpg",
-  "desc": "A well-presented first-floor studio apartment located in the popular Wykford Place development, just moments from local amenities and transport links. The property features a bright open-plan living/sleeping area, a sleek fitted kitchen with appliances, and a modern bathroom with a shower over the bath. Large windows offer excellent natural light throughout. Additional benefits include one allocated parking space, secure entry, and well-maintained communal areas. Ideal for a single professional or couple seeking convenient access to Guildford town centre and the A3.",
-  "source": "Seymours (Godalming)",
-  "beds": null,
-  "status": null,
-  "price_reduced": false,
-  "previous_price": null,
-  "first_seen": "2026-12-04T06:17:02Z",
-  "lastmod": "2026-12-03T23:23:06+00:00"
- },
- {
   "address": "Redford Close, Feltham",
   "postcode": null,
   "price": null,
@@ -45611,6 +45203,414 @@
   "lastmod": "2026-12-03T23:22:43+00:00"
  },
  {
+  "address": "Meadway, Haslemere",
+  "postcode": "GU1 4SJ",
+  "price": 4300000,
+  "price_qualifier": null,
+  "type": "Residence",
+  "link": "https://grantley.co.uk/property/meadway-haslemere-3/",
+  "image": "https://grantley.co.uk/wp-content/uploads/2025/03/CJUJtBi2H0ORGdfn0uk6yw.jpg",
+  "desc": "Leading Property Agents in Surrey, West Sussex and Hampshire",
+  "source": "Grantley",
+  "beds": null,
+  "status": "Let Agreed",
+  "price_reduced": false,
+  "previous_price": null,
+  "first_seen": "2026-12-04T06:31:06Z",
+  "lastmod": "2026-12-05T13:50:52+00:00"
+ },
+ {
+  "address": "Union Road, Farnham, GU9 7PT",
+  "postcode": "GU9 7PT",
+  "price": 250000,
+  "price_qualifier": null,
+  "type": "Residence",
+  "link": "https://truemanandgrundy.co.uk/property/union-road-farnham/",
+  "image": "https://alto2-live.s3.amazonaws.com/qqvQNkbZ9C-bvn4fIV8juFEWq-4/uxExMLHxuMEXwm7gn7fqPlu0PRI/Photo/[3]/U4GsmlyaGUS26FasQkQ7mA.jpg",
+  "desc": "Estate Agents Farnham, selling property in Farnham, Surrey and throughout Surrey and Hampshire",
+  "source": "Trueman & Grundy",
+  "beds": 2,
+  "status": null,
+  "price_reduced": false,
+  "previous_price": null,
+  "first_seen": "2026-12-05T13:12:12Z",
+  "lastmod": "2026-12-04T16:43:16+00:00"
+ },
+ {
+  "address": "Property",
+  "postcode": "KT13 9UE",
+  "price": 450000,
+  "price_qualifier": null,
+  "type": null,
+  "link": "https://curchods.com/display/neh240164/",
+  "image": null,
+  "desc": "Award Winning Estate Agents in Surrey and South West London",
+  "source": "Curchods",
+  "beds": 2,
+  "status": null,
+  "price_reduced": false,
+  "previous_price": null,
+  "first_seen": "2026-12-05T13:34:54Z",
+  "lastmod": "2025-12-18T17:09:17+00:00"
+ },
+ {
+  "address": "Property",
+  "postcode": "GU10 4LT",
+  "price": 575000,
+  "price_qualifier": null,
+  "type": null,
+  "link": "https://curchods.com/display/bwf230322/",
+  "image": null,
+  "desc": "Award Winning Estate Agents in Surrey and South West London",
+  "source": "Curchods",
+  "beds": 3,
+  "status": null,
+  "price_reduced": false,
+  "previous_price": null,
+  "first_seen": "2026-12-05T13:35:05Z",
+  "lastmod": "2025-12-18T11:11:14+00:00"
+ },
+ {
+  "address": "Bungalow for sale with 4 bedrooms in Fair Oak Road, Bishopstoke, Eastleigh, SO50 at £535,000",
+  "postcode": "SO50",
+  "price": 535000,
+  "price_qualifier": null,
+  "type": "Bungalow",
+  "link": "https://chartersestateagents.co.uk/property-for-sale/4-bedroom-detached-bungalow-for-sale-in-fair-oak-road-bishopstoke-eastleigh-so50/bsw250451/",
+  "image": null,
+  "desc": "Discover this bungalow for sale in Fair Oak Road, Bishopstoke, Eastleigh, SO50 with 4 bedrooms for £535,000. Book your viewing with Charters today.",
+  "source": "Charters",
+  "beds": 4,
+  "status": null,
+  "price_reduced": false,
+  "previous_price": null,
+  "first_seen": "2026-12-05T13:41:51Z",
+  "lastmod": "2026-12-03T16:00:05.402Z"
+ },
+ {
+  "address": "Acacia Wood Road Hindhead",
+  "postcode": null,
+  "price": null,
+  "price_qualifier": null,
+  "type": "Land/Plot",
+  "link": "https://seymours-estates.co.uk/property/wood-road-hindhead-gu26-8fdc6e98-8c25-401d-b48a-bb77e12063c8/",
+  "image": "https://api.seymours.gatsby.propertystream.co.uk/content/uploads/2026/06/1361588-24-68dfd767d9566-ARW-scaled.jpg",
+  "desc": "&lt;p class=&quot;room&quot;&gt;&lt;p&gt;A beautifully presented detached five-bedroom family home, offered to the rental market partly furnished, occupying a secluded position at the end of a long private driveway. The property benefits from ample driveway parking and a private, south-facing rear garden.&lt;/p&gt;&lt;p&gt;Enjoying an exceptionally private setting in the heart of Hindhead, the property is within walking distance of Grovers Gardens and surrounding woodland, while also offering convenient access to the A3.&lt;/p&gt;&lt;p&gt;The spacious accommodation is arranged over three floor",
+  "source": "Seymours (Godalming)",
+  "beds": 5,
+  "status": null,
+  "price_reduced": false,
+  "previous_price": null,
+  "first_seen": "2026-12-05T13:53:55Z",
+  "lastmod": "2026-12-05T12:47:28+00:00"
+ },
+ {
+  "address": "Whitelands, PIckhurst Road Chiddingfold",
+  "postcode": null,
+  "price": null,
+  "price_qualifier": null,
+  "type": "Land/Plot",
+  "link": "https://seymours-estates.co.uk/property/pickhurst-road-chiddingfold-gu8-a32dc869-d8b4-429c-9d91-cf2c9793965f/",
+  "image": "https://api.seymours.gatsby.propertystream.co.uk/content/uploads/2026/08/elevatedfront.jpg",
+  "desc": "&lt;p class=&quot;room&quot;&gt;&lt;p&gt;&lt;strong&gt;Seymours in Godalming&lt;/strong&gt; are delighted to present this exceptional detached country residence, offering over &lt;strong&gt;2,700 sq ft&lt;/strong&gt; of beautifully appointed accommodation together with a self-contained annexe, extensive garaging and magnificent gardens, all set within a peaceful rural setting on the edge of the highly sought-after Surrey village of &lt;strong&gt;Chiddingfold&lt;/strong&gt;.&lt;/p&gt;&lt;p&gt;This impressive family home is currently undergoing complete redecoration throughout and will be availa",
+  "source": "Seymours (Godalming)",
+  "beds": 4,
+  "status": null,
+  "price_reduced": false,
+  "previous_price": null,
+  "first_seen": "2026-12-05T13:54:06Z",
+  "lastmod": "2026-12-05T12:47:27+00:00"
+ },
+ {
+  "address": "Shophouse Lane, Albury",
+  "postcode": null,
+  "price": null,
+  "price_qualifier": null,
+  "type": "Land/Plot",
+  "link": "https://seymours-estates.co.uk/property/shophouse-lane-albury-gu5-2715568/",
+  "image": "https://api.seymours.gatsby.propertystream.co.uk/content/uploads/2025/06/ddd5ff3e-fafa-41e6-9b9d-45c53b980a0dL01-1.jpg",
+  "desc": "Fully Furnished. A truly outstanding 5 bedroom detached country house nestled in the heart of the Surrey Hills. The property has its own private entrance and driveway up to the magnificent property surrounded by woodland and ample land. The entrance is approached via a large driveway and leads into stunning downstairs accommodation boasting two large and characterful reception rooms with large oak feature fireplace, dining room and large open plan oak kitchen with high end integrated appliances, utility room and study. The first floor boasts five bedrooms and five bathrooms with master ensuite",
+  "source": "Seymours (Godalming)",
+  "beds": 5,
+  "status": null,
+  "price_reduced": false,
+  "previous_price": null,
+  "first_seen": "2026-12-05T13:54:16Z",
+  "lastmod": "2026-12-05T12:47:19+00:00"
+ },
+ {
+  "address": "Station View, Guildford",
+  "postcode": null,
+  "price": null,
+  "price_qualifier": null,
+  "type": "Apartment/Flat",
+  "link": "https://seymours-estates.co.uk/property/station-view-guildford-gu1-2690984/",
+  "image": "https://api.seymours.gatsby.propertystream.co.uk/content/uploads/2024/03/8a7badd4-8c7f-4d77-ae52-004ea67dd4bcL01-1.jpg",
+  "desc": "The Mint – A stunning, two double bedroom, two bathroom, brand new apartment situated within walking distance to Guildford Train Station and High Street. Finished to a very high standard, this property also benefits from a large balcony, residents gym, cinema/meeting hire and work spaces. Viewings are highly recommended.",
+  "source": "Seymours (Godalming)",
+  "beds": 2,
+  "status": null,
+  "price_reduced": false,
+  "previous_price": null,
+  "first_seen": "2026-12-05T13:54:27Z",
+  "lastmod": "2026-12-05T12:46:50+00:00"
+ },
+ {
+  "address": "Guildford Park Road, Guildford",
+  "postcode": null,
+  "price": null,
+  "price_qualifier": null,
+  "type": "Cottage",
+  "link": "https://seymours-estates.co.uk/property/guildford-park-road-guildford-gu2-2654268/",
+  "image": "https://api.seymours.gatsby.propertystream.co.uk/content/uploads/2023/01/81ad9112-5192-4bdc-93ce-48c42e044a52L01-1.jpg",
+  "desc": "A well presented Victorian cottage within a short walk of the main line station and Guildford town centre. Comprises: sitting room, dining room, well fitted kitchen with appliances, utility cupboard, two double bedrooms with built in wardrobes; lovely bathroom with separate shower cubicle, enclosed rear garden, gas central heating, permit parking.",
+  "source": "Seymours (Godalming)",
+  "beds": 2,
+  "status": null,
+  "price_reduced": false,
+  "previous_price": null,
+  "first_seen": "2026-12-05T13:54:38Z",
+  "lastmod": "2026-12-05T12:46:49+00:00"
+ },
+ {
+  "address": "West End Cottages, Ripley",
+  "postcode": null,
+  "price": null,
+  "price_qualifier": null,
+  "type": "Cottage",
+  "link": "https://seymours-estates.co.uk/property/west-end-cottages-ripley-surrey-gu23-2710052/",
+  "image": "https://api.seymours.gatsby.propertystream.co.uk/content/uploads/2025/03/2f13253d-6e44-40f2-a023-658955a967a7L01.jpg",
+  "desc": "Unfurnished. A beautifully presented and redecorated two double bedroom house set in the heart of Ripley Village. The property has a driveway and front garden which leads into an entrance hall. There is a large open plan reception room with new kitchen and bi folding doors leading to a beautiful rear garden with patio and shed. The downstairs has a separate dining room/office and a cloakroom. Upstairs comprises two double bedrooms with fitted wardrobes and a master ensuite with a separate family bathroom. Ample storage throughout. There are two allocated parking spaces with a side gate leading",
+  "source": "Seymours (Godalming)",
+  "beds": 2,
+  "status": null,
+  "price_reduced": false,
+  "previous_price": null,
+  "first_seen": "2026-12-05T13:54:48Z",
+  "lastmod": "2026-12-05T12:46:49+00:00"
+ },
+ {
+  "address": "12a Worplesdon Road, Guildford",
+  "postcode": null,
+  "price": null,
+  "price_qualifier": null,
+  "type": "Apartment/Flat",
+  "link": "https://seymours-estates.co.uk/property/12a-worplesdon-road-guildford-gu2-2691451/",
+  "image": "https://api.seymours.gatsby.propertystream.co.uk/content/uploads/2024/04/86c1632a-ad77-4ee0-9123-11043d2f72b7L01.jpg",
+  "desc": "A beautifully presented two-double-bedroom split-level apartment, finished to a high standard throughout and conveniently situated in the Woodbridge Hill area of Guildford. Arranged over two floors, the first floor comprises a spacious entrance hallway, a separate cloakroom, a generous living room and a modern fitted kitchen complete with appliances and ample storage space. Upstairs, the property benefits from two well-proportioned double bedrooms, both featuring their own en-suite bathrooms, providing comfortable and practical accommodation. The apartment is conveniently located on Worplesdon",
+  "source": "Seymours (Godalming)",
+  "beds": 2,
+  "status": null,
+  "price_reduced": false,
+  "previous_price": null,
+  "first_seen": "2026-12-05T13:54:59Z",
+  "lastmod": "2026-12-05T12:46:47+00:00"
+ },
+ {
+  "address": "Hanson Close, Guildford",
+  "postcode": null,
+  "price": null,
+  "price_qualifier": null,
+  "type": null,
+  "link": "https://seymours-estates.co.uk/property/hanson-close-guildford-surrey-gu4-2697675/",
+  "image": "https://api.seymours.gatsby.propertystream.co.uk/content/uploads/2024/07/21c19e7c-d2f8-4966-b032-ab703c593813L01.jpg",
+  "desc": "UNFURNISHED extremely smart and well presented two bedroom home in Weybrook park, Burpham. Ideally located for access to A3 and a short drive from town centre. Comprises: stunning fitted kitchen with all appliances, spacious sitting room with door to the garden, master bedroom with built in wardrobes, further single bedroom, modern bathroom with shower, private garden with patio and lawn, single garage, gas central heating and double glazing throughout. EPC rating D/58.",
+  "source": "Seymours (Godalming)",
+  "beds": 2,
+  "status": null,
+  "price_reduced": false,
+  "previous_price": null,
+  "first_seen": "2026-12-05T13:55:09Z",
+  "lastmod": "2026-12-05T12:46:46+00:00"
+ },
+ {
+  "address": "Devoil Close, Guildford",
+  "postcode": null,
+  "price": null,
+  "price_qualifier": null,
+  "type": null,
+  "link": "https://seymours-estates.co.uk/property/devoil-close-guildford-surrey-gu4-2663474/",
+  "image": "https://api.seymours.gatsby.propertystream.co.uk/content/uploads/2023/05/e829e136-65ad-4564-9822-3c411488e46fL01-1.jpg",
+  "desc": "Unfurnished. A beautifully presented large one double bedroom house set in the heart of Burpham Village on the edge of Guildford Town Centre. The property benefits from an open plan living space with a recently fitted shaker style kitchen and access onto a large private garden with gate access to allocated parking. Upstairs has a bright and airy double bedroom with a built in wardrobe and a recently fitted bathroom with a modern white suite. Close to local amentities, A3 and M25, Guildford Town centre and mainline stations. EPC rating D.",
+  "source": "Seymours (Godalming)",
+  "beds": 1,
+  "status": null,
+  "price_reduced": false,
+  "previous_price": null,
+  "first_seen": "2026-12-05T13:55:20Z",
+  "lastmod": "2026-12-05T12:46:14+00:00"
+ },
+ {
+  "address": "Stamford House, Guildford",
+  "postcode": null,
+  "price": null,
+  "price_qualifier": null,
+  "type": "Development",
+  "link": "https://seymours-estates.co.uk/property/stamford-house-guildford-gu1-2700024/",
+  "image": "https://api.seymours.gatsby.propertystream.co.uk/content/uploads/2024/09/477a9581-25a7-485a-a4c0-bc9476b102eeL01-1.jpg",
+  "desc": "A brand new boutique development set in the heart of historic Guildford Town Centre. The apartment comprises of one large double bedroom, spacious reception room with open plan brand new kitchen with high end integrated appliances and brand new bathroom with shower. Minutes from mainline stations, amenities and close proximity to the A3 and M25. Viewings are highly recommended.",
+  "source": "Seymours (Godalming)",
+  "beds": 1,
+  "status": null,
+  "price_reduced": false,
+  "previous_price": null,
+  "first_seen": "2026-12-05T13:55:31Z",
+  "lastmod": "2026-12-05T12:46:13+00:00"
+ },
+ {
+  "address": "53 Vernon Way, Guildford",
+  "postcode": null,
+  "price": null,
+  "price_qualifier": null,
+  "type": null,
+  "link": "https://seymours-estates.co.uk/property/vernon-way-guildford-surrey-gu2-2713064/",
+  "image": "https://api.seymours.gatsby.propertystream.co.uk/content/uploads/2025/05/50b0adf1-6a87-4497-9166-9e36594a5219L01.jpg",
+  "desc": "Fully Furnished. A very well presented double bedroom with private shower room set within close proximity to Guildford Town Centre, Royal Surrey Hospital and the University of Surrey. The property has private access to a small courtyard area with use of a shared rear and front garden. There is a shared large kitchen with high end integrated appliances and a generous shared reception room. On street parking and excellent bus routes. All bills included.",
+  "source": "Seymours (Godalming)",
+  "beds": 1,
+  "status": null,
+  "price_reduced": false,
+  "previous_price": null,
+  "first_seen": "2026-12-05T13:55:41Z",
+  "lastmod": "2026-12-05T12:46:11+00:00"
+ },
+ {
+  "address": "Guildford Park Avenue, Guildford",
+  "postcode": null,
+  "price": null,
+  "price_qualifier": null,
+  "type": "Town House",
+  "link": "https://seymours-estates.co.uk/property/guildford-park-avenue-guildford-surrey-gu2-2729363/",
+  "image": "https://api.seymours.gatsby.propertystream.co.uk/content/uploads/2026/03/c3339961-94be-440f-9202-ec8921981f5fL01.jpg",
+  "desc": "ROOM TO LET &amp;#8211; SINGLE OCCUPANCY ONLY *** STUDENT PROPERTY 2026/2027 *** A spacious and well-maintained four-bedroom end-of-terrace townhouse, ideally located at the end of a peaceful cul-de-sac. Just a short walk from the mainline station, Guildford High Street, and the University of Surrey, this property offers both convenience and comfort across three well-proportioned floors. The ground floor comprises an inviting entrance hall, a guest cloakroom, one bedroom, and a large storage room—perfect for practical living. On the first floor, you&amp;#8217;ll find a bright and generously si",
+  "source": "Seymours (Godalming)",
+  "beds": 1,
+  "status": null,
+  "price_reduced": false,
+  "previous_price": null,
+  "first_seen": "2026-12-05T13:55:52Z",
+  "lastmod": "2026-12-05T12:46:11+00:00"
+ },
+ {
+  "address": "Bury Fields House, Guildford",
+  "postcode": null,
+  "price": null,
+  "price_qualifier": null,
+  "type": "Apartment/Flat",
+  "link": "https://seymours-estates.co.uk/property/bury-fields-house-guildford-surrey-gu2-2630644/",
+  "image": "https://api.seymours.gatsby.propertystream.co.uk/content/uploads/2022/02/b39dde6d-1f9e-4473-b76b-65e63c91e18bL01.jpg",
+  "desc": "Unfurnished. A beautifully presented and prestigous one double bedroom apartment set in the heart of Guildford Town Centre. The property has a secure gated entry and opens into a very well maintained communal entrance. There is a hallway leading into a generous open plan kitchen with high end integrated appliances and reception room with ample dining space. The generous double bedroom has a light and airy feel and the spacious contemporary bathroom has a stunning white suite and the property has underfloor heating throughout. Residents allocated parking. Minutes from the Town centre, mainline ",
+  "source": "Seymours (Godalming)",
+  "beds": 1,
+  "status": null,
+  "price_reduced": false,
+  "previous_price": null,
+  "first_seen": "2026-12-05T13:56:03Z",
+  "lastmod": "2026-12-05T12:46:10+00:00"
+ },
+ {
+  "address": "Station View, Guildford",
+  "postcode": null,
+  "price": null,
+  "price_qualifier": null,
+  "type": "Land/Plot",
+  "link": "https://seymours-estates.co.uk/property/station-view-guildford-gu1-2720144/",
+  "image": "https://api.seymours.gatsby.propertystream.co.uk/content/uploads/2025/08/db9a1dce-55b2-4c5b-a04f-539451631a60L01.jpg",
+  "desc": "Ideally located next to Guildford train station and only moments from the Guildford Highstreet, The Mint offers light and spacious and beautifully designed apartments. Well apportioned open plan kitchens with dining and living space. Furnished | Parking By Negotiation | Co-Working Spaces |On-site Resident Service Team | Moments from Guildford Station | Award-Winning Professional Landlord. Photographs for marketing purposes only.",
+  "source": "Seymours (Godalming)",
+  "beds": 1,
+  "status": null,
+  "price_reduced": false,
+  "previous_price": null,
+  "first_seen": "2026-12-05T13:56:13Z",
+  "lastmod": "2026-12-05T12:46:10+00:00"
+ },
+ {
+  "address": "Bury Street, Guildford",
+  "postcode": null,
+  "price": null,
+  "price_qualifier": null,
+  "type": "Apartment/Flat",
+  "link": "https://seymours-estates.co.uk/property/bury-street-guildford-surrey-gu2-2732780/",
+  "image": "https://api.seymours.gatsby.propertystream.co.uk/content/uploads/2026/06/3416b68d-8c55-46d4-a65a-2c0679c0ab48L01.jpg",
+  "desc": "**BILLS &amp;#038; WIFI INCLUDED***Inside you will find a cosy double or king-sized bed, custom storage, a sleek open-plan kitchen, and a beautifully designed en-suite bathroom. Bespoke wardrobes, built-in bedside tables, and smart under-bed storage make every inch of your fully furnished studio work hard for you. Selected Premium Studios have either a Juliette or full balcony &amp;#8211; Where a full balcony is included a balcony set consisting of table and chairs are also provided. Planning to work from your studio? A cleverly integrated desk and chair ensure you&amp;#8217;ve got the perfect",
+  "source": "Seymours (Godalming)",
+  "beds": 1,
+  "status": null,
+  "price_reduced": false,
+  "previous_price": null,
+  "first_seen": "2026-12-05T13:56:27Z",
+  "lastmod": "2026-12-05T12:46:06+00:00"
+ },
+ {
+  "address": "11 London Road, Guildford Property for lettings - Seymours",
+  "postcode": null,
+  "price": null,
+  "price_qualifier": null,
+  "type": "Apartment/Flat",
+  "link": "https://seymours-estates.co.uk/property/london-road-guildford-surrey-gu1-2675222/",
+  "image": "https://api.seymours.gatsby.propertystream.co.uk/content/uploads/2023/12/098f8bf6-376f-40a3-914c-228d02c0d77cL01-1.jpg",
+  "desc": "Furnished. A well-presented studio apartment located in the heart of Guildford town centre, just a short walk from both mainline stations, local shops, restaurants and amenities. The property offers an open-plan living and sleeping area, a modern fitted kitchen with appliances and a contemporary shower room. Further benefits include a fold-away double bed, allowing the space to be used efficiently, along with neutral decor throughout. Ideally suited to a single professional looking for convenient town centre living with excellent transport links to London and easy access to the A3 and M25.",
+  "source": "Seymours (Godalming)",
+  "beds": null,
+  "status": null,
+  "price_reduced": false,
+  "previous_price": null,
+  "first_seen": "2026-12-05T13:56:38Z",
+  "lastmod": "2026-12-05T12:45:30+00:00"
+ },
+ {
+  "address": "17-23 Market Street, GuildfordProperty for lettings - Seymours",
+  "postcode": null,
+  "price": null,
+  "price_qualifier": null,
+  "type": "Apartment/Flat",
+  "link": "https://seymours-estates.co.uk/property/17-23-market-street-guildford-surrey-gu1-2731494/",
+  "image": "https://api.seymours.gatsby.propertystream.co.uk/content/uploads/2026/05/76a4a64e-e5de-4c65-9c43-4e4ee07c0122L01-1.jpg",
+  "desc": "Unfurnished. A brand-new studio apartment finished to a high specification and ideally positioned in the heart of Guildford town centre, moments from shops, restaurants and excellent transport links. The property offers a bright and spacious open-plan living, sleeping and kitchen area, thoughtfully designed to maximise space and comfort. The contemporary kitchen features modern units and integrated appliances, whilst the stylish bathroom is finished to an excellent standard. Benefiting from a completely new interior throughout, this apartment provides low-maintenance, modern living in a prime ",
+  "source": "Seymours (Godalming)",
+  "beds": null,
+  "status": null,
+  "price_reduced": false,
+  "previous_price": null,
+  "first_seen": "2026-12-05T13:56:48Z",
+  "lastmod": "2026-12-05T12:45:30+00:00"
+ },
+ {
+  "address": "Quarry Street, GuildfordProperty for lettings - Seymours",
+  "postcode": null,
+  "price": null,
+  "price_qualifier": null,
+  "type": "Apartment/Flat",
+  "link": "https://seymours-estates.co.uk/property/quarry-street-guildford-gu1-2671582/",
+  "image": "https://api.seymours.gatsby.propertystream.co.uk/content/uploads/2023/10/1ecb871e-704e-499f-9fb5-875b94a2eeaaL01-1.jpg",
+  "desc": "The property is ideally situated within the heart of the historic Guildford Town Centre and its prime retail and leisure facilities along with being walking distance of the Mainline Station, providing fast journeys direct to London Waterloo (Zone 1). The properties have been finished to a very high standard and provide spacious accommodation with premium Quickstep Desert Oak Brushed Grey or Patina Classic Oak hard flooring throughout. All rooms benefit from Danish Nordlux LED lighting. The kitchens provide integrated appliances with Bosch induction hob and oven finished with high-end London Qu",
+  "source": "Seymours (Godalming)",
+  "beds": null,
+  "status": null,
+  "price_reduced": false,
+  "previous_price": null,
+  "first_seen": "2026-12-05T13:56:59Z",
+  "lastmod": "2026-12-05T12:45:29+00:00"
+ },
+ {
+  "address": "Wykford Place, GuildfordProperty for lettings - Seymours",
+  "postcode": null,
+  "price": null,
+  "price_qualifier": null,
+  "type": "Development",
+  "link": "https://seymours-estates.co.uk/property/wykford-place-guildford-gu2-2718957/",
+  "image": "https://api.seymours.gatsby.propertystream.co.uk/content/uploads/2025/07/07a84397-628b-4a4b-9402-c29a1442c4baL01-1.jpg",
+  "desc": "A well-presented first-floor studio apartment located in the popular Wykford Place development, just moments from local amenities and transport links. The property features a bright open-plan living/sleeping area, a sleek fitted kitchen with appliances, and a modern bathroom with a shower over the bath. Large windows offer excellent natural light throughout. Additional benefits include one allocated parking space, secure entry, and well-maintained communal areas. Ideal for a single professional or couple seeking convenient access to Guildford town centre and the A3.",
+  "source": "Seymours (Godalming)",
+  "beds": null,
+  "status": null,
+  "price_reduced": false,
+  "previous_price": null,
+  "first_seen": "2026-12-05T13:57:10Z",
+  "lastmod": "2026-12-05T12:45:29+00:00"
+ },
+ {
   "address": "Offers Court, Kingston Upon Thames",
   "postcode": null,
   "price": null,
@@ -45624,8 +45624,8 @@
   "status": null,
   "price_reduced": false,
   "previous_price": null,
-  "first_seen": "2026-12-04T06:17:55Z",
-  "lastmod": "2026-12-03T23:22:35+00:00"
+  "first_seen": "2026-12-05T13:57:20Z",
+  "lastmod": "2026-12-05T12:39:40+00:00"
  },
  {
   "address": "Channon Court, Surbiton",
@@ -45641,8 +45641,8 @@
   "status": null,
   "price_reduced": false,
   "previous_price": null,
-  "first_seen": "2026-12-04T06:18:05Z",
-  "lastmod": "2026-12-03T23:22:35+00:00"
+  "first_seen": "2026-12-05T13:57:31Z",
+  "lastmod": "2026-12-05T12:39:40+00:00"
  },
  {
   "address": "Cottage Grove, Surbiton",
@@ -45658,8 +45658,8 @@
   "status": null,
   "price_reduced": false,
   "previous_price": null,
-  "first_seen": "2026-12-04T06:18:16Z",
-  "lastmod": "2026-12-03T23:22:35+00:00"
+  "first_seen": "2026-12-05T13:57:41Z",
+  "lastmod": "2026-12-05T12:39:39+00:00"
  },
  {
   "address": "Ewell Road, Surbiton",
@@ -45675,8 +45675,8 @@
   "status": null,
   "price_reduced": false,
   "previous_price": null,
-  "first_seen": "2026-12-04T06:18:27Z",
-  "lastmod": "2026-12-03T23:22:23+00:00"
+  "first_seen": "2026-12-05T13:57:52Z",
+  "lastmod": "2026-12-05T12:39:26+00:00"
  },
  {
   "address": "Dartnell Avenue, West Byfleet",
@@ -45692,8 +45692,8 @@
   "status": null,
   "price_reduced": false,
   "previous_price": null,
-  "first_seen": "2026-12-04T06:18:37Z",
-  "lastmod": "2026-12-03T23:22:10+00:00"
+  "first_seen": "2026-12-05T13:58:03Z",
+  "lastmod": "2026-12-05T12:39:11+00:00"
  },
  {
   "address": "Towpath Crescent, Woking",
@@ -45709,8 +45709,8 @@
   "status": null,
   "price_reduced": false,
   "previous_price": null,
-  "first_seen": "2026-12-04T06:18:48Z",
-  "lastmod": "2026-12-03T23:22:08+00:00"
+  "first_seen": "2026-12-05T13:58:13Z",
+  "lastmod": "2026-12-05T12:39:09+00:00"
  },
  {
   "address": "Towpath Crescent, Woking",
@@ -45726,8 +45726,8 @@
   "status": null,
   "price_reduced": false,
   "previous_price": null,
-  "first_seen": "2026-12-04T06:18:58Z",
-  "lastmod": "2026-12-03T23:22:08+00:00"
+  "first_seen": "2026-12-05T13:58:24Z",
+  "lastmod": "2026-12-05T12:39:09+00:00"
  },
  {
   "address": "Sparrow Row, Woking",
@@ -45743,8 +45743,8 @@
   "status": null,
   "price_reduced": false,
   "previous_price": null,
-  "first_seen": "2026-12-04T06:19:09Z",
-  "lastmod": "2026-12-03T23:22:08+00:00"
+  "first_seen": "2026-12-05T13:58:38Z",
+  "lastmod": "2026-12-05T12:39:09+00:00"
  },
  {
   "address": "Selsdon Road, Addlestone",
@@ -45760,8 +45760,8 @@
   "status": null,
   "price_reduced": false,
   "previous_price": null,
-  "first_seen": "2026-12-04T06:19:19Z",
-  "lastmod": "2026-12-03T23:22:08+00:00"
+  "first_seen": "2026-12-05T13:58:50Z",
+  "lastmod": "2026-12-05T12:39:09+00:00"
  },
  {
   "address": "Scotts Grove Close , Woking",
@@ -45777,8 +45777,8 @@
   "status": null,
   "price_reduced": false,
   "previous_price": null,
-  "first_seen": "2026-12-04T06:19:30Z",
-  "lastmod": "2026-12-03T23:22:07+00:00"
+  "first_seen": "2026-12-05T13:59:00Z",
+  "lastmod": "2026-12-05T12:39:08+00:00"
  },
  {
   "address": "Towpath Crescent, Woking",
@@ -45794,8 +45794,8 @@
   "status": null,
   "price_reduced": false,
   "previous_price": null,
-  "first_seen": "2026-12-04T06:19:40Z",
-  "lastmod": "2026-12-03T23:22:06+00:00"
+  "first_seen": "2026-12-05T13:59:11Z",
+  "lastmod": "2026-12-05T12:39:07+00:00"
  },
  {
   "address": "Jacobs Green, Guildford",
@@ -45811,8 +45811,8 @@
   "status": null,
   "price_reduced": false,
   "previous_price": null,
-  "first_seen": "2026-12-04T06:19:51Z",
-  "lastmod": "2026-12-03T23:21:41+00:00"
+  "first_seen": "2026-12-05T13:59:22Z",
+  "lastmod": "2026-12-05T12:38:41+00:00"
  },
  {
   "address": "58 Sandy Lane, Woking",
@@ -45828,25 +45828,8 @@
   "status": null,
   "price_reduced": false,
   "previous_price": null,
-  "first_seen": "2026-12-04T06:20:02Z",
-  "lastmod": "2026-12-03T23:21:41+00:00"
- },
- {
-  "address": "Shakespeare Road, Addlestone",
-  "postcode": null,
-  "price": null,
-  "price_qualifier": null,
-  "type": null,
-  "link": "https://seymours-estates.co.uk/property/shakespeare-road-addlestone-surrey-kt15-2533405/",
-  "image": "https://api.seymours.gatsby.propertystream.co.uk/content/uploads/2020/01/a0200ea8-d0d6-4c44-a17a-3febb7e40e63L01-1.jpg",
-  "desc": "WALKING DISTANCE TO STATION AND LOCAL AMENITIES. A well- presented three bedroom house with a spacious reception room and a modern fitted kitchen. The property offers a good size garden and outside storage space. Upstairs, three bedrooms can be found with a family bathroom. Other benefits include a summer house in the rear garden which can be used as an office.",
-  "source": "Seymours (Godalming)",
-  "beds": 3,
-  "status": null,
-  "price_reduced": false,
-  "previous_price": null,
-  "first_seen": "2026-12-04T06:20:12Z",
-  "lastmod": "2026-12-03T23:21:40+00:00"
+  "first_seen": "2026-12-05T13:59:32Z",
+  "lastmod": "2026-12-05T12:38:41+00:00"
  },
  {
   "address": "Hawthorn Road, Woking",
@@ -45862,8 +45845,25 @@
   "status": null,
   "price_reduced": false,
   "previous_price": null,
-  "first_seen": "2026-12-04T06:20:23Z",
-  "lastmod": "2026-12-03T23:21:40+00:00"
+  "first_seen": "2026-12-05T13:59:43Z",
+  "lastmod": "2026-12-05T12:38:40+00:00"
+ },
+ {
+  "address": "Shakespeare Road, Addlestone",
+  "postcode": null,
+  "price": null,
+  "price_qualifier": null,
+  "type": null,
+  "link": "https://seymours-estates.co.uk/property/shakespeare-road-addlestone-surrey-kt15-2533405/",
+  "image": "https://api.seymours.gatsby.propertystream.co.uk/content/uploads/2020/01/a0200ea8-d0d6-4c44-a17a-3febb7e40e63L01-1.jpg",
+  "desc": "WALKING DISTANCE TO STATION AND LOCAL AMENITIES. A well- presented three bedroom house with a spacious reception room and a modern fitted kitchen. The property offers a good size garden and outside storage space. Upstairs, three bedrooms can be found with a family bathroom. Other benefits include a summer house in the rear garden which can be used as an office.",
+  "source": "Seymours (Godalming)",
+  "beds": 3,
+  "status": null,
+  "price_reduced": false,
+  "previous_price": null,
+  "first_seen": "2026-12-05T13:59:54Z",
+  "lastmod": "2026-12-05T12:38:39+00:00"
  },
  {
   "address": "Kingfield Road, Woking",
@@ -45879,25 +45879,8 @@
   "status": null,
   "price_reduced": false,
   "previous_price": null,
-  "first_seen": "2026-12-04T06:20:33Z",
-  "lastmod": "2026-12-03T23:21:39+00:00"
- },
- {
-  "address": "Foxleigh Grange, Woking",
-  "postcode": null,
-  "price": null,
-  "price_qualifier": null,
-  "type": "Development",
-  "link": "https://seymours-estates.co.uk/property/foxleigh-grange-woking-surrey-gu24-2719469/",
-  "image": "https://api.seymours.gatsby.propertystream.co.uk/content/uploads/2025/08/aa9a5ce0-bf72-415a-a4ca-dd099ec81f39L01-1.jpg",
-  "desc": "Located on a private road within a small development in Bisley, this three-storey home offers well-planned accommodation throughout. The property features three spacious double bedrooms, with the master benefitting from built-in wardrobes and an en-suite bathroom. The ground floor boasts a stylish front-aspect kitchen with an integrated oven, electric hob, dishwasher, fridge/freezer, and washing machine. To the rear, a bright living/dining room includes understairs storage and doors opening onto the garden. A downstairs cloakroom adds convenience. Outside, there is a pleasant rear garden and o",
-  "source": "Seymours (Godalming)",
-  "beds": 3,
-  "status": null,
-  "price_reduced": false,
-  "previous_price": null,
-  "first_seen": "2026-12-04T06:20:44Z",
-  "lastmod": "2026-12-03T23:21:38+00:00"
+  "first_seen": "2026-12-05T14:00:04Z",
+  "lastmod": "2026-12-05T12:38:39+00:00"
  },
  {
   "address": "Parsonage Grove, Woking",
@@ -45913,8 +45896,25 @@
   "status": null,
   "price_reduced": false,
   "previous_price": null,
-  "first_seen": "2026-12-04T06:20:55Z",
-  "lastmod": "2026-12-03T23:21:37+00:00"
+  "first_seen": "2026-12-05T14:00:15Z",
+  "lastmod": "2026-12-05T12:38:37+00:00"
+ },
+ {
+  "address": "Foxleigh Grange, Woking",
+  "postcode": null,
+  "price": null,
+  "price_qualifier": null,
+  "type": "Development",
+  "link": "https://seymours-estates.co.uk/property/foxleigh-grange-woking-surrey-gu24-2719469/",
+  "image": "https://api.seymours.gatsby.propertystream.co.uk/content/uploads/2025/08/aa9a5ce0-bf72-415a-a4ca-dd099ec81f39L01-1.jpg",
+  "desc": "Located on a private road within a small development in Bisley, this three-storey home offers well-planned accommodation throughout. The property features three spacious double bedrooms, with the master benefitting from built-in wardrobes and an en-suite bathroom. The ground floor boasts a stylish front-aspect kitchen with an integrated oven, electric hob, dishwasher, fridge/freezer, and washing machine. To the rear, a bright living/dining room includes understairs storage and doors opening onto the garden. A downstairs cloakroom adds convenience. Outside, there is a pleasant rear garden and o",
+  "source": "Seymours (Godalming)",
+  "beds": 3,
+  "status": null,
+  "price_reduced": false,
+  "previous_price": null,
+  "first_seen": "2026-12-05T14:00:26Z",
+  "lastmod": "2026-12-05T12:38:37+00:00"
  },
  {
   "address": "Spencer Close, Woking",
@@ -45930,24 +45930,58 @@
   "status": null,
   "price_reduced": false,
   "previous_price": null,
-  "first_seen": "2026-12-04T06:21:05Z",
-  "lastmod": "2026-12-03T23:21:35+00:00"
+  "first_seen": "2026-12-05T14:00:36Z",
+  "lastmod": "2026-12-05T12:38:35+00:00"
  },
  {
-  "address": "Meadway, Haslemere",
+  "address": "Send Road, Woking",
+  "postcode": null,
+  "price": null,
+  "price_qualifier": null,
+  "type": "Development",
+  "link": "https://seymours-estates.co.uk/property/send-road-woking-surrey-gu23-2605391/",
+  "image": "https://api.seymours.gatsby.propertystream.co.uk/content/uploads/2021/05/9e0b7c89-252b-4204-9a9d-d9e8f5a5d3bdL01-1.jpg",
+  "desc": "Set within a secluded development, a lovely two bedroom apartment, offering spacious accommodation arranged over two floors. One of the properties unique features is the spiral staircase leading to the upper bedroom. On the first floor there is a entrance hall, with guest WC and a large generous living / dining space with semi open plan kitchen and doble bedroom with fitted wardrobes. Hamilton Mews is an attractively designed development located close to local shops and approximately two miles from Woking centre. There are excellent road links, with the A3 and M25.",
+  "source": "Seymours (Godalming)",
+  "beds": 2,
+  "status": null,
+  "price_reduced": false,
+  "previous_price": null,
+  "first_seen": "2026-12-05T14:00:47Z",
+  "lastmod": "2026-12-05T12:37:50+00:00"
+ },
+ {
+  "address": "Pembroke Road, Woking",
+  "postcode": null,
+  "price": null,
+  "price_qualifier": null,
+  "type": "Apartment/Flat",
+  "link": "https://seymours-estates.co.uk/property/pembroke-road-woking-surrey-gu22-2255800/",
+  "image": "https://api.seymours.gatsby.propertystream.co.uk/content/uploads/2015/11/2311528b-264b-402b-8b2d-accffd693046L01-1.jpg",
+  "desc": "Modern first floor apartment positioned in a sought after location on the favoured south side of Woking within walking distance of the mainline station. Accommodation comprises two double bedrooms, en-suite shower to master, guest bathroom, sitting/dining room accessing balcony and a kitchen/breakfast room. Ideally located for Woking&amp;#8217;s extensive range of shopping, entertainment and leisure facilities. Woking Station is within easy reach offering a direct service into London Waterloo, while local roads provide the motorist with access to the M25 for routes into London and to the south",
+  "source": "Seymours (Godalming)",
+  "beds": 2,
+  "status": null,
+  "price_reduced": false,
+  "previous_price": null,
+  "first_seen": "2026-12-05T14:00:58Z",
+  "lastmod": "2026-12-05T12:37:50+00:00"
+ },
+ {
+  "address": "Lynchmere, Haslemere",
   "postcode": "GU1 4SJ",
   "price": 4300000,
   "price_qualifier": null,
   "type": "Residence",
-  "link": "https://grantley.co.uk/property/meadway-haslemere-3/",
-  "image": "https://grantley.co.uk/wp-content/uploads/2025/03/CJUJtBi2H0ORGdfn0uk6yw.jpg",
+  "link": "https://grantley.co.uk/property/linchmere-haslemere/",
+  "image": "https://grantley.co.uk/wp-content/uploads/2026/04/AXt8j6RvZU6tAG8bSDGa6Q.jpg",
   "desc": "Leading Property Agents in Surrey, West Sussex and Hampshire",
   "source": "Grantley",
   "beds": null,
   "status": "Let Agreed",
   "price_reduced": false,
   "previous_price": null,
-  "first_seen": "2026-12-04T06:31:06Z",
-  "lastmod": "2026-12-04T05:52:32+00:00"
+  "first_seen": "2026-12-05T14:10:08Z",
+  "lastmod": "2026-12-05T13:51:00+00:00"
  }
 ]
