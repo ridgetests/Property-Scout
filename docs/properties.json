@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-14T21:46:34.590854+00:00",
-  "count": 84,
+  "generated_at": "2026-12-16T01:25:49.311563+00:00",
+  "count": 82,
   "home_floor_m2": 144,
   "home_footprint_m2": 72,
   "home_plot_m2": 380,
@@ -119,8 +119,8 @@
         "has_floorplan": false,
         "thumb_url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/17/43792/65229"
       },
-      "first_seen": "2026-12-14",
-      "last_seen": "2026-12-14",
+      "first_seen": "2026-12-16",
+      "last_seen": "2026-12-16",
       "days_on_market": 0,
       "plot_m2": 3605,
       "footprints": {
@@ -276,8 +276,8 @@
         "has_floorplan": false,
         "thumb_url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/17/43743/65222"
       },
-      "first_seen": "2026-12-14",
-      "last_seen": "2026-12-14",
+      "first_seen": "2026-12-16",
+      "last_seen": "2026-12-16",
       "days_on_market": 0,
       "plot_m2": null,
       "constraints": [
@@ -427,8 +427,8 @@
         "has_floorplan": false,
         "thumb_url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/17/43753/65244"
       },
-      "first_seen": "2026-12-14",
-      "last_seen": "2026-12-14",
+      "first_seen": "2026-12-16",
+      "last_seen": "2026-12-16",
       "days_on_market": 0,
       "plot_m2": 3086,
       "footprints": {
@@ -584,8 +584,8 @@
         "has_floorplan": false,
         "thumb_url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/17/43764/65302"
       },
-      "first_seen": "2026-12-14",
-      "last_seen": "2026-12-14",
+      "first_seen": "2026-12-16",
+      "last_seen": "2026-12-16",
       "days_on_market": 0,
       "plot_m2": null,
       "constraints": [
@@ -735,8 +735,8 @@
         "has_floorplan": false,
         "thumb_url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/17/43768/65240"
       },
-      "first_seen": "2026-12-14",
-      "last_seen": "2026-12-14",
+      "first_seen": "2026-12-16",
+      "last_seen": "2026-12-16",
       "days_on_market": 0,
       "plot_m2": 808,
       "footprints": {
@@ -883,8 +883,8 @@
         "has_floorplan": false,
         "thumb_url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/17/43776/65278"
       },
-      "first_seen": "2026-12-14",
-      "last_seen": "2026-12-14",
+      "first_seen": "2026-12-16",
+      "last_seen": "2026-12-16",
       "days_on_market": 0,
       "plot_m2": 1060,
       "footprints": {
@@ -1041,8 +1041,8 @@
         "has_floorplan": false,
         "thumb_url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/17/43776/65309"
       },
-      "first_seen": "2026-12-14",
-      "last_seen": "2026-12-14",
+      "first_seen": "2026-12-16",
+      "last_seen": "2026-12-16",
       "days_on_market": 0,
       "plot_m2": null,
       "constraints": [],
@@ -1190,8 +1190,8 @@
         "has_floorplan": false,
         "thumb_url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/17/43773/65282"
       },
-      "first_seen": "2026-12-14",
-      "last_seen": "2026-12-14",
+      "first_seen": "2026-12-16",
+      "last_seen": "2026-12-16",
       "days_on_market": 0,
       "plot_m2": 863,
       "footprints": {
@@ -1343,7 +1343,7 @@
         "In your target area"
       ],
       "first_seen": "2026-08-05",
-      "last_seen": "2026-12-14",
+      "last_seen": "2026-12-16",
       "price_history": [
         {
           "date": "2026-08-05",
@@ -1459,7 +1459,7 @@
         "In your target area"
       ],
       "first_seen": "2026-08-05",
-      "last_seen": "2026-12-14",
+      "last_seen": "2026-12-16",
       "price_history": [
         {
           "date": "2026-08-05",
@@ -1579,7 +1579,7 @@
         "In your target area"
       ],
       "first_seen": "2026-11-05",
-      "last_seen": "2026-12-14",
+      "last_seen": "2026-12-16",
       "price_history": [
         {
           "date": "2026-11-05",
@@ -1739,7 +1739,7 @@
         "In your target area"
       ],
       "first_seen": "2026-11-26",
-      "last_seen": "2026-12-14",
+      "last_seen": "2026-12-16",
       "price_history": [
         {
           "date": "2026-11-26",
@@ -1859,130 +1859,10 @@
         "In your target area"
       ],
       "first_seen": "2026-08-05",
-      "last_seen": "2026-12-14",
+      "last_seen": "2026-12-16",
       "price_history": [
         {
           "date": "2026-08-05",
-          "price": 495000
-        }
-      ],
-      "plot_m2": null,
-      "constraints": [
-        "Flood zone"
-      ],
-      "planning": {
-        "n": 100,
-        "approved": 85,
-        "refused": 8,
-        "decided": 93,
-        "rate": 0.9139784946236559,
-        "classq_seen": 0,
-        "classq_approved": 0
-      },
-      "permission": 0.86,
-      "permission_label": "development-friendly",
-      "feasibility": 0.86,
-      "setting": 467
-    },
-    {
-      "id": "ag_c19a692fbf",
-      "address": "St. Peters Gardens, Wrecclesham, GU10, Farnham",
-      "postcode": "GU10",
-      "street": "St. Peters Gardens",
-      "lat": 51.19723035096643,
-      "lng": -0.7967693062054939,
-      "property_type": "house",
-      "beds": 3,
-      "price": 495000,
-      "price_poa": false,
-      "status": "live",
-      "streetview_url": "",
-      "source": {
-        "portal": "agent",
-        "name": "Andrew Lodge",
-        "url": "https://andrewlodge.net/properties/sale/farnham/farnham/st-peters-gardens-wrecclesham-gu10/",
-        "agent": "Andrew Lodge",
-        "uprn": ""
-      },
-      "source_label": "AGENT",
-      "media": {
-        "photo_count": 1,
-        "has_floorplan": false,
-        "thumb_url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/17/43765/65245",
-        "photo_url": "https://tpjcdn.co.uk/wp-andrew-lodge.iomart.thepropertyjungle.com/resize/26c18e31-f43f-4d45-b1bc-6a89342d71ed/0/0.jpg"
-      },
-      "description_raw": "A well presented 3 bedroom end-of-terrace family home set convenient to all amenities.",
-      "enrichment": {
-        "market": {
-          "reductions": 0,
-          "is_reduced": false,
-          "status": "Sold STC",
-          "dom": null,
-          "added_date": "2026-09-27T09:55:06Z"
-        },
-        "plot": {}
-      },
-      "comps": [],
-      "approx_location": true,
-      "flags": [
-        "plot-unverified"
-      ],
-      "dist_mi": 1.2,
-      "est_low": 500717,
-      "est_mid": 732043,
-      "est_high": 1022222,
-      "est_basis": "district",
-      "est_n": 2519,
-      "est_basis_type": "all types",
-      "local_comps": [],
-      "planning_potential": {
-        "tags": [],
-        "consented": false,
-        "classq": false,
-        "agri": false
-      },
-      "score": 46,
-      "typology": "Anomaly",
-      "tier": "Low",
-      "signals": {
-        "Potential": {
-          "score": 13,
-          "max": 38,
-          "note": "plot unverified"
-        },
-        "Value": {
-          "score": 21,
-          "max": 26,
-          "note": "\u00a3495k vs \u00a3732k comps (+32%)"
-        },
-        "Fit": {
-          "score": 19,
-          "max": 21,
-          "note": "1.2 mi from home"
-        },
-        "Edge": {
-          "score": 0,
-          "max": 20,
-          "note": "open market"
-        },
-        "Feasibility": {
-          "score": 86,
-          "max": 100,
-          "note": "\u00d70.86 \u00b7 development-friendly \u00b7 85 approved / 8 refused nearby"
-        }
-      },
-      "reasons": [
-        "In your target area"
-      ],
-      "first_seen": "2026-09-27",
-      "last_seen": "2026-12-14",
-      "price_history": [
-        {
-          "date": "2026-09-27",
-          "price": 525000
-        },
-        {
-          "date": "2026-11-18",
           "price": 495000
         }
       ],
@@ -2132,7 +2012,7 @@
         "In your target area"
       ],
       "first_seen": "2026-11-26",
-      "last_seen": "2026-12-14",
+      "last_seen": "2026-12-16",
       "price_history": [
         {
           "date": "2026-11-26",
@@ -2252,7 +2132,7 @@
         "In your target area"
       ],
       "first_seen": "2026-08-05",
-      "last_seen": "2026-12-14",
+      "last_seen": "2026-12-16",
       "price_history": [
         {
           "date": "2026-08-05",
@@ -2414,7 +2294,7 @@
         "In your target area"
       ],
       "first_seen": "2026-10-23",
-      "last_seen": "2026-12-14",
+      "last_seen": "2026-12-16",
       "price_history": [
         {
           "date": "2026-10-23",
@@ -2577,7 +2457,7 @@
         "In your target area"
       ],
       "first_seen": "2026-10-23",
-      "last_seen": "2026-12-14",
+      "last_seen": "2026-12-16",
       "price_history": [
         {
           "date": "2026-10-23",
@@ -2733,7 +2613,7 @@
         "In your target area"
       ],
       "first_seen": "2026-10-23",
-      "last_seen": "2026-12-14",
+      "last_seen": "2026-12-16",
       "price_history": [
         {
           "date": "2026-10-23",
@@ -2858,7 +2738,7 @@
         "In your target area"
       ],
       "first_seen": "2026-11-16",
-      "last_seen": "2026-12-14",
+      "last_seen": "2026-12-16",
       "price_history": [
         {
           "date": "2026-11-16",
@@ -2997,7 +2877,7 @@
         "In your target area"
       ],
       "first_seen": "2026-11-26",
-      "last_seen": "2026-12-14",
+      "last_seen": "2026-12-16",
       "price_history": [
         {
           "date": "2026-11-26",
@@ -3140,7 +3020,7 @@
         "In your target area"
       ],
       "first_seen": "2026-11-26",
-      "last_seen": "2026-12-14",
+      "last_seen": "2026-12-16",
       "price_history": [
         {
           "date": "2026-11-26",
@@ -3296,7 +3176,7 @@
         "In your target area"
       ],
       "first_seen": "2026-11-26",
-      "last_seen": "2026-12-14",
+      "last_seen": "2026-12-16",
       "price_history": [
         {
           "date": "2026-11-26",
@@ -3417,7 +3297,7 @@
         "In your target area"
       ],
       "first_seen": "2026-08-07",
-      "last_seen": "2026-12-14",
+      "last_seen": "2026-12-16",
       "price_history": [
         {
           "date": "2026-08-07",
@@ -3540,7 +3420,7 @@
         }
       },
       "first_seen": "2026-08-07",
-      "last_seen": "2026-12-14",
+      "last_seen": "2026-12-16",
       "price_history": [
         {
           "date": "2026-08-07",
@@ -3663,7 +3543,7 @@
         }
       },
       "first_seen": "2026-08-20",
-      "last_seen": "2026-12-14",
+      "last_seen": "2026-12-16",
       "price_history": [
         {
           "date": "2026-08-20",
@@ -3830,7 +3710,7 @@
         }
       },
       "first_seen": "2026-11-20",
-      "last_seen": "2026-12-14",
+      "last_seen": "2026-12-16",
       "price_history": [
         {
           "date": "2026-11-20",
@@ -3946,7 +3826,7 @@
         "In your target area"
       ],
       "first_seen": "2026-08-05",
-      "last_seen": "2026-12-14",
+      "last_seen": "2026-12-16",
       "price_history": [
         {
           "date": "2026-08-05",
@@ -4102,7 +3982,7 @@
         "In your target area"
       ],
       "first_seen": "2026-10-25",
-      "last_seen": "2026-12-14",
+      "last_seen": "2026-12-16",
       "price_history": [
         {
           "date": "2026-10-25",
@@ -4265,7 +4145,7 @@
         "In your target area"
       ],
       "first_seen": "2026-08-14",
-      "last_seen": "2026-12-14",
+      "last_seen": "2026-12-16",
       "price_history": [
         {
           "date": "2026-08-14",
@@ -4421,7 +4301,7 @@
         "In your target area"
       ],
       "first_seen": "2026-09-08",
-      "last_seen": "2026-12-14",
+      "last_seen": "2026-12-16",
       "price_history": [
         {
           "date": "2026-09-08",
@@ -4577,7 +4457,7 @@
         "In your target area"
       ],
       "first_seen": "2026-09-12",
-      "last_seen": "2026-12-14",
+      "last_seen": "2026-12-16",
       "price_history": [
         {
           "date": "2026-09-12",
@@ -4728,7 +4608,7 @@
         "In your target area"
       ],
       "first_seen": "2026-10-23",
-      "last_seen": "2026-12-14",
+      "last_seen": "2026-12-16",
       "price_history": [
         {
           "date": "2026-10-23",
@@ -4890,7 +4770,7 @@
         "In your target area"
       ],
       "first_seen": "2026-11-26",
-      "last_seen": "2026-12-14",
+      "last_seen": "2026-12-16",
       "price_history": [
         {
           "date": "2026-11-26",
@@ -5055,7 +4935,7 @@
         "In your target area"
       ],
       "first_seen": "2026-10-28",
-      "last_seen": "2026-12-14",
+      "last_seen": "2026-12-16",
       "price_history": [
         {
           "date": "2026-10-28",
@@ -5218,7 +5098,7 @@
         "In your target area"
       ],
       "first_seen": "2026-11-26",
-      "last_seen": "2026-12-14",
+      "last_seen": "2026-12-16",
       "price_history": [
         {
           "date": "2026-11-26",
@@ -5374,7 +5254,7 @@
         "In your target area"
       ],
       "first_seen": "2026-08-08",
-      "last_seen": "2026-12-14",
+      "last_seen": "2026-12-16",
       "price_history": [
         {
           "date": "2026-08-08",
@@ -5530,7 +5410,7 @@
         "In your target area"
       ],
       "first_seen": "2026-10-23",
-      "last_seen": "2026-12-14",
+      "last_seen": "2026-12-16",
       "price_history": [
         {
           "date": "2026-10-23",
@@ -5688,7 +5568,7 @@
         "In your target area"
       ],
       "first_seen": "2026-10-23",
-      "last_seen": "2026-12-14",
+      "last_seen": "2026-12-16",
       "price_history": [
         {
           "date": "2026-10-23",
@@ -5809,7 +5689,7 @@
         "In your target area"
       ],
       "first_seen": "2026-08-05",
-      "last_seen": "2026-12-14",
+      "last_seen": "2026-12-16",
       "price_history": [
         {
           "date": "2026-08-05",
@@ -5946,7 +5826,7 @@
         "In your target area"
       ],
       "first_seen": "2026-10-23",
-      "last_seen": "2026-12-14",
+      "last_seen": "2026-12-16",
       "price_history": [
         {
           "date": "2026-10-23",
@@ -6110,7 +5990,7 @@
         "In your target area"
       ],
       "first_seen": "2026-10-29",
-      "last_seen": "2026-12-14",
+      "last_seen": "2026-12-16",
       "price_history": [
         {
           "date": "2026-10-29",
@@ -6224,7 +6104,7 @@
         "In your target area"
       ],
       "first_seen": "2026-11-04",
-      "last_seen": "2026-12-14",
+      "last_seen": "2026-12-16",
       "price_history": [
         {
           "date": "2026-11-04",
@@ -6385,7 +6265,7 @@
         "In your target area"
       ],
       "first_seen": "2026-10-23",
-      "last_seen": "2026-12-14",
+      "last_seen": "2026-12-16",
       "price_history": [
         {
           "date": "2026-10-23",
@@ -6552,7 +6432,7 @@
         "In your target area"
       ],
       "first_seen": "2026-11-26",
-      "last_seen": "2026-12-14",
+      "last_seen": "2026-12-16",
       "price_history": [
         {
           "date": "2026-11-26",
@@ -6714,7 +6594,7 @@
         "In your target area"
       ],
       "first_seen": "2026-08-08",
-      "last_seen": "2026-12-14",
+      "last_seen": "2026-12-16",
       "price_history": [
         {
           "date": "2026-08-08",
@@ -6830,7 +6710,7 @@
         "In your target area"
       ],
       "first_seen": "2026-08-05",
-      "last_seen": "2026-12-14",
+      "last_seen": "2026-12-16",
       "price_history": [
         {
           "date": "2026-08-05",
@@ -6992,7 +6872,7 @@
         "In your target area"
       ],
       "first_seen": "2026-11-26",
-      "last_seen": "2026-12-14",
+      "last_seen": "2026-12-16",
       "price_history": [
         {
           "date": "2026-11-26",
@@ -7155,7 +7035,7 @@
         "In your target area"
       ],
       "first_seen": "2026-11-26",
-      "last_seen": "2026-12-14",
+      "last_seen": "2026-12-16",
       "price_history": [
         {
           "date": "2026-11-26",
@@ -7279,7 +7159,7 @@
         "In your target area"
       ],
       "first_seen": "2026-08-05",
-      "last_seen": "2026-12-14",
+      "last_seen": "2026-12-16",
       "price_history": [
         {
           "date": "2026-08-05",
@@ -7439,7 +7319,7 @@
         "In your target area"
       ],
       "first_seen": "2026-10-23",
-      "last_seen": "2026-12-14",
+      "last_seen": "2026-12-16",
       "price_history": [
         {
           "date": "2026-10-23",
@@ -7601,7 +7481,7 @@
         "In your target area"
       ],
       "first_seen": "2026-10-26",
-      "last_seen": "2026-12-14",
+      "last_seen": "2026-12-16",
       "price_history": [
         {
           "date": "2026-10-26",
@@ -7759,7 +7639,7 @@
         "In your target area"
       ],
       "first_seen": "2026-10-30",
-      "last_seen": "2026-12-14",
+      "last_seen": "2026-12-16",
       "price_history": [
         {
           "date": "2026-10-30",
@@ -7921,7 +7801,7 @@
         "In your target area"
       ],
       "first_seen": "2026-08-05",
-      "last_seen": "2026-12-14",
+      "last_seen": "2026-12-16",
       "price_history": [
         {
           "date": "2026-08-05",
@@ -8079,7 +7959,7 @@
         "In your target area"
       ],
       "first_seen": "2026-08-08",
-      "last_seen": "2026-12-14",
+      "last_seen": "2026-12-16",
       "price_history": [
         {
           "date": "2026-08-08",
@@ -8244,7 +8124,7 @@
         "In your target area"
       ],
       "first_seen": "2026-11-26",
-      "last_seen": "2026-12-14",
+      "last_seen": "2026-12-16",
       "price_history": [
         {
           "date": "2026-11-26",
@@ -8410,7 +8290,7 @@
         "In your target area"
       ],
       "first_seen": "2026-11-26",
-      "last_seen": "2026-12-14",
+      "last_seen": "2026-12-16",
       "price_history": [
         {
           "date": "2026-11-26",
@@ -8524,7 +8404,7 @@
         "In your target area"
       ],
       "first_seen": "2026-08-05",
-      "last_seen": "2026-12-14",
+      "last_seen": "2026-12-16",
       "price_history": [
         {
           "date": "2026-08-05",
@@ -8630,7 +8510,7 @@
         "In your target area"
       ],
       "first_seen": "2026-08-08",
-      "last_seen": "2026-12-14",
+      "last_seen": "2026-12-16",
       "price_history": [
         {
           "date": "2026-08-08",
@@ -8751,7 +8631,7 @@
         }
       },
       "first_seen": "2026-08-07",
-      "last_seen": "2026-12-14",
+      "last_seen": "2026-12-16",
       "price_history": [
         {
           "date": "2026-08-07",
@@ -8913,7 +8793,7 @@
         "In your target area"
       ],
       "first_seen": "2026-11-26",
-      "last_seen": "2026-12-14",
+      "last_seen": "2026-12-16",
       "price_history": [
         {
           "date": "2026-11-26",
@@ -9069,7 +8949,7 @@
         "In your target area"
       ],
       "first_seen": "2026-08-09",
-      "last_seen": "2026-12-14",
+      "last_seen": "2026-12-16",
       "price_history": [
         {
           "date": "2026-08-09",
@@ -9185,7 +9065,7 @@
         "In your target area"
       ],
       "first_seen": "2026-08-05",
-      "last_seen": "2026-12-14",
+      "last_seen": "2026-12-16",
       "price_history": [
         {
           "date": "2026-08-05",
@@ -9306,7 +9186,7 @@
         }
       },
       "first_seen": "2026-08-05",
-      "last_seen": "2026-12-14",
+      "last_seen": "2026-12-16",
       "price_history": [
         {
           "date": "2026-08-05",
@@ -9462,7 +9342,7 @@
         "In your target area"
       ],
       "first_seen": "2026-08-08",
-      "last_seen": "2026-12-14",
+      "last_seen": "2026-12-16",
       "price_history": [
         {
           "date": "2026-08-08",
@@ -9629,7 +9509,7 @@
         "In your target area"
       ],
       "first_seen": "2026-08-11",
-      "last_seen": "2026-12-14",
+      "last_seen": "2026-12-16",
       "price_history": [
         {
           "date": "2026-08-11",
@@ -9796,7 +9676,7 @@
         "In your target area"
       ],
       "first_seen": "2026-08-07",
-      "last_seen": "2026-12-14",
+      "last_seen": "2026-12-16",
       "price_history": [
         {
           "date": "2026-08-07",
@@ -9912,7 +9792,7 @@
         "In your target area"
       ],
       "first_seen": "2026-08-05",
-      "last_seen": "2026-12-14",
+      "last_seen": "2026-12-16",
       "price_history": [
         {
           "date": "2026-08-05",
@@ -10026,7 +9906,7 @@
         "In your target area"
       ],
       "first_seen": "2026-08-05",
-      "last_seen": "2026-12-14",
+      "last_seen": "2026-12-16",
       "price_history": [
         {
           "date": "2026-08-05",
@@ -10140,7 +10020,7 @@
         "In your target area"
       ],
       "first_seen": "2026-08-05",
-      "last_seen": "2026-12-14",
+      "last_seen": "2026-12-16",
       "price_history": [
         {
           "date": "2026-08-05",
@@ -10254,7 +10134,7 @@
         "In your target area"
       ],
       "first_seen": "2026-08-05",
-      "last_seen": "2026-12-14",
+      "last_seen": "2026-12-16",
       "price_history": [
         {
           "date": "2026-08-05",
@@ -10368,7 +10248,7 @@
         "In your target area"
       ],
       "first_seen": "2026-08-05",
-      "last_seen": "2026-12-14",
+      "last_seen": "2026-12-16",
       "price_history": [
         {
           "date": "2026-08-05",
@@ -10482,7 +10362,7 @@
         "In your target area"
       ],
       "first_seen": "2026-08-05",
-      "last_seen": "2026-12-14",
+      "last_seen": "2026-12-16",
       "price_history": [
         {
           "date": "2026-08-05",
@@ -10596,7 +10476,7 @@
         "In your target area"
       ],
       "first_seen": "2026-08-07",
-      "last_seen": "2026-12-14",
+      "last_seen": "2026-12-16",
       "price_history": [
         {
           "date": "2026-08-07",
@@ -10752,7 +10632,7 @@
         "In your target area"
       ],
       "first_seen": "2026-08-08",
-      "last_seen": "2026-12-14",
+      "last_seen": "2026-12-16",
       "price_history": [
         {
           "date": "2026-08-08",
@@ -10908,7 +10788,7 @@
         "In your target area"
       ],
       "first_seen": "2026-08-12",
-      "last_seen": "2026-12-14",
+      "last_seen": "2026-12-16",
       "price_history": [
         {
           "date": "2026-08-12",
@@ -11024,7 +10904,7 @@
         "In your target area"
       ],
       "first_seen": "2026-10-16",
-      "last_seen": "2026-12-14",
+      "last_seen": "2026-12-16",
       "price_history": [
         {
           "date": "2026-10-16",
@@ -11138,7 +11018,7 @@
         "In your target area"
       ],
       "first_seen": "2026-10-28",
-      "last_seen": "2026-12-14",
+      "last_seen": "2026-12-16",
       "price_history": [
         {
           "date": "2026-10-28",
@@ -11294,7 +11174,7 @@
         "In your target area"
       ],
       "first_seen": "2026-08-09",
-      "last_seen": "2026-12-14",
+      "last_seen": "2026-12-16",
       "price_history": [
         {
           "date": "2026-08-09",
@@ -11452,7 +11332,7 @@
         "In your target area"
       ],
       "first_seen": "2026-10-23",
-      "last_seen": "2026-12-14",
+      "last_seen": "2026-12-16",
       "price_history": [
         {
           "date": "2026-10-23",
@@ -11476,165 +11356,6 @@
       "permission_label": "development-friendly",
       "feasibility": 0.83,
       "setting": 0
-    },
-    {
-      "id": "ag_57ae3b10f8",
-      "address": "5 bedroom detached house for sale in Crooksbury Lane, Farnham, GU10 1ND",
-      "postcode": "GU10 1ND",
-      "street": "5 bedroom detached house for sale in Crooksbury Lane",
-      "lat": 51.205937,
-      "lng": -0.737768,
-      "property_type": "detached",
-      "beds": 5,
-      "price": 0,
-      "price_poa": false,
-      "status": "live",
-      "streetview_url": "",
-      "source": {
-        "portal": "agent",
-        "name": "Purplebricks (online / ex-Strike)",
-        "url": "https://www.purplebricks.co.uk/property-for-sale/5-bedroom-detached-house-farnham-1891752",
-        "agent": "Purplebricks (online / ex-Strike)",
-        "uprn": ""
-      },
-      "source_label": "AGENT",
-      "media": {
-        "photo_count": 1,
-        "has_floorplan": false,
-        "thumb_url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/17/43760/65267",
-        "photo_url": "https://ik.imagekit.io/purplebricks/purplebricks-properties/875a7196-b881-41fa-901b-14790e608a09.jpg?tr=w-659,h-438,fo-right,f-auto,q-70"
-      },
-      "description_raw": "5 bedroom detached house for sale in Crooksbury Lane, Farnham, GU10 1ND",
-      "enrichment": {
-        "market": {
-          "reductions": 0,
-          "is_reduced": false,
-          "status": "Under Offer",
-          "dom": null,
-          "added_date": "2026-08-08T06:23:55Z"
-        },
-        "plot": {}
-      },
-      "comps": [],
-      "dist_mi": 3.7,
-      "est_low": 1242962,
-      "est_mid": 1765656,
-      "est_high": 1779595,
-      "est_basis": "nearby (GU10 1)",
-      "est_n": 6,
-      "est_basis_type": "detached",
-      "local_comps": [
-        {
-          "addr": "1 Camp Hill",
-          "price": 1900000,
-          "year": "2025",
-          "adj": 1765656,
-          "pc": "GU10 1RJ"
-        },
-        {
-          "addr": "2 Swifts Close",
-          "price": 1915000,
-          "year": "2025",
-          "adj": 1779595,
-          "pc": "GU10 1QX"
-        },
-        {
-          "addr": "DUNELM, 6 Greenacres",
-          "price": 3800000,
-          "year": "2025",
-          "adj": 3531313,
-          "pc": "GU10 1QH"
-        },
-        {
-          "addr": "2A Swifts Close",
-          "price": 1710000,
-          "year": "2025",
-          "adj": 1589090,
-          "pc": "GU10 1QX"
-        },
-        {
-          "addr": "12 Crooksbury Road",
-          "price": 895000,
-          "year": "2024",
-          "adj": 831717,
-          "pc": "GU10 1QE"
-        },
-        {
-          "addr": "6 Crooksbury Road",
-          "price": 1350000,
-          "year": "2023",
-          "adj": 1242962,
-          "pc": "GU10 1QE"
-        }
-      ],
-      "planning_potential": {
-        "tags": [],
-        "consented": false,
-        "classq": false,
-        "agri": false
-      },
-      "score": 11,
-      "typology": "Candidate",
-      "tier": "Low",
-      "signals": {
-        "Potential": {
-          "score": 13,
-          "max": 38,
-          "note": "plot unverified"
-        },
-        "Value": {
-          "score": 0,
-          "max": 26,
-          "note": "~\u00a31766k"
-        },
-        "Fit": {
-          "score": 15,
-          "max": 21,
-          "note": "3.7 mi from home"
-        },
-        "Edge": {
-          "score": 0,
-          "max": 20,
-          "note": "open market"
-        },
-        "Feasibility": {
-          "score": 40,
-          "max": 100,
-          "note": "\u00d70.40 \u00b7 restricted \u00b7 69 approved / 23 refused nearby"
-        }
-      },
-      "flags": [
-        "plot-unverified"
-      ],
-      "reasons": [
-        "In your target area"
-      ],
-      "first_seen": "2026-08-08",
-      "last_seen": "2026-12-14",
-      "price_history": [
-        {
-          "date": "2026-08-08",
-          "price": 0
-        }
-      ],
-      "plot_m2": null,
-      "constraints": [
-        "AONB",
-        "Green Belt"
-      ],
-      "planning": {
-        "n": 100,
-        "approved": 69,
-        "refused": 23,
-        "decided": 92,
-        "rate": 0.75,
-        "classq_seen": 0,
-        "classq_approved": 0
-      },
-      "permission": 0.3,
-      "permission_label": "restricted",
-      "feasibility": 0.4,
-      "setting": 51
     },
     {
       "id": "ag_8c9045a652",
@@ -11770,7 +11491,7 @@
         "Priced just above a round number"
       ],
       "first_seen": "2026-08-08",
-      "last_seen": "2026-12-14",
+      "last_seen": "2026-12-16",
       "price_history": [
         {
           "date": "2026-08-08",
@@ -11928,7 +11649,7 @@
         "In your target area"
       ],
       "first_seen": "2026-08-11",
-      "last_seen": "2026-12-14",
+      "last_seen": "2026-12-16",
       "price_history": [
         {
           "date": "2026-08-11",
@@ -12084,7 +11805,7 @@
         "In your target area"
       ],
       "first_seen": "2026-10-29",
-      "last_seen": "2026-12-14",
+      "last_seen": "2026-12-16",
       "price_history": [
         {
           "date": "2026-10-29",
