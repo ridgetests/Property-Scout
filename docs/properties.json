@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-16T01:25:49.311563+00:00",
-  "count": 82,
+  "generated_at": "2026-12-16T16:23:14.985037+00:00",
+  "count": 83,
   "home_floor_m2": 144,
   "home_footprint_m2": 72,
   "home_plot_m2": 380,
@@ -11514,6 +11514,123 @@
       "permission": 0.83,
       "permission_label": "development-friendly",
       "feasibility": 0.83,
+      "setting": 0
+    },
+    {
+      "id": "ag_572495f8db",
+      "address": "Pickhurst Road, Chiddingfold, GU8",
+      "postcode": "GU8",
+      "street": "Pickhurst Road",
+      "lat": 51.1484406321321,
+      "lng": -0.6446352162162159,
+      "property_type": "detached",
+      "beds": 4,
+      "price": 0,
+      "price_poa": false,
+      "status": "live",
+      "streetview_url": "",
+      "source": {
+        "portal": "agent",
+        "name": "Seymours (Godalming)",
+        "url": "https://seymours-estates.co.uk/property/pickhurst-road-chiddingfold-gu8-a32dc869-d8b4-429c-9d91-cf2c9793965f/",
+        "agent": "Seymours (Godalming)",
+        "uprn": ""
+      },
+      "source_label": "AGENT",
+      "media": {
+        "photo_count": 1,
+        "has_floorplan": false,
+        "thumb_url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/17/43793/65301",
+        "photo_url": "https://wp.seymours-estates.co.uk/content/uploads/2026/12/seymours-logo-blue.jpeg"
+      },
+      "description_raw": "Independent, partner-owned estate agents serving Surrey and South West London.",
+      "enrichment": {
+        "market": {
+          "reductions": 0,
+          "is_reduced": false,
+          "status": null,
+          "dom": null,
+          "added_date": "2026-12-16T16:02:17Z"
+        },
+        "plot": {}
+      },
+      "comps": [],
+      "approx_location": true,
+      "flags": [
+        "plot-unverified"
+      ],
+      "dist_mi": 7.9,
+      "est_low": 636049,
+      "est_mid": 810227,
+      "est_high": 1213806,
+      "est_basis": "district",
+      "est_n": 1000,
+      "est_basis_type": "detached",
+      "local_comps": [],
+      "planning_potential": {
+        "tags": [],
+        "consented": false,
+        "classq": true,
+        "agri": false
+      },
+      "score": 12,
+      "typology": "Candidate",
+      "tier": "Low",
+      "signals": {
+        "Potential": {
+          "score": 13,
+          "max": 38,
+          "note": "plot unverified"
+        },
+        "Value": {
+          "score": 4,
+          "max": 26,
+          "note": "~\u00a3810k"
+        },
+        "Fit": {
+          "score": 7,
+          "max": 21,
+          "note": "7.9 mi from home"
+        },
+        "Edge": {
+          "score": 0,
+          "max": 20,
+          "note": "open market"
+        },
+        "Feasibility": {
+          "score": 48,
+          "max": 100,
+          "note": "\u00d70.48 \u00b7 restricted \u00b7 83 approved / 14 refused nearby \u00b7 4 Class-Q approved nearby"
+        }
+      },
+      "reasons": [
+        "In your target area"
+      ],
+      "first_seen": "2026-12-16",
+      "last_seen": "2026-12-16",
+      "price_history": [
+        {
+          "date": "2026-12-16",
+          "price": 0
+        }
+      ],
+      "plot_m2": null,
+      "constraints": [
+        "Conservation Area",
+        "Green Belt"
+      ],
+      "planning": {
+        "n": 100,
+        "approved": 83,
+        "refused": 14,
+        "decided": 97,
+        "rate": 0.8556701030927835,
+        "classq_seen": 6,
+        "classq_approved": 4
+      },
+      "permission": 0.48,
+      "permission_label": "restricted",
+      "feasibility": 0.48,
       "setting": 0
     },
     {
