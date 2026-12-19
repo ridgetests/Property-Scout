@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-18T11:38:52.442576+00:00",
-  "count": 83,
+  "generated_at": "2026-12-19T11:09:29.668994+00:00",
+  "count": 87,
   "home_floor_m2": 144,
   "home_footprint_m2": 72,
   "home_plot_m2": 380,
@@ -119,8 +119,8 @@
         "has_floorplan": false,
         "thumb_url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/17/43792/65229"
       },
-      "first_seen": "2026-12-18",
-      "last_seen": "2026-12-18",
+      "first_seen": "2026-12-19",
+      "last_seen": "2026-12-19",
       "days_on_market": 0,
       "plot_m2": 3605,
       "footprints": {
@@ -276,8 +276,8 @@
         "has_floorplan": false,
         "thumb_url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/17/43743/65222"
       },
-      "first_seen": "2026-12-18",
-      "last_seen": "2026-12-18",
+      "first_seen": "2026-12-19",
+      "last_seen": "2026-12-19",
       "days_on_market": 0,
       "plot_m2": null,
       "constraints": [
@@ -427,8 +427,8 @@
         "has_floorplan": false,
         "thumb_url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/17/43753/65244"
       },
-      "first_seen": "2026-12-18",
-      "last_seen": "2026-12-18",
+      "first_seen": "2026-12-19",
+      "last_seen": "2026-12-19",
       "days_on_market": 0,
       "plot_m2": 3086,
       "footprints": {
@@ -584,8 +584,8 @@
         "has_floorplan": false,
         "thumb_url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/17/43764/65302"
       },
-      "first_seen": "2026-12-18",
-      "last_seen": "2026-12-18",
+      "first_seen": "2026-12-19",
+      "last_seen": "2026-12-19",
       "days_on_market": 0,
       "plot_m2": null,
       "constraints": [
@@ -735,8 +735,8 @@
         "has_floorplan": false,
         "thumb_url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/17/43768/65240"
       },
-      "first_seen": "2026-12-18",
-      "last_seen": "2026-12-18",
+      "first_seen": "2026-12-19",
+      "last_seen": "2026-12-19",
       "days_on_market": 0,
       "plot_m2": 808,
       "footprints": {
@@ -883,8 +883,8 @@
         "has_floorplan": false,
         "thumb_url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/17/43776/65278"
       },
-      "first_seen": "2026-12-18",
-      "last_seen": "2026-12-18",
+      "first_seen": "2026-12-19",
+      "last_seen": "2026-12-19",
       "days_on_market": 0,
       "plot_m2": 1060,
       "footprints": {
@@ -1041,8 +1041,8 @@
         "has_floorplan": false,
         "thumb_url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/17/43776/65309"
       },
-      "first_seen": "2026-12-18",
-      "last_seen": "2026-12-18",
+      "first_seen": "2026-12-19",
+      "last_seen": "2026-12-19",
       "days_on_market": 0,
       "plot_m2": null,
       "constraints": [],
@@ -1190,8 +1190,8 @@
         "has_floorplan": false,
         "thumb_url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/17/43773/65282"
       },
-      "first_seen": "2026-12-18",
-      "last_seen": "2026-12-18",
+      "first_seen": "2026-12-19",
+      "last_seen": "2026-12-19",
       "days_on_market": 0,
       "plot_m2": 863,
       "footprints": {
@@ -1254,9 +1254,9 @@
     },
     {
       "id": "ag_386a89be92",
-      "address": "Latchwood Lane, Lower Bourne, GU10, Lower Bourne",
+      "address": "2 Bedroom Property for Sale in Latchwood Lane, Lower Bourne, GU10",
       "postcode": "GU10",
-      "street": "Latchwood Lane",
+      "street": "2 Bedroom Property for Sale in Latchwood Lane",
       "lat": 51.19723035096643,
       "lng": -0.7967693062054939,
       "property_type": "house",
@@ -1343,7 +1343,7 @@
         "In your target area"
       ],
       "first_seen": "2026-08-05",
-      "last_seen": "2026-12-18",
+      "last_seen": "2026-12-19",
       "price_history": [
         {
           "date": "2026-08-05",
@@ -1370,9 +1370,9 @@
     },
     {
       "id": "ag_0990a7af1b",
-      "address": "Clare Mead, Rowledge, GU10, Farnham",
+      "address": "2 Bedroom Terraced House for Sale in Clare Mead, Rowledge, GU10",
       "postcode": "GU10",
-      "street": "Clare Mead",
+      "street": "2 Bedroom Terraced House for Sale in Clare Mead",
       "lat": 51.19723035096643,
       "lng": -0.7967693062054939,
       "property_type": "house",
@@ -1459,7 +1459,7 @@
         "In your target area"
       ],
       "first_seen": "2026-08-05",
-      "last_seen": "2026-12-18",
+      "last_seen": "2026-12-19",
       "price_history": [
         {
           "date": "2026-08-05",
@@ -1579,7 +1579,7 @@
         "In your target area"
       ],
       "first_seen": "2026-11-05",
-      "last_seen": "2026-12-18",
+      "last_seen": "2026-12-19",
       "price_history": [
         {
           "date": "2026-11-05",
@@ -1739,7 +1739,7 @@
         "In your target area"
       ],
       "first_seen": "2026-11-26",
-      "last_seen": "2026-12-18",
+      "last_seen": "2026-12-19",
       "price_history": [
         {
           "date": "2026-11-26",
@@ -1859,7 +1859,7 @@
         "In your target area"
       ],
       "first_seen": "2026-08-05",
-      "last_seen": "2026-12-18",
+      "last_seen": "2026-12-19",
       "price_history": [
         {
           "date": "2026-08-05",
@@ -2012,7 +2012,7 @@
         "In your target area"
       ],
       "first_seen": "2026-11-26",
-      "last_seen": "2026-12-18",
+      "last_seen": "2026-12-19",
       "price_history": [
         {
           "date": "2026-11-26",
@@ -2132,7 +2132,7 @@
         "In your target area"
       ],
       "first_seen": "2026-08-05",
-      "last_seen": "2026-12-18",
+      "last_seen": "2026-12-19",
       "price_history": [
         {
           "date": "2026-08-05",
@@ -2294,7 +2294,7 @@
         "In your target area"
       ],
       "first_seen": "2026-10-23",
-      "last_seen": "2026-12-18",
+      "last_seen": "2026-12-19",
       "price_history": [
         {
           "date": "2026-10-23",
@@ -2457,7 +2457,7 @@
         "In your target area"
       ],
       "first_seen": "2026-10-23",
-      "last_seen": "2026-12-18",
+      "last_seen": "2026-12-19",
       "price_history": [
         {
           "date": "2026-10-23",
@@ -2613,7 +2613,7 @@
         "In your target area"
       ],
       "first_seen": "2026-10-23",
-      "last_seen": "2026-12-18",
+      "last_seen": "2026-12-19",
       "price_history": [
         {
           "date": "2026-10-23",
@@ -2738,7 +2738,7 @@
         "In your target area"
       ],
       "first_seen": "2026-11-16",
-      "last_seen": "2026-12-18",
+      "last_seen": "2026-12-19",
       "price_history": [
         {
           "date": "2026-11-16",
@@ -2877,7 +2877,7 @@
         "In your target area"
       ],
       "first_seen": "2026-11-26",
-      "last_seen": "2026-12-18",
+      "last_seen": "2026-12-19",
       "price_history": [
         {
           "date": "2026-11-26",
@@ -3020,7 +3020,7 @@
         "In your target area"
       ],
       "first_seen": "2026-11-26",
-      "last_seen": "2026-12-18",
+      "last_seen": "2026-12-19",
       "price_history": [
         {
           "date": "2026-11-26",
@@ -3176,7 +3176,7 @@
         "In your target area"
       ],
       "first_seen": "2026-11-26",
-      "last_seen": "2026-12-18",
+      "last_seen": "2026-12-19",
       "price_history": [
         {
           "date": "2026-11-26",
@@ -3297,7 +3297,7 @@
         "In your target area"
       ],
       "first_seen": "2026-08-07",
-      "last_seen": "2026-12-18",
+      "last_seen": "2026-12-19",
       "price_history": [
         {
           "date": "2026-08-07",
@@ -3420,7 +3420,7 @@
         }
       },
       "first_seen": "2026-08-07",
-      "last_seen": "2026-12-18",
+      "last_seen": "2026-12-19",
       "price_history": [
         {
           "date": "2026-08-07",
@@ -3543,7 +3543,7 @@
         }
       },
       "first_seen": "2026-08-20",
-      "last_seen": "2026-12-18",
+      "last_seen": "2026-12-19",
       "price_history": [
         {
           "date": "2026-08-20",
@@ -3710,7 +3710,7 @@
         }
       },
       "first_seen": "2026-11-20",
-      "last_seen": "2026-12-18",
+      "last_seen": "2026-12-19",
       "price_history": [
         {
           "date": "2026-11-20",
@@ -3826,7 +3826,7 @@
         "In your target area"
       ],
       "first_seen": "2026-08-05",
-      "last_seen": "2026-12-18",
+      "last_seen": "2026-12-19",
       "price_history": [
         {
           "date": "2026-08-05",
@@ -3982,7 +3982,7 @@
         "In your target area"
       ],
       "first_seen": "2026-10-25",
-      "last_seen": "2026-12-18",
+      "last_seen": "2026-12-19",
       "price_history": [
         {
           "date": "2026-10-25",
@@ -4011,6 +4011,122 @@
       "permission_label": "development-friendly",
       "feasibility": 0.89,
       "setting": 192
+    },
+    {
+      "id": "ag_20f446ce23",
+      "address": "3 Bedroom Semi-detached House for Sale in Kiln Lane, Lower Bourne, GU10",
+      "postcode": "GU10",
+      "street": "3 Bedroom Semi-detached House for Sale in Kiln Lane",
+      "lat": 51.19723035096643,
+      "lng": -0.7967693062054939,
+      "property_type": "house",
+      "beds": 3,
+      "price": 665000,
+      "price_poa": false,
+      "status": "live",
+      "streetview_url": "",
+      "source": {
+        "portal": "agent",
+        "name": "Andrew Lodge",
+        "url": "https://andrewlodge.net/properties/sale/farnham/farnham/kiln-lane-lower-bourne-gu10/",
+        "agent": "Andrew Lodge",
+        "uprn": ""
+      },
+      "source_label": "AGENT",
+      "media": {
+        "photo_count": 1,
+        "has_floorplan": false,
+        "thumb_url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/17/43765/65245",
+        "photo_url": "https://tpjcdn.co.uk/wp-andrew-lodge.iomart.thepropertyjungle.com/resize/a1ef4d7e-df59-4163-a9f4-e0a547bd908a/0/0.jpg"
+      },
+      "description_raw": "A well proportioned 3 bedroom semi-detached family home in a peaceful setting in the highly popular village of Lower Bourne",
+      "enrichment": {
+        "market": {
+          "reductions": 0,
+          "is_reduced": false,
+          "status": "Sold STC",
+          "dom": null,
+          "added_date": "2026-08-05T18:59:46Z"
+        },
+        "plot": {}
+      },
+      "comps": [],
+      "approx_location": true,
+      "flags": [
+        "plot-unverified"
+      ],
+      "dist_mi": 1.2,
+      "est_low": 500717,
+      "est_mid": 732043,
+      "est_high": 1022222,
+      "est_basis": "district",
+      "est_n": 2519,
+      "est_basis_type": "all types",
+      "local_comps": [],
+      "planning_potential": {
+        "tags": [],
+        "consented": false,
+        "classq": false,
+        "agri": false
+      },
+      "score": 41,
+      "typology": "Candidate",
+      "tier": "Low",
+      "signals": {
+        "Potential": {
+          "score": 13,
+          "max": 38,
+          "note": "plot unverified"
+        },
+        "Value": {
+          "score": 15,
+          "max": 26,
+          "note": "\u00a3665k vs \u00a3732k comps (+9%)"
+        },
+        "Fit": {
+          "score": 19,
+          "max": 21,
+          "note": "1.2 mi from home"
+        },
+        "Edge": {
+          "score": 0,
+          "max": 20,
+          "note": "open market"
+        },
+        "Feasibility": {
+          "score": 86,
+          "max": 100,
+          "note": "\u00d70.86 \u00b7 development-friendly \u00b7 85 approved / 8 refused nearby"
+        }
+      },
+      "reasons": [
+        "In your target area"
+      ],
+      "first_seen": "2026-08-05",
+      "last_seen": "2026-12-19",
+      "price_history": [
+        {
+          "date": "2026-08-05",
+          "price": 665000
+        }
+      ],
+      "plot_m2": null,
+      "constraints": [
+        "Flood zone"
+      ],
+      "planning": {
+        "n": 100,
+        "approved": 85,
+        "refused": 8,
+        "decided": 93,
+        "rate": 0.9139784946236559,
+        "classq_seen": 0,
+        "classq_approved": 0
+      },
+      "permission": 0.86,
+      "permission_label": "development-friendly",
+      "feasibility": 0.86,
+      "setting": 467
     },
     {
       "id": "ag_e30c787b16",
@@ -4145,7 +4261,7 @@
         "In your target area"
       ],
       "first_seen": "2026-08-14",
-      "last_seen": "2026-12-18",
+      "last_seen": "2026-12-19",
       "price_history": [
         {
           "date": "2026-08-14",
@@ -4301,7 +4417,7 @@
         "In your target area"
       ],
       "first_seen": "2026-09-08",
-      "last_seen": "2026-12-18",
+      "last_seen": "2026-12-19",
       "price_history": [
         {
           "date": "2026-09-08",
@@ -4457,7 +4573,7 @@
         "In your target area"
       ],
       "first_seen": "2026-09-12",
-      "last_seen": "2026-12-18",
+      "last_seen": "2026-12-19",
       "price_history": [
         {
           "date": "2026-09-12",
@@ -4608,7 +4724,7 @@
         "In your target area"
       ],
       "first_seen": "2026-10-23",
-      "last_seen": "2026-12-18",
+      "last_seen": "2026-12-19",
       "price_history": [
         {
           "date": "2026-10-23",
@@ -4770,7 +4886,7 @@
         "In your target area"
       ],
       "first_seen": "2026-11-26",
-      "last_seen": "2026-12-18",
+      "last_seen": "2026-12-19",
       "price_history": [
         {
           "date": "2026-11-26",
@@ -4935,7 +5051,7 @@
         "In your target area"
       ],
       "first_seen": "2026-10-28",
-      "last_seen": "2026-12-18",
+      "last_seen": "2026-12-19",
       "price_history": [
         {
           "date": "2026-10-28",
@@ -5098,7 +5214,7 @@
         "In your target area"
       ],
       "first_seen": "2026-11-26",
-      "last_seen": "2026-12-18",
+      "last_seen": "2026-12-19",
       "price_history": [
         {
           "date": "2026-11-26",
@@ -5254,7 +5370,7 @@
         "In your target area"
       ],
       "first_seen": "2026-08-08",
-      "last_seen": "2026-12-18",
+      "last_seen": "2026-12-19",
       "price_history": [
         {
           "date": "2026-08-08",
@@ -5410,7 +5526,7 @@
         "In your target area"
       ],
       "first_seen": "2026-10-23",
-      "last_seen": "2026-12-18",
+      "last_seen": "2026-12-19",
       "price_history": [
         {
           "date": "2026-10-23",
@@ -5568,7 +5684,7 @@
         "In your target area"
       ],
       "first_seen": "2026-10-23",
-      "last_seen": "2026-12-18",
+      "last_seen": "2026-12-19",
       "price_history": [
         {
           "date": "2026-10-23",
@@ -5600,9 +5716,9 @@
     },
     {
       "id": "ag_b13f9618e1",
-      "address": "Heron Close, Farnham, GU9",
+      "address": "3 Bedroom Terraced House for Sale in Heron Close, Farnham, GU9",
       "postcode": "GU9",
-      "street": "Heron Close",
+      "street": "3 Bedroom Terraced House for Sale in Heron Close",
       "lat": 51.21917359393933,
       "lng": -0.7942443999999997,
       "property_type": "house",
@@ -5689,7 +5805,7 @@
         "In your target area"
       ],
       "first_seen": "2026-08-05",
-      "last_seen": "2026-12-18",
+      "last_seen": "2026-12-19",
       "price_history": [
         {
           "date": "2026-08-05",
@@ -5826,7 +5942,7 @@
         "In your target area"
       ],
       "first_seen": "2026-10-23",
-      "last_seen": "2026-12-18",
+      "last_seen": "2026-12-19",
       "price_history": [
         {
           "date": "2026-10-23",
@@ -5990,7 +6106,7 @@
         "In your target area"
       ],
       "first_seen": "2026-10-29",
-      "last_seen": "2026-12-18",
+      "last_seen": "2026-12-19",
       "price_history": [
         {
           "date": "2026-10-29",
@@ -6104,7 +6220,7 @@
         "In your target area"
       ],
       "first_seen": "2026-11-04",
-      "last_seen": "2026-12-18",
+      "last_seen": "2026-12-19",
       "price_history": [
         {
           "date": "2026-11-04",
@@ -6265,7 +6381,7 @@
         "In your target area"
       ],
       "first_seen": "2026-10-23",
-      "last_seen": "2026-12-18",
+      "last_seen": "2026-12-19",
       "price_history": [
         {
           "date": "2026-10-23",
@@ -6432,7 +6548,7 @@
         "In your target area"
       ],
       "first_seen": "2026-11-26",
-      "last_seen": "2026-12-18",
+      "last_seen": "2026-12-19",
       "price_history": [
         {
           "date": "2026-11-26",
@@ -6594,7 +6710,7 @@
         "In your target area"
       ],
       "first_seen": "2026-08-08",
-      "last_seen": "2026-12-18",
+      "last_seen": "2026-12-19",
       "price_history": [
         {
           "date": "2026-08-08",
@@ -6621,9 +6737,9 @@
     },
     {
       "id": "ag_07f1a44cdd",
-      "address": "Eldon Drive, Lower Bourne, GU10, Farnham",
+      "address": "4 Bedroom Detached Bungalow for Sale in Eldon Drive, Lower Bourne, GU10",
       "postcode": "GU10",
-      "street": "Eldon Drive",
+      "street": "4 Bedroom Detached Bungalow for Sale in Eldon Drive",
       "lat": 51.19723035096643,
       "lng": -0.7967693062054939,
       "property_type": "house",
@@ -6710,7 +6826,7 @@
         "In your target area"
       ],
       "first_seen": "2026-08-05",
-      "last_seen": "2026-12-18",
+      "last_seen": "2026-12-19",
       "price_history": [
         {
           "date": "2026-08-05",
@@ -6872,7 +6988,7 @@
         "In your target area"
       ],
       "first_seen": "2026-11-26",
-      "last_seen": "2026-12-18",
+      "last_seen": "2026-12-19",
       "price_history": [
         {
           "date": "2026-11-26",
@@ -7035,7 +7151,7 @@
         "In your target area"
       ],
       "first_seen": "2026-11-26",
-      "last_seen": "2026-12-18",
+      "last_seen": "2026-12-19",
       "price_history": [
         {
           "date": "2026-11-26",
@@ -7205,7 +7321,7 @@
         "Recently reduced"
       ],
       "first_seen": "2026-11-26",
-      "last_seen": "2026-12-18",
+      "last_seen": "2026-12-19",
       "price_history": [
         {
           "date": "2026-11-26",
@@ -7240,9 +7356,9 @@
     },
     {
       "id": "ag_13c26e0c13",
-      "address": "Gorse Lane, Wrecclesham, GU10, Farnham",
+      "address": "4 Bedroom Property for Sale in Gorse Lane, Wrecclesham, GU10",
       "postcode": "GU10",
-      "street": "Gorse Lane",
+      "street": "4 Bedroom Property for Sale in Gorse Lane",
       "lat": 51.19723035096643,
       "lng": -0.7967693062054939,
       "property_type": "house",
@@ -7329,7 +7445,7 @@
         "In your target area"
       ],
       "first_seen": "2026-08-05",
-      "last_seen": "2026-12-18",
+      "last_seen": "2026-12-19",
       "price_history": [
         {
           "date": "2026-08-05",
@@ -7489,7 +7605,7 @@
         "In your target area"
       ],
       "first_seen": "2026-10-23",
-      "last_seen": "2026-12-18",
+      "last_seen": "2026-12-19",
       "price_history": [
         {
           "date": "2026-10-23",
@@ -7651,7 +7767,7 @@
         "In your target area"
       ],
       "first_seen": "2026-10-26",
-      "last_seen": "2026-12-18",
+      "last_seen": "2026-12-19",
       "price_history": [
         {
           "date": "2026-10-26",
@@ -7807,7 +7923,7 @@
         "In your target area"
       ],
       "first_seen": "2026-08-05",
-      "last_seen": "2026-12-18",
+      "last_seen": "2026-12-19",
       "price_history": [
         {
           "date": "2026-08-05",
@@ -7965,7 +8081,7 @@
         "In your target area"
       ],
       "first_seen": "2026-08-08",
-      "last_seen": "2026-12-18",
+      "last_seen": "2026-12-19",
       "price_history": [
         {
           "date": "2026-08-08",
@@ -8130,7 +8246,7 @@
         "In your target area"
       ],
       "first_seen": "2026-10-30",
-      "last_seen": "2026-12-18",
+      "last_seen": "2026-12-19",
       "price_history": [
         {
           "date": "2026-10-30",
@@ -8300,7 +8416,7 @@
         "In your target area"
       ],
       "first_seen": "2026-11-26",
-      "last_seen": "2026-12-18",
+      "last_seen": "2026-12-19",
       "price_history": [
         {
           "date": "2026-11-26",
@@ -8325,9 +8441,9 @@
     },
     {
       "id": "ag_28b7737afb",
-      "address": "Santina Close, Farnham, GU9",
+      "address": "3 Bedroom Detached House for Sale in Santina Close, Farnham, GU9",
       "postcode": "GU9",
-      "street": "Santina Close",
+      "street": "3 Bedroom Detached House for Sale in Santina Close",
       "lat": 51.21917359393933,
       "lng": -0.7942443999999997,
       "property_type": "house",
@@ -8414,7 +8530,7 @@
         "In your target area"
       ],
       "first_seen": "2026-08-05",
-      "last_seen": "2026-12-18",
+      "last_seen": "2026-12-19",
       "price_history": [
         {
           "date": "2026-08-05",
@@ -8520,7 +8636,7 @@
         "In your target area"
       ],
       "first_seen": "2026-08-08",
-      "last_seen": "2026-12-18",
+      "last_seen": "2026-12-19",
       "price_history": [
         {
           "date": "2026-08-08",
@@ -8545,9 +8661,9 @@
     },
     {
       "id": "ag_6517780a59",
-      "address": "Aveley Close, Farnham, GU9",
+      "address": "3 Bedroom Detached House for Sale in Aveley Close, Farnham, GU9",
       "postcode": "GU9",
-      "street": "Aveley Close",
+      "street": "3 Bedroom Detached House for Sale in Aveley Close",
       "lat": 51.21917359393933,
       "lng": -0.7942443999999997,
       "property_type": "house",
@@ -8575,7 +8691,7 @@
         "market": {
           "reductions": 0,
           "is_reduced": false,
-          "status": null,
+          "status": "Sold STC",
           "dom": null,
           "added_date": "2026-08-07T05:48:56Z"
         },
@@ -8641,7 +8757,7 @@
         }
       },
       "first_seen": "2026-08-07",
-      "last_seen": "2026-12-18",
+      "last_seen": "2026-12-19",
       "price_history": [
         {
           "date": "2026-08-07",
@@ -8650,6 +8766,120 @@
         {
           "date": "2026-11-23",
           "price": 650000
+        }
+      ],
+      "plot_m2": null,
+      "constraints": [],
+      "planning": {
+        "n": 100,
+        "approved": 78,
+        "refused": 11,
+        "decided": 89,
+        "rate": 0.8764044943820225,
+        "classq_seen": 5,
+        "classq_approved": 3
+      },
+      "permission": 0.88,
+      "permission_label": "development-friendly",
+      "feasibility": 0.88,
+      "setting": 358
+    },
+    {
+      "id": "ag_141ad66fdc",
+      "address": "Red Lion Lane, Farnham, GU9",
+      "postcode": "GU9",
+      "street": "Red Lion Lane",
+      "lat": 51.21917359393933,
+      "lng": -0.7942443999999997,
+      "property_type": "house",
+      "beds": 3,
+      "price": 550000,
+      "price_poa": false,
+      "status": "live",
+      "streetview_url": "",
+      "source": {
+        "portal": "agent",
+        "name": "Andrew Lodge",
+        "url": "https://andrewlodge.net/properties/sale/uncategorized/farnham/red-lion-lane-farnham-gu9/",
+        "agent": "Andrew Lodge",
+        "uprn": ""
+      },
+      "source_label": "AGENT",
+      "media": {
+        "photo_count": 1,
+        "has_floorplan": false,
+        "thumb_url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/17/43752/65246",
+        "photo_url": "https://tpjcdn.co.uk/wp-andrew-lodge.iomart.thepropertyjungle.com/resize/a1ef4d84-0037-4bdd-84fb-cee353179026/0/0.jpg"
+      },
+      "description_raw": "Ideally positioned within easy walking distance of the town centre, this well-presented 3 bedroom mid-terrace home offers stylish, modern living perfectly suited to families or first-time buyers",
+      "enrichment": {
+        "market": {
+          "reductions": 0,
+          "is_reduced": false,
+          "status": null,
+          "dom": null,
+          "added_date": "2026-08-28T16:05:06Z"
+        },
+        "plot": {}
+      },
+      "comps": [],
+      "approx_location": true,
+      "flags": [
+        "plot-unverified"
+      ],
+      "dist_mi": 2.5,
+      "est_low": 336720,
+      "est_mid": 451196,
+      "est_high": 621000,
+      "est_basis": "district",
+      "est_n": 5335,
+      "est_basis_type": "all types",
+      "local_comps": [],
+      "planning_potential": {
+        "tags": [],
+        "consented": false,
+        "classq": true,
+        "agri": false
+      },
+      "score": 33,
+      "typology": "Candidate",
+      "tier": "Low",
+      "signals": {
+        "Potential": {
+          "score": 13,
+          "max": 38,
+          "note": "plot unverified"
+        },
+        "Value": {
+          "score": 7,
+          "max": 26,
+          "note": "\u00a3550k vs \u00a3451k comps (-22%)"
+        },
+        "Fit": {
+          "score": 17,
+          "max": 21,
+          "note": "2.5 mi from home"
+        },
+        "Edge": {
+          "score": 0,
+          "max": 20,
+          "note": "open market"
+        },
+        "Feasibility": {
+          "score": 88,
+          "max": 100,
+          "note": "\u00d70.88 \u00b7 development-friendly \u00b7 78 approved / 11 refused nearby \u00b7 3 Class-Q approved nearby"
+        }
+      },
+      "reasons": [
+        "In your target area"
+      ],
+      "first_seen": "2026-08-28",
+      "last_seen": "2026-12-19",
+      "price_history": [
+        {
+          "date": "2026-08-28",
+          "price": 550000
         }
       ],
       "plot_m2": null,
@@ -8803,7 +9033,7 @@
         "In your target area"
       ],
       "first_seen": "2026-11-26",
-      "last_seen": "2026-12-18",
+      "last_seen": "2026-12-19",
       "price_history": [
         {
           "date": "2026-11-26",
@@ -8959,7 +9189,7 @@
         "In your target area"
       ],
       "first_seen": "2026-08-09",
-      "last_seen": "2026-12-18",
+      "last_seen": "2026-12-19",
       "price_history": [
         {
           "date": "2026-08-09",
@@ -8986,9 +9216,9 @@
     },
     {
       "id": "ag_5aaf1d53d4",
-      "address": "Three Stiles Road, Farnham, GU9",
+      "address": "2 Bedroom Detached Bungalow for Sale in Three Stiles Road, Farnham, GU9",
       "postcode": "GU9",
-      "street": "Three Stiles Road",
+      "street": "2 Bedroom Detached Bungalow for Sale in Three Stiles Road",
       "lat": 51.21917359393933,
       "lng": -0.7942443999999997,
       "property_type": "house",
@@ -9075,7 +9305,7 @@
         "In your target area"
       ],
       "first_seen": "2026-08-05",
-      "last_seen": "2026-12-18",
+      "last_seen": "2026-12-19",
       "price_history": [
         {
           "date": "2026-08-05",
@@ -9100,9 +9330,9 @@
     },
     {
       "id": "ag_455d43ae8f",
-      "address": "Tilford Road, Farnham, GU9",
+      "address": "3 Bedroom Property for Sale in Tilford Road, Farnham, GU9",
       "postcode": "GU9",
-      "street": "Tilford Road",
+      "street": "3 Bedroom Property for Sale in Tilford Road",
       "lat": 51.21917359393933,
       "lng": -0.7942443999999997,
       "property_type": "house",
@@ -9196,7 +9426,7 @@
         }
       },
       "first_seen": "2026-08-05",
-      "last_seen": "2026-12-18",
+      "last_seen": "2026-12-19",
       "price_history": [
         {
           "date": "2026-08-05",
@@ -9352,7 +9582,7 @@
         "In your target area"
       ],
       "first_seen": "2026-08-08",
-      "last_seen": "2026-12-18",
+      "last_seen": "2026-12-19",
       "price_history": [
         {
           "date": "2026-08-08",
@@ -9519,7 +9749,7 @@
         "In your target area"
       ],
       "first_seen": "2026-08-11",
-      "last_seen": "2026-12-18",
+      "last_seen": "2026-12-19",
       "price_history": [
         {
           "date": "2026-08-11",
@@ -9686,7 +9916,7 @@
         "In your target area"
       ],
       "first_seen": "2026-08-07",
-      "last_seen": "2026-12-18",
+      "last_seen": "2026-12-19",
       "price_history": [
         {
           "date": "2026-08-07",
@@ -9712,10 +9942,286 @@
       "setting": 0
     },
     {
+      "id": "ag_8c9045a652",
+      "address": "2 Bedroom Property for Sale in Elstead, Godalming, Surrey GU8",
+      "postcode": "GU8",
+      "street": "2 Bedroom Property for Sale in Elstead",
+      "lat": 51.1484406321321,
+      "lng": -0.6446352162162159,
+      "property_type": "house",
+      "beds": 2,
+      "price": 610000,
+      "price_poa": false,
+      "status": "live",
+      "streetview_url": "",
+      "source": {
+        "portal": "agent",
+        "name": "Warren Powell Richards",
+        "url": "https://www.wpr.co.uk/properties/sale/godalming/godalming/elstead-godalming-surrey/",
+        "agent": "Warren Powell Richards",
+        "uprn": ""
+      },
+      "source_label": "AGENT",
+      "media": {
+        "photo_count": 1,
+        "has_floorplan": false,
+        "thumb_url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/17/43793/65301",
+        "photo_url": "https://tpjcdn.co.uk/warren-powell.iomart.thepropertyjungle.com/resize/GOD240201/0/0.jpg"
+      },
+      "description_raw": "Situated in a private position in the popular and historic village of Elstead, Surrey, a two- bedroom link-detached, beautifully extended bungalow with spacious modern living accommodation, a delightful garden, and easy parking",
+      "enrichment": {
+        "market": {
+          "reductions": 0,
+          "is_reduced": false,
+          "status": "Under Offer",
+          "dom": null,
+          "added_date": "2026-08-08T12:10:55Z"
+        },
+        "plot": {}
+      },
+      "comps": [],
+      "approx_location": true,
+      "flags": [
+        "priced_just_above",
+        "plot-unverified"
+      ],
+      "dist_mi": 7.9,
+      "est_low": 424269,
+      "est_mid": 578709,
+      "est_high": 822352,
+      "est_basis": "district",
+      "est_n": 2269,
+      "est_basis_type": "all types",
+      "local_comps": [],
+      "planning_potential": {
+        "tags": [],
+        "consented": false,
+        "classq": true,
+        "agri": false
+      },
+      "score": 15,
+      "typology": "Candidate",
+      "tier": "Low",
+      "signals": {
+        "Potential": {
+          "score": 13,
+          "max": 38,
+          "note": "plot unverified"
+        },
+        "Value": {
+          "score": 11,
+          "max": 26,
+          "note": "\u00a3610k vs \u00a3579k comps (-5%)"
+        },
+        "Fit": {
+          "score": 7,
+          "max": 21,
+          "note": "7.9 mi from home"
+        },
+        "Edge": {
+          "score": 0,
+          "max": 20,
+          "note": "open market"
+        },
+        "Feasibility": {
+          "score": 48,
+          "max": 100,
+          "note": "\u00d70.48 \u00b7 restricted \u00b7 83 approved / 14 refused nearby \u00b7 4 Class-Q approved nearby"
+        }
+      },
+      "reasons": [
+        "Priced just above a round number"
+      ],
+      "first_seen": "2026-08-08",
+      "last_seen": "2026-12-19",
+      "price_history": [
+        {
+          "date": "2026-08-08",
+          "price": 610000
+        }
+      ],
+      "plot_m2": null,
+      "constraints": [
+        "Conservation Area",
+        "Green Belt"
+      ],
+      "planning": {
+        "n": 100,
+        "approved": 83,
+        "refused": 14,
+        "decided": 97,
+        "rate": 0.8556701030927835,
+        "classq_seen": 6,
+        "classq_approved": 4
+      },
+      "permission": 0.48,
+      "permission_label": "restricted",
+      "feasibility": 0.48,
+      "setting": 0
+    },
+    {
+      "id": "ag_11ed84f529",
+      "address": "3 Bedroom Terraced House for Sale in Godalming, Surrey GU7",
+      "postcode": "GU7 1AU",
+      "street": "3 Bedroom Terraced House for Sale in Godalming",
+      "lat": 51.185549,
+      "lng": -0.612177,
+      "property_type": "house",
+      "beds": 3,
+      "price": 485000,
+      "price_poa": false,
+      "status": "live",
+      "streetview_url": "",
+      "source": {
+        "portal": "agent",
+        "name": "Warren Powell Richards",
+        "url": "https://www.wpr.co.uk/properties/sale/surrey/surrey/godalming-surrey-39/",
+        "agent": "Warren Powell Richards",
+        "uprn": ""
+      },
+      "source_label": "AGENT",
+      "media": {
+        "photo_count": 1,
+        "has_floorplan": false,
+        "thumb_url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/17/43772/65313",
+        "photo_url": "https://tpjcdn.co.uk/warren-powell.iomart.thepropertyjungle.com/resize/GOD260022/0/0.jpg"
+      },
+      "description_raw": "Set within a walk of Godalming high street and backing onto woodland, is this three bedroom mid terrace home, presented in fantastic condition, offered for sale chain free",
+      "enrichment": {
+        "market": {
+          "reductions": 0,
+          "is_reduced": false,
+          "status": "Under Offer",
+          "dom": null,
+          "added_date": "2026-11-27T13:59:17Z"
+        },
+        "plot": {}
+      },
+      "comps": [],
+      "dist_mi": 8.9,
+      "est_low": 168000,
+      "est_mid": 500000,
+      "est_high": 545000,
+      "est_basis": "nearby (GU7 1)",
+      "est_n": 6,
+      "est_basis_type": "mixed",
+      "local_comps": [
+        {
+          "addr": "10 Lammas Close",
+          "price": 500000,
+          "year": "2026",
+          "adj": 500000,
+          "pc": "GU7 1YZ"
+        },
+        {
+          "addr": "9 Grayling Close",
+          "price": 545000,
+          "year": "2026",
+          "adj": 545000,
+          "pc": "GU7 1AG"
+        },
+        {
+          "addr": "STUART COURT Town End Street",
+          "price": 110000,
+          "year": "2026",
+          "adj": 110000,
+          "pc": "GU7 1BJ"
+        },
+        {
+          "addr": "38 Alderbank Drive",
+          "price": 820000,
+          "year": "2026",
+          "adj": 820000,
+          "pc": "GU7 1GB"
+        },
+        {
+          "addr": "11 Wey Road",
+          "price": 168000,
+          "year": "2026",
+          "adj": 168000,
+          "pc": "GU7 1ND"
+        },
+        {
+          "addr": "EDISON HOUSE Flambard Way",
+          "price": 245000,
+          "year": "2026",
+          "adj": 245000,
+          "pc": "GU7 1FF"
+        }
+      ],
+      "planning_potential": {
+        "tags": [],
+        "consented": false,
+        "classq": true,
+        "agri": false
+      },
+      "score": 27,
+      "typology": "Candidate",
+      "tier": "Low",
+      "signals": {
+        "Potential": {
+          "score": 13,
+          "max": 38,
+          "note": "plot unverified"
+        },
+        "Value": {
+          "score": 13,
+          "max": 26,
+          "note": "\u00a3485k vs \u00a3500k comps (+3%)"
+        },
+        "Fit": {
+          "score": 5,
+          "max": 21,
+          "note": "8.9 mi from home"
+        },
+        "Edge": {
+          "score": 0,
+          "max": 20,
+          "note": "open market"
+        },
+        "Feasibility": {
+          "score": 83,
+          "max": 100,
+          "note": "\u00d70.83 \u00b7 development-friendly \u00b7 82 approved / 8 refused nearby \u00b7 3 Class-Q approved nearby"
+        }
+      },
+      "flags": [
+        "plot-unverified"
+      ],
+      "reasons": [
+        "In your target area"
+      ],
+      "first_seen": "2026-11-27",
+      "last_seen": "2026-12-19",
+      "price_history": [
+        {
+          "date": "2026-11-27",
+          "price": 485000
+        }
+      ],
+      "plot_m2": null,
+      "constraints": [
+        "Conservation Area"
+      ],
+      "planning": {
+        "n": 100,
+        "approved": 82,
+        "refused": 8,
+        "decided": 90,
+        "rate": 0.9111111111111111,
+        "classq_seen": 3,
+        "classq_approved": 3
+      },
+      "permission": 0.83,
+      "permission_label": "development-friendly",
+      "feasibility": 0.83,
+      "setting": 0
+    },
+    {
       "id": "ag_9b2b40e9e4",
-      "address": "Mount Pleasant, Farnham, GU9",
+      "address": "3 Bedroom Property for Sale in Mount Pleasant, Farnham, GU9",
       "postcode": "GU9",
-      "street": "Mount Pleasant",
+      "street": "3 Bedroom Property for Sale in Mount Pleasant",
       "lat": 51.21917359393933,
       "lng": -0.7942443999999997,
       "property_type": "house",
@@ -9802,7 +10308,7 @@
         "In your target area"
       ],
       "first_seen": "2026-08-05",
-      "last_seen": "2026-12-18",
+      "last_seen": "2026-12-19",
       "price_history": [
         {
           "date": "2026-08-05",
@@ -9916,7 +10422,7 @@
         "In your target area"
       ],
       "first_seen": "2026-08-05",
-      "last_seen": "2026-12-18",
+      "last_seen": "2026-12-19",
       "price_history": [
         {
           "date": "2026-08-05",
@@ -10030,7 +10536,7 @@
         "In your target area"
       ],
       "first_seen": "2026-08-05",
-      "last_seen": "2026-12-18",
+      "last_seen": "2026-12-19",
       "price_history": [
         {
           "date": "2026-08-05",
@@ -10055,9 +10561,9 @@
     },
     {
       "id": "ag_03b73df0fe",
-      "address": "Little Green Lane, Farnham, GU9",
+      "address": "4 Bedroom Detached House for Sale in Little Green Lane, Farnham, GU9",
       "postcode": "GU9",
-      "street": "Little Green Lane",
+      "street": "4 Bedroom Detached House for Sale in Little Green Lane",
       "lat": 51.21917359393933,
       "lng": -0.7942443999999997,
       "property_type": "house",
@@ -10144,7 +10650,7 @@
         "In your target area"
       ],
       "first_seen": "2026-08-05",
-      "last_seen": "2026-12-18",
+      "last_seen": "2026-12-19",
       "price_history": [
         {
           "date": "2026-08-05",
@@ -10169,9 +10675,9 @@
     },
     {
       "id": "ag_ad8c812931",
-      "address": "Coniston Drive, Farnham, GU9",
+      "address": "4 Bedroom Property for Sale in Coniston Drive, Farnham, GU9",
       "postcode": "GU9",
-      "street": "Coniston Drive",
+      "street": "4 Bedroom Property for Sale in Coniston Drive",
       "lat": 51.21917359393933,
       "lng": -0.7942443999999997,
       "property_type": "house",
@@ -10258,7 +10764,7 @@
         "In your target area"
       ],
       "first_seen": "2026-08-05",
-      "last_seen": "2026-12-18",
+      "last_seen": "2026-12-19",
       "price_history": [
         {
           "date": "2026-08-05",
@@ -10283,9 +10789,9 @@
     },
     {
       "id": "ag_2ad50163a3",
-      "address": "Melrose Close, Farnham, GU9",
+      "address": "3 Bedroom Detached House for Sale in Melrose Close, Farnham, GU9",
       "postcode": "GU9",
-      "street": "Melrose Close",
+      "street": "3 Bedroom Detached House for Sale in Melrose Close",
       "lat": 51.21917359393933,
       "lng": -0.7942443999999997,
       "property_type": "house",
@@ -10372,7 +10878,7 @@
         "In your target area"
       ],
       "first_seen": "2026-08-05",
-      "last_seen": "2026-12-18",
+      "last_seen": "2026-12-19",
       "price_history": [
         {
           "date": "2026-08-05",
@@ -10397,9 +10903,9 @@
     },
     {
       "id": "ag_0775257a98",
-      "address": "Kingham Place, Farnham, GU9",
+      "address": "3 Bedroom Property for Sale in Kingham Place, Farnham, GU9",
       "postcode": "GU9",
-      "street": "Kingham Place",
+      "street": "3 Bedroom Property for Sale in Kingham Place",
       "lat": 51.21917359393933,
       "lng": -0.7942443999999997,
       "property_type": "house",
@@ -10486,7 +10992,7 @@
         "In your target area"
       ],
       "first_seen": "2026-08-07",
-      "last_seen": "2026-12-18",
+      "last_seen": "2026-12-19",
       "price_history": [
         {
           "date": "2026-08-07",
@@ -10642,7 +11148,7 @@
         "In your target area"
       ],
       "first_seen": "2026-08-08",
-      "last_seen": "2026-12-18",
+      "last_seen": "2026-12-19",
       "price_history": [
         {
           "date": "2026-08-08",
@@ -10798,7 +11304,7 @@
         "In your target area"
       ],
       "first_seen": "2026-08-12",
-      "last_seen": "2026-12-18",
+      "last_seen": "2026-12-19",
       "price_history": [
         {
           "date": "2026-08-12",
@@ -10822,6 +11328,120 @@
       "permission_label": "development-friendly",
       "feasibility": 0.83,
       "setting": 0
+    },
+    {
+      "id": "ag_4ef3f79ef2",
+      "address": "Tilford Road, Farnham, GU9",
+      "postcode": "GU9",
+      "street": "Tilford Road",
+      "lat": 51.21917359393933,
+      "lng": -0.7942443999999997,
+      "property_type": "house",
+      "beds": 3,
+      "price": 795000,
+      "price_poa": false,
+      "status": "live",
+      "streetview_url": "",
+      "source": {
+        "portal": "agent",
+        "name": "Andrew Lodge",
+        "url": "https://andrewlodge.net/properties/sale/uncategorized/farnham/tilford-road-farnham-gu9-2/",
+        "agent": "Andrew Lodge",
+        "uprn": ""
+      },
+      "source_label": "AGENT",
+      "media": {
+        "photo_count": 1,
+        "has_floorplan": false,
+        "thumb_url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/17/43752/65246",
+        "photo_url": "https://tpjcdn.co.uk/wp-andrew-lodge.iomart.thepropertyjungle.com/resize/7fe1ee0c-972c-448d-882d-4978f7b07d3c/0/0.jpg"
+      },
+      "description_raw": "A well positioned 3 bedroom chalet bungalow with no onward chain within close proximity to outstanding schools, the train station and the town centre.",
+      "enrichment": {
+        "market": {
+          "reductions": 0,
+          "is_reduced": false,
+          "status": "Sold STC",
+          "dom": null,
+          "added_date": "2026-10-16T09:00:58Z"
+        },
+        "plot": {}
+      },
+      "comps": [],
+      "approx_location": true,
+      "flags": [
+        "plot-unverified"
+      ],
+      "dist_mi": 2.5,
+      "est_low": 336720,
+      "est_mid": 451196,
+      "est_high": 621000,
+      "est_basis": "district",
+      "est_n": 5335,
+      "est_basis_type": "all types",
+      "local_comps": [],
+      "planning_potential": {
+        "tags": [],
+        "consented": false,
+        "classq": true,
+        "agri": false
+      },
+      "score": 27,
+      "typology": "Candidate",
+      "tier": "Low",
+      "signals": {
+        "Potential": {
+          "score": 13,
+          "max": 38,
+          "note": "plot unverified"
+        },
+        "Value": {
+          "score": 0,
+          "max": 26,
+          "note": "\u00a3795k vs \u00a3451k comps (-50%)"
+        },
+        "Fit": {
+          "score": 17,
+          "max": 21,
+          "note": "2.5 mi from home"
+        },
+        "Edge": {
+          "score": 0,
+          "max": 20,
+          "note": "open market"
+        },
+        "Feasibility": {
+          "score": 88,
+          "max": 100,
+          "note": "\u00d70.88 \u00b7 development-friendly \u00b7 78 approved / 11 refused nearby \u00b7 3 Class-Q approved nearby"
+        }
+      },
+      "reasons": [
+        "In your target area"
+      ],
+      "first_seen": "2026-10-16",
+      "last_seen": "2026-12-19",
+      "price_history": [
+        {
+          "date": "2026-10-16",
+          "price": 795000
+        }
+      ],
+      "plot_m2": null,
+      "constraints": [],
+      "planning": {
+        "n": 100,
+        "approved": 78,
+        "refused": 11,
+        "decided": 89,
+        "rate": 0.8764044943820225,
+        "classq_seen": 5,
+        "classq_approved": 3
+      },
+      "permission": 0.88,
+      "permission_label": "development-friendly",
+      "feasibility": 0.88,
+      "setting": 358
     },
     {
       "id": "ag_c076639517",
@@ -10914,7 +11534,7 @@
         "In your target area"
       ],
       "first_seen": "2026-10-16",
-      "last_seen": "2026-12-18",
+      "last_seen": "2026-12-19",
       "price_history": [
         {
           "date": "2026-10-16",
@@ -11028,7 +11648,7 @@
         "In your target area"
       ],
       "first_seen": "2026-10-28",
-      "last_seen": "2026-12-18",
+      "last_seen": "2026-12-19",
       "price_history": [
         {
           "date": "2026-10-28",
@@ -11184,7 +11804,7 @@
         "In your target area"
       ],
       "first_seen": "2026-08-09",
-      "last_seen": "2026-12-18",
+      "last_seen": "2026-12-19",
       "price_history": [
         {
           "date": "2026-08-09",
@@ -11342,170 +11962,11 @@
         "In your target area"
       ],
       "first_seen": "2026-10-23",
-      "last_seen": "2026-12-18",
+      "last_seen": "2026-12-19",
       "price_history": [
         {
           "date": "2026-10-23",
           "price": 575000
-        }
-      ],
-      "plot_m2": null,
-      "constraints": [
-        "Conservation Area"
-      ],
-      "planning": {
-        "n": 100,
-        "approved": 82,
-        "refused": 8,
-        "decided": 90,
-        "rate": 0.9111111111111111,
-        "classq_seen": 3,
-        "classq_approved": 3
-      },
-      "permission": 0.83,
-      "permission_label": "development-friendly",
-      "feasibility": 0.83,
-      "setting": 0
-    },
-    {
-      "id": "ag_8c9045a652",
-      "address": "Elstead, Godalming, Surrey, Godalming",
-      "postcode": "GU7 1AU",
-      "street": "Elstead",
-      "lat": 51.185549,
-      "lng": -0.612177,
-      "property_type": "house",
-      "beds": 2,
-      "price": 610000,
-      "price_poa": false,
-      "status": "live",
-      "streetview_url": "",
-      "source": {
-        "portal": "agent",
-        "name": "Warren Powell Richards",
-        "url": "https://www.wpr.co.uk/properties/sale/godalming/godalming/elstead-godalming-surrey/",
-        "agent": "Warren Powell Richards",
-        "uprn": ""
-      },
-      "source_label": "AGENT",
-      "media": {
-        "photo_count": 1,
-        "has_floorplan": false,
-        "thumb_url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/17/43772/65313",
-        "photo_url": "https://tpjcdn.co.uk/warren-powell.iomart.thepropertyjungle.com/resize/GOD240201/0/0.jpg"
-      },
-      "description_raw": "Situated in a private position in the popular and historic village of Elstead, Surrey, a two- bedroom link-detached, beautifully extended bungalow with spacious modern living accommodation, a delightful garden, and easy parking",
-      "enrichment": {
-        "market": {
-          "reductions": 0,
-          "is_reduced": false,
-          "status": "Under Offer",
-          "dom": null,
-          "added_date": "2026-08-08T12:10:55Z"
-        },
-        "plot": {}
-      },
-      "comps": [],
-      "dist_mi": 8.9,
-      "est_low": 168000,
-      "est_mid": 500000,
-      "est_high": 545000,
-      "est_basis": "nearby (GU7 1)",
-      "est_n": 6,
-      "est_basis_type": "mixed",
-      "local_comps": [
-        {
-          "addr": "10 Lammas Close",
-          "price": 500000,
-          "year": "2026",
-          "adj": 500000,
-          "pc": "GU7 1YZ"
-        },
-        {
-          "addr": "9 Grayling Close",
-          "price": 545000,
-          "year": "2026",
-          "adj": 545000,
-          "pc": "GU7 1AG"
-        },
-        {
-          "addr": "STUART COURT Town End Street",
-          "price": 110000,
-          "year": "2026",
-          "adj": 110000,
-          "pc": "GU7 1BJ"
-        },
-        {
-          "addr": "38 Alderbank Drive",
-          "price": 820000,
-          "year": "2026",
-          "adj": 820000,
-          "pc": "GU7 1GB"
-        },
-        {
-          "addr": "11 Wey Road",
-          "price": 168000,
-          "year": "2026",
-          "adj": 168000,
-          "pc": "GU7 1ND"
-        },
-        {
-          "addr": "EDISON HOUSE Flambard Way",
-          "price": 245000,
-          "year": "2026",
-          "adj": 245000,
-          "pc": "GU7 1FF"
-        }
-      ],
-      "planning_potential": {
-        "tags": [],
-        "consented": false,
-        "classq": true,
-        "agri": false
-      },
-      "score": 23,
-      "typology": "Candidate",
-      "tier": "Low",
-      "signals": {
-        "Potential": {
-          "score": 13,
-          "max": 38,
-          "note": "plot unverified"
-        },
-        "Value": {
-          "score": 9,
-          "max": 26,
-          "note": "\u00a3610k vs \u00a3500k comps (-22%)"
-        },
-        "Fit": {
-          "score": 5,
-          "max": 21,
-          "note": "8.9 mi from home"
-        },
-        "Edge": {
-          "score": 0,
-          "max": 20,
-          "note": "open market"
-        },
-        "Feasibility": {
-          "score": 83,
-          "max": 100,
-          "note": "\u00d70.83 \u00b7 development-friendly \u00b7 82 approved / 8 refused nearby \u00b7 3 Class-Q approved nearby"
-        }
-      },
-      "flags": [
-        "priced_just_above",
-        "plot-unverified"
-      ],
-      "reasons": [
-        "Priced just above a round number"
-      ],
-      "first_seen": "2026-08-08",
-      "last_seen": "2026-12-18",
-      "price_history": [
-        {
-          "date": "2026-08-08",
-          "price": 610000
         }
       ],
       "plot_m2": null,
@@ -11617,7 +12078,7 @@
         "In your target area"
       ],
       "first_seen": "2026-12-16",
-      "last_seen": "2026-12-18",
+      "last_seen": "2026-12-19",
       "price_history": [
         {
           "date": "2026-12-16",
@@ -11776,7 +12237,7 @@
         "In your target area"
       ],
       "first_seen": "2026-08-11",
-      "last_seen": "2026-12-18",
+      "last_seen": "2026-12-19",
       "price_history": [
         {
           "date": "2026-08-11",
@@ -11932,7 +12393,7 @@
         "In your target area"
       ],
       "first_seen": "2026-10-29",
-      "last_seen": "2026-12-18",
+      "last_seen": "2026-12-19",
       "price_history": [
         {
           "date": "2026-10-29",
