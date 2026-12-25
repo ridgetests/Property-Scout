@@ -66,10 +66,11 @@
   .north:before{content:"";display:block;margin:0 auto 3px;border:5px solid transparent;border-top:0;border-bottom:11px solid #151515;width:0}
   #mapcard{display:flex;align-items:stretch;gap:0;background:#FBFBF8;border-bottom:1.5px solid #151515;cursor:pointer;min-height:92px}
   #mapcard[hidden]{display:none}
-  #mapcard img{width:92px;height:92px;object-fit:cover;flex:none}
+  #mapcard>img{width:92px;height:92px;object-fit:cover;flex:none}
   #mapcard .mt{flex:1;min-width:0;padding:10px 12px;display:flex;flex-direction:column;justify-content:center;gap:3px}
   #mapcard .mn{font-size:17px;font-weight:600;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   #mapcard .ms{font-size:13px;color:var(--muted)}
+  #mapcard .mrow{display:flex;align-items:center;gap:12px} #mapcard .agent{margin-top:0}
   #mapcard .mo{font-size:13px;font-weight:600;text-decoration:underline}
   #mapcard .msc{flex:none;padding:8px 14px 0 4px;font:700 38px/1 ui-monospace,"SF Mono",Menlo,monospace;color:#E8412C;letter-spacing:-.04em;text-align:right}
   #mapcard .msc small{display:block;font-size:10px;font-weight:400;color:var(--muted);letter-spacing:0;margin-top:4px}
@@ -251,6 +252,19 @@
   .toast.show{pointer-events:auto}
   .toast button{background:none;border:none;color:#fff;font:inherit;font-weight:700;text-decoration:underline;min-height:32px}
   .empty button{margin-top:12px}
+  /* --- who is selling it --- */
+  .agent{display:flex;align-items:center;gap:7px;font-size:13px;color:var(--muted);margin-top:6px;min-width:0}
+  .agent span:last-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .alogo{flex:none;width:24px;height:24px;border-radius:5px;overflow:hidden;position:relative;background:#151515;color:#fff;font:700 10px/24px ui-monospace,"SF Mono",Menlo,monospace;text-align:center}
+  .alogo img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff}
+  .dh .agent{font-size:14px;color:var(--ink);margin-top:8px}
+  .ag{width:100%;border-collapse:collapse;font-size:14px}
+  .ag th{font-size:12px;font-weight:500;color:var(--muted);text-align:right;padding:8px 6px 6px}
+  .ag th:first-child{text-align:left;padding-left:16px}.ag th:last-child,.ag td:last-child{padding-right:16px}
+  .ag td{text-align:right;border-top:1px solid var(--line);padding:0 6px;white-space:nowrap}
+  .ag td:first-child{padding:0;white-space:normal}
+  .ag button{display:flex;align-items:center;gap:9px;width:100%;min-height:48px;padding:4px 4px 4px 16px;background:none;border:none;font:inherit;font-weight:600;color:var(--ink);text-align:left;cursor:pointer}
+  @media (max-width:359px){.ag th:nth-child(5),.ag td:nth-child(5){display:none}.ag th:first-child,.ag button{padding-left:12px}}
   /* --- what matters to you --- */
   #tune{position:fixed;left:0;right:0;bottom:0;z-index:50;background:#FBFBF8;border-top:1.5px solid #151515;padding:10px 16px calc(10px + env(safe-area-inset-bottom));max-height:72dvh;overflow-y:auto}
   #tune[hidden]{display:none}
@@ -320,6 +334,9 @@
   <div class="frow"><label for="md">Within</label>
     <input type="range" id="md" min="1" max="25" value="25" oninput="render()"/>
     <span class="fv" id="dv">Any</span></div>
+  <div class="frow"><label for="ag">Agent</label>
+  <select id="ag" class="sortsel" onchange="render()"><option value="">All agents</option></select></div>
+  <button class="hid" onclick="openHealth()">Compare agents</button>
   <button id="hid" class="hid" onclick="resetHidden()" style="display:none"></button>
 </div>
 
@@ -492,7 +509,7 @@ async function load(){
     DATA = j.properties||[]; ACC = j.plot_check||null; HOME_FLOOR = j.home_floor_m2||null; HOME_PLOT = j.home_plot_outline||null; HOME_PLOT_M2 = j.home_plot_m2||null; HOME_FOOTPRINT = j.home_footprint_m2||null;
     document.getElementById('gen').textContent =
       'Updated '+new Date(j.generated_at).toLocaleDateString('en-GB',{day:'numeric',month:'short'});
-    GEN=new Date(j.generated_at); LOADFAIL=false; rescore();
+    GEN=new Date(j.generated_at); LOADFAIL=false; rescore(); agentOptions();
   }catch(e){ DATA=[]; LOADFAIL=true; }
   if(!map) initMap(); render(); updateCount();
 }
@@ -660,7 +677,7 @@ function pick(id){
     dimLayers.push(L.marker([(a.lat+b.lat)/2,(a.lng+b.lng)/2],{interactive:false,keyboard:false,zIndexOffset:9e5,icon:L.divIcon({className:'',html:`<div class="plab dim" style="width:54px">${d} MI</div>`,iconSize:[54,21],iconAnchor:[27,-8]})}).addTo(map)); }
   const ph=(p.media||{}).photo_url||(p.media||{}).thumb_url;
   mc.innerHTML=`${ph?`<img src="${esc(ph)}" alt="" onerror="this.remove()"/>`:''}<div class="mt"><div class="mn">${esc(cleanAddr(p))}</div>
-    <div class="ms">${esc([d!=null?d+' miles '+compass(p)+' of you':'Exact spot not known',p.price?k(p.price):null,offer(p)?'Under offer':null,(p.watch||[])[0]].filter(Boolean).join(' \u00b7 '))}</div><div class="mo">Open</div></div>
+    <div class="ms">${esc([d!=null?d+' miles '+compass(p)+' of you':'Exact spot not known',p.price?k(p.price):null,offer(p)?'Under offer':null,(p.watch||[])[0]].filter(Boolean).join(' \u00b7 '))}</div><div class="mrow">${agentLine(p)}<span class="mo">Open</span></div></div>
     <div class="msc">${p.score}<small>of 100</small></div>`;
   mc.hidden=false; mc.setAttribute('aria-label','Open '+cleanAddr(p));
 }
@@ -681,7 +698,8 @@ function offThesis(p){
     || /(semi-detached|terraced?|town ?house|bungalow|land|plot)\b.*\bfor sale\b/.test(a)
     || /^properties for sale/.test(a);
 }
-function visible(){
+function visible(anyAgent){
+  const ag=anyAgent===true?'':(document.getElementById('ag')||{}).value||'';
   const val=(id,d)=>+(document.getElementById(id)||{}).value||d;
   const min = val('ms',0), maxd = val('md',25);
   const so = (document.getElementById('sort')||{}).value || 'score';
@@ -689,6 +707,7 @@ function visible(){
   const arr = DATA.filter(p => {
     if(dismissed.has(p.id)){ TALLY.hidden++; return false; }
     if(((p.is_probate||!p.price?p.est_low:p.price)>PRICE_CAP)||(p.beds&&p.beds<MIN_BEDS)||offThesis(p)){ TALLY.off++; return false; }
+    if(ag&&srcName(p)!==ag) return false;
     if(filter==='off'&&!isOff(p)) return false;
     if(filter==='drop'&&!priceDrop(p)) return false;
     if(p.score<min){ TALLY.low++; return false; }
@@ -704,7 +723,7 @@ function visible(){
   return arr.sort(cmp);
 }
 let TALLY={};
-function clearFilters(){ document.getElementById('ms').value=0; document.getElementById('md').value=25; setFilter('all'); }
+function clearFilters(){ document.getElementById('ag').value=''; document.getElementById('ms').value=0; document.getElementById('md').value=25; setFilter('all'); }
 
 function render(){
   const ms=document.getElementById('ms'), md=document.getElementById('md'), so=document.getElementById('sort');
@@ -715,7 +734,7 @@ function render(){
   hb.style.display=dismissed.size?'block':'none'; hb.textContent='Bring back '+dismissed.size+' hidden';
   const v = visible(), L_ = document.getElementById('list');
   const n=TALLY.low+TALLY.far;
-  document.getElementById('count').textContent = LOADFAIL?'':v.length+(v.length===1?' home':' homes')+(n?', '+n+' hidden by filters':'')+(tuned()?', scored your way':'');
+  document.getElementById('count').textContent = LOADFAIL?'':v.length+(v.length===1?' home':' homes')+(document.getElementById('ag').value?' with this agent':'')+(n?', '+n+' hidden by filters':'')+(tuned()?', scored your way':'');
   if(map){
     markers.forEach(m=>map.removeLayer(m)); markers=[];
     v.forEach(p=>{
@@ -733,7 +752,7 @@ function render(){
     : `<div class="empty">Nothing here with these filters.<br><button class="toolbtn" onclick="clearFilters()">Show all homes</button></div>`;
   L_.innerHTML = manHtml + (v.length?v.map(card).join(''):empty)
     + (!LOADFAIL&&filter==='all'&&TALLY.off?`<p class="sub" style="padding:8px 4px;text-align:center">${TALLY.off} left out: wrong type of home, over ${k(PRICE_CAP)}, or under ${MIN_BEDS} beds.</p>`:'')
-    + (!LOADFAIL&&filter==='all'?'<button class="dismisslink" onclick="openHealth()">Where homes come from</button>':'');
+    + (!LOADFAIL&&filter==='all'?'<button class="dismisslink" onclick="openHealth()">Agents compared</button>':'');
 }
 
 // who's advertising it: agent name, else source name (e.g. The Gazette), else a friendly portal label
@@ -741,6 +760,38 @@ function srcName(p){
   const s=p.source||{};
   return s.agent || s.name || ({homedata:'Portal listing',agent:'Local agent'}[s.portal]) || p.source_label || 'Listing';
 }
+const shortName=n=>n.replace(/\s*\(.*\)$/,'');
+// Each agent's own icon, loaded from their site like the photos. If it won't load, the initials show.
+const LOGOS={'Bridges':'https://www.bridges.co.uk/content/uploads/cropped-MicrosoftTeams-image-192x192.png',
+  'Seymours':'https://seymours-estates.co.uk/icons/icon-192x192.png',
+  'Curchods':'https://curchods.com/wp-content/uploads/2018/11/cropped-curchods_favicon-192x192.png',
+  'Andrew Lodge':'https://andrewlodge.net/wp-content/uploads/2024/09/cropped-favicon-2-192x192.webp',
+  'Winkworth':'https://www.winkworth.co.uk/apple-touch-icon.png',
+  'Charters':'https://www.chartersestateagents.co.uk/favicon/apple-touch-icon.png',
+  'Mackenzie Smith':'https://www.mackenziesmith.co.uk/wp-content/uploads/2019/11/cropped-favicon-192x192.png',
+  'Grantley':'https://grantley.co.uk/wp-content/uploads/2021/09/cropped-grantley-favicon-192x192.png',
+  'Trueman & Grundy':'https://truemanandgrundy.co.uk/favicon.ico',
+  'Clarke Gammon':'https://www.clarkegammon.co.uk/wp-content/uploads/2021/02/cropped-Clarke-Gammon-Favicon-1-192x192.jpg',
+  'Warren Powell Richards':'https://www.wpr.co.uk/wp-content/uploads/2023/03/favicon-300x300.png',
+  'Strutt & Parker':'https://www.struttandparker.com/favicon.svg',
+  'Purplebricks':'https://www.purplebricks.co.uk/property-advert-static-assets/apple-icon.png'};
+function logo(name){ const n=shortName(name), u=LOGOS[n], ini=n.replace(/^The /,'').split(/[\s&]+/).filter(Boolean).slice(0,2).map(w=>w[0]).join('');
+  return `<span class="alogo" aria-hidden="true">${esc(ini)}${u?`<img src="${u}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:''}</span>`; }
+const agentLine = p => `<span class="agent">${logo(srcName(p))}<span>${esc(p.is_probate?'Probate notice, no agent yet':shortName(srcName(p)))}</span></span>`;
+// Homes grouped by who is selling them. Follows the other filters and your priorities.
+function byAgent(){
+  const g={}; visible(true).forEach(p=>(g[srcName(p)]=g[srcName(p)]||[]).push(p));
+  const mid=a=>{ a=a.filter(Boolean).sort((x,y)=>x-y); return a.length?a[Math.floor((a.length-1)/2)]:null; };
+  return Object.entries(g).map(([name,v])=>({name,n:v.length,probate:v[0].is_probate,avg:Math.round(v.reduce((t,p)=>t+p.score,0)/v.length),best:Math.max(...v.map(p=>p.score)),price:v[0].is_probate?null:mid(v.map(p=>p.price))}))
+    .sort((a,b)=>b.avg-a.avg||b.n-a.n); }
+function agentTable(){ const a=byAgent(); if(!a.length) return '';
+  return `<table class="ag"><thead><tr><th>Agent</th><th>Homes</th><th>Average score</th><th>Best</th><th>Middle price</th></tr></thead><tbody>${a.map(x=>
+    `<tr><td><button data-ag="${esc(x.name)}" onclick="showAgent(this.dataset.ag)">${logo(x.name)}${esc(x.probate?'Probate notices':shortName(x.name))}</button></td><td>${x.n}</td><td><b>${x.avg}</b></td><td>${x.best}</td><td>${x.price?k(x.price):'–'}</td></tr>`).join('')}</tbody></table>
+    <p class="sub" style="padding:10px 16px 18px;font-size:13px">Tap an agent to see only their homes. With only a few homes each, a gap in the average can be chance.</p>`; }
+function showAgent(n){ closePanel(); document.getElementById('ag').value=n; render(); window.scrollTo(0,0); }
+function agentOptions(){ const s=document.getElementById('ag'), was=s.value, names=[...new Set(DATA.map(srcName))].sort();
+  s.innerHTML='<option value="">All agents</option>'+names.map(n=>`<option value="${esc(n)}">${esc(n==='The Gazette'?'Probate notices':shortName(n))}</option>`).join('');
+  s.value=names.includes(was)?was:''; }
 function card(p){
   const m = p.media||{}, aerial = m.thumb_url||'', photo = m.photo_url||aerial;
   const thumb = photo ? `<img src="${esc(photo)}" loading="lazy" alt="" onerror="${m.photo_url&&aerial?`this.onerror=()=>this.remove();this.src='${esc(aerial)}'`:'this.remove()'}"/>` : '';
@@ -755,6 +806,7 @@ function card(p){
           <span class="sc" style="color:${sc(p.score)}">${p.score}<small>score</small></span></span>
         <span class="addr" style="display:block">${esc(cleanAddr(p))}</span>
         <span class="sub" style="display:block">${esc(meta)}</span>
+        ${agentLine(p)}
       </span></button>
     <div class="facts"><p><b>${esc(whyText(p))}</b></p>
       ${watchText(p)?`<p class="watch">Watch out: ${esc(watchText(p).replace(/^./,c=>c.toLowerCase()).replace(/^japanese/,'Japanese'))}</p>`:''}
@@ -890,7 +942,7 @@ function openDrawer(id){
   document.getElementById('dc').innerHTML = `
     <div class="dh"><h2>${esc(cleanAddr(p))}</h2>
       <div class="m">${pmf(p)}</div>
-      <div class="s">${[hd(p),mi(p)!=null?mi(p)+' mi from home':'distance unknown',ageText(p),srcName(p)].filter(Boolean).map(esc).join(' \u00b7 ')}</div></div>
+      <div class="s">${[hd(p),mi(p)!=null?mi(p)+' mi from home':'distance unknown',ageText(p)].filter(Boolean).map(esc).join(' \u00b7 ')}</div>${agentLine(p)}</div>
     <div class="tabs">
       <button class="tab active" onclick="switchTab(this,0)">Overview</button>
       <button class="tab" onclick="switchTab(this,1)">Land</button>
@@ -989,16 +1041,16 @@ function plotCheck(){
   const n=f=>DATA.filter(f).length, a=n(p=>p.plot_source==='agent'), m=n(p=>p.plot_source&&p.plot_source!=='agent'), u=n(p=>p.plot_m2&&!p.plot_source), x=n(p=>!p.plot_m2);
   return `<p class="sub" style="padding:0 16px 12px;font-size:15px">Plot sizes: ${a} stated by the agent, ${m} measured at the house, ${u} not confirmed, ${x} unknown.${ACC&&ACC.checked?` Measured plots matched the agent’s figure for ${ACC.agree} of ${ACC.checked} homes.`:''}</p>`; }
 async function openHealth(){
-  document.getElementById('ptitle').textContent='Where homes come from';
+  document.getElementById('ptitle').textContent='Agents';
   const b=document.getElementById('sl-body'); b.innerHTML='<div class="empty">Loading…</div>';
   document.getElementById('panel').classList.add('open');
   try{
     const h=await (await fetch('agent_health.json?t='+Date.now(),{cache:'no-store'})).json(), n=h.agents.filter(a=>a.verdict==='good').length;
-    b.innerHTML=`<p class="sub" style="padding:14px 16px 6px;font-size:15px">${n} of ${h.agents.length} agents working fully. Checked ${new Date(h.generated_at).toLocaleDateString('en-GB',{day:'numeric',month:'short'})}. Counts are for GU9 and GU10.</p>`+plotCheck()
+    b.innerHTML=agentTable()+`<div class="sl" style="padding:0 16px;margin:0">How well Scout reads each agent</div><p class="sub" style="padding:4px 16px 6px;font-size:15px">${n} of ${h.agents.length} agents working fully. Checked ${new Date(h.generated_at).toLocaleDateString('en-GB',{day:'numeric',month:'short'})}. Counts are for GU9 and GU10.</p>`+plotCheck()
       +h.agents.map(a=>{const v=VERDICT[a.verdict]||[a.verdict,'var(--muted)'];
-        return `<div class="sl-item"><div style="display:flex;justify-content:space-between;gap:12px;font-size:15px"><b>${esc(a.name)}</b><b style="color:${v[1]};white-space:nowrap">${v[0]}</b></div>
+        return `<div class="sl-item"><div style="display:flex;justify-content:space-between;gap:12px;font-size:15px"><b style="display:flex;gap:9px;align-items:center">${logo(a.name)}${esc(a.name)}</b><b style="color:${v[1]};white-space:nowrap">${v[0]}</b></div>
           <div class="sub" style="font-size:14px">${a.for_sale} on the books${a.problems.length?'. '+a.problems.map(esc).join('. '):''}</div></div>`;}).join('');
-  }catch(e){ b.innerHTML='<div class="empty">No check has run yet. It appears after the next nightly run.</div>'; }
+  }catch(e){ b.innerHTML=agentTable()+'<div class="empty">No check has run yet. It appears after the next nightly run.</div>'; }
 }
 function closePanel(){ document.getElementById('panel').classList.remove('open'); }
 function renderPanel(){
