@@ -232,6 +232,7 @@ AGENTS = [
         "sitemaps": ["https://www.curchods.com/sitemap.xml"],
         "discover": True,
         "detail_patterns": [r"/display/[a-z]{3}\d+/?$"],
+        "ref": r"/bwf(\d\d)(\d+)/?$",
         "prefer": r"/bwf\d",      # 4,390 URLs with no town in them; bwf = the Farnham branch
         "expect": 39,
         "enabled": True,
@@ -372,6 +373,7 @@ AGENTS = [
         # the Farnham branch only (…-far260384/). Sales and lettings share the URL shape;
         # lettings are recognised on the page and dropped.
         "detail_patterns": [r"/property/[^/]*-far\d+/?$"],
+        "ref": r"-far(\d\d)(\d+)/?$",       # far260384 = 2026, no. 384. Old sold homes stay in the sitemap
         "expect": 65,
         "enabled": True,
         "notes": "Largest Farnham agent (~20% of listings). robots.txt allows '*'. Page reading "
@@ -709,6 +711,9 @@ def _iter_ld_nodes(data):
         if "@graph" in data and isinstance(data["@graph"], list):
             for item in data["@graph"]:
                 yield from _iter_ld_nodes(item)
+        for k in ("mainEntity", "about", "itemOffered"):      # the home inside the page's record
+            if isinstance(data.get(k), (dict, list)):
+                yield from _iter_ld_nodes(data[k])
         yield data
 
 
@@ -726,6 +731,23 @@ def _price_from_number(raw) -> int | None:
     except (ValueError, TypeError):
         return None
     return val if _PRICE_MIN <= val <= _PRICE_MAX else None
+
+
+_LD_WRAPPERS = {"webpage", "website", "realestatelisting", "product", "offer"}
+_html_unescape = html.unescape       # extract_jsonld's argument is also called html
+
+# schema.org's "InStock" is left out: sites keep it long after a sale is agreed
+_AVAILABILITY = {"for sale": "For Sale", "limitedavailability": "Under Offer", "soldout": "Sold",
+                 "under offer": "Under Offer", "sold": "Sold", "sold stc": "Sold STC"}
+
+
+def _pin(lat, lng) -> dict:
+    """A map position, if it is a believable one for southern England."""
+    try:
+        lat, lng = float(lat), float(lng)
+    except (TypeError, ValueError):
+        return {}
+    return {"lat": round(lat, 6), "lng": round(lng, 6)} if 50.5 < lat < 52 and -2.5 < lng < 0.6 else {}
 
 
 def extract_jsonld(html: str) -> dict:
@@ -757,12 +779,17 @@ def extract_jsonld(html: str) -> dict:
                 if isinstance(addr, dict) and addr.get("postalCode"):
                     out.setdefault("_office_pcs", []).append(str(addr["postalCode"]).strip().upper())
                 addr = None
+                node = {k: v for k, v in node.items() if k != "geo"}
             elif isinstance(addr, dict) and addr.get("postalCode") and "postcode" not in out:
                 out["postcode"] = str(addr["postalCode"]).strip().upper()
             if addr and "address" not in out:
                 if isinstance(addr, dict):
-                    parts = [addr.get("streetAddress"), addr.get("addressLocality"),
-                             addr.get("addressRegion")]
+                    # no street in the address? the home's name usually is the street
+                    name = _html_unescape(str(node.get("name") or "")).strip()
+                    street = addr.get("streetAddress") or ("" if _POOR_ADDRESS_RE.search(name) or types & _LD_WRAPPERS else name)
+                    parts = [street] + [x for x in (addr.get("addressLocality"), addr.get("addressRegion"))
+                                        if x and str(x).strip(" ,").split(",")[0].lower() not in street.lower()]
+                    parts = [str(x).strip(" ,") for x in parts if x]
                     parts = [p for p in parts if p]
                     if parts:
                         out["address"] = ", ".join(parts)
@@ -771,6 +798,15 @@ def extract_jsonld(html: str) -> dict:
                         out["postcode"] = str(pc).strip().upper()
                 elif isinstance(addr, str) and addr.strip():
                     out["address"] = addr.strip()
+            geo = node.get("geo")
+            if isinstance(geo, dict) and "lat" not in out:
+                out.update(_pin(geo.get("latitude"), geo.get("longitude")))
+            if is_prop and "ld_beds" not in out and str(node.get("numberOfBedrooms") or "").isdigit():
+                out["ld_beds"] = int(node["numberOfBedrooms"])
+            for o in (offers_ if isinstance(offers_ := node.get("offers"), list) else [offers_]):
+                got = isinstance(o, dict) and _AVAILABILITY.get(str(o.get("availability") or "").split("/")[-1].lower())
+                if got:
+                    out.setdefault("ld_status", got)
             # name as address fallback
             if is_prop and "address" not in out and node.get("name"):
                 out["address"] = str(node["name"]).strip()
@@ -988,7 +1024,7 @@ _STATUS_RES = [
     (re.compile(r"\bunder offer\b", re.I), "Under Offer"),
     (re.compile(r"\bsale agreed\b", re.I), "Sale Agreed"),
     (re.compile(r"\blet agreed\b", re.I), "Let Agreed"),
-    (re.compile(r"\bsold\b(?!\s+(?:as seen|via|by|with))(?<!being sold)", re.I), "Sold"),
+    (re.compile(r"\bsold\b(?!\s+(?:as seen|via|by|with|right|prices?|on behalf|separately|in\b))(?<!being sold)(?<!be sold)(?<!recently sold)", re.I), "Sold"),
     # only as a label of its own ("For Sale", "… - For Sale"): "3 bed house for sale" often
     # stays in the heading long after the home has sold
     (re.compile(r"(?:^|[|\-–:])\s*(?:for sale|available)\b", re.I), "For Sale"),
@@ -1002,7 +1038,7 @@ _BEDLINE_RE = re.compile(
     r"(?:house|home|bungalow|maisonette|apartment|flat|cottage|chalet|property|studio)"
     r"(?:\s*[-–]\s*(?:semi[\s-]*detached|detached|terraced|end terrace|mid terrace))?)", re.I)
 _LET_RE = re.compile(r"\bto (?:let|rent)\b|\bpcm\b|per calendar month|\bpw\b", re.I)
-_STOP_HEAD_RE = re.compile(r"similar|related|other propert|more propert|nearby propert|you may also"
+_STOP_HEAD_RE = re.compile(r"similar|sold prices|related|other propert|more propert|nearby propert|you may also"
                            r"|^\s*properties (?:for sale|to let)\s*$", re.I)
 
 
@@ -1027,7 +1063,8 @@ def main_home_text(page_html: str) -> tuple[str, str, str]:
         h1 = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", m.group(1)))) if m else ""
         return h1, h1, ""
     soup = BeautifulSoup(page_html, "html.parser")
-    for s in soup(["script", "style", "noscript", "select", "nav"]):
+    title = re.sub(r"\s+", " ", soup.title.get_text(" ")).strip() if soup.title else ""
+    for s in soup(["script", "style", "noscript", "select", "nav", "title"]):
         s.extract()
     heads, badges = [], []
     for el in soup.find_all(True):
@@ -1044,11 +1081,10 @@ def main_home_text(page_html: str) -> tuple[str, str, str]:
             t = re.sub(r"\s+", " ", el.get_text(" ")).strip()
             if t and len(t) <= 30:
                 badges.append(t)
-    title = re.sub(r"\s+", " ", soup.title.get_text(" ")).strip() if soup.title else ""
     head = " | ".join(heads[:4])
     body = re.sub(r"[ \t\r\n]+", " ", soup.get_text(" ")).split("\x00")[0]
     # the <title> says "for sale" even once sold, so it never decides the status
-    return (head + " | " + title), " | ".join(badges[:2] + heads[:4]), body
+    return (head + " | \x01" + title), " | ".join(badges[:2] + heads[:4]), body
 
 
 def status_from(text: str) -> str | None:
@@ -1090,7 +1126,9 @@ def printed_record(page_html: str) -> dict:
     raw = {k: v.strip() for k, v in _RECORD_RE.findall(html.unescape(page_html))}
     out = {}
     kind = raw.get("type", "").lower()
-    label = guess_type(kind) or _STYLES.get(raw.get("style", "").upper())
+    label, style = guess_type(kind), _STYLES.get(raw.get("style", "").upper())
+    if label in (None, "Country House", "Cottage"):      # "Country House" is their catch-all
+        label = style or label
     if label:
         out["type"] = label
     if raw.get("beds", "").isdigit() and int(raw["beds"]):
@@ -1103,6 +1141,89 @@ def printed_record(page_html: str) -> dict:
     out["status"] = "To Let" if raw.get("department", "").upper() in ("RL", "LETTINGS") else status_from(st)
     out["town"] = raw.get("town") or ""
     return {k: v for k, v in out.items() if v}
+
+
+_PH_STATUS = {"for-sale": "For Sale", "available": "For Sale", "under-offer": "Under Offer", "sold": "Sold",
+              "sold-stc": "Sold STC", "sold-subject-to-contract": "Sold STC", "sale-agreed": "Sale Agreed",
+              "completed": "Sold", "exchanged": "Sold", "to-let": "To Let", "let": "Let Agreed", "let-agreed": "Let Agreed"}
+
+
+def hidden_record(page_html: str, url: str) -> dict:
+    """Facts the site stamps in its own code rather than on the page. The most reliable source
+    there is: it can't be confused by other homes further down.
+
+    * Property Hive (Mackenzie Smith, Clarke Gammon, Grantley, Bridges) labels <body> with
+      "availability-sold-stc property_type-end-of-terrace-house".
+    * Charters, Purplebricks and Keats Fearn embed the home's record as data."""
+    out: dict = {}
+    m = re.search(r'(?is)<body[^>]*class=["\']([^"\']*)["\']', page_html)
+    if m and "department-" in m.group(1):
+        cls = m.group(1).split()
+        def val(prefix):
+            return [c[len(prefix):] for c in cls if c.startswith(prefix)]
+        for v in val("availability-"):
+            out["status"] = _PH_STATUS.get(v) or status_from(v.replace("-", " "))
+        for v in val("property_type-"):
+            out["type"] = guess_type(v.replace("-", " ")) or out.get("type")
+        if any("letting" in v for v in val("department-")) and out.get("status") != "Let Agreed":
+            out["status"] = "To Let"
+    data = page_html.replace('\\"', '"')
+    slug = [p for p in urlparse(url).path.split("/") if p]
+    ref = re.search(r"(\d{6,})", url)
+    here = None
+    if len(slug) > 1:                                           # Charters
+        here = re.search(r'"property_type":"([^"]*)","status":"([^"]*)"[^{}]{0,200}"slug":"'
+                         + re.escape(slug[-2]) + '"', data)
+        if here:
+            out["type"], out["status"] = guess_type(here.group(1)), status_from(here.group(2))
+            pc = re.search(r'"postcode":"([^"]*)"', data)
+            if pc and _POSTCODE_RE.fullmatch(pc.group(1).strip()):
+                out["postcode"] = pc.group(1).strip().upper()
+    if slug and not here:                                       # Seymours
+        here = re.search(r'"slug":"' + re.escape(slug[-1]) + r'"[^{}]{0,400}\{[^{}]{0,400}\},"availability":"([^"]*)"', data)
+        if here:
+            out["status"] = status_from(here.group(1))
+    if ref and not here:
+        pb = re.search(r'"property_id":%s,"sale_type":"[^"]*","status":"([^"]*)"' % ref.group(1), data)
+        if pb:                                                  # Purplebricks
+            out["status"] = "For Sale" if pb.group(1) == "LIVE" else status_from(pb.group(1).replace("_", " "))
+        kf = re.search(r'"lat":([\d.]+),"lng":(-?[\d.]+),"id":%s\b[^{}]*?"status":"([^"]*)"' % ref.group(1), data)
+        if kf:                                                  # Keats Fearn
+            out.update(_pin(kf.group(1), kf.group(2)), status=status_from(kf.group(3)))
+    if "lat" not in out:
+        pins = {(p["lat"], p["lng"]) for a, b in
+                re.findall(r'"latitude":"?([\d.]+)"?,"longitude":"?(-?[\d.]+)', data, re.I) if (p := _pin(a, b))}
+        if len(pins) == 1:                                      # more than one: can't tell which is ours
+            out["lat"], out["lng"] = pins.pop()
+    return {k: v for k, v in out.items() if v}
+
+
+_NUM = {w: i for i, w in enumerate("one two three four five six seven eight nine ten".split(), 1)}
+_WORD_BEDS_RE = re.compile(r"\b(%s)[\s-]+(?:double[\s-]+)?bed(?:room)?(?:ed)?\b" % "|".join(_NUM), re.I)
+# "generous detached family home", "semi-detached Grade II listed cottage" -- but not "detached garage"
+_PROSE_RE = re.compile(r"\b((?:semi[\s-]*|link[\s-]*)?detached|end[\s-]+(?:of[\s-]+)?terraced?|mid[\s-]+terraced?|terraced?)"
+                       r"((?:[\s,]+(?!garage|garden|office|studio|annexe|outbuilding|barn|workshop|and\b|with\b)[\w-]+){0,5}?)"
+                       r"[\s,]+(bungalow|house|home|cottage|residence|property|chalet)s?\b", re.I)
+_VAGUE = {"", "residence", "house", "accommodation", "singlefamilyresidence", "property", "place"}
+_POOR_ADDRESS_RE = re.compile(r"^\s*(?:\d+\s*bed|local area|house for|apartment for|flat for|bungalow for|property for|"
+                              r"land for|property\s*$)|\bfor sale\b", re.I)
+
+
+def tidy_address(rec: dict, h1: str, title: str) -> str:
+    """The street and place, when the site's own field is a headline or misses the town."""
+    addr = (rec.get("address") or "").strip()
+    in_title = re.search(r"\b(?:for sale|to rent|bedrooms?)\b[^|]*?\bin (.+?)(?: at £| \||\s*\(ref|$)", title or "", re.I)
+    place = in_title.group(1).strip(" ,") if in_title else ""
+    if _POOR_ADDRESS_RE.search(addr):
+        h1 = re.sub(r"\s*\d+\s*bed(?:room)?s?\b.*$", "", h1 or "", flags=re.I).strip(" ,|")
+        if h1 and "," in h1 and not _POOR_ADDRESS_RE.search(h1):
+            return re.sub(r"\s+,", ",", h1)
+        return place if "," in place else addr
+    # "High Street, Surrey" -> "High Street, Rowledge, GU10"
+    if re.fullmatch(r"[^,]+(?:,\s*(?:Surrey|Hampshire))?", addr) and place.lower().startswith(addr.split(",")[0].lower()) \
+            and place.count(",") > addr.count(",") - 1 and "," in place:
+        return place
+    return addr
 
 
 def extract_listing(page_html: str, url: str) -> dict:
@@ -1126,6 +1247,11 @@ def extract_listing(page_html: str, url: str) -> dict:
     if rec.get("address"):
         rec["address"] = _strip_agent_suffix(html.unescape(rec["address"]))
 
+    head, status_text, body = main_home_text(page_html)
+    h1, title = head.split(" | ")[0], head.split(" | ", 1)[-1] if not _HAVE_BS4 else head.split("\x01")[-1]
+    head = head.replace("\x01", "")
+    rec["address"] = tidy_address(rec, h1.replace("\x01", ""), title)
+
     if not rec.get("price"):
         p = parse_price_from_text(blob)
         if p:
@@ -1143,10 +1269,14 @@ def extract_listing(page_html: str, url: str) -> dict:
         if t:
             rec["type"] = t
 
-    head, status_text, body = main_home_text(page_html)
     # "3 bed semi-detached house": agents put it in a heading, a label or the summary.
-    line_beds, line_type, where = bed_line(head, meta.get("_text_blob", ""), body)
-    beds = line_beds or parse_beds(head) or parse_beds(blob)
+    summary = " ".join((meta.get("description") or "", rec.get("description") or ""))
+    slug = re.sub(r"[-/_]+", " ", urlparse(url).path)          # "4-bedroom-detached-house-for-sale-in-…"
+    line_beds, line_type, where = bed_line(head, meta.get("_text_blob", ""), body, slug)
+    words = _WORD_BEDS_RE.search(summary) or _WORD_BEDS_RE.search(body)
+    beds = (line_beds or rec.pop("ld_beds", None) or parse_beds(head)
+            or (_NUM[words.group(1).lower()] if words else None) or parse_beds(body or blob))
+    rec.pop("ld_beds", None)
     if beds is not None:
         rec["beds"] = beds
     # That line beats schema.org's vague "Residence".
@@ -1156,14 +1286,30 @@ def extract_listing(page_html: str, url: str) -> dict:
     status = status_from(status_text)
     if not status:
         # some agents print "Sold" as a small label beside the price or the bed line
-        m = _BEDLINE_RE.search(body)
-        if m:
-            near_line = status_from(body[max(0, m.start() - 160):m.end() + 160])
-            status = near_line if near_line != "For Sale" else None
+        spots = [(m.start() - 160, m.end() + 160) for m in [_BEDLINE_RE.search(body)] if m]
+        if rec.get("price"):
+            spots += [(m.start() - 40, m.end() + 40) for m in
+                      [re.search(r"£\s*" + re.escape(f"{rec['price']:,}"), body)] if m]
+        for a, b in spots:
+            near_line = status_from(body[max(0, a):b])
+            if near_line and near_line != "For Sale":
+                status = near_line
+                break
     if _LET_RE.search(head) or (m_ := _BEDLINE_RE.search(body)) and _LET_RE.search(body[m_.start():m_.end() + 60]):
         status = "To Let"
+    status = status or rec.get("ld_status")
+    rec.pop("ld_status", None)
     if status:
         rec["status"] = status
+    rec.update(hidden_record(page_html, url))
+    if str(rec.get("type") or "").lower() in _VAGUE:
+        # nothing says what it is outright: use the agent's own opening words
+        m = _PROSE_RE.search(summary) or _PROSE_RE.search(body)
+        kind = guess_type(m.group(1) + " " + ("bungalow" if m.group(3).lower() in ("bungalow", "chalet") else "")) if m else None
+        lead = re.search(r"\b(bungalow|maisonette|apartment|flat|garage|parking space|paddock|woodland)s?\b", summary[:200], re.I)
+        rec["type"] = kind or (guess_type(lead.group(1)) or "Land/Plot" if lead else None)
+        if not rec["type"]:
+            rec.pop("type")
     known = printed_record(page_html)
     town = known.pop("town", "")
     rec.update(known)
@@ -1328,13 +1474,20 @@ def run_agent(fetcher: Fetcher, agent: dict, state: dict) -> tuple[int, int]:
         if rec and rec.get("postcode"):
             return in_patch(e["loc"], rec)
         return bool(re.search(prefer, e["loc"], re.I)) if prefer else True
+    def ref(e):
+        """(year, number) from the agent's reference, where their references carry the year."""
+        m = re.search(agent["ref"], e["loc"], re.I) if agent.get("ref") else None
+        return (int(m.group(1)), int(m.group(2))) if m else None
+    this_year = int(now[2:4])
+    def old(e):       # listed over two years ago: almost certainly sold, so read it last
+        return bool(ref(e)) and ref(e)[0] < this_year - 2
     ranked = []
     for e in candidates:
         rec = listings.get(e["loc"])
         close = near(e)
         gone = (rec or {}).get("status") in ("Sold", "Let Agreed", "To Let")
         if rec is None:
-            rank = 0 if close else 5
+            rank = 0 if close and not old(e) else 5
         elif rec.get("v", 1) < PARSER_V:
             rank = 1 if close else 6
         elif e.get("lastmod") and e["lastmod"] != rec.get("lastmod"):
@@ -1343,10 +1496,10 @@ def run_agent(fetcher: Fetcher, agent: dict, state: dict) -> tuple[int, int]:
             rank = 3
         else:
             continue
-        ranked.append((rank, (rec or {}).get("read_at") or "", e))
-    ranked.sort(key=lambda x: (x[0], x[1]))
-    patch_q = [e for r, _, e in ranked if r < 5]
-    outside = [e for r, _, e in ranked if r >= 5][:MAX_OUTSIDE_PATCH]
+        ranked.append((rank, (rec or {}).get("read_at") or "", [-n for n in ref(e) or ()], e))   # newest first
+    ranked.sort(key=lambda x: x[:3])
+    patch_q = [e for r, _, _, e in ranked if r < 5]
+    outside = [e for r, _, _, e in ranked if r >= 5][:MAX_OUTSIDE_PATCH]
     note["queue"] = len(patch_q)
 
     budget = MAX_DETAIL_FETCHES_PER_AGENT
@@ -1379,7 +1532,7 @@ def run_agent(fetcher: Fetcher, agent: dict, state: dict) -> tuple[int, int]:
         note.update(outcome="blocked", blocked_at=now)
 
     total_live = sum(1 for u in live if listings.get(u))
-    note["patch_unread"] = sum(1 for e in candidates if near(e) and e["loc"] not in listings)
+    note["patch_unread"] = sum(1 for e in candidates if near(e) and not old(e) and e["loc"] not in listings)
     fetcher.log(f"{name}: fetched {fetched} new/changed; {total_live} live listings tracked")
     return (fetched, total_live)
 
@@ -1412,7 +1565,7 @@ def agent_health(state: dict, agents: list[dict]) -> dict:
             "type": pct(lambda r: str(r.get("type") or "").lower() not in
                         ("", "residence", "house", "accommodation", "singlefamilyresidence")),
             "status": pct(lambda r: r.get("status")),
-            "postcode": pct(lambda r: " " in str(r.get("postcode") or "")),
+            "location": pct(lambda r: r.get("lat") or " " in str(r.get("postcode") or "")),
         }
         found, unread = len(homes), note.get("patch_unread") or 0
         past = [h["found"] for h in note.get("history", [])[-7:]]
@@ -1433,7 +1586,7 @@ def agent_health(state: dict, agents: list[dict]) -> dict:
             stale = sum(1 for r in sale if r.get("v", 1) < PARSER_V)
             if stale:
                 problems.append(f"{stale} to re-read")
-            for field, label in (("price", "price"), ("beds", "bedrooms"), ("type", "type")):
+            for field, label in (("price", "price"), ("beds", "bedrooms"), ("type", "type"), ("location", "exact location")):
                 if full[field] is not None and full[field] < 80:
                     problems.append(f"{label} on only {full[field]}%")
         verdict = ("blocked" if outcome == "blocked" else "broken" if outcome != "ok" else
@@ -1454,10 +1607,10 @@ def agent_health(state: dict, agents: list[dict]) -> dict:
 
 def print_health(h: dict):
     print("\nAGENT HEALTH (GU9 and GU10 homes)")
-    print(f"{'agent':34}{'verdict':13}{'found':>6}{'sale':>5}{'expect':>7}  price beds type status pcode  problems")
+    print(f"{'agent':34}{'verdict':13}{'found':>6}{'sale':>5}{'expect':>7}  price beds type status where  problems")
     for r in h["agents"]:
         c = r["complete"]
-        cells = " ".join(f"{'-' if c[k] is None else str(c[k]) + '%':>5}" for k in ("price", "beds", "type", "status", "postcode"))
+        cells = " ".join(f"{'-' if c[k] is None else str(c[k]) + '%':>5}" for k in ("price", "beds", "type", "status", "location"))
         print(f"{r['name'][:33]:34}{r['verdict']:13}{r['found']:>6}{r['for_sale']:>5}{str(r['expect'] or '-'):>7}  {cells}  {'; '.join(r['problems'])}")
 
 
@@ -1471,7 +1624,7 @@ def print_samples(state: dict, per_agent: int = 3):
     for name, rows in sorted(by.items()):
         for _, u, r in sorted(rows, key=lambda x: (x[0], x[1]))[:per_agent]:
             print(f"[{name}] {u}\n    {r.get('address')} | {r.get('postcode')} | {r.get('price')} | "
-                  f"{r.get('beds')} bed {r.get('type')} | {r.get('status')}")
+                  f"{r.get('beds')} bed {r.get('type')} | {r.get('status')} | {'pin' if r.get('lat') else 'no pin'}")
 
 
 def _now_iso() -> str:
@@ -1509,6 +1662,7 @@ def _to_output(rec: dict) -> dict:
         "beds": rec.get("beds"),
         # a status read by the old whole-page match can't be trusted, so don't pass it on
         "status": rec.get("status") if rec.get("v", 1) >= 2 else None,
+        "lat": rec.get("lat"), "lng": rec.get("lng"),   # the agent's own map pin, when they publish one
         "read_ok": rec.get("v", 1) >= PARSER_V,       # read by the current reader
         "price_reduced": rec.get("price_reduced", False),
         "previous_price": rec.get("previous_price"),

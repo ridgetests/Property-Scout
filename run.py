@@ -630,7 +630,8 @@ def seed_geocache_from_properties(conn):
         try:
             p = json.loads(r["payload"])
             pc, lat, lng = p.get("postcode"), p.get("lat"), p.get("lng")
-            if pc and lat is not None and lng is not None:
+            # a pin is one house, not the postcode: caching it would move every other home there
+            if pc and lat is not None and lng is not None and not p.get("pinned"):
                 conn.execute("INSERT OR IGNORE INTO geocache VALUES (?,?,?)", (pc, lat, lng))
                 n += 1
         except Exception:
@@ -1184,7 +1185,7 @@ def apply_gates(props, conn=None):
         if ((p.get("enrichment") or {}).get("market") or {}).get("status") in UNAVAILABLE:
             dropped_sold += 1
             continue
-        if p.get("lat") is not None and not _area_ok(p["lat"], p["lng"], p.get("postcode")):
+        if p.get("lat") is not None and not _area_ok(p["lat"], p["lng"], None if p.get("pinned") else p.get("postcode")):
             dropped_area += 1
             continue
         _pcd_parts = (p.get("postcode") or "").split()
@@ -2968,6 +2969,9 @@ def agent_to_property(rec):
     kind = dwelling_kind(" ".join((rec.get("type") or "", addr)), html.unescape(str(rec.get("desc") or "")))
     if kind and ptype not in ("land", "barn", "farm"):
         ptype = kind
+    # Garages and strips of land turn up in the agents' "for sale" lists: not homes.
+    if not rec.get("beds") and (0 < price < 150_000 or "garage" in t or "parking" in t):
+        return None
     pid = "ag_" + hashlib.sha1((link or (addr + postcode)).lower().encode()).hexdigest()[:10]
     reductions = 1 if rec.get("price_reduced") else 0
     # Distinguish a deliberately-unpriced listing (price on application) from a real
@@ -2976,7 +2980,7 @@ def agent_to_property(rec):
     return {
         "id": pid, "address": addr or postcode, "postcode": postcode,
         "street": addr.split(",")[0].strip() if addr else "",
-        "lat": None, "lng": None,
+        "lat": rec.get("lat"), "lng": rec.get("lng"), "pinned": rec.get("lat") is not None,
         "property_type": ptype, "beds": int(rec.get("beds") or 0), "price": price,
         "price_poa": price_poa,
         "status": "live", "streetview_url": "",
@@ -3108,12 +3112,18 @@ def main():
     # map pins from postcodes (free)
     seed_geocache_from_properties(conn)
     cache = load_geocache(conn)
-    need = sorted({p["postcode"] for p in props if p["postcode"] and p.get("lat") is None
+    need = sorted({p["postcode"] for p in props if p["postcode"] and (p.get("lat") is None or p.get("pinned"))
                    and p["postcode"] not in cache})
     fresh = geocode(need) if need else {}
     save_geocache(conn, fresh)
     coords = {**cache, **fresh}
     for p in props:
+        if p.get("pinned"):
+            # The agent's own map pin puts the home on its street. Drop it if it's nowhere near
+            # the postcode (a pin left on the agent's office, or on the middle of the town).
+            at = None if _outward_only(p["postcode"]) else coords.get(p["postcode"])
+            if at and _haversine_mi(at, (p["lat"], p["lng"])) > 0.75:
+                p["lat"], p["lng"], p["pinned"] = at[0], at[1], False
         if p.get("lat") is not None:
             continue                      # Rightmove gives precise coords -- never overwrite
         ll = coords.get(p["postcode"]) or _MOCK_COORDS.get(p["postcode"])
@@ -3126,13 +3136,14 @@ def main():
     # district is the home patch (their centroid can miss the fine polygon -- flag approx)
     inside = []
     for p in props:
-        if not _area_ok(p["lat"], p["lng"], p.get("postcode")):
+        if not _area_ok(p["lat"], p["lng"], None if p.get("pinned") else p.get("postcode")):
             continue
         # An outward-only postcode is placed at the DISTRICT CENTROID, so the location is
         # approximate whether or not that centroid happens to fall inside the polygon.
         # Flag it so the parcel/plot lookup is skipped (a 50 m2 parcel at the centroid was
         # binning every Andrew Lodge listing via the plot-size gate).
-        if _outward_only(p.get("postcode")):
+        # A map pin from the agent is not a guess, so those homes get a true distance.
+        if _outward_only(p.get("postcode")) and not p.get("pinned"):
             p["approx_location"] = True
             fl = p.setdefault("flags", [])
             if "approx-location" not in fl:
