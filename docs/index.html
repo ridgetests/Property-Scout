@@ -278,7 +278,7 @@
 <div class="drawer" id="drawer"><div class="dhandle" onclick="closeDrawer()"><div class="handle"></div><button class="dback" onclick="event.stopPropagation();closeDrawer()">‹ Back to list</button></div><div id="dc"></div></div>
 
 <div class="panel" id="panel">
-  <div class="ph-head"><button onclick="closePanel()" aria-label="Back">←</button><h2>Saved places</h2></div>
+  <div class="ph-head"><button onclick="closePanel()" aria-label="Back">←</button><h2 id="ptitle">Saved places</h2></div>
   <div id="sl-body"></div>
 </div>
 
@@ -380,7 +380,7 @@ const floorOdd = p => !!p.floor_area_m2 && (p.beds||0)>=2 && p.floor_area_m2<45;
 const floorOK = p => !!p.floor_area_m2 && exact(p) && !floorOdd(p);
 const stat = p => ((p.enrichment&&p.enrichment.market)||{}).status;
 function sureness(p){ return [
-  ...(p.is_probate?[]:[['Still for sale', stat(p)==='For Sale'?'Yes, says the agent':offer(p)?'Under offer':'Not checked', stat(p)==='For Sale']]),
+  ...(p.is_probate?[]:[['Still for sale', stat(p)==='For Sale'?'Yes, says the agent':offer(p)?'Under offer':stat(p)==='Listed'?'Listed, no status shown':'Not checked', stat(p)==='For Sale']]),
   ['Price', p.is_probate?(estRange(p)?'Estimate':'Unknown'):(p.price?'Asking price':'On application'), !p.is_probate&&!!p.price],
   ['Exact address', exact(p)?'Yes':'Street or area only', exact(p)],
   ['Plot', !p.plot_m2?'Unknown':plotOK(p)?p.plot_m2.toLocaleString()+' m²':'Maybe '+p.plot_m2.toLocaleString()+' m²', plotOK(p)],
@@ -501,7 +501,8 @@ function render(){
     ? '<div class="empty">Couldn’t load the homes. Check your connection.<br><button class="toolbtn" onclick="load()">Try again</button></div>'
     : `<div class="empty">Nothing here with these filters.<br><button class="toolbtn" onclick="clearFilters()">Show all homes</button></div>`;
   L_.innerHTML = manHtml + (v.length?v.map(card).join(''):empty)
-    + (!LOADFAIL&&filter==='all'&&TALLY.off?`<p class="sub" style="padding:8px 4px;text-align:center">${TALLY.off} left out: wrong type of home, over ${k(PRICE_CAP)}, or under ${MIN_BEDS} beds.</p>`:'');
+    + (!LOADFAIL&&filter==='all'&&TALLY.off?`<p class="sub" style="padding:8px 4px;text-align:center">${TALLY.off} left out: wrong type of home, over ${k(PRICE_CAP)}, or under ${MIN_BEDS} beds.</p>`:'')
+    + (!LOADFAIL&&filter==='all'?'<button class="dismisslink" onclick="openHealth()">Where homes come from</button>':'');
 }
 
 // who's advertising it: agent name, else source name (e.g. The Gazette), else a friendly portal label
@@ -745,7 +746,20 @@ function share(id){
 }
 
 function setFilter(f){ filter=f; document.querySelectorAll('.views [data-f]').forEach(b=>{b.classList.toggle('on',b.dataset.f===f);b.setAttribute('aria-pressed',String(b.dataset.f===f));}); render(); window.scrollTo(0,0); }
-function openPanel(){ renderPanel(); document.getElementById('panel').classList.add('open'); }
+function openPanel(){ document.getElementById('ptitle').textContent='Saved places'; renderPanel(); document.getElementById('panel').classList.add('open'); }
+const VERDICT={good:['Working','var(--g)'],'catching up':['Catching up','var(--a)'],patchy:['Patchy','var(--a)'],broken:['Not working','#b91c1c'],blocked:['Blocks Scout','#b91c1c']};
+async function openHealth(){
+  document.getElementById('ptitle').textContent='Where homes come from';
+  const b=document.getElementById('sl-body'); b.innerHTML='<div class="empty">Loading…</div>';
+  document.getElementById('panel').classList.add('open');
+  try{
+    const h=await (await fetch('agent_health.json?t='+Date.now(),{cache:'no-store'})).json(), n=h.agents.filter(a=>a.verdict==='good').length;
+    b.innerHTML=`<p class="sub" style="padding:14px 16px 6px;font-size:15px">${n} of ${h.agents.length} agents working fully. Checked ${new Date(h.generated_at).toLocaleDateString('en-GB',{day:'numeric',month:'short'})}. Counts are for GU9 and GU10.</p>`
+      +h.agents.map(a=>{const v=VERDICT[a.verdict]||[a.verdict,'var(--muted)'];
+        return `<div class="sl-item"><div style="display:flex;justify-content:space-between;gap:12px;font-size:15px"><b>${esc(a.name)}</b><b style="color:${v[1]};white-space:nowrap">${v[0]}</b></div>
+          <div class="sub" style="font-size:14px">${a.for_sale} on the books${a.problems.length?'. '+a.problems.map(esc).join('. '):''}</div></div>`;}).join('');
+  }catch(e){ b.innerHTML='<div class="empty">No check has run yet. It appears after the next nightly run.</div>'; }
+}
 function closePanel(){ document.getElementById('panel').classList.remove('open'); }
 function renderPanel(){
   const b=document.getElementById('sl-body');

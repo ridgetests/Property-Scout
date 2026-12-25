@@ -1,58 +1,33 @@
 name: Diagnose agent scraper (which agents return listings)
 
-# Manual button. Runs ONLY the local estate-agent website scraper (fetch_agents.py) --
-# no Homedata, no cost -- against a FRESH state so it reports EVERY current listing, not
-# just new ones. Prints a per-agent tally so we can see which agents are working and which
-# are silently failing ("lots of one agent, where's the rest?"). Commits nothing.
-#
-# Politeness is unchanged: robots.txt is respected and the 10s crawl-delay is kept; only
-# the per-agent detail-fetch cap is trimmed so the diagnostic finishes in reasonable time.
+# Manual button. Reads a few homes from every local agent and prints a report card: could we get
+# in, how many GU9/GU10 homes, how complete each one is, plus samples to compare with the live
+# page. Commits nothing. robots.txt and the 10s crawl delay are kept.
 
 on:
   workflow_dispatch:
+    inputs:
+      reads:
+        description: "Homes to read per agent"
+        default: "6"
 
 jobs:
   diagnose:
     runs-on: ubuntu-latest
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-
-      - name: Install dependencies (now incl. BeautifulSoup + lxml)
-        run: pip install -r requirements.txt
-
-      - name: Run the agent scraper (fresh state, no commit)
+      - run: pip install -r requirements.txt
+      - name: Page-reading tests
+        run: python tests/test_agents.py
+      - name: Read a few homes from each agent
         env:
-          AGENTS_STATE_FILE: /tmp/fresh_agents_state.json   # empty -> report ALL, not just new
-          AGENTS_MAX_FETCHES: "8"                            # trim detail fetches so it finishes
-        run: python fetch_agents.py || true
-
-      - name: Per-agent tally
-        run: |
-          python - <<'PY'
-          import json, collections, os
-          if not os.path.exists("agent_listings.json"):
-              print("No agent_listings.json produced -- the scraper returned nothing at all.")
-              raise SystemExit(0)
-          data = json.load(open("agent_listings.json"))
-          rows = data if isinstance(data, list) else (data.get("listings") or [])
-          def who(r): return str(r.get("source") or r.get("agent") or "?")
-          by = collections.Counter(who(r) for r in rows)
-          img = collections.Counter(who(r) for r in rows if r.get("image"))
-          n_img = sum(1 for r in rows if r.get("image"))
-          print("TOTAL agent listings:", len(rows), "| with a photo:", n_img)
-          print("by agent  (listings / with photo):")
-          for name, n in by.most_common():
-              print("  %4d  %3d photo  %s" % (n, img.get(name, 0), name))
-          print("\nexample photo URLs (proves the capture works):")
-          shown = 0
-          for r in rows:
-              if r.get("image") and shown < 4:
-                  print("  [%s] %s" % (who(r), r["image"][:110]))
-                  shown += 1
-          if not shown:
-              print("  (none captured -- flag this to Claude)")
-          # agents at 0 listings, or 0 photos, are the ones to investigate
-          PY
+          AGENTS_STATE_FILE: /tmp/state.json          # starts empty, so nothing old hides a fault
+          AGENTS_HEALTH_FILE: /tmp/health.json
+          AGENTS_MAX_FETCHES: ${{ inputs.reads || '6' }}
+          AGENTS_MAX_OUTSIDE: "0"
+          AGENTS_SAMPLES: "6"
+        run: python fetch_agents.py

@@ -2990,7 +2990,8 @@ def agent_to_property(rec):
         "description_raw": html.unescape(str(rec.get("desc") or ""))[:600],
         "enrichment": {"market": {"reductions": reductions,
                                   "is_reduced": bool(rec.get("price_reduced")),
-                                  "status": rec.get("status"), "dom": None,
+                                  "status": rec.get("status") or ("Listed" if rec.get("read_ok") else None),
+                                  "dom": None,
                                   "added_date": rec.get("first_seen")}},
         "comps": [],
     }
