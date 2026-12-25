@@ -1,0 +1,39 @@
+name: Diagnose Rightmove (Firecrawl) — complete on-market coverage
+
+# Manual button. Pulls all on-market detached houses in your patch from Rightmove via
+# Firecrawl (every agent, structured), clips to the area polygon, and prints a summary:
+# count, distinct agents, photos, floor areas, sample. Proves coverage and confirms the
+# Firecrawl endpoint BEFORE we wire Rightmove into the nightly scout. Commits nothing.
+#
+# ONE-TIME SETUP: create a Firecrawl account (free tier to start), copy your API key
+# (fc-...), then repo -> Settings -> Secrets and variables -> Actions -> New repository
+# secret: name FIRECRAWL_API_KEY, value <your key>. Then press "Run workflow".
+#
+# Cost: ~5 Firecrawl credits per page, capped at PS_RM_MAX_PAGES (default 12 = 60 max).
+
+on:
+  workflow_dispatch:
+    inputs:
+      location:
+        description: "Centre of search (postcode/town)"
+        default: "GU10 4RW"
+      radius:
+        description: "Radius in miles"
+        default: "3"
+
+jobs:
+  diagnose:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+      - name: Pull Rightmove listings (Firecrawl)
+        env:
+          FIRECRAWL_API_KEY: ${{ secrets.FIRECRAWL_API_KEY }}
+          PS_RM_LOCATION: ${{ github.event.inputs.location }}
+          PS_RM_RADIUS: ${{ github.event.inputs.radius }}
+        run: python fetch_rightmove.py
