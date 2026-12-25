@@ -1,0 +1,339 @@
+{
+ "generated_at": "2026-12-25T14:41:46Z",
+ "agents": [
+  {
+   "key": "winkworth_farnham",
+   "name": "Winkworth (Farnham)",
+   "verdict": "patchy",
+   "problems": [
+    "type on only 40%"
+   ],
+   "found": 15,
+   "for_sale": 15,
+   "expect": null,
+   "unread": 0,
+   "complete": {
+    "price": 100,
+    "beds": 100,
+    "type": 40,
+    "status": 100,
+    "location": 100
+   },
+   "last_ok": "2026-12-25T14:30:39Z"
+  },
+  {
+   "key": "grantley",
+   "name": "Grantley",
+   "verdict": "patchy",
+   "problems": [
+    "type on only 0%"
+   ],
+   "found": 2,
+   "for_sale": 1,
+   "expect": null,
+   "unread": 0,
+   "complete": {
+    "price": 100,
+    "beds": 100,
+    "type": 0,
+    "status": 100,
+    "location": 100
+   },
+   "last_ok": "2026-12-25T14:30:52Z"
+  },
+  {
+   "key": "warren_powell_richards",
+   "name": "Warren Powell Richards",
+   "verdict": "blocked",
+   "problems": [
+    "The site refused Scout"
+   ],
+   "found": 39,
+   "for_sale": 39,
+   "expect": 23,
+   "unread": 0,
+   "complete": {
+    "price": null,
+    "beds": null,
+    "type": null,
+    "status": null,
+    "location": null
+   },
+   "last_ok": null
+  },
+  {
+   "key": "homes_ea",
+   "name": "Homes Estate Agents",
+   "verdict": "blocked",
+   "problems": [
+    "The site refused Scout"
+   ],
+   "found": 0,
+   "for_sale": 0,
+   "expect": null,
+   "unread": 0,
+   "complete": {
+    "price": null,
+    "beds": null,
+    "type": null,
+    "status": null,
+    "location": null
+   },
+   "last_ok": null
+  },
+  {
+   "key": "hamptons_farnham",
+   "name": "Hamptons (Farnham)",
+   "verdict": "blocked",
+   "problems": [
+    "The site refused Scout"
+   ],
+   "found": 0,
+   "for_sale": 0,
+   "expect": 30,
+   "unread": 0,
+   "complete": {
+    "price": null,
+    "beds": null,
+    "type": null,
+    "status": null,
+    "location": null
+   },
+   "last_ok": null
+  },
+  {
+   "key": "keats_fearn",
+   "name": "Keats Fearn",
+   "verdict": "blocked",
+   "problems": [
+    "The site refused Scout"
+   ],
+   "found": 0,
+   "for_sale": 0,
+   "expect": 23,
+   "unread": 0,
+   "complete": {
+    "price": null,
+    "beds": null,
+    "type": null,
+    "status": null,
+    "location": null
+   },
+   "last_ok": null
+  },
+  {
+   "key": "trueman_grundy",
+   "name": "Trueman & Grundy",
+   "verdict": "catching up",
+   "problems": [
+    "60 to re-read"
+   ],
+   "found": 97,
+   "for_sale": 82,
+   "expect": null,
+   "unread": 0,
+   "complete": {
+    "price": 100,
+    "beds": 100,
+    "type": 100,
+    "status": 100,
+    "location": 100
+   },
+   "last_ok": "2026-12-25T14:23:00Z"
+  },
+  {
+   "key": "andrew_lodge",
+   "name": "Andrew Lodge",
+   "verdict": "catching up",
+   "problems": [
+    "38 to re-read"
+   ],
+   "found": 78,
+   "for_sale": 78,
+   "expect": 28,
+   "unread": 0,
+   "complete": {
+    "price": 100,
+    "beds": 100,
+    "type": 98,
+    "status": 100,
+    "location": 100
+   },
+   "last_ok": "2026-12-25T14:23:00Z"
+  },
+  {
+   "key": "curchods",
+   "name": "Curchods",
+   "verdict": "catching up",
+   "problems": [
+    "67 still to read",
+    "39 to re-read"
+   ],
+   "found": 78,
+   "for_sale": 73,
+   "expect": 39,
+   "unread": 67,
+   "complete": {
+    "price": 100,
+    "beds": 100,
+    "type": 91,
+    "status": 94,
+    "location": 100
+   },
+   "last_ok": "2026-12-25T14:23:00Z"
+  },
+  {
+   "key": "bourne",
+   "name": "Bourne",
+   "verdict": "catching up",
+   "problems": [
+    "291 still to read"
+   ],
+   "found": 40,
+   "for_sale": 17,
+   "expect": 65,
+   "unread": 291,
+   "complete": {
+    "price": 100,
+    "beds": 100,
+    "type": 100,
+    "status": 100,
+    "location": 100
+   },
+   "last_ok": "2026-12-25T14:33:09Z"
+  },
+  {
+   "key": "charters",
+   "name": "Charters",
+   "verdict": "catching up",
+   "problems": [
+    "1 still to read",
+    "1 to re-read"
+   ],
+   "found": 38,
+   "for_sale": 37,
+   "expect": 20,
+   "unread": 1,
+   "complete": {
+    "price": 100,
+    "beds": 100,
+    "type": 94,
+    "status": 100,
+    "location": 100
+   },
+   "last_ok": "2026-12-25T14:23:00Z"
+  },
+  {
+   "key": "bridges",
+   "name": "Bridges",
+   "verdict": "catching up",
+   "problems": [
+    "71 still to read"
+   ],
+   "found": 38,
+   "for_sale": 38,
+   "expect": 58,
+   "unread": 71,
+   "complete": {
+    "price": 100,
+    "beds": 97,
+    "type": 97,
+    "status": 89,
+    "location": 100
+   },
+   "last_ok": "2026-12-25T14:33:32Z"
+  },
+  {
+   "key": "seymours_godalming",
+   "name": "Seymours (Godalming)",
+   "verdict": "catching up",
+   "problems": [
+    "5 still to read"
+   ],
+   "found": 6,
+   "for_sale": 6,
+   "expect": null,
+   "unread": 5,
+   "complete": {
+    "price": 100,
+    "beds": 100,
+    "type": 83,
+    "status": 100,
+    "location": 100
+   },
+   "last_ok": "2026-12-25T14:23:00Z"
+  },
+  {
+   "key": "mackenzie_smith",
+   "name": "Mackenzie Smith",
+   "verdict": "good",
+   "problems": [],
+   "found": 19,
+   "for_sale": 18,
+   "expect": null,
+   "unread": 0,
+   "complete": {
+    "price": 100,
+    "beds": 100,
+    "type": 100,
+    "status": 22,
+    "location": 100
+   },
+   "last_ok": "2026-12-25T14:23:00Z"
+  },
+  {
+   "key": "strutt_parker_farnham",
+   "name": "Strutt & Parker (Farnham)",
+   "verdict": "good",
+   "problems": [],
+   "found": 12,
+   "for_sale": 10,
+   "expect": null,
+   "unread": 0,
+   "complete": {
+    "price": 100,
+    "beds": 100,
+    "type": 100,
+    "status": 60,
+    "location": 100
+   },
+   "last_ok": "2026-12-25T14:31:07Z"
+  },
+  {
+   "key": "purplebricks",
+   "name": "Purplebricks (online / ex-Strike)",
+   "verdict": "good",
+   "problems": [],
+   "found": 5,
+   "for_sale": 5,
+   "expect": null,
+   "unread": 0,
+   "complete": {
+    "price": 100,
+    "beds": 100,
+    "type": 100,
+    "status": 100,
+    "location": 100
+   },
+   "last_ok": "2026-12-25T14:31:33Z"
+  },
+  {
+   "key": "clarke_gammon",
+   "name": "Clarke Gammon",
+   "verdict": "good",
+   "problems": [],
+   "found": 3,
+   "for_sale": 2,
+   "expect": null,
+   "unread": 0,
+   "complete": {
+    "price": 100,
+    "beds": 100,
+    "type": 100,
+    "status": 100,
+    "location": 100
+   },
+   "last_ok": "2026-12-25T14:30:08Z"
+  }
+ ]
+}
