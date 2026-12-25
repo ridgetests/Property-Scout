@@ -37,8 +37,9 @@ TARGET_TYPES = ("detached", "bungalow", "cottage", "farm",
 # Home anchor (GU10 4RW, Wrecclesham) and the hand-drawn target patch: the rural
 # bowl south of Farnham. Properties outside this polygon are dropped. Vertices are
 # (lat, lng), tracing south-of-Farnham -> Tilford -> Churt -> Rowledge.
-# (3 Boundstone Close, GU10 4RW -- Boundstone/Rowledge; from the OS grid reference.)
-HOME = (51.1865, -0.8173)
+# This is the POSTCODE CENTRE, not the house: distances are shown to 0.1 mi so it makes no
+# difference, and this repo is public. Do not add a house number or title number here.
+HOME = (51.1918, -0.8054)
 # The tight, hand-drawn core patch. AREA_POLYGON below is this grown outward by
 # AREA_MARGIN_KM, so more nearby agent stock (Godalming/Haslemere/Alton edges)
 # qualifies while the shape stays the same. Set AREA_MARGIN_KM = 0 to revert to the
@@ -99,6 +100,7 @@ def _expand_polygon(poly, km):
 # Convex hull first (guarantees the buffer never drops core area), then grow it out.
 AREA_POLYGON = _expand_polygon(_convex_hull(AREA_POLYGON_BASE), AREA_MARGIN_KM)
 
+RIGHTMOVE_ENABLED = os.environ.get("PS_RIGHTMOVE", "") == "1"   # off by default: owner's call to switch on
 AGENTS_ENABLED = True   # local estate-agent website listings (fetch_agents.py) - the
                         # portal-free "Rightmove replacement". Fully guarded: any failure
                         # or an unreachable site can never break the nightly run.
@@ -116,18 +118,20 @@ PROBATE_MAX_PRICE = 900_000              # skip estimates above this
 PROBATE_MIN_PRICE = 300_000              # skip cheap flats / small terraces
 PROBATE_TYPES = ("detached", "semi", "terraced")   # houses only (excludes "flat"); widen/narrow freely
 PROBATE_KEEP_UNKNOWN = True              # keep long-held homes Land Registry can't price (often the best)
-HOME_FLOOR_AREA_M2 = 144                 # 3 Boundstone Close internal floor area (m2), from floor plan
+HOME_FLOOR_AREA_M2 = 144                 # home internal floor area (m2), from floor plan
 HOME_FOOTPRINT_M2 = 72                   # home ground-floor footprint (m2) = 144 floor / 2 storeys. The
                                          # home is a SEMI, so its OS footprint is merged with the neighbour
                                          # and can't be read directly - this is the derived baseline.
-HOME_PLOT_M2 = 380                       # measured plot area (m2) from title plan SY519861
-HOME_PLOT_OUTLINE = [[-5.27, -19.32], [4.58, -19.32], [6.07, 19.32], [-5.38, 19.32]]  # plot shape, centred metres
+HOME_PLOT_M2 = 417                       # home plot (m2) in the same Land Registry layer used to
+                                         # measure every candidate, so comparisons are like for like
+HOME_PLOT_OUTLINE = [[-6.98, 18.9], [-2.09, 7.78], [-1.4, 6.67], [-0.7, 5.56], [0.7, 3.34], [16.05, -11.12], [8.37, -18.9], [2.09, -13.34], [-3.49, -8.9], [-3.49, -7.78], [-11.16, 2.22], [-12.56, 4.45], [-13.26, 5.56], [-13.95, 6.67], [-14.65, 6.67], [-16.05, 8.9]]  # plot shape, centred metres
 PLOTS_FILE = Path(__file__).resolve().parent / "plots_waverley.json.gz"  # HMLR INSPIRE parcels
 FOOTPRINTS_FILE = Path(__file__).resolve().parent / "footprints_bowl.json.gz"  # OS OpenMap Local buildings
 PPD_FILE = Path(__file__).resolve().parent / "price_paid_region.json.gz"  # HM Land Registry Price Paid (local)
 EPC_LOCAL_FILE = Path(__file__).resolve().parent / "epc_region.json.gz"  # bulk EPC certs for comps (optional)
 UPRN_FILE = Path(__file__).resolve().parent / "uprn_coords.json.gz"  # OS Open UPRN -> precise coords (optional; built by make_uprn.py)
-MIN_PLOT_M2 = HOME_PLOT_M2               # gate: lead plot must be >= your home plot
+MIN_PLOT_M2 = 380                        # gate: smallest plot worth seeing (confirmed plots only)
+UNCONFIRMED_PLOT_WEIGHT = 1 / 3          # how much a plot we can't tie to the house may move the score
 DETACHED_ONLY = True                     # gate: drop clear non-detached dwellings
 EXCLUDE_DISTRICTS = {"GU11", "GU12", "GU14", "GU51", "GU52"}  # Aldershot/Farnborough/Fleet - out of area
 # Home-patch districts. Some agents (e.g. Andrew Lodge) publish only the OUTWARD code
@@ -626,7 +630,8 @@ def seed_geocache_from_properties(conn):
         try:
             p = json.loads(r["payload"])
             pc, lat, lng = p.get("postcode"), p.get("lat"), p.get("lng")
-            if pc and lat is not None and lng is not None:
+            # a pin is one house, not the postcode: caching it would move every other home there
+            if pc and lat is not None and lng is not None and not p.get("pinned"):
                 conn.execute("INSERT OR IGNORE INTO geocache VALUES (?,?,?)", (pc, lat, lng))
                 n += 1
         except Exception:
@@ -987,6 +992,18 @@ def _band01(x, lo, hi):
     return max(0.0, min(1.0, (x - lo) / (hi - lo)))
 
 
+_HOUSE_NO_RE = re.compile(r"(?:^|,\s*)\d+[a-z]?\s+[a-z]", re.I)
+_FOR_SALE_RE = re.compile(r"^.*?\bfor sale in\s+", re.I)
+
+
+def plot_is_confirmed(p):
+    """True only when the plot was measured at THIS house: an exact coordinate AND a house
+    number in the address. Agents often give just a street, where an EPC match (and so the
+    coordinate) can belong to a neighbour."""
+    addr = _FOR_SALE_RE.sub("", p.get("address") or "")
+    return bool(p.get("precise_location")) and bool(_HOUSE_NO_RE.search(addr))
+
+
 def score_property(p):
     """Differentiated composite score across five axes. Feasibility is a
     placeholder (1.0) until the constraint layer (Green Belt / AONB) is added."""
@@ -1011,34 +1028,36 @@ def score_property(p):
         if clipped:
             pot_note += " \u00b7 approx, capped"
     else:
-        ratio, potential, pot_note = 0, 0.35, "plot unverified"
+        ratio, potential, pot_note = 0, 0.35, "plot unknown"
+    confirmed = bool(plot) and plot_is_confirmed(p)
+    p["plot_confirmed"] = confirmed
     fb = p.get("footprints") or {}
     cov = fb.get("coverage_pct")
     if plot and cov is not None and cov <= 12:
         potential = min(1.0, potential + 0.08)
         pot_note += f" · {cov}% built (room to develop)"
+    if plot and not confirmed:
+        # Pull the plot-based part most of the way back to the "plot unknown" baseline, and
+        # don't let a guess decide the typology or claim an outbuilding.
+        potential = 0.35 + (potential - 0.35) * UNCONFIRMED_PLOT_WEIGHT
+        pot_note += " · not confirmed, counts for less"
+        ratio, fb = 0, {}
     price = p.get("price") or p.get("est_mid")
-    est_mid = p.get("est_mid")
-    if price:
-        # TRUE value = how far the asking price sits BELOW comparable sold evidence.
-        # Only meaningful when we hold an independent asking price AND a comp-based
-        # estimate that differ (probate leads price==est_mid, so they fall through to
-        # the affordability prior). Trust scales with the number of comps. A wider
-        # comp band means MORE uncertainty, so - unlike before - it never lifts value.
-        if est_mid and est_mid > 0 and abs(est_mid - price) > max(1, 0.005 * est_mid):
-            discount = max(-0.5, min(0.5, (est_mid - price) / est_mid))  # +ve = under comps
-            reliable = _band01(p.get("est_n") or 0, 3, 12)               # 3 comps->0, 12+->1
-            value = min(1.0, max(0.0, 0.5 + discount * (0.6 + 0.4 * reliable)))
-            _sign = "+" if discount >= 0 else ""
-            val_note = (f"\u00a3{round(price/1000)}k vs \u00a3{round(est_mid/1000)}k comps "
-                        f"({_sign}{round(discount*100)}%)")
-        else:
-            # Fallback prior: no comp evidence yet (e.g. public listings) - reward
-            # absolute affordability within the target range. Weaker than a real discount.
-            value = 1.0 - _band01(price, PROBATE_MIN_PRICE, PROBATE_MAX_PRICE)
-            val_note = f"~\u00a3{round(price/1000)}k"
+    # Value = the asking price against similar homes that have sold. No asking price or no
+    # like-for-like comparison means a neutral score, never a reward.
+    v = judge_price(p)
+    if v:
+        gap = max(-0.35, min(0.35, v["pct"] / 100))
+        if v["verdict"] == "check":
+            gap = 0.10            # too good to be true: don't let it jump the queue
+        value = 0.5 + gap * (1.2 if p["est_matched_on"] == "floor area" else 1.0)
+        val_note = (f"asking \u00a3{round(price/1000)}k, similar homes about "
+                    f"\u00a3{round(p['est_mid']/1000)}k")
+        if v["verdict"] == "check":
+            val_note += " \u00b7 unusually cheap, so check why"
     else:
-        value, val_note = 0.4, "price unknown"
+        value = 0.4
+        val_note = "no asking price to judge" if p.get("is_probate") else "no fair comparison yet"
     # Planning potential: bankable consent lifts the Potential axis; softer marketed
     # "potential" is handled below as an Edge nudge. Zero API cost (text + cached PlanIt).
     psig = planning_signals(p)
@@ -1086,7 +1105,7 @@ def score_property(p):
     perm = p.get("permission")
     setting = p.get("setting")
     rural = setting is not None and setting <= 12
-    outb = (p.get("footprints") or {}).get("outbuilding")
+    outb = fb.get("outbuilding")
     # typology: a stated planning consent leads everything (it's the rarest, hardest
     # signal to fake); then development/setting/conversion plays when they stack up.
     if psig["consented"] and psig["agri"]:
@@ -1103,8 +1122,8 @@ def score_property(p):
         typ = "Setting play"
     elif ratio >= 2.0:
         typ = "Plot play"
-    elif price and value >= 0.7:
-        typ = "Anomaly"
+    elif v and v["verdict"] == "low":
+        typ = "Good value"
     elif edge >= 0.10:
         typ = "Motivated seller"
     elif fit >= 0.7 and ratio >= 1.0:
@@ -1161,9 +1180,12 @@ def _area_ok(lat, lng, postcode=None):
 def apply_gates(props, conn=None):
     """Stamp plot size; apply detached + plot-size hard gates (keep unverified plots)."""
     out = []
-    dropped_type = dropped_plot = dropped_area = dropped_offthesis = 0
+    dropped_type = dropped_plot = dropped_area = dropped_offthesis = dropped_sold = 0
     for p in props:
-        if p.get("lat") is not None and not _area_ok(p["lat"], p["lng"], p.get("postcode")):
+        if ((p.get("enrichment") or {}).get("market") or {}).get("status") in UNAVAILABLE:
+            dropped_sold += 1
+            continue
+        if p.get("lat") is not None and not _area_ok(p["lat"], p["lng"], None if p.get("pinned") else p.get("postcode")):
             dropped_area += 1
             continue
         _pcd_parts = (p.get("postcode") or "").split()
@@ -1202,7 +1224,8 @@ def apply_gates(props, conn=None):
             if "plot-unverified" not in fl:
                 fl.append("plot-unverified")
         p["plot_m2"] = area
-        if area is not None and area < MIN_PLOT_M2:
+        # Only a confirmed plot can rule a home out: a small plot at the postcode may be next door's.
+        if area is not None and area < MIN_PLOT_M2 and plot_is_confirmed(p):
             dropped_plot += 1
             continue
         if area is None:
@@ -1245,8 +1268,8 @@ def apply_gates(props, conn=None):
         p["setting"] = _local_density(lat, lng)
         score_property(p)
         out.append(p)
-    if dropped_type or dropped_plot or dropped_area or dropped_offthesis:
-        print(f"- gates: dropped {dropped_area} out-of-area, {dropped_type} non-detached, "
+    if dropped_type or dropped_plot or dropped_area or dropped_offthesis or dropped_sold:
+        print(f"- gates: {dropped_sold} already sold, dropped {dropped_area} out-of-area, {dropped_type} non-detached, "
               f"{dropped_offthesis} over £{SEARCH['max_price']//1000}k / under {SEARCH['min_beds']} bed, "
               f"{dropped_plot} under {MIN_PLOT_M2} m2 plot")
     return out
@@ -1956,6 +1979,103 @@ def find_comps(postcode, paon, want_type=None, addr_line="", k=6, years=12,
                   "pc": r["pc"]} for r in chosen]
     return ctx, comp_list
 
+_PPD_BY_DISTRICT = None
+_TYPE_INDEX = None
+VALUE_MIN_SALES = 5
+
+
+def _sales_by_district():
+    global _PPD_BY_DISTRICT, _TYPE_INDEX
+    if _PPD_BY_DISTRICT is None:
+        by, years = {}, {}
+        for r in _load_ppd():
+            by.setdefault(r["pc"].split(" ")[0], []).append(r)
+            years.setdefault((r["t"], int(r["d"][:4])), []).append(r["p"])
+        _PPD_BY_DISTRICT = by
+        # median price per year FOR EACH TYPE: a year that sold more flats must not drag down
+        # the restated price of a detached house
+        _TYPE_INDEX = {k: sorted(v)[len(v) // 2] for k, v in years.items() if len(v) >= 8}
+    return _PPD_BY_DISTRICT
+
+
+def _restate(price, typ, year):
+    _sales_by_district()
+    latest = max((y for t, y in _TYPE_INDEX if t == typ), default=None)
+    a, b = _TYPE_INDEX.get((typ, year)), _TYPE_INDEX.get((typ, latest))
+    return price * b / a if a and b else None
+
+
+def value_from_similar(postcode, street, kind, beds=0, floor_m2=None, paon="", years=8, k=12):
+    """What similar homes have sold for: SAME TYPE and SIMILAR SIZE, nearest first.
+    Size is floor area when we know it is this home's own, otherwise the number of rooms on
+    each sale's energy certificate (bedrooms + 2, give or take one). If type or size is
+    unknown there is no fair comparison, so this returns {} rather than a guess.
+
+    Tested on 1,200 local house sales from 2024 on, predicting each from earlier sales only.
+    Typical error: 10% on floor area, 13% on rooms. The old any-type area figure: 22%."""
+    typ = {"detached": "detached", "semi": "semi", "terrace": "terraced", "terraced": "terraced"}.get(kind)
+    if not typ or not (floor_m2 or beds):
+        return {}
+    pc = (postcode or "").upper().strip()
+    if not pc:
+        return {}
+    dist, sec = pc.split(" ")[0], (_sector(pc) if " " in pc else None)
+    street = _norm_addr(street)
+    this_year = datetime.now(timezone.utc).year
+    certs, pool = _load_epc_local(), []
+    for r in _sales_by_district().get(dist, []):
+        y = int(r["d"][:4])
+        if r["t"] != typ or y < this_year - years:
+            continue
+        if paon and r["pc"] == pc and r["n"] == str(paon).upper():
+            continue
+        cert = certs.get((r["pc"] + "|" + r["n"]).upper()) or {}
+        if floor_m2:
+            fa = cert.get("fa")
+            if not fa or not 0.75 <= fa / floor_m2 <= 1.30:
+                continue
+        else:
+            rooms = cert.get("rooms")
+            if not rooms or abs(rooms - (beds + 2)) > 1:
+                continue
+        now = _restate(r["p"], typ, y)
+        if now:
+            pool.append((r, now / cert["fa"] * floor_m2 if floor_m2 else now))
+    scopes = [("same street", lambda r: bool(street) and _norm_addr(r.get("s")) == street)]
+    if sec:
+        scopes += [("same postcode", lambda r: r["pc"] == pc), ("nearby", lambda r: _sector(r["pc"]) == sec)]
+    scopes.append((dist, lambda r: True))
+    for basis, near in scopes:
+        got = [x for x in pool if near(x[0])]
+        if len(got) >= VALUE_MIN_SALES:
+            break
+    else:
+        return {}
+    got = sorted(got, key=lambda x: x[0]["d"], reverse=True)[:k]
+    vals, n = sorted(v for _, v in got), len(got)
+    return {"est_low": int(vals[n // 4]), "est_mid": int(vals[n // 2]),
+            "est_high": int(vals[min(n - 1, 3 * n // 4)]), "n_comps": n, "basis": basis,
+            "basis_type": typ, "matched_on": "floor area" if floor_m2 else "bedrooms",
+            "comps": [{"addr": (r["n"] + " " + (r.get("s") or "").title()).strip(), "price": r["p"],
+                       "year": r["d"][:4], "adj": int(v), "pc": r["pc"]} for r, v in got[:6]]}
+
+
+def judge_price(p):
+    """Is the asking price low, fair or high against similar homes? Only where there is a real
+    asking price AND a like-for-like comparison. Stamps p["value"] for the app."""
+    ask, mid, on = p.get("price"), p.get("est_mid"), p.get("est_matched_on")
+    if p.get("is_probate") or not ask or not mid or not on:
+        p["value"] = None
+        return None
+    gap = (mid - ask) / mid
+    margin = 0.10 if on == "floor area" else 0.13      # the method's own typical error
+    verdict = ("check" if gap > 0.35 else              # too good: usually wrong data or a catch
+               "low" if gap > margin and ask < p["est_low"] else
+               "high" if gap < -margin and ask > p["est_high"] else "fair")
+    p["value"] = {"gap": int(mid - ask), "pct": round(gap * 100), "verdict": verdict}
+    return p["value"]
+
+
 def price_context_local(postcode, paon, want_type=None, years=10):
     """Estimate value from local sold prices: same property type, closest
     geography, recent, restated in today's money. Returns the same shape as the
@@ -2517,9 +2637,13 @@ def fetch_probate_leads(conn):
                     "terraced" if "terrace" in _bf else None)
         # THE HUMAN PROCESS: named comparable sales first (same street where
         # possible), own-sale anchor / area band as fallback. Local file - never blocked.
-        ctx, local_comps = find_comps(x["postcode"], x.get("paon"), epc_type,
-                                      x.get("addr_line", ""),
-                                      subject_fa=epc.get("floor_area_m2"), conn=conn)
+        ctx = value_from_similar(x["postcode"], re.sub(r"^\d+[A-Za-z]?\s+", "", x.get("addr_line", "").split(",")[0]),
+                                 epc_type, 0, epc.get("floor_area_m2"), x.get("paon") or "")
+        local_comps = ctx.get("comps") or []
+        if not ctx.get("est_mid"):
+            ctx, local_comps = find_comps(x["postcode"], x.get("paon"), epc_type,
+                                          x.get("addr_line", ""),
+                                          subject_fa=epc.get("floor_area_m2"), conn=conn)
         if not ctx.get("est_mid"):
             ctx = price_context_local(x["postcode"], x.get("paon"), epc_type)
             local_comps = []
@@ -2574,7 +2698,7 @@ def fetch_probate_leads(conn):
             "est_mid": ctx.get("est_mid"),
             "local_comps": local_comps[:6],
             "est_basis": ctx.get("basis", ""), "est_n": ctx.get("n_comps"),
-            "est_basis_type": ctx.get("basis_type", ""),
+            "est_basis_type": ctx.get("basis_type", ""), "est_matched_on": ctx.get("matched_on"),
             "source": {"name": "The Gazette", "url": x["url"], "uprn": ""},
             "source_label": "PROBATE",
             "enrichment": {"market": {}, "plot": {}, "equity": {}},
@@ -2718,14 +2842,20 @@ def enrich_listings(conn, props, budget):
         # snap onto the precise UPRN coordinate if we have one (EPC cert or portal feed),
         # so the plot/footprint match is this dwelling's own, not the enclosing parcel
         _apply_precise_location(p, epc.get("uprn") or (p.get("source") or {}).get("uprn"))
-        want_type = _listing_want_type(p.get("property_type"), epc.get("built_form"))
         fa = epc.get("floor_area_m2")
-        # local, free comps (same routine as probate); size-matched only when a subject
-        # floor area is known AND the bulk EPC file supplies comp floor areas (no live calls).
-        ctx, comps = find_comps(pc, paon, want_type, addr_line, subject_fa=fa, conn=conn)
-        if not ctx.get("est_mid"):
-            ctx = price_context_local(pc, paon, want_type)
-            comps = []
+        # An EPC matched on street alone can be a neighbour's, so its size and form only count
+        # when the listing gives a house number. The agent's own wording comes first.
+        clean = _FOR_SALE_RE.sub("", p.get("address") or "")
+        own_epc = bool(_HOUSE_NO_RE.search(clean))
+        kind = dwelling_kind(p.get("property_type") or "", p.get("description_raw") or "")
+        if not kind and own_epc:
+            kind = _listing_want_type(None, epc.get("built_form"))
+        street = re.sub(r"^\d+[A-Za-z]?\s+", "", clean.split(",")[0].strip())
+        ctx = value_from_similar(pc, street, kind, p.get("beds") or 0, fa if own_epc else None, paon)
+        comps = ctx.get("comps")
+        for key in ("est_low", "est_mid", "est_high", "est_basis", "est_n", "est_basis_type",
+                    "est_matched_on", "local_comps"):
+            p.pop(key, None)
         if fa:
             p["floor_area_m2"] = fa
         if epc.get("built_form"):
@@ -2743,12 +2873,58 @@ def enrich_listings(conn, props, budget):
             p["est_basis"] = ctx.get("basis", "")
             p["est_n"] = ctx.get("n_comps")
             p["est_basis_type"] = ctx.get("basis_type", "")
+            p["est_matched_on"] = ctx.get("matched_on")
             p["local_comps"] = (comps or [])[:6]
             valued += 1
     print(f"- listings enriched: {valued} with a comp estimate, {enriched} with EPC "
           f"(EPC budget left {budget[0]}/{LISTING_EPC_CAP}; "
           f"{skipped} numberless skipped to save the budget)")
     return props
+
+
+_KIND_NOUN = r"(?:\w+\s+){0,3}?(?:house|home|bungalow|cottage|property|residence|villa)"
+_KIND_RES = [
+    ("flat", re.compile(r"\b(?:flat|apartment|maisonette|penthouse|studio)\b", re.I)),
+    ("bungalow", re.compile(r"\b(?:bungalow|chalet)\b", re.I)),
+    ("semi", re.compile(r"\bsemi[\s-]*detached\b", re.I)),
+    ("terrace", re.compile(r"\bterraced?\b|\btown\s?house\b", re.I)),
+    ("detached", re.compile(r"\bdetached\b", re.I)),
+]
+_KIND_DESC_RES = [
+    ("flat", re.compile(r"\b(?:apartment|maisonette|(?:ground|first|second|top) floor flat)\b", re.I)),
+    ("semi", re.compile(r"\bsemi[\s-]*detached\s+" + _KIND_NOUN, re.I)),
+    ("terrace", re.compile(r"\b(?:mid|end)[\s-]*(?:of[\s-]*)?terraced?\b|\bterraced\s+" + _KIND_NOUN, re.I)),
+    ("bungalow", re.compile(r"\bbungalow\b", re.I)),
+    ("detached", re.compile(r"\bdetached\s+" + _KIND_NOUN, re.I)),
+]
+
+
+def dwelling_kind(label, desc=""):
+    """'detached' / 'semi' / 'terrace' / 'bungalow' / 'flat', or None if nobody says.
+    The heading or type label decides; the description only helps when they are silent, and
+    needs a whole phrase so "detached garage" can't make a terrace a detached house."""
+    for kind, rx in _KIND_RES:
+        if rx.search(label or ""):
+            return kind
+    for kind, rx in _KIND_DESC_RES:
+        if rx.search((desc or "")[:300]):
+            return kind
+    return None
+
+
+def full_postcode_for(address, outward):
+    """"17 Frensham Road, Lower Bourne, Farnham, GU9" -> its full postcode, from past sales
+    of that same numbered house. Only when exactly one postcode fits; otherwise ''."""
+    m = re.match(r"\s*(\d+[A-Za-z]?)\s+([^,]+)", address or "")
+    if not m or not outward:
+        return ""
+    num, street = m.group(1).upper(), _norm_addr(m.group(2))
+    hits = {r["pc"] for r in _sales_by_district().get(outward.upper(), [])
+            if r["n"] == num and _norm_addr(r.get("s")) == street}
+    return hits.pop() if len(hits) == 1 else ""
+
+
+UNAVAILABLE = {"Sold", "Sold STC", "Sale Agreed", "Let Agreed", "To Let"}
 
 
 def agent_to_property(rec):
@@ -2772,6 +2948,8 @@ def agent_to_property(rec):
     if (_al in ("property", "properties", "for sale", "search results")
             or "archive" in _al or "search result" in _al or "page not found" in _al):
         return None
+    if _outward_only(postcode):
+        postcode = full_postcode_for(_FOR_SALE_RE.sub("", addr), postcode) or postcode
     link = rec.get("link") or ""
     price = int(rec.get("price") or 0)
     t = html.unescape((rec.get("type") or "")).lower()
@@ -2786,6 +2964,14 @@ def agent_to_property(rec):
              "terrace" if "terrac" in t else
              "house" if ("house" in t or "home" in t or "residence" in t or "property" in t) else
              "house")   # unrecognised/junk types (webpage, realestatelisting, development) -> house
+    # A stated type beats the catch-all "house", so semis, terraces, flats and bungalows are
+    # caught by the type gate and valued against the right sales.
+    kind = dwelling_kind(" ".join((rec.get("type") or "", addr)), html.unescape(str(rec.get("desc") or "")))
+    if kind and ptype not in ("land", "barn", "farm"):
+        ptype = kind
+    # Garages and strips of land turn up in the agents' "for sale" lists: not homes.
+    if not rec.get("beds") and (0 < price < 150_000 or "garage" in t or "parking" in t):
+        return None
     pid = "ag_" + hashlib.sha1((link or (addr + postcode)).lower().encode()).hexdigest()[:10]
     reductions = 1 if rec.get("price_reduced") else 0
     # Distinguish a deliberately-unpriced listing (price on application) from a real
@@ -2794,7 +2980,7 @@ def agent_to_property(rec):
     return {
         "id": pid, "address": addr or postcode, "postcode": postcode,
         "street": addr.split(",")[0].strip() if addr else "",
-        "lat": None, "lng": None,
+        "lat": rec.get("lat"), "lng": rec.get("lng"), "pinned": rec.get("lat") is not None,
         "property_type": ptype, "beds": int(rec.get("beds") or 0), "price": price,
         "price_poa": price_poa,
         "status": "live", "streetview_url": "",
@@ -2808,7 +2994,8 @@ def agent_to_property(rec):
         "description_raw": html.unescape(str(rec.get("desc") or ""))[:600],
         "enrichment": {"market": {"reductions": reductions,
                                   "is_reduced": bool(rec.get("price_reduced")),
-                                  "status": rec.get("status"), "dom": None,
+                                  "status": rec.get("status") or ("Listed" if rec.get("read_ok") else None),
+                                  "dom": None,
                                   "added_date": rec.get("first_seen")}},
         "comps": [],
     }
@@ -2835,7 +3022,10 @@ def fetch_agent_leads():
 def fetch_rightmove_leads_safe():
     """All on-market listings via Rightmove (Firecrawl), converted to the engine's shape.
     Guarded: any failure returns [] so it can never break the run. Needs FIRECRAWL_API_KEY;
-    returns [] (and prints) when the key is absent."""
+    returns [] (and prints) when the key is absent. Off unless PS_RIGHTMOVE=1."""
+    if not RIGHTMOVE_ENABLED:
+        print("- Rightmove is switched off (set PS_RIGHTMOVE=1 to use it)")
+        return []
     try:
         from fetch_rightmove import fetch_rightmove_leads
         return fetch_rightmove_leads() or []
@@ -2922,12 +3112,18 @@ def main():
     # map pins from postcodes (free)
     seed_geocache_from_properties(conn)
     cache = load_geocache(conn)
-    need = sorted({p["postcode"] for p in props if p["postcode"] and p.get("lat") is None
+    need = sorted({p["postcode"] for p in props if p["postcode"] and (p.get("lat") is None or p.get("pinned"))
                    and p["postcode"] not in cache})
     fresh = geocode(need) if need else {}
     save_geocache(conn, fresh)
     coords = {**cache, **fresh}
     for p in props:
+        if p.get("pinned"):
+            # The agent's own map pin puts the home on its street. Drop it if it's nowhere near
+            # the postcode (a pin left on the agent's office, or on the middle of the town).
+            at = None if _outward_only(p["postcode"]) else coords.get(p["postcode"])
+            if at and _haversine_mi(at, (p["lat"], p["lng"])) > 0.75:
+                p["lat"], p["lng"], p["pinned"] = at[0], at[1], False
         if p.get("lat") is not None:
             continue                      # Rightmove gives precise coords -- never overwrite
         ll = coords.get(p["postcode"]) or _MOCK_COORDS.get(p["postcode"])
@@ -2940,13 +3136,14 @@ def main():
     # district is the home patch (their centroid can miss the fine polygon -- flag approx)
     inside = []
     for p in props:
-        if not _area_ok(p["lat"], p["lng"], p.get("postcode")):
+        if not _area_ok(p["lat"], p["lng"], None if p.get("pinned") else p.get("postcode")):
             continue
         # An outward-only postcode is placed at the DISTRICT CENTROID, so the location is
         # approximate whether or not that centroid happens to fall inside the polygon.
         # Flag it so the parcel/plot lookup is skipped (a 50 m2 parcel at the centroid was
         # binning every Andrew Lodge listing via the plot-size gate).
-        if _outward_only(p.get("postcode")):
+        # A map pin from the agent is not a guess, so those homes get a true distance.
+        if _outward_only(p.get("postcode")) and not p.get("pinned"):
             p["approx_location"] = True
             fl = p.setdefault("flags", [])
             if "approx-location" not in fl:

@@ -1,0 +1,159 @@
+"""Does Scout still read each agent's page correctly, and does the crawler behave?
+Run: python tests/test_agents.py   (no network needed)
+
+tests/pages holds cut-down real pages. When an agent changes their site: save the new page here,
+put the right answers in EXPECT, and adjust fetch_agents.py until this passes."""
+import datetime
+import os
+import sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, ROOT)
+import fetch_agents as f  # noqa: E402
+
+#   agent: (page's own address, (address, price, beds, type, status, postcode, map pin?))
+EXPECT = {
+    "trueman_grundy": ("https://truemanandgrundy.co.uk/property/greenfield-road-farnham/",
+        ("Greenfield Road, Farnham, GU9 8TQ", 419000, 3, "Semi-Detached", "Sold", "GU9 8TQ", False)),
+    "andrew_lodge": ("https://andrewlodge.net/properties/sale/farnham/farnham/clare-mead-rowledge-gu10/",
+        ("Clare Mead, Rowledge, GU10", 400000, 2, "Terraced", "Sold STC", "GU10 4BJ", True)),
+    "warren_powell_richards": ("https://www.wpr.co.uk/properties/sale/godalming-surrey-31/",
+        ("Godalming, Surrey", 350000, 2, "Terraced", None, "GU7 1PL", True)),
+    "bridges": ("https://www.bridges.co.uk/property/3-bedroom-property-for-sale-weydon-hill-road-farnham-surrey-hub150484/",
+        ("Weydon Hill Road, Farnham, Surrey, GU9", 550000, 3, "Semi-Detached", "For Sale", "GU9 8NX", True)),
+    "keats_fearn": ("https://www.keatsfearn.co.uk/properties/22389627/sales",
+        ("17 Frensham Road, Lower Bourne, Farnham, GU9", 800000, 3, "Detached", "For Sale", "GU9 8HF", True)),
+    "curchods": ("https://curchods.com/display/bwf250220/",
+        ("Farnham, GU9 0NL", 175000, 3, "End Terrace", "Sold", "GU9 0NL", False)),
+    "mackenzie_smith": ("https://www.mackenziesmith.co.uk/property/sandford-road-farnham-surrey-gu9-0en/",
+        ("Sandford Road, Farnham, Surrey, GU9 0EN", 325000, 3, "End Terrace", "Sold STC", "GU9 0EN", True)),
+    "clarke_gammon": ("https://www.clarkegammon.co.uk/property/back-lane-elstead-godalming/",
+        ("Back Lane, Elstead, Godalming", 875000, 4, "Detached", "Sold", "GU8 6HB", True)),
+    "grantley": ("https://grantley.co.uk/property/elstead-road-seale-6/",
+        ("Elstead Road, Seale", 500000, 2, "Semi-Detached", "Sold", "GU10 1HX", True)),
+    "seymours_godalming": ("https://seymours-estates.co.uk/property/the-meadows-churt-farnham-surrey-gu10-gra250167/",
+        ("The Meadows, Churt, Farnham, Surrey, GU10", 685000, 3, "Detached Bungalow", "For Sale", "GU10", True)),
+    "winkworth_farnham": ("https://www.winkworth.co.uk/properties/for-sale/boundstone-road-rowledge-farnham-surrey-gu10/FAR240317",
+        ("Boundstone Road Rowledge, Farnham, Surrey, GU10", 1250000, 4, None, "Under Offer", "GU10", True)),
+    "charters": ("https://chartersestateagents.co.uk/property-for-sale/4-bedroom-detached-house-for-sale-in-weydon-lane-farnham-surrey-gu9/far260055/",
+        ("Weydon Lane, Farnham, Surrey, GU9", 625000, 4, "Detached", "For Sale", "GU9 8UN", True)),
+    "purplebricks": ("https://www.purplebricks.co.uk/property-for-sale/3-bedroom-detached-house-farnham-2067643",
+        ("Chamber Lane, Farnham, GU10 5ES", 950000, 3, "Detached", "For Sale", "GU10 5ES", True)),
+    "strutt_parker_farnham": ("https://www.struttandparker.com/properties/FRN130219-woodland-drive",
+        ("Woodland Drive, Farnham, Surrey, GU10", 1850000, 4, "Detached", "Under Offer", "GU10 4SG", True)),
+    # Bourne bars page-saving tools, so this one is typed out from what the live page shows
+    "bourne": ("https://bourneestateagents.com/property/farnham-surrey-far260113/",
+        ("Burnt Hill Way, Wrecclesham, GU10", 700000, 3, "Bungalow", "Sold", "GU10 4RN", False)),
+}
+URLS = {  # real addresses of homes (True) and pages that are not homes (False)
+    "winkworth_farnham": [("https://www.winkworth.co.uk/properties/for-sale/red-lion-lane-farnham-surrey-gu9/FAR260305", True),
+                          ("https://www.winkworth.co.uk/properties/for-sale", False)],
+    "strutt_parker_farnham": [("https://www.struttandparker.com/properties/FRN260128-shortheath-crest", True),
+                              ("https://www.struttandparker.com/services/property/buy-a-property", False)],
+    "purplebricks": [("https://www.purplebricks.co.uk/property-for-sale/3-bedroom-detached-house-farnham-2067643", True),
+                     ("https://www.purplebricks.co.uk/property-for-sale/surrey/farnham?page=2", False)],
+    "curchods": [("https://curchods.com/display/bwf250220/", True), ("https://curchods.com/display/", False)],
+    "trueman_grundy": [("https://truemanandgrundy.co.uk/property/greenfield-road-farnham/", True),
+                       ("https://truemanandgrundy.co.uk/property/", False)],
+    "bourne": [("https://bourneestateagents.com/property/farnham-surrey-far260384/", True),
+               ("https://bourneestateagents.com/property/woking-surrey-wok260544/", False)],
+}
+fails = []
+
+
+def check(name, got, want):
+    ok = got == want
+    print(("ok    " if ok else "FAIL  ") + name + ("" if ok else f": got {got!r}, want {want!r}"))
+    if not ok:
+        fails.append(name)
+
+
+for agent, (url, want) in EXPECT.items():
+    with open(os.path.join(ROOT, "tests", "pages", agent + ".html"), encoding="utf-8") as fh:
+        r = f.extract_listing(fh.read(), url)
+    check("reads " + agent, tuple(r.get(k) for k in ("address", "price", "beds", "type", "status", "postcode"))
+          + (bool(r.get("lat")),), want)
+
+A = {a["key"]: a for a in f.AGENTS}
+for agent, urls in URLS.items():
+    check("links " + agent, [f._looks_like_detail(u, A[agent]["detail_patterns"]) for u, _ in urls], [w for _, w in urls])
+check("sold beats 'for sale' wording", [f.status_from(t) for t in ("3 bed house for sale", "For Sale", "2 Beds - House - For Sale",
+      "Sold 3 bed house for sale", "Sold as seen")], [None, "For Sale", "For Sale", "Sold", None])
+check("whole words only", [f.guess_type(t) for t in ("Barnstaple, Devon", "Highland Road", "mid-terrace home")],
+      [None, None, "Terraced"])
+
+
+check("a garden terrace isn't a terraced house", [bool(f._PROSE_RE.search(t)) for t in
+      ("A broad terrace adjoins the rear of the house", "a substantial detached garage beside the house",
+       "this terraced house features views", "an end of terrace home")], [False, False, True, True])
+check("a street's sold prices don't mark a home sold", [f.status_from(t) for t in
+      ("Sold prices nearby", "Your home, sold right", "Recently sold", "Guide Price Sold £700,000")], [None, None, None, "Sold"])
+
+# --- the crawler, against a pretend site
+class Page:
+    def __init__(self, url):
+        where = "Farnham GU9 8AA" if "farnham" in url else "Woking GU22 7AA"
+        self.text = f"<title>{where}</title><h1>For Sale</h1><h2>3 bed detached house</h2><p>£500,000 {where}</p>"
+
+
+class Site:
+    def __init__(self, refuse=False):
+        self.reads, self._dead_domains = [], {"x"} if refuse else set()
+
+    def log(self, _): pass
+    def is_dead(self, _): return False
+
+    def get(self, url):
+        self.reads.append(url)
+        return Page(url)
+
+
+def ago(days):
+    return (datetime.datetime.utcnow() - datetime.timedelta(days=days)).replace(microsecond=0).isoformat() + "Z"
+
+
+agent = {"key": "k", "name": "K", "prefer": "farnham", "detail_patterns": [r"/home/"], "expect": 50}
+far = [{"loc": f"https://x/home/woking-{i}", "lastmod": "1"} for i in range(500)]
+near = [{"loc": f"https://x/home/farnham-{i}", "lastmod": "1"} for i in range(60)]
+f.gather_candidate_urls = lambda *_: far + near
+state = {}
+site = Site()
+f.run_agent(site, agent, state)
+check("reads the patch first", all("farnham" in u for u in site.reads) and len(site.reads) == f.MAX_DETAIL_FETCHES_PER_AGENT, True)
+site = Site()
+f.run_agent(site, agent, state)
+check("then finishes the patch, few others", (sum("farnham" in u for u in site.reads), sum("woking" in u for u in site.reads)),
+      (60 - f.MAX_DETAIL_FETCHES_PER_AGENT, f.MAX_OUTSIDE_PATCH))
+refs = dict(agent, prefer=None, ref=r"far(\d\d)(\d+)$")
+f.gather_candidate_urls = lambda *_: [{"loc": f"https://x/home/farnham-far{y}{n:04}"} for y in (18, 25, 26) for n in range(30)]
+f._now_iso, keep = lambda: "2026-12-25T00:00:00Z", f._now_iso
+site, st = Site(), {}
+f.run_agent(site, refs, st)
+f._now_iso = keep
+check("newest references first", (site.reads[0][-6:], site.reads[29][-6:], site.reads[30][-6:]), ("260029", "260000", "250029"))
+check("old sold homes don't count as unread", st["agents"]["k"]["patch_unread"], 60 - f.MAX_DETAIL_FETCHES_PER_AGENT)
+h = f.agent_health(state, [agent])["agents"][0]
+check("health: all found and complete", (h["found"], h["unread"], h["verdict"]), (60, 0, "good"))
+for r in state["listings"].values():
+    r["read_at"] = ago(f.RECHECK_DAYS + 1)
+site = Site()
+f.run_agent(site, agent, state)
+check("re-reads old patch homes", sum("farnham" in u for u in site.reads), f.MAX_DETAIL_FETCHES_PER_AGENT)
+
+f.gather_candidate_urls = lambda *_: []
+site = Site(refuse=True)
+f.run_agent(site, agent, state)
+check("health: blocked", f.agent_health(state, [agent])["agents"][0]["verdict"], "blocked")
+f.gather_candidate_urls = lambda *_: (_ for _ in ()).throw(AssertionError("asked a site that refused us"))
+f.run_agent(Site(), agent, state)
+check("leaves a site alone after a refusal", state["agents"]["k"]["outcome"], "blocked")
+for r in state["listings"].values():
+    r["seen_at"] = ago(f.KEEP_UNSEEN_DAYS + 1)
+check("drops homes it can't confirm", sum(f.is_current(r) for r in state["listings"].values()), 0)
+state["agents"]["k"] = {}
+f.gather_candidate_urls = lambda *_: []
+f.run_agent(Site(), agent, state)
+check("health: broken", f.agent_health(state, [agent])["agents"][0]["verdict"], "broken")
+
+print(f"\n{len(fails)} failed" if fails else "\nAll passed")
+sys.exit(1 if fails else 0)

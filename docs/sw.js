@@ -1,7 +1,7 @@
 // Service worker — network-first so page updates always reach you when online,
 // with cached fallback for offline (e.g. on the train). Bump CACHE to force a
 // refresh whenever you change the app shell.
-const CACHE = "scout-v3";
+const CACHE = "scout-v4";
 const SHELL = ["./", "./index.html", "./icon-180.png", "./icon-192.png"];
 
 self.addEventListener("install", e => {
