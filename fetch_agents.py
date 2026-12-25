@@ -166,6 +166,8 @@ _TYPE_KEYWORDS = [
 ]
 
 # schema.org @types that indicate a property/offer node.
+_LD_OFFICE_TYPES = {"organization", "realestateagent", "localbusiness", "corporation",
+                    "professionalservice"}
 _LD_PROPERTY_TYPES = {
     "product", "realestatelisting", "residence", "singlefamilyresidence",
     "house", "apartment", "accommodation", "place", "offer", "listing",
@@ -232,6 +234,7 @@ AGENTS = [
         "sitemaps": ["https://www.chartersestateagents.co.uk/sitemap_index.xml"],
         "discover": True,
         "detail_patterns": [r"/property-for-sale/"],
+        "prefer": r"farnham|gu9\b|gu10\b",   # 590 URLs, mostly Hampshire: read the patch first
         "enabled": True,
         "notes": "Starberry/Gatsby -- likely emits JSON-LD. Verify view-source once.",
     },
@@ -339,6 +342,42 @@ AGENTS = [
         "notes": "Few local listings (~4). National site -> discover OFF and the page cap "
                  "keeps its search pagination from crawling the whole country. Most "
                  "Purplebricks stock also reaches us via Homedata anyway.",
+    },
+    {
+        "key": "bourne",
+        "name": "Bourne",
+        "home": "https://bourneestateagents.com",
+        "sitemaps": ["https://bourneestateagents.com/property-sitemap.xml",
+                     "https://bourneestateagents.com/property-sitemap2.xml",
+                     "https://bourneestateagents.com/property-sitemap3.xml"],
+        # 18 branches share one sitemap; the reference ends in the branch code, so keep
+        # the Farnham branch only (…-far260384/). Sales and lettings share the URL shape;
+        # lettings are recognised on the page and dropped.
+        "detail_patterns": [r"/property/[^/]*-far\d+/?$"],
+        "enabled": True,
+        "notes": "Largest Farnham agent (~20% of listings). robots.txt allows '*'. Page reading "
+                 "not yet confirmed from a live run -- check the first diagnostic.",
+    },
+    {
+        "key": "bridges",
+        "name": "Bridges",
+        "home": "https://www.bridges.co.uk",
+        "sitemaps": ["https://www.bridges.co.uk/property-sitemap.xml",
+                     "https://www.bridges.co.uk/property-sitemap2.xml"],
+        # 11 offices in one sitemap; the slug names the town, so keep for-sale homes in the patch.
+        "detail_patterns": [r"/property/[^/]*-for-sale-[^/]*(farnham|frensham|tilford|churt|rowledge|"
+                            r"wrecclesham|dockenfield|bentley|crondall|elstead|seale|runfold)[^/]*/?$"],
+        "enabled": True,
+        "notes": "Second-largest Farnham agent (~18%). Gives a full postcode per home.",
+    },
+    {
+        "key": "keats_fearn",
+        "name": "Keats Fearn",
+        "home": "https://www.keatsfearn.co.uk",
+        "listing_pages": ["https://www.keatsfearn.co.uk/branches/farnham/sales"],
+        "detail_patterns": [r"/properties/\d+/sales$"],
+        "enabled": True,
+        "notes": "~7% of Farnham listings. Often gives the house number.",
     },
     {
         "key": "henry_adams",
@@ -566,6 +605,19 @@ def _find_next_link(html: str, base: str) -> str | None:
     return None
 
 
+def _next_path_page(html: str, url: str) -> str | None:
+    """Sites that page by path (…/sales/page-2) and give no rel=next: follow the page-N
+    link for the next number, only if the page itself links to it."""
+    cur = re.search(r"/page-(\d+)/?$", urlparse(url).path)
+    n = int(cur.group(1)) + 1 if cur else 2
+    root = re.sub(r"/page-\d+/?$", "", url.split("#")[0].split("?")[0]).rstrip("/")
+    want = f"{root}/page-{n}"
+    for h in re.findall(r'href=["\']([^"\'#?]+)', html):
+        if urljoin(url, h).rstrip("/") == want:
+            return want
+    return None
+
+
 def _guess_next_page(url: str) -> str | None:
     """Fallback when there's no rel=next: increment (or add) a page parameter."""
     parts = urlparse(url)
@@ -615,7 +667,7 @@ def crawl_listing_pages(fetcher: Fetcher, start_url: str, base: str,
         if no_new_streak >= 2:
             break
 
-        nxt = _find_next_link(html, base) or _guess_next_page(url)
+        nxt = _find_next_link(html, base) or _next_path_page(html, url) or _guess_next_page(url)
         if nxt and nxt not in visited and nxt != url:
             queue.append(nxt)
 
@@ -677,6 +729,15 @@ def extract_jsonld(html: str) -> dict:
             is_prop = _ld_type_matches(node)
             # address
             addr = node.get("address")
+            types = node.get("@type")
+            types = {str(t).lower() for t in ([types] if isinstance(types, str) else types or [])}
+            if types & _LD_OFFICE_TYPES:
+                # the agent's own office: remember its postcode so it's never used for a home
+                if isinstance(addr, dict) and addr.get("postalCode"):
+                    out.setdefault("_office_pcs", []).append(str(addr["postalCode"]).strip().upper())
+                addr = None
+            elif isinstance(addr, dict) and addr.get("postalCode") and "postcode" not in out:
+                out["postcode"] = str(addr["postalCode"]).strip().upper()
             if addr and "address" not in out:
                 if isinstance(addr, dict):
                     parts = [addr.get("streetAddress"), addr.get("addressLocality"),
@@ -803,7 +864,7 @@ def _strip_agent_suffix(s: str) -> str:
     return s.strip(" ,|-–—")
 
 
-def _resolve_postcode(address: str, existing: str, blob: str) -> str:
+def _resolve_postcode(address: str, existing: str, blob: str, not_these=()) -> str:
     """Postcode for a listing, guarding against the agent's OWN office postcode that
     frequently sits in the page footer/schema. Priority:
       1. a FULL postcode written in the address itself (most trustworthy);
@@ -818,10 +879,14 @@ def _resolve_postcode(address: str, existing: str, blob: str) -> str:
     ow = _OUTWARD_RE.search(addr)
     addr_outward = ow.group(1).upper() if ow else None
     cand = None
+    office = {re.sub(r"\s+", "", p).upper() for p in not_these}
     for src in (existing, blob):
-        mm = _POSTCODE_RE.search(src or "")
-        if mm:
-            cand = f"{mm.group(1).upper()} {mm.group(2).upper()}"
+        for mm in _POSTCODE_RE.finditer(src or ""):
+            pc = f"{mm.group(1).upper()} {mm.group(2).upper()}"
+            if pc.replace(" ", "") not in office:
+                cand = pc
+                break
+        if cand:
             break
     if cand and (addr_outward is None or cand.split()[0] == addr_outward):
         return cand
@@ -904,6 +969,26 @@ _STATUS_RES = [
 _BADGE_RE = re.compile(r"flash|status|badge|ribbon|banner-label", re.I)
 
 
+_BEDLINE_RE = re.compile(
+    r"(\d{1,2})\s*bed(?:room)?s?\b[\s,\-–]*(?:\d+\s*bath\w*[\s,]*)?"
+    r"((?:(?:semi|link)[\s-]*detached|detached|end[\s-]*(?:of[\s-]*)?terraced?|mid[\s-]*terraced?|terraced?)?\s*"
+    r"(?:house|home|bungalow|maisonette|apartment|flat|cottage|chalet|property|studio)"
+    r"(?:\s*[-–]\s*(?:semi[\s-]*detached|detached|terraced|end terrace|mid terrace))?)", re.I)
+_LET_RE = re.compile(r"\bto (?:let|rent)\b|\bpcm\b|per calendar month|\bpw\b", re.I)
+_STOP_HEAD_RE = re.compile(r"similar|related|other propert|more propert|nearby propert|you may also"
+                           r"|^\s*properties (?:for sale|to let)\s*$", re.I)
+
+
+def bed_line(*texts):
+    """First "N bed <type>" phrase that names a real type. Returns (beds, type label, where)."""
+    for i, t in enumerate(texts):
+        for m in _BEDLINE_RE.finditer(t or ""):
+            label = guess_type(m.group(2))
+            if label:
+                return int(m.group(1)), label, (i, m.start(), m.end())
+    return None, None, None
+
+
 def main_home_text(page_html: str) -> tuple[str, str]:
     """(heading text, status text) for THE home the page is about.
 
@@ -915,10 +1000,15 @@ def main_home_text(page_html: str) -> tuple[str, str]:
         h1 = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", m.group(1)))) if m else ""
         return h1, h1
     soup = BeautifulSoup(page_html, "html.parser")
+    for s in soup(["script", "style", "noscript", "select", "nav"]):
+        s.extract()
     heads, badges = [], []
     for el in soup.find_all(True):
         if el.name in ("h1", "h2", "h3", "h4"):
             t = re.sub(r"\s+", " ", el.get_text(" ")).strip()
+            if heads and _STOP_HEAD_RE.search(t):
+                el.insert_before("\x00")      # everything after this belongs to other homes
+                break
             if heads and _OTHER_HOMES_RE.search(t):
                 break
             if t:
@@ -929,6 +1019,7 @@ def main_home_text(page_html: str) -> tuple[str, str]:
                 badges.append(t)
     title = re.sub(r"\s+", " ", soup.title.get_text(" ")).strip() if soup.title else ""
     head = " | ".join(heads[:4])
+    main_home_text.body = re.sub(r"[ \t\r\n]+", " ", soup.get_text(" ")).split("\x00")[0]
     # the <title> says "for sale" even once sold, so it never decides the status
     return (head + " | " + title), " | ".join(badges[:2] + heads[:4])
 
@@ -984,7 +1075,11 @@ def extract_listing(page_html: str, url: str) -> dict:
         if p:
             rec["price"] = p
     # Postcode: address-first, and never silently adopt the agent's office postcode.
-    rec["postcode"] = _resolve_postcode(rec.get("address", ""), rec.get("postcode", ""), blob)
+    # The home's own postcode from its schema is trusted as it stands. Otherwise look in the
+    # page's own summary first, and never accept the agent's office postcode.
+    office_pcs = rec.pop("_office_pcs", [])
+    rec["postcode"] = _resolve_postcode(rec.get("address", ""), rec.get("postcode", ""),
+                                        meta.get("_text_blob", "") + " " + blob, office_pcs)
     if not rec.get("type"):
         # match the type on the address + the property description only, NOT the whole
         # page: nav/footer words like "New Developments" were mis-typing normal homes.
@@ -992,15 +1087,26 @@ def extract_listing(page_html: str, url: str) -> dict:
         if t:
             rec["type"] = t
 
+    main_home_text.body = ""
     head, status_text = main_home_text(page_html)
-    beds = parse_beds(head) or parse_beds(blob)
+    body = main_home_text.body
+    # "3 bed semi-detached house": agents put it in a heading, a label or the summary.
+    line_beds, line_type, where = bed_line(head, meta.get("_text_blob", ""), body)
+    beds = line_beds or parse_beds(head) or parse_beds(blob)
     if beds is not None:
         rec["beds"] = beds
-    # The heading ("3 Bed House - semi-detached") beats schema.org's vague "Residence".
-    head_type = guess_type(head)
+    # That line beats schema.org's vague "Residence".
+    head_type = line_type or guess_type(head)
     if head_type and head_type not in ("Land/Plot", "Development", "Farm"):
         rec["type"] = head_type
     status = status_from(status_text)
+    if not status:
+        # some agents print "Sold" as a small label beside the price or the bed line
+        m = _BEDLINE_RE.search(body)
+        if m:
+            status = status_from(body[max(0, m.start() - 160):m.end() + 160])
+    if _LET_RE.search(head) or (m_ := _BEDLINE_RE.search(body)) and _LET_RE.search(body[m_.start():m_.end() + 60]):
+        status = "To Let"
     if status:
         rec["status"] = status
     rec["v"] = PARSER_V
@@ -1094,6 +1200,8 @@ def gather_candidate_urls(fetcher: Fetcher, agent: dict) -> list[dict]:
     # filter to detail pages
     patterns = agent.get("detail_patterns", [])
     filtered = [e for e in candidates if _looks_like_detail(e["loc"], patterns)]
+    if agent.get("prefer"):          # stable: patch homes first, so the cap never cuts them
+        filtered.sort(key=lambda e: not re.search(agent["prefer"], e["loc"], re.I))
     if len(filtered) > MAX_URLS_PER_AGENT:
         fetcher.log(f"{agent['name']}: {len(filtered)} URLs, capping to {MAX_URLS_PER_AGENT}")
         filtered = filtered[:MAX_URLS_PER_AGENT]
@@ -1129,6 +1237,8 @@ def run_agent(fetcher: Fetcher, agent: dict, state: dict) -> tuple[int, int]:
             to_fetch.append(e)
     # Newest-first if we have lastmod, so fresh stock is prioritised under budget.
     to_fetch.sort(key=lambda e: e.get("lastmod") or "", reverse=True)
+    if agent.get("prefer"):
+        to_fetch.sort(key=lambda e: not re.search(agent["prefer"], e["loc"], re.I))
     # Then re-read a few stored homes last read by an older parser, home patch first.
     # Capped, and inside the same per-run budget and crawl delay, so sites see no extra pace.
     queued = {e["loc"] for e in to_fetch}

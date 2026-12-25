@@ -2911,7 +2911,19 @@ def dwelling_kind(label, desc=""):
     return None
 
 
-UNAVAILABLE = {"Sold", "Sold STC", "Sale Agreed", "Let Agreed"}
+def full_postcode_for(address, outward):
+    """"17 Frensham Road, Lower Bourne, Farnham, GU9" -> its full postcode, from past sales
+    of that same numbered house. Only when exactly one postcode fits; otherwise ''."""
+    m = re.match(r"\s*(\d+[A-Za-z]?)\s+([^,]+)", address or "")
+    if not m or not outward:
+        return ""
+    num, street = m.group(1).upper(), _norm_addr(m.group(2))
+    hits = {r["pc"] for r in _sales_by_district().get(outward.upper(), [])
+            if r["n"] == num and _norm_addr(r.get("s")) == street}
+    return hits.pop() if len(hits) == 1 else ""
+
+
+UNAVAILABLE = {"Sold", "Sold STC", "Sale Agreed", "Let Agreed", "To Let"}
 
 
 def agent_to_property(rec):
@@ -2935,6 +2947,8 @@ def agent_to_property(rec):
     if (_al in ("property", "properties", "for sale", "search results")
             or "archive" in _al or "search result" in _al or "page not found" in _al):
         return None
+    if _outward_only(postcode):
+        postcode = full_postcode_for(_FOR_SALE_RE.sub("", addr), postcode) or postcode
     link = rec.get("link") or ""
     price = int(rec.get("price") or 0)
     t = html.unescape((rec.get("type") or "")).lower()
