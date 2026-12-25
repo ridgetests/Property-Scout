@@ -890,7 +890,7 @@ _POA_RE = re.compile(
 # Bump when extract_listing learns to read something new: stored listings read by an older
 # version are then re-read gradually (see run_agent), within the usual per-run budget.
 PARSER_V = 2
-MAX_REREADS_PER_AGENT = int(os.environ.get("AGENTS_MAX_REREADS", "20"))
+MAX_REREADS_PER_AGENT = int(os.environ.get("AGENTS_MAX_REREADS", "40"))
 
 _OTHER_HOMES_RE = re.compile(r"similar|related|other propert|you may also|contact|enquir|arrange", re.I)
 _STATUS_RES = [
