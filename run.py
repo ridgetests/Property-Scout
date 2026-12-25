@@ -1982,6 +1982,9 @@ def find_comps(postcode, paon, want_type=None, addr_line="", k=6, years=12,
 _PPD_BY_DISTRICT = None
 _TYPE_INDEX = None
 VALUE_MIN_SALES = 5
+# When the middle half of the similar sales runs from, say, £770k to £1.65m, the middle of it says
+# little. On 1,200 real sales: typically 9% out when they sit close together, 17-25% beyond this.
+VALUE_MAX_SPREAD = 1.5
 
 
 def _sales_by_district():
@@ -2053,6 +2056,8 @@ def value_from_similar(postcode, street, kind, beds=0, floor_m2=None, paon="", y
         return {}
     got = sorted(got, key=lambda x: x[0]["d"], reverse=True)[:k]
     vals, n = sorted(v for _, v in got), len(got)
+    if vals[min(n - 1, 3 * n // 4)] > vals[n // 4] * VALUE_MAX_SPREAD:
+        return {}
     return {"est_low": int(vals[n // 4]), "est_mid": int(vals[n // 2]),
             "est_high": int(vals[min(n - 1, 3 * n // 4)]), "n_comps": n, "basis": basis,
             "basis_type": typ, "matched_on": "floor area" if floor_m2 else "bedrooms",
@@ -2060,10 +2065,17 @@ def value_from_similar(postcode, street, kind, beds=0, floor_m2=None, paon="", y
                        "year": r["d"][:4], "adj": int(v), "pc": r["pc"]} for r, v in got[:6]]}
 
 
+_AUCTION_RE = re.compile(r"\b(?:by|via|for|online|traditional|modern method of) auction\b|\bsecure sale\b", re.I)
+
+
 def judge_price(p):
     """Is the asking price low, fair or high against similar homes? Only where there is a real
     asking price AND a like-for-like comparison. Stamps p["value"] for the app."""
     ask, mid, on = p.get("price"), p.get("est_mid"), p.get("est_matched_on")
+    if _AUCTION_RE.search(p.get("description_raw") or ""):
+        p["by_auction"] = True          # a guide price is bait, not an asking price
+        p["value"] = None
+        return None
     if p.get("is_probate") or not ask or not mid or not on:
         p["value"] = None
         return None
@@ -2851,13 +2863,14 @@ def enrich_listings(conn, props, budget):
         if not kind and own_epc:
             kind = _listing_want_type(None, epc.get("built_form"))
         street = re.sub(r"^\d+[A-Za-z]?\s+", "", clean.split(",")[0].strip())
-        ctx = value_from_similar(pc, street, kind, p.get("beds") or 0, fa if own_epc else None, paon)
+        size = (fa if own_epc else None) or p.get("agent_floor_m2")
+        ctx = value_from_similar(pc, street, kind, p.get("beds") or 0, size, paon)
         comps = ctx.get("comps")
         for key in ("est_low", "est_mid", "est_high", "est_basis", "est_n", "est_basis_type",
                     "est_matched_on", "local_comps"):
             p.pop(key, None)
-        if fa:
-            p["floor_area_m2"] = fa
+        if size or fa:
+            p["floor_area_m2"] = size or fa
         if epc.get("built_form"):
             p["built_form"] = epc["built_form"]
         if epc.get("rating"):
@@ -2980,7 +2993,7 @@ def agent_to_property(rec):
     return {
         "id": pid, "address": addr or postcode, "postcode": postcode,
         "street": addr.split(",")[0].strip() if addr else "",
-        "lat": rec.get("lat"), "lng": rec.get("lng"), "pinned": rec.get("lat") is not None,
+        "lat": rec.get("lat"), "lng": rec.get("lng"), "pinned": rec.get("lat") is not None, "agent_floor_m2": rec.get("floor_m2"),
         "property_type": ptype, "beds": int(rec.get("beds") or 0), "price": price,
         "price_poa": price_poa,
         "status": "live", "streetview_url": "",

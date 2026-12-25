@@ -41,6 +41,8 @@ EXPECT = {
         ("Chamber Lane, Farnham, GU10 5ES", 950000, 3, "Detached", "For Sale", "GU10 5ES", True)),
     "strutt_parker_farnham": ("https://www.struttandparker.com/properties/FRN130219-woodland-drive",
         ("Woodland Drive, Farnham, Surrey, GU10", 1850000, 4, "Detached", "Under Offer", "GU10 4SG", True)),
+    "bridges_plot": ("https://www.bridges.co.uk/property/5-bedroom-property-for-sale-upper-bourne-lane-wrecclesham-farnham-surrey-lan260314/",
+        ("Upper Bourne Lane, Wrecclesham, Farnham, Surrey, GU10", 575000, 5, "Land/Plot", "For Sale", "GU10 4RG", True)),
     # Bourne bars page-saving tools, so this one is typed out from what the live page shows
     "bourne": ("https://bourneestateagents.com/property/farnham-surrey-far260113/",
         ("Burnt Hill Way, Wrecclesham, GU10", 700000, 3, "Bungalow", "Sold", "GU10 4RN", False)),
@@ -59,6 +61,7 @@ URLS = {  # real addresses of homes (True) and pages that are not homes (False)
                ("https://bourneestateagents.com/property/woking-surrey-wok260544/", False)],
 }
 fails = []
+f.MAX_DETAIL_FETCHES_PER_AGENT = 40     # the pretend sites below are sized for this
 
 
 def check(name, got, want):
@@ -86,6 +89,24 @@ check("whole words only", [f.guess_type(t) for t in ("Barnstaple, Devon", "Highl
 check("a garden terrace isn't a terraced house", [bool(f._PROSE_RE.search(t)) for t in
       ("A broad terrace adjoins the rear of the house", "a substantial detached garage beside the house",
        "this terraced house features views", "an end of terrace home")], [False, False, True, True])
+check("floor area is the house's own", [f.floor_area(t) for t in ("4 3 4 2935 sq ft | 272 sq m", "1451–1648 sq ft",
+      "a plot of 5,000 sq ft", "Circa 1,651 sq ft", "no size given")], [273, 135, None, 153, None])
+old = {f"u{i}": {"agent": "k", "postcode": "GU9 7PD", "address": f"{i} Any Road", "v": 1} for i in range(9)}
+old["fine"] = {"agent": "k", "postcode": "GU9 8AA", "address": "A Road", "v": 1}
+old["reread"] = {"agent": "k", "postcode": "GU9 7PD", "address": "B Road", "v": f.PARSER_V}
+check("office postcodes are held back", sorted(set(old) - f.unplaceable({"listings": old, "agents": {}})), ["fine", "reread"])
+check("unchecked homes of an agent that refuses us are held back",
+      sorted(set(old) - f.unplaceable({"listings": old, "agents": {"k": {"outcome": "blocked"}}})), ["reread"])
+import run  # noqa: E402
+run._load_epc_local = lambda: {f"GU9 1AA|{i}": {"rooms": 6} for i in range(8)}
+run._restate = lambda price, *_: price
+def sales(*prices): return {"GU9": [{"d": "2025-01-01", "t": "detached", "pc": "GU9 1AA", "n": str(i), "s": "A RD", "p": p} for i, p in enumerate(prices)]}
+run._sales_by_district = lambda: sales(475000, 610000, 800000, 1135000, 1415000, 1650000)
+check("no value when similar sales vary wildly", run.value_from_similar("GU9 1AB", "B RD", "detached", 4), {})
+run._sales_by_district = lambda: sales(600000, 610000, 620000, 630000, 640000, 650000)
+check("a value when they agree", run.value_from_similar("GU9 1AB", "B RD", "detached", 4).get("est_mid"), 630000)
+check("guide prices aren't judged", run.judge_price({"price": 300000, "est_mid": 500000, "est_low": 450000, "est_matched_on": "bedrooms",
+      "description_raw": "To be sold by online auction 30th September"}), None)
 check("a street's sold prices don't mark a home sold", [f.status_from(t) for t in
       ("Sold prices nearby", "Your home, sold right", "Recently sold", "Guide Price Sold £700,000")], [None, None, None, "Sold"])
 

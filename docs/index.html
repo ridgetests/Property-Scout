@@ -377,7 +377,7 @@ const exact = p => p.precise_location===true && numbered(p);
 const plotShared = p => DATA.some(o=>o.id!==p.id&&o.plot_m2===p.plot_m2&&o.lat===p.lat&&o.lng===p.lng);
 const plotOK = p => !!p.plot_m2 && (p.plot_confirmed??true) && exact(p) && !plotShared(p);
 const floorOdd = p => !!p.floor_area_m2 && (p.beds||0)>=2 && p.floor_area_m2<45;
-const floorOK = p => !!p.floor_area_m2 && exact(p) && !floorOdd(p);
+const floorOK = p => !!p.floor_area_m2 && (exact(p)||p.agent_floor_m2===p.floor_area_m2) && !floorOdd(p);
 const stat = p => ((p.enrichment&&p.enrichment.market)||{}).status;
 function sureness(p){ return [
   ...(p.is_probate?[]:[['Still for sale', stat(p)==='For Sale'?'Yes, says the agent':offer(p)?'Under offer':stat(p)==='Listed'?'Listed, no status shown':'Not checked', stat(p)==='For Sale']]),
@@ -389,6 +389,7 @@ function whyBits(p){
   const out=[], drop=priceDrop(p), pp=p.planning_potential||{}, f=p.footprints||{};
   if(p.is_probate) out.push('Probate, so it may sell before it’s advertised');
   if(p.market_window) out.push(p.market_window.replace(/^Est\. on market/,'Estimated on market').replace(/~/g,'about '));
+  if(p.by_auction) out.push('Sold by auction, so the price is only a guide');
   if(p.value&&p.value.verdict==='low') out.push(`Asking ${k(p.value.gap)} less than similar homes`);
   if(p.value&&p.value.verdict==='check') out.push('Unusually cheap, so check why');
   if(drop) out.push('Down '+k(drop.off)+' on '+new Date(drop.date).toLocaleDateString('en-GB',{day:'numeric',month:'short'}));
