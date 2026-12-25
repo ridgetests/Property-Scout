@@ -138,6 +138,7 @@ _TYPE_KEYWORDS = [
     ("detached bungalow", "Detached Bungalow"),
     ("semi-detached bungalow", "Semi-Detached Bungalow"),
     ("bungalow", "Bungalow"),
+    ("chalet", "Bungalow"),
     ("building plot", "Land/Plot"),
     ("development", "Development"),
     ("plot", "Land/Plot"),
@@ -886,6 +887,59 @@ _POA_RE = re.compile(
 )
 
 
+# Bump when extract_listing learns to read something new: stored listings read by an older
+# version are then re-read gradually (see run_agent), within the usual per-run budget.
+PARSER_V = 2
+MAX_REREADS_PER_AGENT = int(os.environ.get("AGENTS_MAX_REREADS", "20"))
+
+_OTHER_HOMES_RE = re.compile(r"similar|related|other propert|you may also|contact|enquir|arrange", re.I)
+_STATUS_RES = [
+    (re.compile(r"\bsstc\b|\bsold\s*(?:\(?stc\)?|subject to contract)", re.I), "Sold STC"),
+    (re.compile(r"\bunder offer\b", re.I), "Under Offer"),
+    (re.compile(r"\bsale agreed\b", re.I), "Sale Agreed"),
+    (re.compile(r"\blet agreed\b", re.I), "Let Agreed"),
+    (re.compile(r"\bsold\b(?!\s+(?:as seen|via|by|with))(?<!being sold)", re.I), "Sold"),
+    (re.compile(r"\bfor sale\b|\bavailable\b", re.I), "For Sale"),
+]
+_BADGE_RE = re.compile(r"flash|status|badge|ribbon|banner-label", re.I)
+
+
+def main_home_text(page_html: str) -> tuple[str, str]:
+    """(heading text, status text) for THE home the page is about.
+
+    Agents' pages also carry other homes ("Similar properties"), so matching words anywhere
+    on the page labels nearly everything "Sold STC". Read the title and the headings from the
+    top, and stop at the first heading that starts another section."""
+    if not _HAVE_BS4:
+        m = re.search(r"(?is)<h1\b[^>]*>(.*?)</h1>", page_html)
+        h1 = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", m.group(1)))) if m else ""
+        return h1, h1
+    soup = BeautifulSoup(page_html, "html.parser")
+    heads, badges = [], []
+    for el in soup.find_all(True):
+        if el.name in ("h1", "h2", "h3", "h4"):
+            t = re.sub(r"\s+", " ", el.get_text(" ")).strip()
+            if heads and _OTHER_HOMES_RE.search(t):
+                break
+            if t:
+                heads.append(t)
+        elif el.name in ("div", "span", "p", "figcaption") and _BADGE_RE.search(" ".join(el.get("class") or [])):
+            t = re.sub(r"\s+", " ", el.get_text(" ")).strip()
+            if t and len(t) <= 30:
+                badges.append(t)
+    title = re.sub(r"\s+", " ", soup.title.get_text(" ")).strip() if soup.title else ""
+    head = " | ".join(heads[:4])
+    # the <title> says "for sale" even once sold, so it never decides the status
+    return (head + " | " + title), " | ".join(badges[:2] + heads[:4])
+
+
+def status_from(text: str) -> str | None:
+    for rx, label in _STATUS_RES:
+        if rx.search(text or ""):
+            return label
+    return None
+
+
 def looks_poa(text: str) -> bool:
     """True when the page says the price is on application / not published, so a
     missing price is intentional (POA), not a failed extraction."""
@@ -938,12 +992,18 @@ def extract_listing(page_html: str, url: str) -> dict:
         if t:
             rec["type"] = t
 
-    beds = parse_beds(blob)
+    head, status_text = main_home_text(page_html)
+    beds = parse_beds(head) or parse_beds(blob)
     if beds is not None:
         rec["beds"] = beds
-    status = parse_status(blob)
+    # The heading ("3 Bed House - semi-detached") beats schema.org's vague "Residence".
+    head_type = guess_type(head)
+    if head_type and head_type not in ("Land/Plot", "Development", "Farm"):
+        rec["type"] = head_type
+    status = status_from(status_text)
     if status:
         rec["status"] = status
+    rec["v"] = PARSER_V
     # Mark deliberately-unpriced listings so downstream shows "POA" instead of £0.
     if not rec.get("price") and looks_poa(blob):
         rec["price_qualifier"] = "POA"
@@ -1069,6 +1129,13 @@ def run_agent(fetcher: Fetcher, agent: dict, state: dict) -> tuple[int, int]:
             to_fetch.append(e)
     # Newest-first if we have lastmod, so fresh stock is prioritised under budget.
     to_fetch.sort(key=lambda e: e.get("lastmod") or "", reverse=True)
+    # Then re-read a few stored homes last read by an older parser, home patch first.
+    # Capped, and inside the same per-run budget and crawl delay, so sites see no extra pace.
+    queued = {e["loc"] for e in to_fetch}
+    stale = [e for e in candidates if e["loc"] not in queued
+             and (listings.get(e["loc"]) or {}).get("v", 1) < PARSER_V]
+    stale.sort(key=lambda e: not re.match(r"GU(9|10)\b", str(listings[e["loc"]].get("postcode") or "")))
+    to_fetch += stale[:MAX_REREADS_PER_AGENT]
 
     budget = MAX_DETAIL_FETCHES_PER_AGENT
     fetched = 0
@@ -1135,7 +1202,8 @@ def _to_output(rec: dict) -> dict:
         # extras (safe to ignore downstream)
         "source": rec.get("agent_name"),
         "beds": rec.get("beds"),
-        "status": rec.get("status"),
+        # a status read by the old whole-page match can't be trusted, so don't pass it on
+        "status": rec.get("status") if rec.get("v", 1) >= PARSER_V else None,
         "price_reduced": rec.get("price_reduced", False),
         "previous_price": rec.get("previous_price"),
         "first_seen": rec.get("first_seen"),

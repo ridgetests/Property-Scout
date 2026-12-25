@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"/>
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
 <title>PropertyScout</title>
 <link rel="manifest" href="manifest.json"/>
 <meta name="theme-color" content="#1c1c1a"/>
@@ -15,8 +15,8 @@
 <style>
   :root{
     --bg:#FAFAFA; --surface:#fff; --line:#e7e5e0; --line2:#d6d3cc;
-    --ink:#1c1c1a; --muted:#6b6a66; --hint:#9a988f;
-    --g:#16a34a; --a:#d97706; --gr:#94a3b8;
+    --ink:#1c1c1a; --muted:#5f5e5a; --hint:#6f6d66;
+    --g:#15803d; --a:#b45309; --gr:#5b6b80;
     --flag-bg:#FAEEDA; --flag-ink:#854F0B;
     --eq-bg:#EAF3DE; --eq-ink:#3B6D11; --eq-num:#27500A;
     --src-bg:#EEEDFE; --src-ink:#534AB7;
@@ -64,8 +64,8 @@
   .ctop{display:flex;justify-content:space-between;gap:6px;align-items:flex-start}
   .scol{display:flex;flex-direction:column;align-items:flex-end;gap:3px}
   .typ{font-size:10px;font-weight:700;padding:2px 7px;border-radius:8px;white-space:nowrap;background:var(--line2);color:var(--ink)}
-  .typ.tier-high{background:#16a34a;color:#fff}
-  .typ.tier-medium{background:#d97706;color:#fff}
+  .typ.tier-high{background:#15803d;color:#fff}
+  .typ.tier-medium{background:#b45309;color:#fff}
   .typ.tier-low{background:var(--line2);color:var(--muted)}
   .addr{font-size:13px;font-weight:600;line-height:1.3}
   .addr small{display:block;color:var(--muted);font-weight:400;font-size:12px}
@@ -154,6 +154,77 @@
   .tabpanel{display:none;padding-top:4px}
   .tabpanel.active{display:block}
   .tabthin{color:var(--muted);font-size:13px;padding:18px 4px;text-align:center;line-height:1.5}
+
+  /* --- list tools --- */
+  button,a,select,input,textarea{touch-action:manipulation}
+  button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,.open-hit:focus-visible{outline:2px solid #0a84ff;outline-offset:2px}
+  header{padding:8px 16px;gap:4px}
+  header>div:first-child{flex:1}
+  header h1{font-size:18px} header .gen{font-size:12px}
+  .addbtn,.star-btn{min-width:44px;height:44px;display:flex;align-items:center;justify-content:center}
+  .star-btn .ct{top:2px;right:0;font-size:12px;min-width:18px;height:18px}
+  .views{display:flex;gap:8px;padding:10px 16px 8px;overflow-x:auto;background:var(--surface);scrollbar-width:none}
+  .views::-webkit-scrollbar{display:none}
+  .views .pill{flex:0 0 auto;min-height:44px;padding:0 15px;font-size:14px;font-weight:500;color:var(--ink);text-decoration:none;display:flex;align-items:center}
+  .views .pill.on{color:#fff}
+  .toolrow{display:flex;gap:8px;align-items:center;padding:0 16px 8px;background:var(--surface);border-bottom:.5px solid var(--line)}
+  .toolrow .count{flex:1;font-size:13px;color:var(--muted);line-height:1.35}
+  .toolbtn{min-height:44px;padding:0 13px;border:1px solid var(--line2);background:var(--surface);border-radius:10px;font-size:14px;font-weight:500;color:var(--ink)}
+  .toolbtn[aria-pressed=true],.toolbtn[aria-expanded=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .filters[hidden],#map[hidden]{display:none}
+  .frow label,.filters label{font-size:14px;width:84px}
+  .frow .fv{font-size:14px;width:46px}
+  .frow input[type=range]{height:44px}
+  .sortsel{font-size:16px;min-height:44px;flex:1;margin-left:0}
+  .hid{font-size:14px;min-height:44px;color:var(--ink);text-decoration:underline;text-align:left}
+  #map{height:52vh}
+  /* --- card --- */
+  .card{display:block;padding:0;overflow:hidden;cursor:default}
+  .open-hit{display:flex;gap:12px;width:100%;padding:12px 12px 10px;background:none;border:none;text-align:left;font:inherit;color:inherit;cursor:pointer}
+  .ph{width:92px;height:92px}
+  .price{font-size:20px;font-weight:650;line-height:1.2;letter-spacing:-.01em}
+  .price small{display:block;font-size:12px;font-weight:500;color:var(--muted);letter-spacing:0;margin-top:1px}
+  .addr{font-size:15px;margin-top:4px}
+  .sub{font-size:13px;line-height:1.4}
+  .sc{font-size:20px;text-align:right;line-height:1.2} .sc small{display:block;font-size:12px;font-weight:500;color:var(--muted)}
+  .facts{padding:0 12px 10px;display:flex;flex-direction:column;gap:6px;font-size:14px;line-height:1.4}
+  .facts p b{font-weight:650}
+  .facts .unsure{color:var(--muted);font-size:13px}
+  .off{display:inline-block;font-size:12px;font-weight:600;background:var(--flag-bg);color:var(--flag-ink);border-radius:6px;padding:3px 7px;margin-bottom:4px}
+  .cact{display:flex;border-top:1px solid var(--line)}
+  .cact button{flex:1;min-height:44px;background:none;border:none;font:inherit;font-size:14px;font-weight:500;color:var(--ink);cursor:pointer}
+  .cact button+button{border-left:1px solid var(--line)}
+  .cact .saved{font-weight:700}
+  /* --- detail --- */
+  body.locked{overflow:hidden}
+  .drawer{max-height:94dvh;padding-bottom:0}
+  .dback{min-height:44px;font-size:15px;color:#0066cc}
+  .dh h2{font-size:19px;line-height:1.25}.dh .m{font-size:15px;color:var(--ink)}.dh .s{font-size:13px}
+  .decide{display:flex;flex-direction:column;gap:12px;padding:14px 0 4px}
+  .decide h3{font-size:14px;font-weight:650;margin-bottom:3px}
+  .decide p,.decide li{font-size:15px;line-height:1.45}
+  .decide ul{list-style:none;display:flex;flex-direction:column;gap:2px}
+  .decide li{display:flex;gap:8px;justify-content:space-between;border-bottom:1px solid var(--line);padding:6px 0}
+  .decide li span:last-child{text-align:right;font-weight:600}
+  .decide li .guess{color:var(--flag-ink)}
+  .tab{font-size:13px;min-height:44px}
+  .sl{font-size:13px;text-transform:none;letter-spacing:0;color:var(--ink)}
+  .rn{font-size:13px;width:84px}.note{font-size:13px;margin-left:92px;line-height:1.4}.rnum{font-size:13px;min-width:46px}
+  .kfrow{font-size:14px}.kfrow b .cmp{font-size:13px}
+  .comps{flex-direction:column}.comp{font-size:13px;display:flex;gap:10px;align-items:baseline}.comp b{margin:0;min-width:52px}.comp span+span{margin-left:auto;white-space:nowrap}
+  .tag{font-size:12px}.eqbox .l,.eqbox .b,.aerhint{font-size:12px}
+  .notes-ta,.addsheet input,.addsheet textarea,.sl-item textarea{font-size:16px}
+  .acts{position:sticky;bottom:0;background:var(--surface);margin:16px -16px 0;padding:10px 16px calc(10px + env(safe-area-inset-bottom));border-top:1px solid var(--line);z-index:4}
+  .acts button{min-height:48px;font-size:15px}
+  .addsheet .acts{position:static;margin:4px 0 0;padding:0;border:none}
+  .dismisslink{min-height:44px;font-size:14px}.ovbtn{min-height:44px;font-size:14px}
+  .ph-head button{min-width:44px;height:44px}
+  .ov{position:fixed;inset:0;background:rgba(0,0,0,.3);z-index:59;display:none}.ov.open{display:block}
+  .toast{display:flex;align-items:center;gap:14px;font-size:14px;bottom:calc(84px + env(safe-area-inset-bottom));white-space:nowrap}
+  .toast.show{pointer-events:auto}
+  .toast button{background:none;border:none;color:#fff;font:inherit;font-weight:700;text-decoration:underline;min-height:32px}
+  .empty button{margin-top:12px}
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
@@ -169,37 +240,45 @@
 </div>
 <header>
   <div><h1>PropertyScout</h1><div class="gen" id="gen"></div></div>
-  <a href="barns.html" aria-label="Barn candidates" style="text-decoration:none;font-size:19px;padding:4px;color:var(--muted)" title="Barn candidates (Class Q)">🏚</a><button class="addbtn" onclick="openAdd()" aria-label="Add a place">＋</button><button class="star-btn" onclick="openPanel()" aria-label="Shortlist">★<span class="ct" id="ct"></span></button>
+  <button class="addbtn" onclick="openAdd()" aria-label="Add a place">＋</button><button class="star-btn" onclick="openPanel()" aria-label="Saved places">★<span class="ct" id="ct"></span></button>
 </header>
 
-<div class="filters">
-  <div class="frow"><label>Min score</label>
-    <input type="range" id="ms" min="0" max="100" value="30" oninput="render()"/>
-    <span class="fv" id="mv">50</span></div>
-  <div class="frow"><label>Within</label>
-    <input type="range" id="md" min="1" max="25" value="25" oninput="render()"/>
-    <span class="fv" id="dv">Any</span></div>
-  <div class="frow chips">
-  <button class="pill on" id="p-all" onclick="setFilter('all')">All</button>
-  <button class="pill" id="p-low" onclick="setFilter('low')">Low comp</button>
+<nav class="views" aria-label="Show">
+  <button class="pill on" data-f="all" onclick="setFilter('all')">All</button>
+  <button class="pill" data-f="off" onclick="setFilter('off')">Off-market</button>
+  <button class="pill" data-f="drop" onclick="setFilter('drop')">Price drops</button>
+  <a class="pill" href="barns.html">Barns ›</a>
+</nav>
+<div class="toolrow">
+  <div class="count" id="count" aria-live="polite"></div>
+  <button class="toolbtn" id="fbtn" aria-expanded="false" aria-controls="filters" onclick="toggleFilters()">Filter</button>
+  <button class="toolbtn" id="mbtn" aria-pressed="false" onclick="toggleMap()">Map</button>
+</div>
+<div class="filters" id="filters" hidden>
+  <div class="frow"><label for="sort">Sort by</label>
   <select id="sort" class="sortsel" onchange="render()">
     <option value="score">Top score</option>
     <option value="dist">Nearest</option>
     <option value="price">Cheapest</option>
-    <option value="days">Longest listed</option>
-  </select>
+    <option value="days">Longest in Scout</option>
+  </select></div>
+  <div class="frow"><label for="ms">Min score</label>
+    <input type="range" id="ms" min="0" max="100" value="0" oninput="render()"/>
+    <span class="fv" id="mv">0</span></div>
+  <div class="frow"><label for="md">Within</label>
+    <input type="range" id="md" min="1" max="25" value="25" oninput="render()"/>
+    <span class="fv" id="dv">Any</span></div>
   <button id="hid" class="hid" onclick="resetHidden()" style="display:none"></button>
-  </div>
 </div>
 
-<div id="map"></div>
+<div id="map" hidden></div>
 <div class="list" id="list"></div>
 
 <div class="overlay" id="ov" onclick="closeDrawer()"></div>
 <div class="drawer" id="drawer"><div class="dhandle" onclick="closeDrawer()"><div class="handle"></div><button class="dback" onclick="event.stopPropagation();closeDrawer()">‹ Back to list</button></div><div id="dc"></div></div>
 
 <div class="panel" id="panel">
-  <div class="ph-head"><button onclick="closePanel()">←</button><h2>Shortlist</h2></div>
+  <div class="ph-head"><button onclick="closePanel()" aria-label="Back">←</button><h2>Saved places</h2></div>
   <div id="sl-body"></div>
 </div>
 
@@ -209,36 +288,42 @@
 <div class="ov" id="addov" onclick="closeAdd()"></div>
 <div class="addsheet" id="addsheet">
   <h3>Add a place</h3>
-  <input id="a-url" type="url" placeholder="Paste listing URL (required)" inputmode="url">
-  <input id="a-addr" type="text" placeholder="Label / address (optional)">
-  <input id="a-price" type="number" placeholder="Guide price £ (optional)" inputmode="numeric">
-  <input id="a-plot" type="number" placeholder="Plot size m² (optional)" inputmode="numeric">
-  <textarea id="a-note" rows="2" placeholder="Note (optional)"></textarea>
+  <input id="a-url" type="url" placeholder="Listing link" aria-label="Listing link" inputmode="url">
+  <input id="a-addr" type="text" placeholder="Address (optional)" aria-label="Address (optional)">
+  <input id="a-price" type="number" placeholder="Price £ (optional)" aria-label="Price £ (optional)" inputmode="numeric">
+  <input id="a-plot" type="number" placeholder="Plot m² (optional)" aria-label="Plot m² (optional)" inputmode="numeric">
+  <textarea id="a-note" rows="2" placeholder="Note (optional)" aria-label="Note (optional)"></textarea>
   <div class="acts"><button class="primary" onclick="addPlace()">Add place</button><button onclick="closeAdd()">Cancel</button></div>
 </div>
 <script>
+// Storage can be blocked or full (private mode). Never let that stop the app.
+const LS = { getItem(k){try{return localStorage.getItem(k)}catch(e){return null}},
+  setItem(k,v){try{localStorage.setItem(k,v)}catch(e){toast('Could not save on this phone')}},
+  removeItem(k){try{localStorage.removeItem(k)}catch(e){}} };
+const esc = t => String(t==null?'':t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const FLAG_LABELS = {
+  probate:"Probate", price_reduced:"Price reduced",
   few_photos:"Few photos", no_floorplan:"No floor plan", plot_not_tagged:"Plot not tagged",
   priced_just_above:"Priced just above threshold", cash_buyers_only:"Cash buyers only",
   sold_as_seen:"Sold as seen", possible_extra_bed:"Possible extra bed",
-  "approx-location":"📍 Approx location", "plot-unverified":"Plot unverified"
+  "approx-location":"Location approximate", "plot-unverified":"Plot not confirmed"
 };
 const SIGNAL_LABELS = {
   equity_residual:"Equity / residual", plot_size:"Plot size", structural:"Structural potential",
   motivation:"Probate / seller", competition:"Low competition", location:"Location / schools",
-  Planning:"Planning potential"
+  Planning:"Planning"
 };
 const SRC_LABEL = {auction:"AUCTION","off-market":"OFF-MKT"};
 
 let DATA=[], filter='all', selected=null, map, markers=[], HOME_FLOOR=null, HOME_PLOT=null, HOME_PLOT_M2=null, HOME_FOOTPRINT=null;
-let shortlist = JSON.parse(localStorage.getItem('ps_shortlist')||'[]');
-let dismissed = new Set(JSON.parse(localStorage.getItem('ps_dismissed')||'[]'));
-let notes = JSON.parse(localStorage.getItem('ps_notes')||'{}');
-let manual = JSON.parse(localStorage.getItem('ps_manual')||'[]');
+let shortlist = JSON.parse(LS.getItem('ps_shortlist')||'[]');
+let dismissed = new Set(JSON.parse(LS.getItem('ps_dismissed')||'[]'));
+let notes = JSON.parse(LS.getItem('ps_notes')||'{}');
+let manual = JSON.parse(LS.getItem('ps_manual')||'[]');
 shortlist.forEach(x=>{ if(x&&x.note&&!notes[x.id]) notes[x.id]=x.note; });  // migrate old inline notes
-function saveNotes(){ localStorage.setItem('ps_notes',JSON.stringify(notes)); }
-function saveManual(){ localStorage.setItem('ps_manual',JSON.stringify(manual)); }
-function saveShort(){ localStorage.setItem('ps_shortlist',JSON.stringify(shortlist)); }
+function saveNotes(){ LS.setItem('ps_notes',JSON.stringify(notes)); }
+function saveManual(){ LS.setItem('ps_manual',JSON.stringify(manual)); }
+function saveShort(){ LS.setItem('ps_shortlist',JSON.stringify(shortlist)); }
 function setNote(id,v){ v=(v||'').trim(); if(v) notes[id]=v; else delete notes[id]; saveNotes(); render&&render(); }
 function switchTab(el,n){
   const dc=document.getElementById('dc'); if(!dc) return;
@@ -251,18 +336,82 @@ function openById(id){ if(String(id).indexOf('man_')===0) openManual(id); else o
 
 const sc = s => s>=62?'var(--g)':s>=48?'var(--a)':'var(--gr)';
 function hd(p){const t=(p.property_type||'property').replace(/_/g,' ');return p.beds?`${p.beds} bed ${t}`:(t.charAt(0).toUpperCase()+t.slice(1));}
-const k = n => '£'+Math.round(n/1000)+'k';
+const k = n => n>=1e6 ? '£'+(n/1e6).toFixed(1)+'m' : '£'+Math.round(n/1000)+'k';
 // Price for display. A price-less listing (agent "price on application", or one we
 // couldn't read) must never render as "£0"/"£0k" — that reads as broken/free.
-const pmk = p => (p&&p.price) ? k(p.price) : 'POA';                       // short (cards)
-const pmf = p => (p&&p.price) ? '£'+p.price.toLocaleString() : 'Price on application';  // full
-const pct = d => (d>=0?'+':'')+d+'%';
+// Some listings give only a district ("GU10"). Their pin is the middle of that district, so
+// any distance from it would be invented.
+const mi = p => p.approx_location ? null : p.dist_mi;
+const offer = p => ((p.enrichment&&p.enrichment.market)||{}).status==='Under Offer';
+const isOff = p => !!p.is_probate || (p.source&&/^(auction|off-market)$/.test(p.source.portal||''));
+// Probate leads have no asking price: the feed's "price" is only the middle of an area
+// estimate, so always show the range and call it an estimate.
+const estRange = p => (p.est_low&&p.est_high) ? k(p.est_low)+'–'+k(p.est_high) : null;
+const pmk = p => p.is_probate ? (estRange(p)||'Price unknown') : (p.price ? '£'+p.price.toLocaleString() : 'Price on application');
+const pmf = p => p.is_probate ? (estRange(p)?'Estimated '+estRange(p)+', no asking price':'No asking price') : pmk(p);
+const pct = d => (d>=0?'+':'–')+Math.abs(d)+'%';
+let GEN = new Date();
+// first_seen is when Scout first found it, not when the agent listed it, so say so.
+// Probate leads get a fresh first_seen on every run, so their age is unknown.
+function ageDays(p){ if(p.is_probate||!p.first_seen) return null;
+  const d=Math.floor((GEN-new Date(p.first_seen))/864e5); return d>=0?d:null; }
+function ageText(p){ const m=(p.enrichment&&p.enrichment.market&&p.enrichment.market.dom)||0;
+  if(m>0) return 'listed '+m+' days'; const a=ageDays(p);
+  return a==null?'':a<=1?'new to Scout':'in Scout '+a+' days'; }
+// "3 Bedroom Detached House for Sale in Aveley Close, Farnham, GU9" -> "Aveley Close, Farnham, GU9"
+const cleanAddr = p => (p.address||'').replace(/^.*?\bfor sale in\s+/i,'').replace(/\s+—\s+/g,', ');
+const sibKey = p => cleanAddr(p).toLowerCase().replace(/\bsurrey\b|[^a-z0-9]/g,'');
+// A price drop counts only when the history is believable. Some agent pages give a different
+// home's price on each visit, and two homes on one street can swap prices.
+function priceDrop(p){
+  const h=p.price_history||[]; if(p.is_probate||h.length<2||h.length>3) return null;
+  const a=h[h.length-2], b=h[h.length-1], d=(a.price-b.price)/a.price;
+  if(b.price!==p.price||d<0.01||d>0.25) return null;
+  if(DATA.some(o=>o.id!==p.id&&sibKey(o)===sibKey(p))) return null;
+  return {off:a.price-b.price, date:b.date};
+}
+// Facts only count as confirmed when tied to THIS house. Agents often give just the street;
+// the engine then measures whatever plot sits at the postcode.
+const numbered = p => /(^|,\s*)\d+[a-z]?\s+[a-z]/i.test(cleanAddr(p));
+const exact = p => p.precise_location===true && numbered(p);
+const plotShared = p => DATA.some(o=>o.id!==p.id&&o.plot_m2===p.plot_m2&&o.lat===p.lat&&o.lng===p.lng);
+const plotOK = p => !!p.plot_m2 && (p.plot_confirmed??true) && exact(p) && !plotShared(p);
+const floorOdd = p => !!p.floor_area_m2 && (p.beds||0)>=2 && p.floor_area_m2<45;
+const floorOK = p => !!p.floor_area_m2 && exact(p) && !floorOdd(p);
+const stat = p => ((p.enrichment&&p.enrichment.market)||{}).status;
+function sureness(p){ return [
+  ...(p.is_probate?[]:[['Still for sale', stat(p)==='For Sale'?'Yes, says the agent':offer(p)?'Under offer':'Not checked', stat(p)==='For Sale']]),
+  ['Price', p.is_probate?(estRange(p)?'Estimate':'Unknown'):(p.price?'Asking price':'On application'), !p.is_probate&&!!p.price],
+  ['Exact address', exact(p)?'Yes':'Street or area only', exact(p)],
+  ['Plot', !p.plot_m2?'Unknown':plotOK(p)?p.plot_m2.toLocaleString()+' m²':'Maybe '+p.plot_m2.toLocaleString()+' m²', plotOK(p)],
+  ['Floor area', floorOK(p)?p.floor_area_m2+' m²':(p.floor_area_m2||p.floor_area_est_m2)&&!floorOdd(p)?'Maybe '+(p.floor_area_m2||p.floor_area_est_m2)+' m²':'Unknown', floorOK(p)] ]; }
+function whyBits(p){
+  const out=[], drop=priceDrop(p), pp=p.planning_potential||{}, f=p.footprints||{};
+  if(p.is_probate) out.push('Probate, so it may sell before it’s advertised');
+  if(p.market_window) out.push(p.market_window.replace(/^Est\. on market/,'Estimated on market').replace(/~/g,'about '));
+  if(p.value&&p.value.verdict==='low') out.push(`Asking ${k(p.value.gap)} less than similar homes`);
+  if(p.value&&p.value.verdict==='check') out.push('Unusually cheap, so check why');
+  if(drop) out.push('Down '+k(drop.off)+' on '+new Date(drop.date).toLocaleDateString('en-GB',{day:'numeric',month:'short'}));
+  if(pp.consented) out.push('Planning may already be granted');
+  if(p.plot_m2&&HOME_PLOT_M2){ const x=p.plot_m2/HOME_PLOT_M2;
+    if(x>=1.3) out.push(plotOK(p)?`Plot ${x.toFixed(1)}× yours`:`Plot could be ${x.toFixed(1)}× yours`); }
+  if(f.outbuilding==='large'&&plotOK(p)) out.push('Large outbuilding');
+  if(mi(p)!=null&&mi(p)<=2) out.push('Close to home');
+  return out;
+}
+const whyText = p => whyBits(p).slice(0,3).join('. ') || 'Nothing stands out yet';
+function nextStep(p){
+  if(offer(p)) return 'Ask the agent to call you if the sale falls through.';
+  if(p.is_probate) return 'Read the probate notice for the executor or solicitor.';
+  if(!exact(p)) return stat(p)==='For Sale'?'Ask the agent for the house number, then check the plot.':'Ask the agent if it’s still for sale, and for the house number.';
+  if(!plotOK(p)) return 'Check the plot boundary on the title plan.';
+  return 'Open the listing and check the photos and floor plan.'; }
 // Buyer's-eye compare to the user's OWN home: floor area (EPC if we have it, else the
 // footprint-derived estimate) and plot, as % deltas. est=true when floor is estimated.
 function homeCompare(p){
   const fa = p.floor_area_m2 || p.floor_area_est_m2 || null;
   const est = !p.floor_area_m2 && !!p.floor_area_est_m2;
-  const floor = (fa && HOME_FLOOR) ? Math.round((fa/HOME_FLOOR-1)*100) : null;
+  const floor = (fa && HOME_FLOOR && !floorOdd(p)) ? Math.round((fa/HOME_FLOOR-1)*100) : null;
   const plot  = (p.plot_m2 && HOME_PLOT_M2) ? Math.round((p.plot_m2/HOME_PLOT_M2-1)*100) : null;
   return {fa, est, floor, plot};
 }
@@ -274,11 +423,16 @@ async function load(){
     DATA = j.properties||[]; HOME_FLOOR = j.home_floor_m2||null; HOME_PLOT = j.home_plot_outline||null; HOME_PLOT_M2 = j.home_plot_m2||null; HOME_FOOTPRINT = j.home_footprint_m2||null;
     document.getElementById('gen').textContent =
       'Updated '+new Date(j.generated_at).toLocaleDateString('en-GB',{day:'numeric',month:'short'});
-  }catch(e){ DATA=[]; }
-  initMap(); render(); updateCount();
+    GEN=new Date(j.generated_at); LOADFAIL=false;
+  }catch(e){ DATA=[]; LOADFAIL=true; }
+  if(!map) initMap(); render(); updateCount();
 }
+let LOADFAIL=false;
 
+function toggleFilters(){ const f=document.getElementById('filters'); f.hidden=!f.hidden; document.getElementById('fbtn').setAttribute('aria-expanded',String(!f.hidden)); }
+function toggleMap(){ const m=document.getElementById('map'); m.hidden=!m.hidden; document.getElementById('mbtn').setAttribute('aria-pressed',String(!m.hidden)); if(!m.hidden&&map){ map.invalidateSize(); if(markers.length) map.fitBounds(L.featureGroup(markers).getBounds().pad(.05)); } }
 function initMap(){
+  if(!window.L) return;
   map = L.map('map',{zoomControl:false,attributionControl:false}).setView([51.21,-0.80],11);
   L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',{maxZoom:18}).addTo(map);
 }
@@ -291,119 +445,118 @@ const PRICE_CAP = 850000, MIN_BEDS = 2;
 function offThesis(p){
   const t=(p.property_type||'').toLowerCase(), a=(p.address||'').toLowerCase();
   return /semi|terrace|flat|maisonette|apartment|bungalow|land|plot|development|farm|smallholding|equestrian|barn|webpage/.test(t)
-    || /\b(flat|apartment|maisonette)\b/.test(a);
+    || /\b(flat|apartment|maisonette)\b/.test(a)
+    || t==='semi'||t==='flat'
+    // many agents put the type only in the title, so check that too
+    || /(semi-detached|terraced?|town ?house|bungalow|land|plot)\b.*\bfor sale\b/.test(a)
+    || /^properties for sale/.test(a);
 }
 function visible(){
-  const min = +document.getElementById('ms').value;
-  const maxd = +(document.getElementById('md')||{}).value || 25;
+  const val=(id,d)=>+(document.getElementById(id)||{}).value||d;
+  const min = val('ms',0), maxd = val('md',25);
   const so = (document.getElementById('sort')||{}).value || 'score';
-  const arr = DATA.filter(p => !dismissed.has(p.id) && p.score>=min && (filter!=='low'||p.low_comp)
-    && (maxd>=25 || (p.dist_mi!=null && p.dist_mi<=maxd))
-    && !(p.price && p.price>PRICE_CAP)          // £850k cap
-    && !(p.beds && p.beds<MIN_BEDS)             // 2 beds minimum (unknown kept)
-    && !offThesis(p));                          // no flats / maisonettes / semis / terraces
+  TALLY={hidden:0,off:0,low:0,far:0};
+  const arr = DATA.filter(p => {
+    if(dismissed.has(p.id)){ TALLY.hidden++; return false; }
+    if(((p.is_probate||!p.price?p.est_low:p.price)>PRICE_CAP)||(p.beds&&p.beds<MIN_BEDS)||offThesis(p)){ TALLY.off++; return false; }
+    if(filter==='off'&&!isOff(p)) return false;
+    if(filter==='drop'&&!priceDrop(p)) return false;
+    if(p.score<min){ TALLY.low++; return false; }
+    if(maxd<25&&!(mi(p)!=null&&mi(p)<=maxd)){ TALLY.far++; return false; }
+    return true; });
+  const cost=p=>p.price||Infinity, age=p=>ageDays(p)==null?-1:ageDays(p);
   const cmp = {
     score:(a,b)=>b.score-a.score,
-    dist:(a,b)=>(a.dist_mi==null?99:a.dist_mi)-(b.dist_mi==null?99:b.dist_mi),
-    price:(a,b)=>a.price-b.price,
-    days:(a,b)=>dom_(b)-dom_(a)
+    dist:(a,b)=>(mi(a)==null?99:mi(a))-(mi(b)==null?99:mi(b)),
+    price:(a,b)=>cost(a)===cost(b)?0:cost(a)-cost(b),
+    days:(a,b)=>age(b)-age(a)
   }[so] || ((a,b)=>b.score-a.score);
   return arr.sort(cmp);
 }
+let TALLY={};
+function clearFilters(){ document.getElementById('ms').value=0; document.getElementById('md').value=25; setFilter('all'); }
 
 function render(){
-  document.getElementById('mv').textContent = document.getElementById('ms').value;
-  {const mdv=+(document.getElementById('md')||{}).value||25; const de=document.getElementById('dv'); if(de) de.textContent = mdv>=25?'Any':mdv+' mi';}
+  const ms=document.getElementById('ms'), md=document.getElementById('md'), so=document.getElementById('sort');
+  document.getElementById('mv').textContent = ms.value;
+  document.getElementById('dv').textContent = +md.value>=25?'Any':md.value+' mi';
+  LS.setItem('ps_view',JSON.stringify({ms:ms.value,md:md.value,so:so.value}));
   const hb=document.getElementById('hid');
-  if(hb){ if(dismissed.size){hb.style.display='inline-block'; hb.textContent='↺ hidden '+dismissed.size;} else {hb.style.display='none';} }
+  hb.style.display=dismissed.size?'block':'none'; hb.textContent='Bring back '+dismissed.size+' hidden';
   const v = visible(), L_ = document.getElementById('list');
-  markers.forEach(m=>map.removeLayer(m)); markers=[];
-  v.forEach(p=>{
-    if(p.lat&&p.lng){
-      const col = p.score>=62?'#16a34a':p.score>=48?'#d97706':'#94a3b8';
-      const ic = L.divIcon({className:'',html:`<div style="background:${col};color:#fff;font-size:11px;font-weight:600;padding:3px 7px;border-radius:12px;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.25)">${p.score}</div>`,iconSize:[34,22],iconAnchor:[17,22]});
-      const m = L.marker([p.lat,p.lng],{icon:ic}).addTo(map).on('click',()=>openDrawer(p.id));
-      markers.push(m);
-    }
-  });
-  // (manual + empty-feed handled below)
-  const manHtml = manual.length ? '<div class="sl" style="margin:2px 0 6px">➕ Your added places</div>'+manual.map(manCard).join('') : '';
-  L_.innerHTML = manHtml + (v.length?v.map(card).join(''):'<div class="empty" style="margin-top:10px">No feed properties match this filter.</div>');
+  const n=TALLY.low+TALLY.far;
+  document.getElementById('count').textContent = LOADFAIL?'':v.length+(v.length===1?' home':' homes')+(n?', '+n+' hidden by filters':'');
+  if(map){
+    markers.forEach(m=>map.removeLayer(m)); markers=[];
+    [...v].reverse().forEach(p=>{
+      if(p.lat&&p.lng){
+        const col = p.score>=62?'#15803d':p.score>=48?'#b45309':'#5b6b80';
+        const ic = L.divIcon({className:'',html:`<div style="background:${col};color:#fff;font-size:12px;font-weight:600;padding:3px 7px;border-radius:12px;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.25)">${p.score}</div>`,iconSize:[34,24],iconAnchor:[17,24]});
+        markers.push(L.marker([p.lat,p.lng],{icon:ic}).addTo(map).on('click',()=>openDrawer(p.id)));
+      }
+    });
+  }
+  const manHtml = manual.length&&filter==='all' ? '<div class="sl" style="margin:2px 0 6px">Your added places</div>'+manual.map(manCard).join('') : '';
+  const empty = LOADFAIL
+    ? '<div class="empty">Couldn’t load the homes. Check your connection.<br><button class="toolbtn" onclick="load()">Try again</button></div>'
+    : `<div class="empty">Nothing here with these filters.<br><button class="toolbtn" onclick="clearFilters()">Show all homes</button></div>`;
+  L_.innerHTML = manHtml + (v.length?v.map(card).join(''):empty)
+    + (!LOADFAIL&&filter==='all'&&TALLY.off?`<p class="sub" style="padding:8px 4px;text-align:center">${TALLY.off} left out: wrong type of home, over ${k(PRICE_CAP)}, or under ${MIN_BEDS} beds.</p>`:'');
 }
 
-function topReason(p){
-  const sigs=p.signals||{}; let best=null,bestR=-1;
-  for(const kk in sigs){const sg=sigs[kk]; if(!sg||!sg.note) continue;
-    const r=sg.max?sg.score/sg.max:0; if(r>bestR){bestR=r;best=sg;}}
-  return best?best.note:'';
-}
 // who's advertising it: agent name, else source name (e.g. The Gazette), else a friendly portal label
 function srcName(p){
   const s=p.source||{};
   return s.agent || s.name || ({homedata:'Portal listing',agent:'Local agent'}[s.portal]) || p.source_label || 'Listing';
 }
 function card(p){
-  const eq = (p.enrichment&&p.enrichment.equity)||{};
-  const src = p.source&&p.source.portal;
-  const badge = SRC_LABEL[src] ? `<div class="src">${SRC_LABEL[src]}</div>` : '';
-  // prefer the REAL listing photo; fall back to the aerial tile, then an emoji
-  const m = p.media||{}, aerial = m.thumb_url||'';
-  const photo = m.photo_url||aerial;
-  const thumb = photo
-    ? `<img src="${photo}" loading="lazy" alt=""${m.photo_url&&aerial?` onerror="this.onerror=null;this.src='${aerial}'"`:''}/>`
-    : '🏠';
-  const tags = (p.flags||[]).slice(0,1).map(f=>`<span class="tag fl">${FLAG_LABELS[f]||f}</span>`).join('')
-    + (notes[p.id]?'<span class="tag" style="background:#fef3c7;color:#92400e">✎ note</span>':'')
-    + (shortlist.find(s=>s.id==p.id)?'<span class="tag" style="background:#fef9c3;color:#854d0e">★</span>':'');
-  const dom = (p.enrichment&&p.enrichment.market&&p.enrichment.market.dom)||p.days_on_market||0;
-  const days = dom>0 ? dom+' days listed' : 'just listed';
-  const hc = homeCompare(p);
-  const vsBits = [];
-  if(hc.floor!=null) vsBits.push(`${pct(hc.floor)} floor${hc.est?'*':''}`);
-  if(hc.plot!=null) vsBits.push(`${pct(hc.plot)} plot`);
-  const vsHtml = vsBits.length ? `<div class="vs">${vsBits.join(' · ')} <span class="vsu">vs yours${hc.est?' · *est':''}</span></div>` : '';
-  return `<div class="card ${selected===p.id?'sel':''}" onclick="openDrawer('${p.id}')">
-    <button class="kill" title="Hide this — not for me" onclick="event.stopPropagation();dismiss('${p.id}')">✕</button>
-    <div class="ph">${badge}${thumb}</div>
-    <div class="body">
-      <div class="ctop"><div class="addr">${hd(p)}<small>${p.address}</small></div>
-        <div class="scol">${p.typology?`<div class="typ tier-${(p.tier||'').toLowerCase()}">${p.typology}</div>`:''}<div class="sc" style="color:${sc(p.score)}">${p.score}</div></div></div>
-      <div class="sub">${pmk(p)} · ${days}${p.dist_mi!=null?' · '+p.dist_mi+' mi':''}</div>
-      <div class="srcname">🏷 <b>${srcName(p)}</b></div>
-      ${vsHtml}
-      ${(p.reasons&&p.reasons.length)?`<div class="why">${p.reasons.join(' · ')}</div>`:''}
-      ${eq.equity_gain!=null?`<div class="eq">▲ ~${k(eq.equity_gain)} est. equity gain</div>`:''}
-      <div class="tags">${tags}</div>
-    </div></div>`;
+  const m = p.media||{}, aerial = m.thumb_url||'', photo = m.photo_url||aerial;
+  const thumb = photo ? `<img src="${esc(photo)}" loading="lazy" alt="" onerror="${m.photo_url&&aerial?`this.onerror=()=>this.remove();this.src='${esc(aerial)}'`:'this.remove()'}"/>` : '';
+  const saved = shortlist.some(s=>s.id==p.id), guess = sureness(p).filter(x=>!x[2]).map(x=>x[0].toLowerCase());
+  const meta = [hd(p), mi(p)!=null?mi(p)+' mi':'distance unknown', ageText(p)].filter(Boolean).join(' · ');
+  return `<article class="card">
+    <button class="open-hit" onclick="openDrawer('${p.id}')">
+      <span class="ph">${thumb}</span>
+      <span class="body">
+        ${isOff(p)?`<span class="off">Off-market</span>`:''}${offer(p)?`<span class="off">Under offer</span>`:''}
+        <span class="ctop"><span class="price">${pmk(p)}${p.is_probate?'<small>estimate, no asking price</small>':''}</span>
+          <span class="sc" style="color:${sc(p.score)}">${p.score}<small>score</small></span></span>
+        <span class="addr" style="display:block">${esc(cleanAddr(p))}</span>
+        <span class="sub" style="display:block">${esc(meta)}</span>
+      </span></button>
+    <div class="facts"><p><b>${esc(whyText(p))}</b></p>
+      ${guess.length?`<p class="unsure">Not confirmed: ${guess.join(', ')}</p>`:''}
+      ${notes[p.id]?`<p class="unsure">Your note: ${esc(notes[p.id])}</p>`:''}</div>
+    <div class="cact"><button class="${saved?'saved':''}" aria-pressed="${saved}" onclick="toggleSave('${p.id}',true)">${saved?'★ Saved':'☆ Save'}</button>
+      <button onclick="dismiss('${p.id}')" aria-label="Hide ${esc(cleanAddr(p))}">Hide</button></div></article>`;
 }
 
 function keyFacts(p){
   const ov=[], land=[], pv=[], con=[];
   // --- Overview: location, timing, status ---
-  ov.push(`<div class="kfrow"><span>Location</span><b>${p.postcode||'\u2014'}${p.dist_mi!=null?` \u00b7 ${p.dist_mi} mi from home`:''}</b></div>`);
+  ov.push(`<div class="kfrow"><span>Location</span><b>${p.postcode||'\u2014'}${mi(p)!=null?` \u00b7 ${mi(p)} mi from home`:' \u00b7 district only'}</b></div>`);
   if(p.market_window) ov.push(`<div class="kfrow"><span>Likely on market</span><b>${p.market_window}</b></div>`);
-  if(p.owner_note) ov.push(`<div class="kfrow"><span>Status</span><b>${p.owner_note}</b></div>`);
+  if(p.owner_note&&!p.is_probate) ov.push(`<div class="kfrow"><span>Status</span><b>${p.owner_note}</b></div>`);
   // --- Planning & Value: estimated value ---
   let val='';
-  if(p.est_low&&p.est_high){
-    const mid=p.est_mid||Math.round((p.est_low+p.est_high)/2);
-    val=`~\u00a3${Math.round(mid/1000)}k <span class="cmp" style="display:inline">(\u00a3${Math.round(p.est_low/1000)}k\u2013\u00a3${Math.round(p.est_high/1000)}k)</span>`;
-    let basis='';
-    if(p.est_basis&&p.est_basis.indexOf('own')===0) basis=`${p.est_basis}`;
-    else if(p.est_n) basis=`${p.est_n} ${p.est_basis_type||''} sales \u00b7 ${p.est_basis||'area'}`;
-    if(basis) val+=`<span class="cmp">${basis}</span>`;
+  const TY={detached:'detached',semi:'semi-detached',terraced:'terraced'}[p.est_basis_type];
+  if(p.est_low&&p.est_high&&p.est_matched_on&&TY){
+    const where={'same street':'on the same street','same postcode':'in the same postcode','nearby':'nearby'}[p.est_basis]||'in '+p.est_basis;
+    val=`About ${k(p.est_mid)}<span class="cmp">${p.est_n} ${TY} sales ${where}, mostly ${k(p.est_low)}\u2013${k(p.est_high)}. Matched on ${p.est_matched_on}, in today\u2019s money</span>`;
+    const v=p.value; if(v) pv.push(`<div class="kfrow"><span>Asking price</span><b>${{low:k(v.gap)+' less than similar homes',high:k(-v.gap)+' more than similar homes',fair:'About right',check:'Unusually cheap, so check why'}[v.verdict]}</b></div>`);
   }
-  else if(p.price) val=`\u00a3${p.price.toLocaleString()}`;
-  if(val) pv.push(`<div class="kfrow"><span>Est. value</span><b>${val}</b></div>`);
+  else if(p.is_probate&&estRange(p)) val=`${estRange(p)}<span class="cmp">Rough area figure. Type or size isn\u2019t known</span>`;
+  else val='No fair comparison yet<span class="cmp">Scout needs the type, size and enough similar sales</span>';
+  if(val) pv.push(`<div class="kfrow"><span>Similar homes</span><b>${val}</b></div>`);
   // --- Land & Buildings: interior (floor area vs your home, EPC or footprint estimate) ---
   const hcL = homeCompare(p);
-  let interior='Awaiting EPC';
-  if(hcL.fa){
+  let interior='Unknown';
+  if(hcL.fa&&!floorOdd(p)){
     const cmpBits=[];
     if(hcL.floor!=null) cmpBits.push(`${pct(hcL.floor)} vs your home (${HOME_FLOOR} m\u00b2)`);
-    if(hcL.est) cmpBits.push('est. from footprint');
+    if(!floorOK(p)) cmpBits.push(hcL.est?'estimated from the building outline':'may be a neighbour’s');
     const cmp = cmpBits.length?`<span class="cmp">${cmpBits.join(' \u00b7 ')}</span>`:'';
-    interior=`${hcL.est?'~':''}${hcL.fa} m\u00b2 (~${Math.round(hcL.fa*10.76)} sq ft)${cmp}`;
+    interior=`${floorOK(p)?'':'Maybe '}${hcL.fa} m\u00b2 (~${Math.round(hcL.fa*10.76)} sq ft)${cmp}`;
   }
   land.push(`<div class="kfrow"><span>Interior</span><b>${interior}</b></div>`);
   // --- Contact: estate contact / notice ---
@@ -414,15 +567,12 @@ function keyFacts(p){
                 c.email?`<a href="mailto:${c.email}">${c.email}</a>`:''].filter(Boolean).join(' \u00b7 ');
     con.push(`<div class="kfrow"><span>Estate contact</span><b>${c.name}${line?' \u00b7 '+line:''}<span class="cmp">${lbl}${c.ref?' \u00b7 Ref '+c.ref:''} \u00b7 for a tactful pre-market enquiry</span></b></div>`);
   }
-  else if(p.notice_sample){
-    con.push(`<div class="kfrow"><span>Notice (debug)</span><b style="font-weight:400;font-size:12px">${p.notice_sample}</b></div>`);
-  }
   // --- Land & Buildings: plot + buildings ---
-  let ext='See aerial above', extcmp='Pull LR title (\u00a33) to confirm plot';
+  let ext='Unknown', extcmp='Check the title plan to confirm it';
   if(p.plot_m2){
     let pc=''; if(HOME_PLOT_M2){const d=Math.round((p.plot_m2/HOME_PLOT_M2-1)*100); pc=` \u00b7 ${d>=0?'+':''}${d}% vs your plot`;}
-    ext=`${p.plot_m2.toLocaleString()} m\u00b2 plot${pc}`; extcmp=`~${Math.round(p.plot_m2*10.764).toLocaleString()} sq ft \u00b7 HMLR indicative`;
-  } else if(p.flags && p.flags.indexOf('plot-unverified')>=0){ ext='Plot not in INSPIRE \u2014 check overlay'; }
+    ext=`${plotOK(p)?'':'Maybe '}${p.plot_m2.toLocaleString()} m\u00b2${pc}`; extcmp=plotOK(p)?`~${Math.round(p.plot_m2*10.764).toLocaleString()} sq ft \u00b7 Land Registry outline`:'Measured at the postcode, not this house. Check the title plan.';
+  } else if(p.flags && p.flags.indexOf('plot-unverified')>=0){ ext='Unknown'; }
   land.push(`<div class="kfrow"><span>Exterior / plot</span><b>${ext}<span class="cmp">${extcmp}</span></b></div>`);
   if(p.footprints){
     const f=p.footprints, extra=f.buildings-1;
@@ -437,14 +587,11 @@ function keyFacts(p){
   if(p.constraints){
     let cl = p.constraints.length ? p.constraints.join(' \u00b7 ') : 'No major constraints found';
     if(p.listed_grade) cl += ` (Grade ${p.listed_grade})`;
-    pv.push(`<div class="kfrow"><span>Planning</span><b>${cl}<span class="cmp">coverage varies \u2014 verify</span></b></div>`);
+    pv.push(`<div class="kfrow"><span>Planning</span><b>${cl}<span class="cmp">not every rule is covered, so check with the council</span></b></div>`);
   }
   if(p.permission!=null){
-    const pct = Math.round(p.permission*100);
     const ph = p.planning||{};
-    const ev = ph.decided ? `${ph.approved} approved / ${ph.refused} refused within 500m` : 'limited local record';
-    const lbl = p.permission_label||'';
-    pv.push(`<div class="kfrow"><span>Permission</span><b>~${pct}% ${lbl}<span class="cmp">${ev}</span></b></div>`);
+    pv.push(`<div class="kfrow"><span>Nearby decisions</span><b>${ph.decided?`${ph.approved} approved, ${ph.refused} refused`:'Few on record'}<span class="cmp">within 500 m. Not a prediction for this house</span></b></div>`);
   }
   const wrap=a=>a.length?`<div class="kf">${a.join('')}</div>`:'';
   return {overview:wrap(ov), land:wrap(land), planval:wrap(pv), contact:wrap(con)};
@@ -481,7 +628,7 @@ function setupOverlay(p){
 }
 function openDrawer(id){
   const p = DATA.find(x=>x.id==id); if(!p) return;
-  selected = id; render();
+  selected = id;
   const eq=(p.enrichment&&p.enrichment.equity)||{}, saved=shortlist.find(s=>s.id==id);
   const sigs = Object.entries(p.signals||{}).map(([key,s])=>{
     // qualitative flags (e.g. Planning) carry a note but no numeric bar — render as a chip row
@@ -499,31 +646,34 @@ function openDrawer(id){
   }).join('');
   let comps = '';
   if(p.local_comps&&p.local_comps.length){
-    comps = p.local_comps.map(c=>`<div class="comp"><b>${k(c.adj||c.price)}</b><span>${c.addr}</span><span>sold ${k(c.price)} in ${c.year}</span></div>`).join('');
+    comps = p.local_comps.map(c=>`<div class="comp"><b>${k(c.adj||c.price)}</b><span>${esc(c.addr)}</span><span>${c.adj&&c.adj!==c.price?'sold '+k(c.price)+', ':''}${c.year}</span></div>`).join('');
   } else {
     comps = (p.comps||[]).slice(0,3).map(c=>`<div class="comp"><b>${k(c.price)}</b><span>${c.renovated?'renovated · ':''}${c.m2}m²</span></div>`).join('');
   }
-  const flags = (p.flags||[]).map(f=>`<span class="tag fl">${FLAG_LABELS[f]||f}</span>`).join('')
-              + (p.low_comp?'<span class="tag" style="background:var(--eq-bg);color:var(--eq-ink)">Low competition</span>':'');
   const kf = keyFacts(p);
   const thin = 'More detail arrives with the next engine update.';
   document.getElementById('dc').innerHTML = `
-    <div class="dh"><h2>${p.address}</h2>
-      <div class="m">${pmf(p)} \u00b7 ${hd(p)} \u00b7 ${((p.enrichment&&p.enrichment.market&&p.enrichment.market.dom)||p.days_on_market||0)>0?((p.enrichment&&p.enrichment.market&&p.enrichment.market.dom)||p.days_on_market)+' days on market':'just listed'}</div>
-      <div class="s">${(p.source&&p.source.portal)||''} \u00b7 ${p.postcode||''}</div></div>
+    <div class="dh"><h2>${esc(cleanAddr(p))}</h2>
+      <div class="m">${pmf(p)}</div>
+      <div class="s">${[hd(p),mi(p)!=null?mi(p)+' mi from home':'distance unknown',ageText(p),srcName(p)].filter(Boolean).map(esc).join(' \u00b7 ')}</div></div>
     <div class="tabs">
       <button class="tab active" onclick="switchTab(this,0)">Overview</button>
-      <button class="tab" onclick="switchTab(this,1)">Land &amp; Buildings</button>
-      <button class="tab" onclick="switchTab(this,2)">Planning &amp; Value</button>
+      <button class="tab" onclick="switchTab(this,1)">Land</button>
+      <button class="tab" onclick="switchTab(this,2)">Value</button>
       <button class="tab" onclick="switchTab(this,3)">Contact</button>
     </div>
 
     <div class="tabpanel active">
-      <div class="sl">${p.typology?p.typology+' \u00b7 '+(p.tier||'')+' \u00b7 ':'Score '}${p.score}/100</div>${sigs}
-      ${flags?`<div class="sl">Search-invisibility flags</div><div class="fstrip">${flags}</div>`:''}
-      ${kf.overview}
+      <div class="decide">
+        <div><h3>Why this one</h3><p>${esc(whyBits(p).join('. ')||'Nothing stands out yet')}.</p></div>
+        <div><h3>How sure we are</h3><ul>${sureness(p).map(x=>`<li><span>${x[0]}</span><span class="${x[2]?'':'guess'}">${esc(x[1])}</span></li>`).join('')}</ul></div>
+        <div><h3>What to do next</h3><p>${nextStep(p)}</p></div>
+      </div>
       <div class="sl">Your notes</div>
-      <textarea class="notes-ta" rows="3" placeholder="Record what you learn \u2014 access, listing status, agent chat, gut feel\u2026" onchange="setNote('${id}',this.value)">${(notes[id]||'').replace(/</g,'&lt;')}</textarea>
+      <textarea class="notes-ta" rows="3" placeholder="Access, agent chat, gut feel\u2026" onchange="setNote('${id}',this.value)">${esc(notes[id])}</textarea>
+      <div class="sl">Score: ${p.score} out of 100${p.typology?', '+p.typology.toLowerCase():''}</div>
+      ${p.plot_m2&&!plotOK(p)?'<p class="sub" style="margin:0 0 10px">This score leans on a plot size that isn’t confirmed.</p>':''}
+      ${sigs}
     </div>
 
     <div class="tabpanel">
@@ -540,28 +690,30 @@ function openDrawer(id){
         <div class="n">~\u00a3${eq.equity_gain.toLocaleString()}</div>
         <div class="b">Renovated comp ~\u00a3${(eq.renovated_comp||0).toLocaleString()} \u2212 asking \u00a3${p.price.toLocaleString()} \u2212 works ~\u00a3${(eq.reno_cost_est||0).toLocaleString()}</div></div>`:''}
       ${kf.planval || `<p class="tabthin">${thin}</p>`}
-      ${comps?`<div class="sl">Nearby comparables</div><div class="comps">${comps}</div>`:''}
+      ${comps?`<div class="sl">Sales used</div><div class="comps">${comps}</div>`:''}
     </div>
 
     <div class="tabpanel">
       ${kf.contact || ((p.source_label==='PROBATE'||(p.source&&p.source.name==='The Gazette'))&&p.source&&p.source.url
-        ? `<div class="kf"><div class="kfrow"><span>Executor / solicitor</span><b><a href="${p.source.url}" target="_blank" rel="noopener">Open the probate notice \u2197</a><span class="cmp">Contacts live in the public Gazette notice \u2014 opened on demand, not stored on this page</span></b></div></div>`
+        ? `<div class="kf"><div class="kfrow"><span>Executor / solicitor</span><b><a href="${p.source.url}" target="_blank" rel="noopener">Open the probate notice \u2197</a><span class="cmp">Contact details are in the public notice</span></b></div></div>`
         : `<p class="tabthin">No contact details on file for this lead yet.</p>`)}
       <div class="kf"><div class="kfrow"><span>Source</span><b>${(p.source&&(p.source.name||p.source.portal))||'\u2014'}${p.source_label?' \u00b7 '+p.source_label:''}</b></div></div>
     </div>
 
+    ${p.streetview_url&&exact(p)?`<button class="ovbtn" onclick="window.open('${esc(p.streetview_url)}','_blank')">Street View</button>`:''}
+    <button class="dismisslink" onclick="dismiss('${id}')">Not for me, hide it</button>
     <div class="acts">
-      <button class="${saved?'primary':''}" onclick="toggleSave('${id}')">\u2605 ${saved?'Saved':'Save'}</button>
-      <button onclick="share('${id}')">\u2337 Share</button>
-      <button onclick="viewListing('${id}')">\u2197 Find listing</button>
-      ${p.streetview_url?`<button onclick="window.open('${p.streetview_url}','_blank')">\u2316 Street View</button>`:''}
-    </div>
-    <button class="dismisslink" onclick="dismiss('${id}')">Not for me \u2014 hide this</button>`;
+      <button aria-pressed="${!!saved}" onclick="toggleSave('${id}')">${saved?'★ Saved':'☆ Save'}</button>
+      <button onclick="share('${id}')">Share</button>
+      <button class="primary" onclick="viewListing('${id}')">${p.is_probate?'Open notice':(p.source&&p.source.url)?'Open listing':'Find listing'}</button>
+    </div>`;
   document.getElementById('ov').classList.add('open');
-  document.getElementById('drawer').classList.add('open');
+  document.body.classList.add('locked');
+  const dr_=document.getElementById('drawer'); if(!dr_.classList.contains('open')) dr_.scrollTop=0;
+  dr_.classList.add('open');
   setupOverlay(p);
 }
-function closeDrawer(){selected=null;render();document.getElementById('ov').classList.remove('open');document.getElementById('drawer').classList.remove('open');}
+function closeDrawer(){selected=null;document.body.classList.remove('locked');document.getElementById('ov').classList.remove('open');document.getElementById('drawer').classList.remove('open');}
 function viewListing(id){
   const p = DATA.find(x=>x.id==id); if(!p) return;
   const u = p.source&&p.source.url;
@@ -570,7 +722,7 @@ function viewListing(id){
   window.open('https://www.google.com/search?q='+q,'_blank');
 }
 
-function toggleSave(id){
+function toggleSave(id,fromList){
   const i = shortlist.findIndex(s=>s.id==id);
   if(i>-1){ shortlist.splice(i,1); toast('Removed'); }
   else {
@@ -578,63 +730,61 @@ function toggleSave(id){
     shortlist.push({id, addr:(p&&(p.address||p.url))||id,
                     price:(p&&p.price!=null)?p.price:null,
                     score:(p&&p.score!=null)?p.score:null, ts:Date.now()});
-    toast('Added to shortlist ★');
+    toast('Saved');
   }
-  saveShort(); updateCount(); openById(id);
+  saveShort(); updateCount(); render(); if(!fromList) openById(id);
 }
 function updateCount(){ const c=document.getElementById('ct'); c.textContent=shortlist.length; c.style.display=shortlist.length?'flex':'none'; }
 
 function share(id){
-  const p = DATA.find(x=>x.id==id), eq=(p.enrichment&&p.enrichment.equity)||{};
-  const txt = `🏠 ${p.address} · ${pmf(p)}\n`
-    + `Score ${p.score}/100${eq.equity_gain!=null?' · ~'+k(eq.equity_gain)+' equity gain':''}\n`
-    + `${hd(p)} · ${p.days_on_market} days\n`
-    + ((p.source&&p.source.url)?p.source.url+'\n':'') + '\nVia PropertyScout';
+  const p = DATA.find(x=>x.id==id); if(!p) return;
+  const txt = [cleanAddr(p), pmf(p), [hd(p), ageText(p)].filter(Boolean).join(' · '), whyText(p),
+    (p.source&&p.source.url)||''].filter(Boolean).join('\n');
   const wa = 'https://wa.me/?text='+encodeURIComponent(txt);
   window.open(wa,'_blank'); toast('Opening WhatsApp…');
 }
 
-function setFilter(f){ filter=f; document.getElementById('p-all').classList.toggle('on',f==='all'); document.getElementById('p-low').classList.toggle('on',f==='low'); render(); }
+function setFilter(f){ filter=f; document.querySelectorAll('.views [data-f]').forEach(b=>{b.classList.toggle('on',b.dataset.f===f);b.setAttribute('aria-pressed',String(b.dataset.f===f));}); render(); window.scrollTo(0,0); }
 function openPanel(){ renderPanel(); document.getElementById('panel').classList.add('open'); }
 function closePanel(){ document.getElementById('panel').classList.remove('open'); }
 function renderPanel(){
   const b=document.getElementById('sl-body');
-  if(!shortlist.length){ b.innerHTML='<div class="empty">Nothing saved yet.<br>Tap ★ on any property to shortlist it.</div>'; return; }
+  if(!shortlist.length){ b.innerHTML='<div class="empty">Nothing saved yet.<br>Tap Save on any home to keep it here.</div>'; return; }
   b.innerHTML = shortlist.map(s=>{
     const p = allById(s.id);
     const isMan = String(s.id).indexOf('man_')===0;
-    const addr = p ? (p.address||p.url||s.id) : (s.addr||s.id);
+    const addr = esc(p ? (cleanAddr(p)||p.url||s.id) : (s.addr||s.id));
     const price = (p&&p.price!=null) ? p.price : (s.price!=null?s.price:null);
     const score = (p&&p.score!=null) ? p.score : (s.score!=null?s.score:null);
-    const gone = p ? '' : ' <span style="color:var(--muted);font-size:11px">(not in current feed)</span>';
+    const gone = p ? '' : ' <span style="color:var(--muted);font-size:11px">(no longer listed)</span>';
     const scHtml = score!=null ? `<div class="sc" style="color:${sc(score)}">${score}</div>` : '<div class="sc" style="color:var(--muted)">—</div>';
     return `<div class="sl-item"><div style="display:flex;justify-content:space-between;align-items:flex-start">
       <div style="flex:1;cursor:pointer" onclick="closePanel();${isMan?`openManual('${s.id}')`:`openDrawer('${s.id}')`}">
-        <div style="font-size:13px;font-weight:600">${addr}${gone}</div>
-        <div style="font-size:12px;color:var(--muted);margin-top:2px">${price!=null?'£'+price.toLocaleString():'—'}${score!=null?' · Score '+score:(isMan?' · Manual':'')}</div></div>
+        <div style="font-size:15px;font-weight:600">${addr}${gone}</div>
+        <div style="font-size:13px;color:var(--muted);margin-top:2px">${p&&p.is_probate?pmf(p):price!=null?'£'+price.toLocaleString():'No price'}${isMan?' · Added by you':''}</div></div>
       ${scHtml}</div>
-      <textarea rows="2" placeholder="Add a note…" onchange="setNote('${s.id}',this.value)">${notes[s.id]||''}</textarea></div>`;
+      <textarea rows="2" placeholder="Add a note…" onchange="setNote('${s.id}',this.value)">${esc(notes[s.id])}</textarea></div>`;
   }).join('');
 }
 function saveNote(id,v){ setNote(id,v); }
 
-function toast(m){ const t=document.getElementById('toast'); t.textContent=m; t.classList.add('show'); setTimeout(()=>t.classList.remove('show'),2000); }
-function dismiss(id){ dismissed.add(id); localStorage.setItem('ps_dismissed',JSON.stringify([...dismissed])); closeDrawer(); render(); toast('Hidden'); }
-function resetHidden(){ dismissed.clear(); localStorage.removeItem('ps_dismissed'); render(); toast('Hidden cleared'); }
+let toastT;
+function toast(m,undo){ const t=document.getElementById('toast'); t.textContent=m;
+  if(undo){ const b=document.createElement('button'); b.textContent='Undo'; b.onclick=()=>{undo();t.classList.remove('show');}; t.appendChild(b); }
+  t.classList.add('show'); clearTimeout(toastT); toastT=setTimeout(()=>t.classList.remove('show'),undo?6000:2200); }
+const saveHidden=()=>LS.setItem('ps_dismissed',JSON.stringify([...dismissed]));
+function dismiss(id){ dismissed.add(id); saveHidden(); closeDrawer(); render(); toast('Hidden',()=>{dismissed.delete(id);saveHidden();render();}); }
+function resetHidden(){ dismissed.clear(); LS.removeItem('ps_dismissed'); render(); toast('All brought back'); }
 
 function manCard(m){
-  const note=notes[m.id], saved=shortlist.find(s=>s.id==m.id);
-  const ratio=(m.plot_m2&&HOME_PLOT_M2)?` · plot ${(m.plot_m2/HOME_PLOT_M2).toFixed(1)}× yours`:(m.plot_m2?` · ${m.plot_m2} m²`:'');
-  const host=(m.url||'').replace(/^https?:\/\//,'').replace(/^www\./,'').slice(0,38);
-  return `<div class="card" onclick="openManual('${m.id}')">
-    <div class="ph">\uD83D\uDD17</div>
-    <div class="body">
-      <div class="ctop"><div class="addr">${m.address||'Added place'}<small>${host}…</small></div>
-        <div class="scol"><div class="typ" style="background:#e0e7ff;color:#3730a3">Manual</div><div class="sc" style="color:var(--muted)">—</div></div></div>
-      <div class="sub">${m.price?k(m.price):'price —'}${ratio}</div>
-      <div class="why">Awaiting full scoring (next update)</div>
-      <div class="tags">${saved?'<span class="tag" style="background:#fef9c3;color:#854d0e">\u2605 saved</span>':''}${note?'<span class="tag" style="background:#fef3c7;color:#92400e">\u270e note</span>':''}</div>
-    </div></div>`;
+  const saved=shortlist.some(s=>s.id==m.id), host=(m.url||'').replace(/^https?:\/\//,'').replace(/^www\./,'').split('/')[0];
+  const plot=(m.plot_m2&&HOME_PLOT_M2)?`${(m.plot_m2/HOME_PLOT_M2).toFixed(1)}× your plot`:'';
+  return `<article class="card"><button class="open-hit" onclick="openManual('${m.id}')"><span class="body">
+      <span class="price">${m.price?'£'+m.price.toLocaleString():'No price yet'}</span>
+      <span class="addr" style="display:block">${esc(m.address||'Added place')}</span>
+      <span class="sub" style="display:block">${esc([host,plot].filter(Boolean).join(' · '))}</span></span></button>
+    <div class="facts"><p class="unsure">Added by you, not scored</p>${notes[m.id]?`<p class="unsure">Your note: ${esc(notes[m.id])}</p>`:''}</div>
+    <div class="cact"><button class="${saved?'saved':''}" aria-pressed="${saved}" onclick="toggleSave('${m.id}',true)">${saved?'★ Saved':'☆ Save'}</button></div></article>`;
 }
 function openManual(id){
   const m=manual.find(x=>x.id==id); if(!m) return;
@@ -642,23 +792,25 @@ function openManual(id){
   const saved=shortlist.find(s=>s.id==id);
   const ratio=(m.plot_m2&&HOME_PLOT_M2)?`${(m.plot_m2/HOME_PLOT_M2).toFixed(1)}× your plot`:'';
   document.getElementById('dc').innerHTML=`
-    <div class="dh"><h2>${m.address||'Added place'}</h2>
+    <div class="dh"><h2>${esc(m.address||'Added place')}</h2>
       <div class="m">${m.price?'£'+m.price.toLocaleString():'price not set'}${m.plot_m2?' · '+m.plot_m2+' m²':''}</div>
       <div class="s">Manually added · ${new Date(m.ts).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})}</div></div>
-    <div class="kfbox">
+    <div class="kf" style="margin-top:12px">
       ${m.plot_m2?`<div class="kfrow"><span>Plot</span><b>${m.plot_m2} m²${ratio?'<span class="cmp">'+ratio+'</span>':''}</b></div>`:''}
       ${m.price?`<div class="kfrow"><span>Guide price</span><b>£${m.price.toLocaleString()}</b></div>`:''}
-      <div class="kfrow"><span>Status</span><b>Awaiting full scoring<span class="cmp">the engine will rate this in a later update</span></b></div>
+      <div class="kfrow"><span>Status</span><b>Not scored<span class="cmp">Scout can’t score places you add yet</span></b></div>
     </div>
     <div class="sl">Your notes</div>
-    <textarea class="notes-ta" rows="4" placeholder="Record what you learn — access, listing status, agent chat, gut feel…" onchange="setNote('${id}',this.value)">${(notes[id]||'').replace(/</g,'&lt;')}</textarea>
+    <textarea class="notes-ta" rows="4" placeholder="Access, agent chat, gut feel…" onchange="setNote('${id}',this.value)">${esc(notes[id])}</textarea>
     <div class="acts">
-      <button class="${saved?'primary':''}" onclick="toggleSave('${id}')">\u2605 ${saved?'Saved':'Save'}</button>
-      <button onclick="window.open('${m.url}','_blank')">\u2197 Open listing</button>
-      <button onclick="delManual('${id}')">\uD83D\uDDD1 Remove</button>
+      <button onclick="toggleSave('${id}')">${saved?'★ Saved':'☆ Save'}</button>
+      <button class="primary" onclick="window.open('${esc(m.url)}','_blank')">Open listing</button>
+      <button onclick="delManual('${id}')">Remove</button>
     </div>`;
   document.getElementById('ov').classList.add('open');
-  document.getElementById('drawer').classList.add('open');
+  document.body.classList.add('locked');
+  const dr_=document.getElementById('drawer'); if(!dr_.classList.contains('open')) dr_.scrollTop=0;
+  dr_.classList.add('open');
 }
 function delManual(id){
   manual=manual.filter(x=>x.id!=id); saveManual();
@@ -670,7 +822,7 @@ function openAdd(){ document.getElementById('addov').classList.add('open'); docu
 function closeAdd(){ document.getElementById('addov').classList.remove('open'); document.getElementById('addsheet').classList.remove('open'); }
 function addPlace(){
   const url=(document.getElementById('a-url').value||'').trim();
-  if(!url){ toast('A URL is needed'); return; }
+  if(!/^https?:\/\/\S+\.\S+/i.test(url)){ toast('Paste the full link, starting https://'); return; }
   const id='man_'+Date.now();
   manual.unshift({id, url,
     address:(document.getElementById('a-addr').value||'').trim(),
@@ -679,25 +831,27 @@ function addPlace(){
   const n=(document.getElementById('a-note').value||'').trim(); if(n){ notes[id]=n; saveNotes(); }
   saveManual();
   ['a-url','a-addr','a-price','a-plot','a-note'].forEach(x=>document.getElementById(x).value='');
-  closeAdd(); render(); toast('Added ★ full scoring comes in a later update');
+  closeAdd(); render(); toast('Added');
 }
 function _h(s){let h=5381;for(let i=0;i<s.length;i++)h=((h*33)^s.charCodeAt(i))>>>0;return h;}
 const PASS_H=4157867882;
 function unlock(){
   const v=document.getElementById('pc').value;
-  if(_h(v)===PASS_H){ localStorage.setItem('ps_auth', String(PASS_H));
+  if(_h(v)===PASS_H){ LS.setItem('ps_auth', String(PASS_H));
     document.getElementById('lock').style.display='none';
     if(!window._booted){window._booted=true; load();} }
   else { document.getElementById('lockerr').style.display='block'; }
 }
 function _gate(){
-  if(localStorage.getItem('ps_auth')===String(PASS_H)){
+  if(LS.getItem('ps_auth')===String(PASS_H)){
     document.getElementById('lock').style.display='none'; window._booted=true; load();
   } else {
     document.getElementById('lock').style.display='flex';
     setTimeout(()=>{const e=document.getElementById('pc'); if(e) e.focus();},100);
   }
 }
+try{ const vw=JSON.parse(LS.getItem('ps_view')||'null'); if(vw) for(const i of ['ms','md']) document.getElementById(i).value=vw[i]; if(vw) document.getElementById('sort').value=vw.so; }catch(e){}
+document.addEventListener('keydown',e=>{ if(e.key==='Escape'){ closeAdd(); closeDrawer(); closePanel(); } });
 _gate();
 
 if ("serviceWorker" in navigator) {

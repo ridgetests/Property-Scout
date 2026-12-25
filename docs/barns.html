@@ -94,8 +94,8 @@ function gate(){ if(localStorage.getItem('ps_auth')===String(PASS_H)){boot();} e
 
 // Home anchor + the search-area outline, for orientation. (Mirrors run.py HOME /
 // AREA_POLYGON; refresh if that polygon is ever widened.)
-const HOME_LABEL='Boundstone Close · GU10 4RW';
-const HOME=[51.1865,-0.8173];   // 3 Boundstone Close, Boundstone/Rowledge (from the OS grid ref)
+const HOME_LABEL='Home';
+const HOME=[51.1918,-0.8054];   // postcode centre, not the house (public repo)
 const AREA_POLY=[[51.1126,-0.8303],[51.1502,-0.8904],[51.2691,-0.912],[51.2876,-0.8437],
   [51.2327,-0.6324],[51.1846,-0.5961],[51.1498,-0.628],[51.1231,-0.6991]];
 let MAP, LAYER, PLAYER, DLAYER, DATA=[], PLAN=[], HEIGHTS={}, DISTRESS=[];
