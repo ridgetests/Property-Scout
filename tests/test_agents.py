@@ -83,6 +83,9 @@ check("whole words only", [f.guess_type(t) for t in ("Barnstaple, Devon", "Highl
       [None, None, "Terraced"])
 
 
+check("a garden terrace isn't a terraced house", [bool(f._PROSE_RE.search(t)) for t in
+      ("A broad terrace adjoins the rear of the house", "a substantial detached garage beside the house",
+       "this terraced house features views", "an end of terrace home")], [False, False, True, True])
 check("a street's sold prices don't mark a home sold", [f.status_from(t) for t in
       ("Sold prices nearby", "Your home, sold right", "Recently sold", "Guide Price Sold £700,000")], [None, None, None, "Sold"])
 

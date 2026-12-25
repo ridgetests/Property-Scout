@@ -1201,7 +1201,8 @@ def hidden_record(page_html: str, url: str) -> dict:
 _NUM = {w: i for i, w in enumerate("one two three four five six seven eight nine ten".split(), 1)}
 _WORD_BEDS_RE = re.compile(r"\b(%s)[\s-]+(?:double[\s-]+)?bed(?:room)?(?:ed)?\b" % "|".join(_NUM), re.I)
 # "generous detached family home", "semi-detached Grade II listed cottage" -- but not "detached garage"
-_PROSE_RE = re.compile(r"\b((?:semi[\s-]*|link[\s-]*)?detached|end[\s-]+(?:of[\s-]+)?terraced?|mid[\s-]+terraced?|terraced?)"
+# "terrace" alone doesn't count: "a broad terrace adjoins the house" is a patio
+_PROSE_RE = re.compile(r"\b((?:semi[\s-]*|link[\s-]*)?detached|end[\s-]+(?:of[\s-]+)?terraced?|mid[\s-]+terraced?|terraced)"
                        r"((?:[\s,]+(?!garage|garden|office|studio|annexe|outbuilding|barn|workshop|and\b|with\b)[\w-]+){0,5}?)"
                        r"[\s,]+(bungalow|house|home|cottage|residence|property|chalet)s?\b", re.I)
 _VAGUE = {"", "residence", "house", "accommodation", "singlefamilyresidence", "property", "place"}
@@ -1304,7 +1305,7 @@ def extract_listing(page_html: str, url: str) -> dict:
     rec.update(hidden_record(page_html, url))
     if str(rec.get("type") or "").lower() in _VAGUE:
         # nothing says what it is outright: use the agent's own opening words
-        m = _PROSE_RE.search(summary) or _PROSE_RE.search(body)
+        m = _PROSE_RE.search(summary) or _PROSE_RE.search(body[max(0, body.find("£")):][:3000])
         kind = guess_type(m.group(1) + " " + ("bungalow" if m.group(3).lower() in ("bungalow", "chalet") else "")) if m else None
         lead = re.search(r"\b(bungalow|maisonette|apartment|flat|garage|parking space|paddock|woodland)s?\b", summary[:200], re.I)
         rec["type"] = kind or (guess_type(lead.group(1)) or "Land/Plot" if lead else None)
@@ -1561,7 +1562,7 @@ def agent_health(state: dict, agents: list[dict]) -> dict:
             return round(100 * sum(1 for r in read if ok(r)) / len(read)) if read else None
         full = {
             "price": pct(lambda r: r.get("price") or r.get("price_qualifier") == "POA"),
-            "beds": pct(lambda r: r.get("beds")),
+            "beds": pct(lambda r: r.get("beds") or r.get("type") == "Land/Plot"),
             "type": pct(lambda r: str(r.get("type") or "").lower() not in
                         ("", "residence", "house", "accommodation", "singlefamilyresidence")),
             "status": pct(lambda r: r.get("status")),
