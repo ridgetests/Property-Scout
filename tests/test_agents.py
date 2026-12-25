@@ -24,7 +24,7 @@ EXPECT = {
     "keats_fearn": ("https://www.keatsfearn.co.uk/properties/22389627/sales",
         ("17 Frensham Road, Lower Bourne, Farnham, GU9", 800000, 3, "Detached", "For Sale", "GU9 8HF", True)),
     "curchods": ("https://curchods.com/display/bwf250220/",
-        ("Farnham, GU9 0NL", 175000, 3, "End Terrace", "Sold", "GU9 0NL", False)),
+        ("Farnham, GU9 0NL", 175000, 3, "End Terrace", "Sold", "GU9 0NL", True)),
     "mackenzie_smith": ("https://www.mackenziesmith.co.uk/property/sandford-road-farnham-surrey-gu9-0en/",
         ("Sandford Road, Farnham, Surrey, GU9 0EN", 325000, 3, "End Terrace", "Sold STC", "GU9 0EN", True)),
     "clarke_gammon": ("https://www.clarkegammon.co.uk/property/back-lane-elstead-godalming/",

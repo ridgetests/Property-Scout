@@ -105,3 +105,10 @@ fetches from an external service. Every item here cost real debugging time.*
 ---
 
 *Add to this file whenever something bites. It's cheaper to read than to rediscover.*
+
+## Which plot sizes to believe (Dec 2026)
+- Checked against acreages the agents state: the plot under a map pin that sits within 2 m of a real address was right for 11 of 12 homes; under any other pin, 6 of 13. A pin "inside a building" was not good enough.
+- A postcode's centre point also sits on an address, so a pin near it proves nothing.
+- Andrew Lodge: 99% of pins are on an address. Purplebricks: mostly postcode centres.
+- An energy certificate matched on the street alone is usually a neighbour's. It must never move a home or lend it a floor size.
+- When Scout reads a page wrongly, add it to tests/facts_key.json first, then fix listing_facts.py.

@@ -214,6 +214,8 @@
   .sc{font-size:20px;text-align:right;line-height:1.2} .sc small{display:block;font-size:12px;font-weight:500;color:var(--muted)}
   .facts{padding:0 12px 10px;display:flex;flex-direction:column;gap:6px;font-size:14px;line-height:1.4}
   .facts p b{font-weight:650}
+  .facts .watch,.decide .watch{color:#B3261E;font-weight:600}
+  .decide .words{color:var(--muted);font-size:13px;margin-top:3px}
   .facts .unsure{color:var(--muted);font-size:13px}
   .off{display:inline-block;font-size:12px;font-weight:600;background:var(--flag-bg);color:var(--flag-ink);border-radius:6px;padding:3px 7px;margin-bottom:4px}
   .cact{display:flex;border-top:1px solid var(--line)}
@@ -373,7 +375,7 @@ const SIGNAL_LABELS = {
 };
 const SRC_LABEL = {auction:"AUCTION","off-market":"OFF-MKT"};
 
-let DATA=[], filter='all', selected=null, map, markers=[], HOME_FLOOR=null, HOME_PLOT=null, HOME_PLOT_M2=null, HOME_FOOTPRINT=null;
+let ACC=null, DATA=[], filter='all', selected=null, map, markers=[], HOME_FLOOR=null, HOME_PLOT=null, HOME_PLOT_M2=null, HOME_FOOTPRINT=null;
 let shortlist = JSON.parse(LS.getItem('ps_shortlist')||'[]');
 let dismissed = new Set(JSON.parse(LS.getItem('ps_dismissed')||'[]'));
 let notes = JSON.parse(LS.getItem('ps_notes')||'{}');
@@ -433,7 +435,11 @@ function priceDrop(p){
 const numbered = p => /(^|,\s*)\d+[a-z]?\s+[a-z]/i.test(cleanAddr(p));
 const exact = p => p.precise_location===true && numbered(p);
 const plotShared = p => DATA.some(o=>o.id!==p.id&&o.plot_m2===p.plot_m2&&o.lat===p.lat&&o.lng===p.lng);
-const plotOK = p => !!p.plot_m2 && (p.plot_confirmed??true) && exact(p) && !plotShared(p);
+// Scout says where each plot size came from: the agent's own words, the plot under a map pin that sits
+// on the house, or the home's numbered address. No source means it was only found near by.
+const plotOK = p => !!p.plot_m2 && (p.plot_source==='agent' || (!!p.plot_source||(p.plot_source===undefined&&(p.plot_confirmed??true)&&exact(p))) && !plotShared(p));
+const PLOT_FROM={agent:'says the agent',pin:'measured at the agent’s map pin',address:'measured at this address'};
+const watchText = p => (p.watch||[]).length ? p.watch.map((w,i)=>i?w:w.charAt(0).toUpperCase()+w.slice(1)).join(', ') : '';
 const floorOdd = p => !!p.floor_area_m2 && (p.beds||0)>=2 && p.floor_area_m2<45;
 const floorOK = p => !!p.floor_area_m2 && (exact(p)||p.agent_floor_m2===p.floor_area_m2) && !floorOdd(p);
 const stat = p => ((p.enrichment&&p.enrichment.market)||{}).status;
@@ -441,7 +447,7 @@ function sureness(p){ return [
   ...(p.is_probate?[]:[['Still for sale', stat(p)==='For Sale'?'Yes, says the agent':offer(p)?'Under offer':stat(p)==='Listed'?'Listed, no status shown':'Not checked', stat(p)==='For Sale']]),
   ['Price', p.is_probate?(estRange(p)?'Estimate':'Unknown'):(p.price?'Asking price':'On application'), !p.is_probate&&!!p.price],
   ['Exact address', exact(p)?'Yes':'Street or area only', exact(p)],
-  ['Plot', !p.plot_m2?'Unknown':plotOK(p)?p.plot_m2.toLocaleString()+' m²':'Maybe '+p.plot_m2.toLocaleString()+' m²', plotOK(p)],
+  ['Plot', !p.plot_m2?'Unknown':plotOK(p)?p.plot_m2.toLocaleString()+' m²'+(PLOT_FROM[p.plot_source]?', '+PLOT_FROM[p.plot_source]:''):'Maybe '+p.plot_m2.toLocaleString()+' m²', plotOK(p)],
   ['Floor area', floorOK(p)?p.floor_area_m2+' m²':(p.floor_area_m2||p.floor_area_est_m2)&&!floorOdd(p)?'Maybe '+(p.floor_area_m2||p.floor_area_est_m2)+' m²':'Unknown', floorOK(p)] ]; }
 function whyBits(p){
   const out=[], drop=priceDrop(p), pp=p.planning_potential||{}, f=p.footprints||{};
@@ -456,6 +462,10 @@ function whyBits(p){
     if(x>=1.3) out.push(plotOK(p)?`Plot ${x.toFixed(1)}× yours`:`Plot could be ${x.toFixed(1)}× yours`); }
   if(f.outbuilding==='large'&&plotOK(p)) out.push('Large outbuilding');
   if(mi(p)!=null&&mi(p)<=2) out.push('Close to home');
+  const plus=p.plus||[];
+  if(plus.includes('could extend')) out.push('Room to extend, says the agent');
+  if(plus.includes('annexe')) out.push('Has an annexe');
+  if(plus.includes('no chain')) out.push('No chain');
   return out;
 }
 const whyText = p => whyBits(p).slice(0,3).join('. ') || 'Nothing stands out yet';
@@ -479,7 +489,7 @@ async function load(){
   try{
     const r = await fetch('https://ridgetests.github.io/Property-Scout/properties.json?t='+Date.now(),{cache:'no-store'});
     const j = await r.json();
-    DATA = j.properties||[]; HOME_FLOOR = j.home_floor_m2||null; HOME_PLOT = j.home_plot_outline||null; HOME_PLOT_M2 = j.home_plot_m2||null; HOME_FOOTPRINT = j.home_footprint_m2||null;
+    DATA = j.properties||[]; ACC = j.plot_check||null; HOME_FLOOR = j.home_floor_m2||null; HOME_PLOT = j.home_plot_outline||null; HOME_PLOT_M2 = j.home_plot_m2||null; HOME_FOOTPRINT = j.home_footprint_m2||null;
     document.getElementById('gen').textContent =
       'Updated '+new Date(j.generated_at).toLocaleDateString('en-GB',{day:'numeric',month:'short'});
     GEN=new Date(j.generated_at); LOADFAIL=false; rescore();
@@ -650,7 +660,7 @@ function pick(id){
     dimLayers.push(L.marker([(a.lat+b.lat)/2,(a.lng+b.lng)/2],{interactive:false,keyboard:false,zIndexOffset:9e5,icon:L.divIcon({className:'',html:`<div class="plab dim" style="width:54px">${d} MI</div>`,iconSize:[54,21],iconAnchor:[27,-8]})}).addTo(map)); }
   const ph=(p.media||{}).photo_url||(p.media||{}).thumb_url;
   mc.innerHTML=`${ph?`<img src="${esc(ph)}" alt="" onerror="this.remove()"/>`:''}<div class="mt"><div class="mn">${esc(cleanAddr(p))}</div>
-    <div class="ms">${esc([d!=null?d+' miles '+compass(p)+' of you':'Exact spot not known',p.price?k(p.price):null,offer(p)?'Under offer':null].filter(Boolean).join(' \u00b7 '))}</div><div class="mo">Open</div></div>
+    <div class="ms">${esc([d!=null?d+' miles '+compass(p)+' of you':'Exact spot not known',p.price?k(p.price):null,offer(p)?'Under offer':null,(p.watch||[])[0]].filter(Boolean).join(' \u00b7 '))}</div><div class="mo">Open</div></div>
     <div class="msc">${p.score}<small>of 100</small></div>`;
   mc.hidden=false; mc.setAttribute('aria-label','Open '+cleanAddr(p));
 }
@@ -747,6 +757,7 @@ function card(p){
         <span class="sub" style="display:block">${esc(meta)}</span>
       </span></button>
     <div class="facts"><p><b>${esc(whyText(p))}</b></p>
+      ${watchText(p)?`<p class="watch">Watch out: ${esc(watchText(p).replace(/^./,c=>c.toLowerCase()).replace(/^japanese/,'Japanese'))}</p>`:''}
       ${guess.length?`<p class="unsure">Not confirmed: ${guess.join(', ')}</p>`:''}
       ${notes[p.id]?`<p class="unsure">Your note: ${esc(notes[p.id])}</p>`:''}</div>
     <div class="cact"><button class="${saved?'saved':''}" aria-pressed="${saved}" onclick="toggleSave('${p.id}',true)">${saved?'★ Saved':'☆ Save'}</button>
@@ -781,6 +792,8 @@ function keyFacts(p){
     interior=`${floorOK(p)?'':'Maybe '}${hcL.fa} m\u00b2 (~${Math.round(hcL.fa*10.76)} sq ft)${cmp}`;
   }
   land.push(`<div class="kfrow"><span>Interior</span><b>${interior}</b></div>`);
+  if(p.tenure) land.push(`<div class="kfrow"><span>Tenure</span><b>${esc(p.tenure)}</b></div>`);
+  if(p.built) land.push(`<div class="kfrow"><span>Built</span><b>${p.built%10?'':'around '}${p.built}</b></div>`);
   // --- Contact: estate contact / notice ---
   if(p.estate_contact && p.estate_contact.name){
     const c=p.estate_contact, lbl=c.kind==='solicitor'?'Solicitor':'Executor';
@@ -793,7 +806,7 @@ function keyFacts(p){
   let ext='Unknown', extcmp='Check the title plan to confirm it';
   if(p.plot_m2){
     let pc=''; if(HOME_PLOT_M2){const d=Math.round((p.plot_m2/HOME_PLOT_M2-1)*100); pc=` \u00b7 ${d>=0?'+':''}${d}% vs your plot`;}
-    ext=`${plotOK(p)?'':'Maybe '}${p.plot_m2.toLocaleString()} m\u00b2${pc}`; extcmp=plotOK(p)?`~${Math.round(p.plot_m2*10.764).toLocaleString()} sq ft \u00b7 Land Registry outline`:'Measured at the postcode, not this house. Check the title plan.';
+    ext=`${plotOK(p)?'':'Maybe '}${p.plot_m2.toLocaleString()} m\u00b2${pc}`; extcmp=plotOK(p)?`~${Math.round(p.plot_m2*10.764).toLocaleString()} sq ft \u00b7 ${PLOT_FROM[p.plot_source]||'Land Registry outline'}`:'Measured at the postcode, not this house. Check the title plan.';
   } else if(p.flags && p.flags.indexOf('plot-unverified')>=0){ ext='Unknown'; }
   land.push(`<div class="kfrow"><span>Exterior / plot</span><b>${ext}<span class="cmp">${extcmp}</span></b></div>`);
   if(p.footprints){
@@ -888,6 +901,7 @@ function openDrawer(id){
     <div class="tabpanel active">
       <div class="decide">
         <div><h3>Why this one</h3><p>${esc(whyBits(p).join('. ')||'Nothing stands out yet')}.</p></div>
+        ${watchText(p)?`<div><h3>Watch out for</h3>${p.watch.map(w=>`<p class="watch">${esc(w.charAt(0).toUpperCase()+w.slice(1))}</p>${(p.said||{})[w]?`<p class="words">From the agent’s page: “…${esc(p.said[w])}…”</p>`:''}`).join('')}</div>`:''}
         <div><h3>How sure we are</h3><ul>${sureness(p).map(x=>`<li><span>${x[0]}</span><span class="${x[2]?'':'guess'}">${esc(x[1])}</span></li>`).join('')}</ul></div>
         <div><h3>What to do next</h3><p>${nextStep(p)}</p></div>
       </div>
@@ -969,13 +983,18 @@ function share(id){
 function setFilter(f){ filter=f; document.querySelectorAll('.views [data-f]').forEach(b=>{b.classList.toggle('on',b.dataset.f===f);b.setAttribute('aria-pressed',String(b.dataset.f===f));}); render(); window.scrollTo(0,0); }
 function openPanel(){ document.getElementById('ptitle').textContent='Saved places'; renderPanel(); document.getElementById('panel').classList.add('open'); }
 const VERDICT={good:['Working','var(--g)'],'catching up':['Catching up','var(--a)'],patchy:['Patchy','var(--a)'],broken:['Not working','#b91c1c'],blocked:['Blocks Scout','#b91c1c']};
+// Where the plot sizes on show came from, and how often a map pin agrees with the size the agent states.
+function plotCheck(){
+  if(!DATA.some(p=>p.plot_source!==undefined)) return '';
+  const n=f=>DATA.filter(f).length, a=n(p=>p.plot_source==='agent'), m=n(p=>p.plot_source&&p.plot_source!=='agent'), u=n(p=>p.plot_m2&&!p.plot_source), x=n(p=>!p.plot_m2);
+  return `<p class="sub" style="padding:0 16px 12px;font-size:15px">Plot sizes: ${a} stated by the agent, ${m} measured at the house, ${u} not confirmed, ${x} unknown.${ACC&&ACC.checked?` Measured plots matched the agent’s figure for ${ACC.agree} of ${ACC.checked} homes.`:''}</p>`; }
 async function openHealth(){
   document.getElementById('ptitle').textContent='Where homes come from';
   const b=document.getElementById('sl-body'); b.innerHTML='<div class="empty">Loading…</div>';
   document.getElementById('panel').classList.add('open');
   try{
     const h=await (await fetch('agent_health.json?t='+Date.now(),{cache:'no-store'})).json(), n=h.agents.filter(a=>a.verdict==='good').length;
-    b.innerHTML=`<p class="sub" style="padding:14px 16px 6px;font-size:15px">${n} of ${h.agents.length} agents working fully. Checked ${new Date(h.generated_at).toLocaleDateString('en-GB',{day:'numeric',month:'short'})}. Counts are for GU9 and GU10.</p>`
+    b.innerHTML=`<p class="sub" style="padding:14px 16px 6px;font-size:15px">${n} of ${h.agents.length} agents working fully. Checked ${new Date(h.generated_at).toLocaleDateString('en-GB',{day:'numeric',month:'short'})}. Counts are for GU9 and GU10.</p>`+plotCheck()
       +h.agents.map(a=>{const v=VERDICT[a.verdict]||[a.verdict,'var(--muted)'];
         return `<div class="sl-item"><div style="display:flex;justify-content:space-between;gap:12px;font-size:15px"><b>${esc(a.name)}</b><b style="color:${v[1]};white-space:nowrap">${v[0]}</b></div>
           <div class="sub" style="font-size:14px">${a.for_sale} on the books${a.problems.length?'. '+a.problems.map(esc).join('. '):''}</div></div>`;}).join('');

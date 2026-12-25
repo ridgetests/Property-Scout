@@ -82,6 +82,8 @@ import xml.etree.ElementTree as ET
 
 import requests
 
+from listing_facts import is_gone, read_facts
+
 # Optional, nicer HTML parsing if available. Not required.
 try:
     from bs4 import BeautifulSoup  # type: ignore
@@ -1013,6 +1015,10 @@ _POA_RE = re.compile(
 # Bump when extract_listing learns to read something new: stored listings read by an older
 # version are then re-read gradually (see run_agent), within the usual per-run budget.
 PARSER_V = 3
+# The same for listing_facts.py (plot, warnings and so on). Homes that could make Scout's list are
+# re-read for these first; the rest pick them up at their usual re-read.
+FACTS_V = 1
+FACTS_REREADS = 15       # at most this many of those per agent per run
 MAX_REREADS_PER_AGENT = int(os.environ.get("AGENTS_MAX_REREADS", "40"))
 MAX_OUTSIDE_PATCH = int(os.environ.get("AGENTS_MAX_OUTSIDE", "10"))  # per agent per run
 RECHECK_DAYS = 4        # re-read a patch home this often, so "sold" is noticed
@@ -1115,7 +1121,7 @@ def parse_beds(text: str) -> int | None:
 
 
 _RECORD_RE = re.compile(r"\[([a-z_]+)\]\s*=>\s*Array\s*\(\s*\[0\]\s*=>\s*([^\n)]*)")
-_STYLES = {"SEMI": "Semi-Detached", "DETA": "Detached", "DETACHED": "Detached", "LINK": "Detached",
+_STYLES = {"SEMI": "Semi-Detached", "DET": "Detached", "DETA": "Detached", "DETACHED": "Detached", "LINK": "Detached",
            "TERR": "Terraced", "MID": "Terraced", "EOT": "End Terrace", "FLAT": "Apartment/Flat",
            "MAIS": "Maisonette", "BUNG": "Bungalow"}
 
@@ -1127,8 +1133,12 @@ def printed_record(page_html: str) -> dict:
         return {}
     raw = {k: v.strip() for k, v in _RECORD_RE.findall(html.unescape(page_html))}
     out = {}
-    kind = raw.get("type", "").lower()
+    kind = re.sub(r"(?<=[a-z])(?=[A-Z])", " ", raw.get("type", "")).lower()        # "flatApartment"
     label, style = guess_type(kind), _STYLES.get(raw.get("style", "").upper())
+    if re.fullmatch(r"(?:GF|FF|SF|TF|LG)LR|FLAT|MAIS|STUD|PENT", raw.get("style", "").upper()):
+        label = label if label in ("Apartment/Flat", "Maisonette") else "Apartment/Flat"    # ground floor flat…
+    if _pin(raw.get("latitude"), raw.get("longitude")):
+        out.update(_pin(raw.get("latitude"), raw.get("longitude")))
     if label in (None, "Country House", "Cottage"):      # "Country House" is their catch-all
         label = style or label
     if label:
@@ -1349,6 +1359,9 @@ def extract_listing(page_html: str, url: str) -> dict:
     if size:
         rec["floor_m2"] = size
     rec["v"] = PARSER_V
+    rec["facts"], rec["fv"] = read_facts(body, rec.get("price")), FACTS_V
+    if is_gone(body):
+        rec["status"] = "Withdrawn"        # the page is still up, the home isn't for sale
     # Mark deliberately-unpriced listings so downstream shows "POA" instead of £0.
     if not rec.get("price") and looks_poa(blob):
         rec["price_qualifier"] = "POA"
@@ -1463,6 +1476,12 @@ def in_patch(url: str, rec: dict | None = None) -> bool:
     return bool(re.search(PATCH_PREFER, f"{url} {(rec or {}).get('address') or ''}", re.I))
 
 
+def could_list(rec: dict) -> bool:
+    """Could this home make Scout's list? Detached (or unstated), and inside the budget."""
+    return (rec.get("price") or 0) <= 850_000 and not re.search(
+        r"semi|terrace|flat|apartment|maisonette|bungalow|land|plot|development", str(rec.get("type") or ""), re.I)
+
+
 def _days_since(iso: str | None) -> float:
     import datetime
     try:
@@ -1522,15 +1541,17 @@ def run_agent(fetcher: Fetcher, agent: dict, state: dict) -> tuple[int, int]:
     this_year = int(now[2:4])
     def old(e):       # listed over two years ago: almost certainly sold, so read it last
         return bool(ref(e)) and ref(e)[0] < this_year - 2
-    ranked = []
+    ranked, extra = [], 0
     for e in candidates:
         rec = listings.get(e["loc"])
         close = near(e)
-        gone = (rec or {}).get("status") in ("Sold", "Let Agreed", "To Let")
+        gone = (rec or {}).get("status") in _DONE
         if rec is None:
             rank = 0 if close and not old(e) else 5
         elif rec.get("v", 1) < PARSER_V:
             rank = 1 if close else 6
+        elif close and not gone and rec.get("fv", 0) < FACTS_V and could_list(rec) and extra < FACTS_REREADS:
+            rank, extra = 1, extra + 1
         elif e.get("lastmod") and e["lastmod"] != rec.get("lastmod"):
             rank = 2 if close and not gone else 7
         elif close and not gone and _days_since(rec.get("read_at")) >= RECHECK_DAYS:
@@ -1604,7 +1625,7 @@ def is_current(rec: dict) -> bool:
 
 
 HEALTH_FILE = os.environ.get("AGENTS_HEALTH_FILE", "docs/agent_health.json")
-_DONE = ("Sold", "Let Agreed", "To Let")
+_DONE = ("Withdrawn", "Sold", "Let Agreed", "To Let")
 
 
 def agent_health(state: dict, agents: list[dict]) -> dict:
@@ -1725,6 +1746,7 @@ def _to_output(rec: dict) -> dict:
         "status": rec.get("status") if rec.get("v", 1) >= 2 else None,
         "lat": rec.get("lat"), "lng": rec.get("lng"),   # the agent's own map pin, when they publish one
         "floor_m2": rec.get("floor_m2"),                # stated by the agent
+        "facts": rec.get("facts"),                      # plot, tenure, warnings: see listing_facts.py
         "read_ok": rec.get("v", 1) >= PARSER_V,       # read by the current reader
         "price_reduced": rec.get("price_reduced", False),
         "previous_price": rec.get("previous_price"),
