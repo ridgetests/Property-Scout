@@ -107,7 +107,7 @@ USER_AGENT = os.environ.get(
 
 DEFAULT_CRAWL_DELAY = float(os.environ.get("AGENTS_CRAWL_DELAY", "10"))   # seconds, floor
 REQUEST_TIMEOUT = float(os.environ.get("AGENTS_TIMEOUT", "30"))          # seconds (retried x3 w/ backoff)
-MAX_DETAIL_FETCHES_PER_AGENT = int(os.environ.get("AGENTS_MAX_FETCHES", "40"))
+MAX_DETAIL_FETCHES_PER_AGENT = int(os.environ.get("AGENTS_MAX_FETCHES", "80"))
 MAX_URLS_PER_AGENT = int(os.environ.get("AGENTS_MAX_URLS", "600"))        # sitemap safety cap
 MAX_LISTING_PAGES = int(os.environ.get("AGENTS_MAX_LISTING_PAGES", "6"))  # listing-mode page cap
 # (was 25 -- real local agents stop after ~3 pages via the no-new-links guard; only a
@@ -836,7 +836,8 @@ def extract_jsonld(html: str) -> dict:
                         "realestatelisting", "organization", "breadcrumblist", "itemlist"}:
                     out["type"] = str(tstr)
             # description (feeds downstream planning-signal detection)
-            if "description" not in out and node.get("description"):
+            # only the home's own record: the site's and the agent's slogan are in there too
+            if "description" not in out and is_prop and node.get("description"):
                 out["description"] = str(node["description"]).strip()
             # main photo (schema.org image: string | list | ImageObject)
             if "image" not in out and node.get("image"):
@@ -1016,6 +1017,7 @@ MAX_REREADS_PER_AGENT = int(os.environ.get("AGENTS_MAX_REREADS", "40"))
 MAX_OUTSIDE_PATCH = int(os.environ.get("AGENTS_MAX_OUTSIDE", "10"))  # per agent per run
 RECHECK_DAYS = 4        # re-read a patch home this often, so "sold" is noticed
 KEEP_UNSEEN_DAYS = 7    # drop a home its agent hasn't listed (or let us see) for this long
+OFFICE_HOMES = 8        # this many homes on one postcode = the agent's office
 BLOCK_REST_DAYS = 3     # after a site refuses us, leave it alone this long
 
 _OTHER_HOMES_RE = re.compile(r"similar|related|other propert|you may also|contact|enquir|arrange", re.I)
@@ -1140,6 +1142,7 @@ def printed_record(page_html: str) -> dict:
     st = raw.get("status_text") or ""
     out["status"] = "To Let" if raw.get("department", "").upper() in ("RL", "LETTINGS") else status_from(st)
     out["town"] = raw.get("town") or ""
+    out["desc"] = re.sub(r"<[^>]+>|\s+", " ", raw.get("summary") or "").strip()[:600]
     return {k: v for k, v in out.items() if v}
 
 
@@ -1227,6 +1230,28 @@ def tidy_address(rec: dict, h1: str, title: str) -> str:
     return addr
 
 
+# A plot with permission for a 5-bed house is listed as "5 bedroom Land": not a cheap house.
+_PLOT_RE = re.compile(r"\d\s*bed(?:room)?s?\s+(?:land|plot)\b|\bland \(residential\)|\bland for sale\b"
+                      r"|\b(?:single|individual|a|an) (?:building|development|self[- ]build) plot\b(?! (?:to|at) the)", re.I)
+_ABOUT_HOME_RE = re.compile(r"\b(?:bed(?:room)?s?|bungalow|cottage|garden|kitchen|reception|cul[- ]de[- ]sac|"
+                            r"detached|terraced|apartment|family home|period home)\b", re.I)
+_AREA_RE = re.compile(r"(\d{1,2},?\d{3}|\d{2,3}(?:\.\d+)?)\s*(?:[-–]\s*[\d,.]+\s*)?"
+                      r"(sq\.?\s*(?:ft|feet)|sqft|square f(?:ee|oo)t|ft²|sq\.?\s*m\b|sqm|m²|square met)", re.I)
+_NOT_FLOOR_RE = re.compile(r"plot|garden|garage|land|grounds|outbuilding|office|studio|annexe|barn|workshop|potential", re.I)
+
+
+def floor_area(body: str) -> int | None:
+    """Floor area in square metres, when the agent states it for the house itself."""
+    for m in _AREA_RE.finditer(body):
+        if _NOT_FLOOR_RE.search(body[max(0, m.start() - 45):m.start()]):
+            continue
+        n = float(m.group(1).replace(",", ""))
+        m2 = n if re.search(r"m\b|m²|met|sqm", m.group(2), re.I) and "f" not in m.group(2).lower() else n * 0.0929
+        if 35 <= m2 <= 700:
+            return round(m2)
+    return None
+
+
 def extract_listing(page_html: str, url: str) -> dict:
     """Combine JSON-LD -> meta -> text heuristics into one record."""
     rec: dict = {"link": url}
@@ -1303,6 +1328,9 @@ def extract_listing(page_html: str, url: str) -> dict:
     if status:
         rec["status"] = status
     rec.update(hidden_record(page_html, url))
+    at = body.find(f"£{rec['price']:,}") if rec.get("price") else -1
+    if _PLOT_RE.search(head + " " + (body[max(0, at - 120):at + 900] if at >= 0 else "")):
+        rec["type"] = "Land/Plot"
     if str(rec.get("type") or "").lower() in _VAGUE:
         # nothing says what it is outright: use the agent's own opening words
         m = _PROSE_RE.search(summary) or _PROSE_RE.search(body[max(0, body.find("£")):][:3000])
@@ -1314,8 +1342,12 @@ def extract_listing(page_html: str, url: str) -> dict:
     known = printed_record(page_html)
     town = known.pop("town", "")
     rec.update(known)
+    blurb_known = known.get("desc")
     if known and (rec.get("address") or "").strip().lower() in ("", "property"):
         rec["address"] = ", ".join(x for x in (town, rec.get("postcode")) if x)
+    size = floor_area(body)
+    if size:
+        rec["floor_m2"] = size
     rec["v"] = PARSER_V
     # Mark deliberately-unpriced listings so downstream shows "POA" instead of £0.
     if not rec.get("price") and looks_poa(blob):
@@ -1323,7 +1355,15 @@ def extract_listing(page_html: str, url: str) -> dict:
     # A short description snippet -- feeds the engine's planning-potential detection
     # (barn conversion / prior approval / development opportunity). Capped to keep the
     # committed JSON small; keyword detection needs the gist, not the full brochure.
-    desc = rec.get("description") or meta.get("description") or text
+    # Some agents put a slogan in the page summary, so prefer whichever text talks about a home.
+    start = max(0, body.find(f"£{rec['price']:,}")) if rec.get("price") else 0
+    blurb = re.search(r"(?:full (?:property )?description|about the property|utilities info the property|"
+                      r"property details)\W*", body[start:start + 4000], re.I)
+    start += blurb.end() if blurb else 0
+    desc = next((d for d in (rec.get("description"), meta.get("description")) if d and _ABOUT_HOME_RE.search(d) and "=> Array" not in d
+                 and not re.search(r"\(ref\b|for sale in\b.{0,80}$", d, re.I)),
+                body[start:start + 900] or meta.get("description") or text)
+    desc = blurb_known or desc
     if desc:
         rec["desc"] = re.sub(r"\s+", " ", desc).strip()[:600]
     rec.pop("description", None)
@@ -1538,6 +1578,26 @@ def run_agent(fetcher: Fetcher, agent: dict, state: dict) -> tuple[int, int]:
     return (fetched, total_live)
 
 
+def unplaceable(state: dict) -> set[str]:
+    """Homes read by the old reader that can't be shown yet:
+    * their agent now refuses us, so nobody can check them; or
+    * their postcode is shared by many of the agent's homes. That is the agent's own office,
+      so a house in Horsham would appear in the middle of Farnham.
+    Each comes back by itself once it has been read again."""
+    old = {u: r for u, r in state.get("listings", {}).items() if r.get("v", 1) < PARSER_V}
+    per: dict = {}
+    for u, r in old.items():
+        pc = str(r.get("postcode") or "")
+        if " " in pc:
+            per.setdefault((r.get("agent"), pc), set()).add(u)
+    out = set()
+    for u, r in old.items():
+        note = state.get("agents", {}).get(r.get("agent"), {})
+        if note.get("outcome") == "blocked" or len(per.get((r.get("agent"), r.get("postcode")), ())) >= OFFICE_HOMES:
+            out.add(u)
+    return out
+
+
 def is_current(rec: dict) -> bool:
     """On the agent's site when last seen, and seen recently enough to believe."""
     return bool(rec.get("active")) and _days_since(rec.get("seen_at") or _now_iso()) < KEEP_UNSEEN_DAYS
@@ -1550,11 +1610,11 @@ _DONE = ("Sold", "Let Agreed", "To Let")
 def agent_health(state: dict, agents: list[dict]) -> dict:
     """Scout marking its own homework. For each agent: could we get in, how many patch homes
     did it find against what we'd expect, and how complete is each one?"""
-    rows = []
+    rows, hidden = [], unplaceable(state)
     for a in agents:
         note = state.setdefault("agents", {}).setdefault(a["key"], {})
         homes = [r for u, r in state.get("listings", {}).items()
-                 if r.get("agent") == a["key"] and is_current(r) and in_patch(u, r)
+                 if r.get("agent") == a["key"] and u not in hidden and is_current(r) and in_patch(u, r)
                  and _looks_like_detail(u, a.get("detail_patterns", []))]
         sale = [r for r in homes if r.get("status") not in _DONE]
         read = [r for r in sale if r.get("v", 1) >= PARSER_V]
@@ -1664,6 +1724,7 @@ def _to_output(rec: dict) -> dict:
         # a status read by the old whole-page match can't be trusted, so don't pass it on
         "status": rec.get("status") if rec.get("v", 1) >= 2 else None,
         "lat": rec.get("lat"), "lng": rec.get("lng"),   # the agent's own map pin, when they publish one
+        "floor_m2": rec.get("floor_m2"),                # stated by the agent
         "read_ok": rec.get("v", 1) >= PARSER_V,       # read by the current reader
         "price_reduced": rec.get("price_reduced", False),
         "previous_price": rec.get("previous_price"),
@@ -1717,8 +1778,10 @@ def fetch_agent_listings(agents: list[dict] | None = None,
     # Emit only ACTIVE listings that have at least a link + (price or address).
     enabled = {a["key"]: a.get("detail_patterns", []) for a in agents}
     results = []
+    hidden = unplaceable(state)
+    fetcher.log(f"{len(hidden)} old record(s) held back until they are read again")
     for url, rec in state.get("listings", {}).items():
-        if not is_current(rec) or rec.get("agent") not in enabled:
+        if url in hidden or not is_current(rec) or rec.get("agent") not in enabled:
             continue
         if not _looks_like_detail(url, enabled[rec["agent"]]):
             continue                      # an index or menu page stored as a home by mistake
