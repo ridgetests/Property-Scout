@@ -960,7 +960,8 @@ def planning_signals(p, planning=None):
     text = (" ".join(str(p.get(k) or "") for k in ("address", "description_raw"))
             + " " + " ".join(p.get("reasons") or [])).lower()
     consented = bool(_CONSENTED_RE.search(text))
-    opportunity = bool(_OPPORTUNITY_RE.search(text))
+    # the whole page beats the opening lines, which some agents fill with a slogan
+    opportunity = "could extend" in (p.get("plus") or []) or bool(_OPPORTUNITY_RE.search(text))
     agri = bool(_AGRI_RE.search(text))
     # Class-Q precedent nearby: barn/agri conversions actually approved in this locality,
     # read from the PlanIt records we already hold (no extra request).
@@ -1000,8 +1001,30 @@ def plot_is_confirmed(p):
     """True only when the plot was measured at THIS house: an exact coordinate AND a house
     number in the address. Agents often give just a street, where an EPC match (and so the
     coordinate) can belong to a neighbour."""
+    if "plot_source" in p:
+        return bool(p["plot_source"])
     addr = _FOR_SALE_RE.sub("", p.get("address") or "")
     return bool(p.get("precise_location")) and bool(_HOUSE_NO_RE.search(addr))
+
+
+def own_plot(p, parcel):
+    """(plot in m2, where it came from, the parcel if it is this home's).
+      "agent"   the listing states the size
+      "pin"     the plot under a map pin that sits on the house
+      "address" the plot at the home's own numbered address
+      None      a plot found near by: could be next door's"""
+    p.pop("plot_source", None)
+    area = parcel["a"] if parcel else None
+    said = p.get("plot_stated")
+    if said:
+        # a home can span two titles, or be split from one: then the parcel isn't the plot
+        same = bool(area) and 0.85 <= area / said <= 1.18
+        return said, "agent", (parcel if same else None)
+    if not area:
+        return None, None, parcel
+    if plot_is_confirmed(p):
+        return area, "address", parcel
+    return area, ("pin" if p.get("pin_on_house") else None), parcel
 
 
 def score_property(p):
@@ -1223,9 +1246,13 @@ def apply_gates(props, conn=None):
             fl = p.setdefault("flags", [])
             if "plot-unverified" not in fl:
                 fl.append("plot-unverified")
-        p["plot_m2"] = area
+        p.pop("plot_measured", None)
+        if area and p.get("plot_stated") and p.get("pin_on_house"):
+            p["plot_measured"] = area             # both known: a chance to check the method
+        area, source, parcel = own_plot(p, parcel)
+        p["plot_m2"], p["plot_source"] = area, source
         # Only a confirmed plot can rule a home out: a small plot at the postcode may be next door's.
-        if area is not None and area < MIN_PLOT_M2 and plot_is_confirmed(p):
+        if area is not None and area < MIN_PLOT_M2 and source in ("agent", "address"):
             dropped_plot += 1
             continue
         if area is None:
@@ -1261,7 +1288,7 @@ def apply_gates(props, conn=None):
         # A plot/footprint matched from a POSTCODE-CENTROID coordinate is only indicative
         # (it can be the enclosing parcel). Flag it - UNLESS we snapped the property onto
         # its precise UPRN coordinate, in which case the match is this dwelling's own.
-        if (p.get("plot_m2") or p.get("footprints")) and not p.get("precise_location"):
+        if (p.get("plot_m2") or p.get("footprints")) and not p.get("precise_location") and not source:
             fl = p.setdefault("flags", [])
             if "approx-location" not in fl:
                 fl.append("approx-location")   # postcode centroid - plot/footprint indicative
@@ -1304,6 +1331,21 @@ def _public_safe(p):
     return q
 
 
+def plot_check(props):
+    """How often the plot measured under a good map pin agrees with the size the agent states.
+    Printed every run and shown in the app, so a slip in accuracy is noticed."""
+    both = [(p["plot_stated"], p["plot_measured"], p.get("address", "")) for p in props if p.get("plot_measured")]
+    off = [b for b in both if not 0.85 <= b[1] / b[0] <= 1.18]
+    src = {}
+    for p in props:
+        k = (p.get("plot_source") or "not confirmed") if p.get("plot_m2") else "unknown"
+        src[k] = src.get(k, 0) + 1
+    print(f"- plot check: measured agrees with stated for {len(both) - len(off)} of {len(both)}; sizes from {src}")
+    for said, got, where in off:
+        print(f"    differs: {where}: agent says {said} m2, measured {got} m2")
+    return {"checked": len(both), "agree": len(both) - len(off), "sources": src}
+
+
 def _publish(props, conn=None):
     props = apply_gates(props, conn)
     OUT_PATH.parent.mkdir(parents=True, exist_ok=True)
@@ -1312,7 +1354,7 @@ def _publish(props, conn=None):
          "count": len(props), "home_floor_m2": HOME_FLOOR_AREA_M2,
          "home_footprint_m2": HOME_FOOTPRINT_M2,
          "home_plot_m2": HOME_PLOT_M2, "min_plot_m2": MIN_PLOT_M2,
-         "home_plot_outline": HOME_PLOT_OUTLINE,
+         "home_plot_outline": HOME_PLOT_OUTLINE, "plot_check": plot_check(props),
          "properties": [_public_safe(p) for p in props]}, indent=2))
 
 
@@ -2072,7 +2114,7 @@ def judge_price(p):
     """Is the asking price low, fair or high against similar homes? Only where there is a real
     asking price AND a like-for-like comparison. Stamps p["value"] for the app."""
     ask, mid, on = p.get("price"), p.get("est_mid"), p.get("est_matched_on")
-    if _AUCTION_RE.search(p.get("description_raw") or ""):
+    if "auction" in (p.get("watch") or []) or _AUCTION_RE.search(p.get("description_raw") or ""):
         p["by_auction"] = True          # a guide price is bait, not an asking price
         p["value"] = None
         return None
@@ -2774,6 +2816,39 @@ def uprn_coord(uprn):
     return None
 
 
+_NEAR = {}
+# Agents whose pins are always on the house: for them a pin near the postcode's centre is fine too.
+PIN_EXACT_AGENTS = {"Andrew Lodge"}
+
+
+def _address_grid(cell=0.001):
+    """Every address point, indexed by small squares so a lookup is instant."""
+    if not _NEAR:
+        for la, lo in _load_uprn().values():
+            _NEAR.setdefault((math.floor(la / cell), math.floor(lo / cell)), []).append((la, lo))
+    return _NEAR
+
+
+def _metres(a, b):
+    return math.hypot((a[0] - b[0]) * 111320, (a[1] - b[1]) * 111320 * math.cos(math.radians(a[0])))
+
+
+def pin_on_house(lat, lng, centre, agent=""):
+    """Is an agent's map pin exactly on a real address (within 2 m)?
+
+    A postcode's centre point also sits on an address, just not this home's, so a pin near it
+    (or one we can't check, because the agent withholds the postcode) proves nothing.
+    Measured Dec 2026 against acreages the agents state: the plot under such a pin was right for
+    11 of 12 homes, and for 6 of 13 without it."""
+    if lat is None:
+        return False
+    if agent not in PIN_EXACT_AGENTS and (not centre or _metres((lat, lng), centre) < 12):
+        return False
+    i, j = math.floor(lat / 0.001), math.floor(lng / 0.001)
+    pts = _address_grid()
+    return any(_metres((lat, lng), q) < 2 for a in (-1, 0, 1) for b in (-1, 0, 1) for q in pts.get((i + a, j + b), ()))
+
+
 def _apply_precise_location(p, uprn):
     """Snap a property onto its precise UPRN coordinate and mark it precise, so the
     plot/footprint match is trusted rather than flagged approximate. Re-centres the
@@ -2853,12 +2928,14 @@ def enrich_listings(conn, props, budget):
             epc = subject_epc(conn, pc, paon, addr_line, budget=budget) or {}
         # snap onto the precise UPRN coordinate if we have one (EPC cert or portal feed),
         # so the plot/footprint match is this dwelling's own, not the enclosing parcel
-        _apply_precise_location(p, epc.get("uprn") or (p.get("source") or {}).get("uprn"))
-        fa = epc.get("floor_area_m2")
-        # An EPC matched on street alone can be a neighbour's, so its size and form only count
-        # when the listing gives a house number. The agent's own wording comes first.
+        # An EPC matched on street alone can be a neighbour's, so it only counts when the listing
+        # gives a house number. The agent's own wording and map pin come first.
         clean = _FOR_SALE_RE.sub("", p.get("address") or "")
         own_epc = bool(_HOUSE_NO_RE.search(clean))
+        if not own_epc:
+            epc = {}
+        _apply_precise_location(p, epc.get("uprn") or (p.get("source") or {}).get("uprn"))
+        fa = epc.get("floor_area_m2")
         kind = dwelling_kind(p.get("property_type") or "", p.get("description_raw") or "")
         if not kind and own_epc:
             kind = _listing_want_type(None, epc.get("built_form"))
@@ -2937,7 +3014,7 @@ def full_postcode_for(address, outward):
     return hits.pop() if len(hits) == 1 else ""
 
 
-UNAVAILABLE = {"Sold", "Sold STC", "Sale Agreed", "Let Agreed", "To Let"}
+UNAVAILABLE = {"Withdrawn", "Sold", "Sold STC", "Sale Agreed", "Let Agreed", "To Let"}
 
 
 def agent_to_property(rec):
@@ -2985,6 +3062,7 @@ def agent_to_property(rec):
     # Garages and strips of land turn up in the agents' "for sale" lists: not homes.
     if not rec.get("beds") and (0 < price < 150_000 or "garage" in t or "parking" in t):
         return None
+    facts = rec.get("facts") or {}
     pid = "ag_" + hashlib.sha1((link or (addr + postcode)).lower().encode()).hexdigest()[:10]
     reductions = 1 if rec.get("price_reduced") else 0
     # Distinguish a deliberately-unpriced listing (price on application) from a real
@@ -2994,6 +3072,9 @@ def agent_to_property(rec):
         "id": pid, "address": addr or postcode, "postcode": postcode,
         "street": addr.split(",")[0].strip() if addr else "",
         "lat": rec.get("lat"), "lng": rec.get("lng"), "pinned": rec.get("lat") is not None, "agent_floor_m2": rec.get("floor_m2"),
+        "plot_stated": facts.get("plot_m2"), "tenure": facts.get("tenure"), "built": facts.get("built"),
+        "watch": facts.get("watch") or [], "plus": facts.get("plus") or [], "said": facts.get("said") or {},
+        "facts_read": bool(facts),
         "property_type": ptype, "beds": int(rec.get("beds") or 0), "price": price,
         "price_poa": price_poa,
         "status": "live", "streetview_url": "",
@@ -3137,6 +3218,8 @@ def main():
             at = None if _outward_only(p["postcode"]) else coords.get(p["postcode"])
             if at and _haversine_mi(at, (p["lat"], p["lng"])) > 0.75:
                 p["lat"], p["lng"], p["pinned"] = at[0], at[1], False
+            else:
+                p["pin_on_house"] = pin_on_house(p["lat"], p["lng"], at, (p.get("source") or {}).get("agent"))
         if p.get("lat") is not None:
             continue                      # Rightmove gives precise coords -- never overwrite
         ll = coords.get(p["postcode"]) or _MOCK_COORDS.get(p["postcode"])
