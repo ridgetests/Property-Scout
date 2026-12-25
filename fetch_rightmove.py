@@ -179,7 +179,7 @@ def fetch_rightmove_leads():
     s = requests.Session()
     s.headers.update({"Authorization": "Bearer " + FIRECRAWL_KEY, "Content-Type": "application/json"})
     raw, page, pages = [], 1, 0
-    resolved = None
+    announced = False
     while page <= MAX_PAGES:
         try:
             data = _run_capability(s, _search_options(page))
@@ -189,19 +189,23 @@ def fetch_rightmove_leads():
             print("  Rightmove page %d failed: %s" % (page, e))
             break
         results, nxt = _extract(data)
-        if resolved is None:
-            # surface the resolved location + count for the log
+        if not announced:
+            announced = True
             def _loc(o):
                 if isinstance(o, dict):
-                    if o.get("location") and isinstance(o["location"], dict):
-                        return o["location"].get("name")
+                    if isinstance(o.get("location"), dict) and o["location"].get("name"):
+                        return o["location"]["name"]
                     for v in o.values():
                         r = _loc(v)
                         if r:
                             return r
+                elif isinstance(o, list):
+                    for v in o:
+                        r = _loc(v)
+                        if r:
+                            return r
                 return None
-            resolved = _loc(data)
-            print("  Rightmove location resolved: %s" % resolved)
+            print("  Rightmove area: %s (radius %gmi)" % (_loc(data) or LOCATION, RADIUS_MILES))
         pages += 1
         raw.extend(results)
         print("  page %d: %d listings%s" % (page, len(results), " (last)" if not nxt else ""))
