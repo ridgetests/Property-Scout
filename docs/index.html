@@ -47,7 +47,31 @@
   .fv{font-size:12px;font-weight:600;min-width:22px}
   .pill{font-size:11px;padding:5px 11px;border-radius:20px;border:.5px solid var(--line2);background:none;cursor:pointer;color:var(--muted)}
   .pill.on{background:var(--ink);color:#fff;border-color:var(--ink)}
-  #map{height:34vh;width:100%;background:#e8ede8;isolation:isolate;position:relative;z-index:0}
+  #map{height:46vh;width:100%;background:#FBFBF8;isolation:isolate;position:relative;z-index:0;border-top:1.5px solid #151515;border-bottom:1.5px solid #151515}
+  /* the plan: score pins, distance rings and the line from home */
+  .pin{box-sizing:border-box;border-radius:50%;background:#fff;border:1.5px solid #151515;color:#151515;display:flex;align-items:center;justify-content:center;
+    font:700 11px/1 ui-monospace,"SF Mono",Menlo,Consolas,monospace;cursor:pointer}
+  .pin.uo{border-style:dashed;border-color:#6A6A66;color:#6A6A66}
+  .pin.on{background:#E8412C;border:3px solid #fff;color:#fff;font-size:17px;box-shadow:0 4px 12px rgba(0,0,0,.3)}
+  .plab{font:700 10px/1 ui-monospace,"SF Mono",Menlo,Consolas,monospace;letter-spacing:.04em;white-space:nowrap;text-align:center}
+  .plab.ring{background:#FBFBF8;color:#E8412C;padding:4px 0}
+  .plab.dim{background:#E8412C;color:#fff;padding:5px 0;font-size:11px}
+  .you{width:22px;height:22px;background:#151515;position:relative}
+  .you:before,.you:after{content:"";position:absolute;background:#FBFBF8}
+  .you:before{left:10.25px;top:4px;width:1.5px;height:14px}.you:after{top:10.25px;left:4px;height:1.5px;width:14px}
+  .youlab{font:700 10px/1 ui-monospace,"SF Mono",Menlo,Consolas,monospace;color:#151515;text-align:center;padding-top:26px}
+  .leaflet-control-scale-line{border:1.5px solid #151515!important;border-top:none!important;background:rgba(251,251,248,.85)!important;font:10px/1.5 ui-monospace,"SF Mono",Menlo,monospace!important;color:#151515!important;text-transform:uppercase}
+  .north{font:700 12px/1 ui-monospace,"SF Mono",Menlo,monospace;background:#FBFBF8;border:1.5px solid #151515;padding:6px 7px 5px;color:#151515}
+  .north:before{content:"";display:block;margin:0 auto 3px;border:5px solid transparent;border-top:0;border-bottom:11px solid #151515;width:0}
+  #mapcard{display:flex;align-items:stretch;gap:0;background:#FBFBF8;border-bottom:1.5px solid #151515;cursor:pointer;min-height:92px}
+  #mapcard[hidden]{display:none}
+  #mapcard img{width:92px;height:92px;object-fit:cover;flex:none}
+  #mapcard .mt{flex:1;min-width:0;padding:10px 12px;display:flex;flex-direction:column;justify-content:center;gap:3px}
+  #mapcard .mn{font-size:17px;font-weight:600;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #mapcard .ms{font-size:13px;color:var(--muted)}
+  #mapcard .mo{font-size:13px;font-weight:600;text-decoration:underline}
+  #mapcard .msc{flex:none;padding:8px 14px 0 4px;font:700 38px/1 ui-monospace,"SF Mono",Menlo,monospace;color:#E8412C;letter-spacing:-.04em;text-align:right}
+  #mapcard .msc small{display:block;font-size:10px;font-weight:400;color:var(--muted);letter-spacing:0;margin-top:4px}
   .list{padding:10px 12px 90px;display:flex;flex-direction:column;gap:8px}
   .card{background:var(--surface);border:.5px solid var(--line);border-radius:12px;padding:12px;display:flex;gap:10px;cursor:pointer;position:relative}
   .card.sel{border-color:var(--ink)}
@@ -177,7 +201,7 @@
   .frow input[type=range]{height:44px}
   .sortsel{font-size:16px;min-height:44px;flex:1;margin-left:0}
   .hid{font-size:14px;min-height:44px;color:var(--ink);text-decoration:underline;text-align:left}
-  #map{height:52vh}
+  #map{height:50vh}
   /* --- card --- */
   .card{display:block;padding:0;overflow:hidden;cursor:default}
   .open-hit{display:flex;gap:12px;width:100%;padding:12px 12px 10px;background:none;border:none;text-align:left;font:inherit;color:inherit;cursor:pointer}
@@ -252,7 +276,7 @@
 <div class="toolrow">
   <div class="count" id="count" aria-live="polite"></div>
   <button class="toolbtn" id="fbtn" aria-expanded="false" aria-controls="filters" onclick="toggleFilters()">Filter</button>
-  <button class="toolbtn" id="mbtn" aria-pressed="false" onclick="toggleMap()">Map</button>
+  <button class="toolbtn" id="mbtn" aria-pressed="true" onclick="toggleMap()">Map</button>
 </div>
 <div class="filters" id="filters" hidden>
   <div class="frow"><label for="sort">Sort by</label>
@@ -271,7 +295,8 @@
   <button id="hid" class="hid" onclick="resetHidden()" style="display:none"></button>
 </div>
 
-<div id="map" hidden></div>
+<div id="map"></div>
+<div id="mapcard" hidden role="button" tabindex="0"></div>
 <div class="list" id="list"></div>
 
 <div class="overlay" id="ov" onclick="closeDrawer()"></div>
@@ -431,12 +456,111 @@ async function load(){
 let LOADFAIL=false;
 
 function toggleFilters(){ const f=document.getElementById('filters'); f.hidden=!f.hidden; document.getElementById('fbtn').setAttribute('aria-expanded',String(!f.hidden)); }
-function toggleMap(){ const m=document.getElementById('map'); m.hidden=!m.hidden; document.getElementById('mbtn').setAttribute('aria-pressed',String(!m.hidden)); if(!m.hidden&&map){ map.invalidateSize(); if(markers.length) map.fitBounds(L.featureGroup(markers).getBounds().pad(.05)); } }
+function toggleMap(){ const m=document.getElementById('map'); m.hidden=!m.hidden; if(m.hidden) pick(null); document.getElementById('mbtn').setAttribute('aria-pressed',String(!m.hidden)); if(!m.hidden&&map){ map.invalidateSize(); fitMap(); } }
+function fitMap(){ if(!map) return; // open on the two miles or so around your door; everything else is a pinch away
+  map.fitBounds(L.latLng(HOME_LL).toBounds(7400)); }
+
+// ---- The plan: Scout's own map, drawn like an architect's drawing from the building and
+// plot outlines it already holds (docs/plan.dat, made by build_plan.py). No map service.
+const HOME_LL=[51.1918,-0.8054], INK='#151515', RED='#E8412C', PAPER='#FBFBF8';
+let PLAN=null, picked=null, dimLayers=[];
+const merc=(lat,lng)=>{ const f=lat*Math.PI/180; return [(lng+180)/360, (1-Math.log(Math.tan(f)+1/Math.cos(f))/Math.PI)/2]; };
+async function loadPlan(){
+  if(!('DecompressionStream' in window)) throw new Error('no gzip');
+  const res=await fetch('plan.dat?v=1'); if(!res.ok) throw new Error('no plan');
+  const buf=await new Response(res.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
+  const dv=new DataView(buf); if(dv.getUint32(0,true)!==0x314E4C50) throw new Error('bad plan');
+  const nB=dv.getInt32(4,true), nQ=dv.getInt32(8,true), lat0=dv.getInt32(12,true), lng0=dv.getInt32(16,true);
+  const [X0,Y0]=merc(lat0/1e5,lng0/1e5); let o=20;
+  const CELL=1/32768, cells=new Map();          // index by map square, so a tile only looks at what is in it
+  const layer=(n,tag)=>{
+    const cnt=new Uint16Array(buf.slice(o,o+2*n)); o+=2*n;
+    const st=new Uint16Array(buf.slice(o,o+4*n)); o+=4*n;
+    let tot=0; for(let i=0;i<n;i++) tot+=cnt[i];
+    const sp=new Int16Array(buf.slice(o,o+4*(tot-n))); o+=4*(tot-n);
+    const off=new Uint32Array(n+1), xy=new Float32Array(2*tot), bb=new Float32Array(4*n);
+    let v=0, k=0;
+    for(let i=0;i<n;i++){
+      off[i]=v; let la=st[2*i], lo=st[2*i+1], x0=9,y0=9,x1=-9,y1=-9;
+      for(let j=0;j<cnt[i];j++){
+        if(j){ la+=sp[k++]; lo+=sp[k++]; }
+        const m=merc((lat0+la)/1e5,(lng0+lo)/1e5), x=m[0]-X0, y=m[1]-Y0;
+        xy[2*v]=x; xy[2*v+1]=y; v++;
+        if(x<x0)x0=x; if(x>x1)x1=x; if(y<y0)y0=y; if(y>y1)y1=y;
+      }
+      bb.set([x0,y0,x1,y1],4*i);
+      for(let cx=Math.floor(x0/CELL);cx<=Math.floor(x1/CELL);cx++) for(let cy=Math.floor(y0/CELL);cy<=Math.floor(y1/CELL);cy++){
+        const key=tag+cx+','+cy; let a=cells.get(key); if(!a) cells.set(key,a=[]); a.push(i); }
+    }
+    off[n]=v; return {n,off,xy,bb,seen:new Uint32Array(n)};
+  };
+  const b=layer(nB,'b'), q=layer(nQ,'q'), cls=new Uint8Array(buf.slice(o,o+nQ));
+  PLAN={b,q,cls,X0,Y0,CELL,cells,stamp:0};
+}
+function planTile(ctx,c,size){
+  const P=PLAN, n=2**c.z, s=size*n, tx=c.x/n-P.X0, ty=c.y/n-P.Y0, w=1/n, stamp=++P.stamp, dpr=size/256;
+  const each=(L,tag,fn)=>{
+    for(let cx=Math.floor(tx/P.CELL);cx<=Math.floor((tx+w)/P.CELL);cx++) for(let cy=Math.floor(ty/P.CELL);cy<=Math.floor((ty+w)/P.CELL);cy++){
+      const a=P.cells.get(tag+cx+','+cy); if(!a) continue;
+      for(let t=0;t<a.length;t++){ const i=a[t]; if(L.seen[i]===stamp) continue; L.seen[i]=stamp;
+        const bx=L.bb[4*i], by=L.bb[4*i+1], ex=L.bb[4*i+2], ey=L.bb[4*i+3];
+        if(ex<tx||bx>tx+w||ey<ty||by>ty+w) continue;
+        if(c.z>12&&(ex-bx)*s<.7&&(ey-by)*s<.7) continue;   // too small to see at this zoom
+        fn(i); } } };
+  const trace=(L,i)=>{ let j=L.off[i], e=L.off[i+1]; ctx.moveTo((L.xy[2*j]-tx)*s,(L.xy[2*j+1]-ty)*s);
+    for(j++;j<e;j++) ctx.lineTo((L.xy[2*j]-tx)*s,(L.xy[2*j+1]-ty)*s); ctx.closePath(); };
+  ctx.fillStyle=PAPER; ctx.fillRect(0,0,size,size);
+  const lines=[]; ctx.beginPath();
+  // plot lines only once you are close enough to read them; small plots closer still
+  each(P.q,'q',i=>{ if(P.cls[i]===3) trace(P.q,i); if(c.z>=15||(c.z>=12&&P.cls[i]>(c.z>=14?0:1))) lines.push(i); });
+  ctx.fillStyle='#F3F3EE'; ctx.fill();                 // fields
+  if(lines.length){ ctx.beginPath(); for(const i of lines) trace(P.q,i);
+    ctx.strokeStyle=`rgba(21,21,21,${c.z>=15?.3:c.z>=13?.22:.16})`; ctx.lineWidth=(c.z>=16?.8:.5)*dpr; ctx.stroke(); }
+  ctx.beginPath();                                      // buildings: far out, a dot each is enough
+  if(c.z<=12){ const m=c.z===12?1.1*dpr:.8*dpr; each(P.b,'b',i=>ctx.rect((P.b.bb[4*i]-tx)*s,(P.b.bb[4*i+1]-ty)*s,Math.max(m,(P.b.bb[4*i+2]-P.b.bb[4*i])*s),Math.max(m,(P.b.bb[4*i+3]-P.b.bb[4*i+1])*s))); }
+  else each(P.b,'b',i=>trace(P.b,i));
+  ctx.fillStyle=INK; ctx.fill();
+}
 function initMap(){
   if(!window.L) return;
-  map = L.map('map',{zoomControl:false,attributionControl:false}).setView([51.21,-0.80],11);
-  L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',{maxZoom:18}).addTo(map);
+  map = L.map('map',{zoomControl:false,attributionControl:false,minZoom:11,maxZoom:18,zoomSnap:.5,maxBounds:[[51.05,-1.02],[51.35,-.5]]}).setView(HOME_LL,13);
+  loadPlan().then(()=>{
+    // each square is drawn in its own turn, so the map stays responsive while you drag it
+    const Plan=L.GridLayer.extend({createTile(c,done){ const t=document.createElement('canvas'), d=Math.min(2,window.devicePixelRatio||1), z=this.getTileSize().x;
+      t.width=t.height=z*d; setTimeout(()=>{ planTile(t.getContext('2d'),c,z*d); done(null,t); },0); return t; }});
+    new Plan({minZoom:11,maxZoom:18,updateWhenIdle:true,keepBuffer:1}).addTo(map); document.getElementById('map').dataset.plan='1';
+  }).catch(()=>{ // old phones, or the plan didn't load: fall back to a stock map
+    L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',{maxZoom:18}).addTo(map); document.getElementById('map').dataset.plan='0'; });
+  const lab=(ll,cls,txt,w,h,ay)=>L.marker(ll,{interactive:false,keyboard:false,icon:L.divIcon({className:'',html:`<div class="plab ${cls}" style="width:${w}px">${txt}</div>`,iconSize:[w,h],iconAnchor:[w/2,ay==null?h/2:ay]})});
+  [1,2,3].forEach(k=>{ const m=1609.344*k;           // how far from your door
+    L.circle(HOME_LL,{radius:m,color:RED,weight:1,dashArray:'5 5',fill:false,interactive:false}).addTo(map);
+    lab([HOME_LL[0]+m*.866/111320, HOME_LL[1]+m*.5/(111320*Math.cos(HOME_LL[0]*Math.PI/180))],'ring',k+' MI',40,18).addTo(map); });
+  L.marker(HOME_LL,{interactive:false,keyboard:false,zIndexOffset:800,icon:L.divIcon({className:'',html:'<div class="you"></div><div class="youlab" style="margin-top:-22px">YOU</div>',iconSize:[22,22],iconAnchor:[11,11]})}).addTo(map);
+  L.control.scale({metric:false,imperial:true,position:'bottomleft',maxWidth:110}).addTo(map);
+  const N=L.control({position:'topright'}); N.onAdd=()=>{ const d=L.DomUtil.create('div','north'); d.textContent='N'; d.setAttribute('aria-hidden','true'); return d; }; N.addTo(map);
+  map.on('click',()=>pick(null));
+  const mc=document.getElementById('mapcard'); mc.onclick=()=>{ if(picked) openDrawer(picked); }; mc.onkeydown=e=>{ if(e.key==='Enter'&&picked) openDrawer(picked); };
 }
+const pinSize=(p,on)=> on?44:Math.round(20+Math.max(0,Math.min(40,(p.score||0)-30))*.35);
+function pinIcon(p,on){ const d=pinSize(p,on); return L.divIcon({className:'',html:`<div class="pin${offer(p)?' uo':''}${on?' on':''}" style="width:${d}px;height:${d}px" aria-label="Score ${p.score}, ${esc(cleanAddr(p))}">${p.score}</div>`,iconSize:[d,d],iconAnchor:[d/2,d/2]}); }
+// Tap a pin: it turns red, a line measures it from your door, and a card opens under the map.
+function pick(id){
+  if(!map) return; picked=id; dimLayers.forEach(l=>map.removeLayer(l)); dimLayers=[];
+  markers.forEach(m=>{ const on=m.pid===id; m.setIcon(pinIcon(m.p,on)); m.setZIndexOffset(on?1000:0); });
+  const mc=document.getElementById('mapcard'), p=DATA.find(x=>x.id===id);
+  if(!p){ mc.hidden=true; return; }
+  const d=mi(p);
+  if(d!=null){ const a=L.latLng(HOME_LL), b=L.latLng(p.lat,p.lng);
+    dimLayers.push(L.polyline([a,b],{color:RED,weight:1.5,interactive:false}).addTo(map));
+    dimLayers.push(L.marker([(a.lat+b.lat)/2,(a.lng+b.lng)/2],{interactive:false,keyboard:false,zIndexOffset:900,icon:L.divIcon({className:'',html:`<div class="plab dim" style="width:54px">${d} MI</div>`,iconSize:[54,21],iconAnchor:[27,-8]})}).addTo(map)); }
+  const ph=(p.media||{}).photo_url||(p.media||{}).thumb_url;
+  mc.innerHTML=`${ph?`<img src="${esc(ph)}" alt="" onerror="this.remove()"/>`:''}<div class="mt"><div class="mn">${esc(cleanAddr(p))}</div>
+    <div class="ms">${esc([d!=null?d+' miles '+compass(p)+' of you':'Exact spot not known',p.price?k(p.price):null,offer(p)?'Under offer':null].filter(Boolean).join(' \u00b7 '))}</div><div class="mo">Open</div></div>
+    <div class="msc">${p.score}<small>of 100</small></div>`;
+  mc.hidden=false; mc.setAttribute('aria-label','Open '+cleanAddr(p));
+}
+function compass(p){ const dy=p.lat-HOME_LL[0], dx=(p.lng-HOME_LL[1])*Math.cos(HOME_LL[0]*Math.PI/180);
+  return ['east','north-east','north','north-west','west','south-west','south','south-east'][Math.round(((Math.atan2(dy,dx)*180/Math.PI)+360)%360/45)%8]; }
 
 function dom_(p){ return (p.enrichment&&p.enrichment.market&&p.enrichment.market.dom)||0; }
 const PRICE_CAP = 850000, MIN_BEDS = 2;
@@ -489,13 +613,14 @@ function render(){
   document.getElementById('count').textContent = LOADFAIL?'':v.length+(v.length===1?' home':' homes')+(n?', '+n+' hidden by filters':'');
   if(map){
     markers.forEach(m=>map.removeLayer(m)); markers=[];
-    [...v].reverse().forEach(p=>{
+    [...v].sort((a,b)=>a.score-b.score).forEach(p=>{     // best scores drawn last, so they sit on top
       if(p.lat&&p.lng){
-        const col = p.score>=62?'#15803d':p.score>=48?'#b45309':'#5b6b80';
-        const ic = L.divIcon({className:'',html:`<div style="background:${col};color:#fff;font-size:12px;font-weight:600;padding:3px 7px;border-radius:12px;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.25)">${p.score}</div>`,iconSize:[34,24],iconAnchor:[17,24]});
-        markers.push(L.marker([p.lat,p.lng],{icon:ic}).addTo(map).on('click',()=>openDrawer(p.id)));
+        const m=L.marker([p.lat,p.lng],{icon:pinIcon(p,p.id===picked),zIndexOffset:p.id===picked?1000:0}).addTo(map).on('click',e=>{ L.DomEvent.stopPropagation(e); pick(p.id===picked?null:p.id); });
+        m.pid=p.id; m.p=p; markers.push(m);
       }
     });
+    if(picked&&!v.some(p=>p.id===picked)) pick(null);
+    if(!map._fitted&&markers.length){ map._fitted=true; fitMap(); }
   }
   const manHtml = manual.length&&filter==='all' ? '<div class="sl" style="margin:2px 0 6px">Your added places</div>'+manual.map(manCard).join('') : '';
   const empty = LOADFAIL

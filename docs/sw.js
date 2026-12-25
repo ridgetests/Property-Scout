@@ -1,7 +1,7 @@
 // Service worker — network-first so page updates always reach you when online,
 // with cached fallback for offline (e.g. on the train). Bump CACHE to force a
 // refresh whenever you change the app shell.
-const CACHE = "scout-v4";
+const CACHE = "scout-v5";
 const SHELL = ["./", "./index.html", "./icon-180.png", "./icon-192.png"];
 
 self.addEventListener("install", e => {
@@ -18,10 +18,13 @@ self.addEventListener("activate", e => {
 
 self.addEventListener("fetch", e => {
   const req = e.request;
-  const isImage = req.url.endsWith(".png");
+  // icons and the plan map rarely change: cache-first. The plan's address carries a version.
+  const isImage = req.url.endsWith(".png") || req.url.includes("/plan.dat");
   if (isImage) {
     // icons rarely change — cache-first is fine
-    e.respondWith(caches.match(req).then(r => r || fetch(req)));
+    e.respondWith(caches.match(req).then(r => r || fetch(req).then(n => {
+      if (n.ok) { const copy = n.clone(); caches.open(CACHE).then(c => c.put(req, copy)); }
+      return n; })));
     return;
   }
   // everything else (HTML, JSON) — network-first, fall back to cache offline
