@@ -2832,6 +2832,42 @@ def fetch_agent_leads():
     return out
 
 
+def fetch_rightmove_leads_safe():
+    """All on-market listings via Rightmove (Firecrawl), converted to the engine's shape.
+    Guarded: any failure returns [] so it can never break the run. Needs FIRECRAWL_API_KEY;
+    returns [] (and prints) when the key is absent."""
+    try:
+        from fetch_rightmove import fetch_rightmove_leads
+        return fetch_rightmove_leads() or []
+    except Exception as e:
+        print(f"- Rightmove fetcher unavailable/failed: {e}")
+        return []
+
+
+def _source_rank(p):
+    # richest-first so dedup keeps the best copy: Rightmove (real coords/type/status/photos)
+    # > agent website > Homedata/other.
+    return {"rightmove": 0, "agent": 1}.get((p.get("source") or {}).get("portal"), 2)
+
+
+def _dedup_sources(props):
+    """Same house can arrive from Homedata, an agent site AND Rightmove. Keep one copy per
+    (price, beds, street-start, outward-postcode), preferring the richest source."""
+    best = {}
+    order = []
+    for p in sorted(props, key=_source_rank):
+        st = (p.get("street") or (p.get("address") or "").split(",")[0] or "").lower()
+        st = " ".join(re.sub(r"[^a-z0-9 ]", "", st).split()[:2])
+        pc = (p.get("postcode") or "").upper().split()[0] if p.get("postcode") else ""
+        sig = (p.get("price"), p.get("beds"), st, pc)
+        if st and sig not in best:          # only dedup when we have a street to key on
+            best[sig] = p
+            order.append(p)
+        elif not st:
+            order.append(p)                 # no street -> can't match, keep it
+    return order
+
+
 def main():
     print("PropertyScout run starting" + ("  [MOCK]" if USE_MOCK else "  [LIVE]"))
     print(f"- keys visible to this run: HOMEDATA={'yes' if HOMEDATA_API_KEY else 'MISSING'}"
@@ -2854,6 +2890,7 @@ def main():
     print(f"- {len(probate)} probate lead(s) within {PROBATE_RADIUS_MI} mi of {PROBATE_LOCATION}")
 
     agent_leads = fetch_agent_leads()
+    rightmove_leads = fetch_rightmove_leads_safe()
 
     rows = fetch_listings(conn)
     print(f"- {len(rows)} Homedata listing(s) fetched")
@@ -2863,9 +2900,13 @@ def main():
         p = listing_to_property(row)
         if p:
             props.append(p)
-    props.extend(agent_leads)   # agent-website listings run through the same pipeline
+    props.extend(agent_leads)       # agent-website listings run through the same pipeline
+    props.extend(rightmove_leads)   # Rightmove/Firecrawl: complete on-market coverage
+    before = len(props)
+    props = _dedup_sources(props)
     print(f"- {len(props)} listing(s) to process "
-          f"({len(props) - len(agent_leads)} Homedata + {len(agent_leads)} agent)")
+          f"({before - len(agent_leads) - len(rightmove_leads)} Homedata + {len(agent_leads)} agent "
+          f"+ {len(rightmove_leads)} Rightmove; {before - len(props)} cross-source dupes removed)")
 
     if not props:
         print("  !! 0 listings from any source (Homedata quota + no agent leads).")
@@ -2881,11 +2922,14 @@ def main():
     # map pins from postcodes (free)
     seed_geocache_from_properties(conn)
     cache = load_geocache(conn)
-    need = sorted({p["postcode"] for p in props if p["postcode"] and p["postcode"] not in cache})
+    need = sorted({p["postcode"] for p in props if p["postcode"] and p.get("lat") is None
+                   and p["postcode"] not in cache})
     fresh = geocode(need) if need else {}
     save_geocache(conn, fresh)
     coords = {**cache, **fresh}
     for p in props:
+        if p.get("lat") is not None:
+            continue                      # Rightmove gives precise coords -- never overwrite
         ll = coords.get(p["postcode"]) or _MOCK_COORDS.get(p["postcode"])
         if ll:
             p["lat"], p["lng"] = ll
