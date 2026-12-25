@@ -53,12 +53,13 @@
     font:700 11px/1 ui-monospace,"SF Mono",Menlo,Consolas,monospace;cursor:pointer}
   .pin.uo{border-style:dashed;border-color:#6A6A66;color:#6A6A66}
   .pin.on{background:#E8412C;border:3px solid #fff;color:#fff;font-size:17px;box-shadow:0 4px 12px rgba(0,0,0,.3)}
+  .pin.top{background:#151515;color:#fff;border-color:#FBFBF8;box-shadow:0 0 0 1.5px #151515}
   .plab{font:700 10px/1 ui-monospace,"SF Mono",Menlo,Consolas,monospace;letter-spacing:.04em;white-space:nowrap;text-align:center}
   .plab.ring{background:#FBFBF8;color:#E8412C;padding:4px 0}
   .plab.dim{background:#E8412C;color:#fff;padding:5px 0;font-size:11px}
-  .you{width:22px;height:22px;background:#151515;position:relative}
+  .you{width:14px;height:14px;box-shadow:0 0 0 1.5px #FBFBF8;background:#151515;position:relative}
   .you:before,.you:after{content:"";position:absolute;background:#FBFBF8}
-  .you:before{left:10.25px;top:4px;width:1.5px;height:14px}.you:after{top:10.25px;left:4px;height:1.5px;width:14px}
+  .you:before{left:6.25px;top:2px;width:1.5px;height:10px}.you:after{top:6.25px;left:2px;height:1.5px;width:10px}
   .youlab{font:700 10px/1 ui-monospace,"SF Mono",Menlo,Consolas,monospace;color:#151515;text-align:center;padding-top:26px}
   .leaflet-control-scale-line{border:1.5px solid #151515!important;border-top:none!important;background:rgba(251,251,248,.85)!important;font:10px/1.5 ui-monospace,"SF Mono",Menlo,monospace!important;color:#151515!important;text-transform:uppercase}
   .north{font:700 12px/1 ui-monospace,"SF Mono",Menlo,monospace;background:#FBFBF8;border:1.5px solid #151515;padding:6px 7px 5px;color:#151515}
@@ -248,6 +249,30 @@
   .toast.show{pointer-events:auto}
   .toast button{background:none;border:none;color:#fff;font:inherit;font-weight:700;text-decoration:underline;min-height:32px}
   .empty button{margin-top:12px}
+  /* --- what matters to you --- */
+  #tune{position:fixed;left:0;right:0;bottom:0;z-index:50;background:#FBFBF8;border-top:1.5px solid #151515;padding:10px 16px calc(10px + env(safe-area-inset-bottom));max-height:72dvh;overflow-y:auto}
+  #tune[hidden]{display:none}
+  #tune h2{font-size:17px;font-weight:650;letter-spacing:-.01em}
+  #tbest{font-size:13px;line-height:1.35;color:var(--muted);height:35px;overflow:hidden;margin-top:2px}
+  #tbest b{color:#151515}
+  .trow{display:grid;grid-template-columns:112px 1fr 54px;gap:12px;align-items:center;min-height:44px;border-top:1px solid #DEDED8}
+  .trow label{font-size:14px;line-height:1.2;font-weight:500}
+  .trow output{font-size:13px;text-align:right;color:var(--muted)}
+  .trow.moved output{color:#C93320;font-weight:650}
+  .trow input{-webkit-appearance:none;appearance:none;width:100%;height:44px;margin:0;background:none;cursor:pointer;--c:#151515;touch-action:pan-y}
+  .trow.moved input{--c:#E8412C}
+  .trow input::-webkit-slider-runnable-track{height:6px;background:linear-gradient(90deg,var(--c) var(--v),#CFCFC8 var(--v))}
+  .trow input::-moz-range-track{height:6px;background:linear-gradient(90deg,var(--c) var(--v),#CFCFC8 var(--v))}
+  .trow input::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;margin-top:-10px;background:#fff;border:1.5px solid #151515;border-radius:0}
+  .trow input::-moz-range-thumb{width:23px;height:23px;background:#fff;border:1.5px solid #151515;border-radius:0}
+  .tbtns{display:flex;gap:8px;padding-top:8px;border-top:1px solid #DEDED8}
+  .tbtns button{flex:1;min-height:46px;border:1.5px solid #151515;background:none;font:inherit;font-size:15px;font-weight:600;color:#151515;cursor:pointer}
+  .tbtns button:last-child{background:#151515;color:#fff;flex:2}
+  .tbtns button:disabled{opacity:.35}
+  /* while the sliders are open the screen is just the map and the sliders */
+  body.tuning{overflow:hidden}
+  body.tuning .views,body.tuning .toolrow,body.tuning .filters,body.tuning .list,body.tuning #mapcard{display:none}
+  body.tuning #map{height:max(150px,calc(100dvh - var(--rest,430px)))}
   @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -276,6 +301,7 @@
 <div class="toolrow">
   <div class="count" id="count" aria-live="polite"></div>
   <button class="toolbtn" id="fbtn" aria-expanded="false" aria-controls="filters" onclick="toggleFilters()">Filter</button>
+  <button class="toolbtn" id="tbtn" aria-haspopup="dialog" onclick="openTune()">Priorities</button>
   <button class="toolbtn" id="mbtn" aria-pressed="true" onclick="toggleMap()">Map</button>
 </div>
 <div class="filters" id="filters" hidden>
@@ -298,6 +324,12 @@
 <div id="map"></div>
 <div id="mapcard" hidden role="button" tabindex="0"></div>
 <div class="list" id="list"></div>
+<section id="tune" role="dialog" aria-labelledby="ttitle" hidden>
+  <h2 id="ttitle">What matters to you</h2>
+  <p id="tbest" aria-live="polite"></p>
+  <div id="trows"></div>
+  <div class="tbtns"><button id="treset" onclick="resetTune()">Reset</button><button id="tdone" onclick="closeTune()">Show homes</button></div>
+</section>
 
 <div class="overlay" id="ov" onclick="closeDrawer()"></div>
 <div class="drawer" id="drawer"><div class="dhandle" onclick="closeDrawer()"><div class="handle"></div><button class="dback" onclick="event.stopPropagation();closeDrawer()">‹ Back to list</button></div><div id="dc"></div></div>
@@ -336,7 +368,8 @@ const FLAG_LABELS = {
 const SIGNAL_LABELS = {
   equity_residual:"Equity / residual", plot_size:"Plot size", structural:"Structural potential",
   motivation:"Probate / seller", competition:"Low competition", location:"Location / schools",
-  Planning:"Planning"
+  Planning:"Planning", Potential:"Plot and room to extend", Value:"Price against similar",
+  Fit:"Close to home", Edge:"Off-market or planning angle", Country:"Countryside", Feasibility:"Nearby planning"
 };
 const SRC_LABEL = {auction:"AUCTION","off-market":"OFF-MKT"};
 
@@ -449,7 +482,7 @@ async function load(){
     DATA = j.properties||[]; HOME_FLOOR = j.home_floor_m2||null; HOME_PLOT = j.home_plot_outline||null; HOME_PLOT_M2 = j.home_plot_m2||null; HOME_FOOTPRINT = j.home_footprint_m2||null;
     document.getElementById('gen').textContent =
       'Updated '+new Date(j.generated_at).toLocaleDateString('en-GB',{day:'numeric',month:'short'});
-    GEN=new Date(j.generated_at); LOADFAIL=false;
+    GEN=new Date(j.generated_at); LOADFAIL=false; rescore();
   }catch(e){ DATA=[]; LOADFAIL=true; }
   if(!map) initMap(); render(); updateCount();
 }
@@ -459,6 +492,61 @@ function toggleFilters(){ const f=document.getElementById('filters'); f.hidden=!
 function toggleMap(){ const m=document.getElementById('map'); m.hidden=!m.hidden; if(m.hidden) pick(null); document.getElementById('mbtn').setAttribute('aria-pressed',String(!m.hidden)); if(!m.hidden&&map){ map.invalidateSize(); fitMap(); } }
 function fitMap(){ if(!map) return; // open on the two miles or so around your door; everything else is a pinch away
   map.fitBounds(L.latLng(HOME_LL).toBounds(7400)); }
+
+// ---- What matters to you. Scout scores every home 0 to 1 on each of these; the sliders only
+// change how much each one counts. At the starting positions the score is exactly Scout's own.
+const AXES=[['Potential',38],['Value',26],['Fit',21],['Edge',20],['Country',0]], WMAX=50, POINTS=105;
+const W0=Object.fromEntries(AXES);
+let W={...W0};
+try{ const w=JSON.parse(LS.getItem('ps_weights')||'null'); if(w) AXES.forEach(([a])=>{ if(Number.isFinite(w[a])) W[a]=Math.max(0,Math.min(WMAX,w[a])); }); }catch(e){}
+const total=w=>AXES.reduce((t,[a])=>t+w[a],0);
+const tuned=()=>AXES.some(([a,d])=>W[a]!==d)&&total(W)>0;
+// Plots counted within about 400 m. Under 10 usually means the plot records stop short of there
+// (they cover Waverley), not that it's open country, so it counts as unknown.
+const knowSetting=p=>p.setting!=null&&p.setting>=10;
+function axis(p,a){
+  if(a==='Country') return knowSetting(p)?1-Math.min(1,p.setting/600):.4;
+  if(a==='Fit') return Math.max(0,1-(p.dist_mi==null?6:p.dist_mi)/12);
+  const s=(p.signals||{})[a]; return s&&s.max?Math.min(1,s.score/s.max):.4; }
+const scoreWith=(p,w)=>AXES.reduce((t,[a])=>t+w[a]*axis(p,a),0)*POINTS/total(w)*(p.feasibility==null?1:p.feasibility);
+function rescore(){ const t=tuned();
+  DATA.forEach(p=>{ if(p.base==null) p.base=p.score||0;
+    p.score=t?Math.max(0,Math.min(100,Math.round(p.base+scoreWith(p,W)-scoreWith(p,W0)))):p.base; });
+  document.getElementById('tbtn').setAttribute('aria-pressed',String(t)); }
+// The breakdown on a home's page, in the same proportions as the score above it.
+function breakdown(p){
+  const s=p.signals||{}; if(!tuned()) return Object.entries(s);
+  const f=POINTS/total(W), out=AXES.filter(([a])=>W[a]>0).map(([a])=>[a,{max:Math.round(W[a]*f),score:Math.round(W[a]*f*axis(p,a)),
+    note:a==='Country'?(knowSetting(p)?p.setting+' plots within about 400 m':'not known here'):(s[a]||{}).note}]);
+  return out.concat(Object.entries(s).filter(([a])=>!(a in W0))); }
+const say=v=>v<=0?'Ignore':v<=14?'A little':v<=28?'Some':v<=42?'A lot':'Most';
+function paintTune(){
+  AXES.forEach(([a,d])=>{ const i=document.getElementById('w-'+a), row=i.parentNode; i.value=W[a]; i.style.setProperty('--v',W[a]/WMAX*100+'%');
+    i.setAttribute('aria-valuetext',say(W[a])); row.lastElementChild.textContent=say(W[a]); row.classList.toggle('moved',W[a]!==d); });
+  const v=visible(), best=[...v].sort((a,b)=>b.score-a.score).slice(0,3);
+  document.getElementById('tbest').innerHTML = total(W)<=0 ? 'Everything is set to Ignore, so these are Scout’s own scores.'
+    : best.length?'Best now: '+best.map(p=>`<b>${esc(cleanAddr(p).split(',')[0])}</b> ${p.score}`).join(', '):'No homes with these filters.';
+  document.getElementById('tdone').textContent='Show '+v.length+(v.length===1?' home':' homes');
+  document.getElementById('treset').disabled=AXES.every(([a,d])=>W[a]===d);
+}
+let tuneF=0;
+function onTune(a,v){ W[a]=+v; if(tuneF) return;       // at most one repaint per frame while a finger is moving
+  tuneF=requestAnimationFrame(()=>{ tuneF=0; rescore(); drawPins(); paintTune(); }); }
+function saveTune(){ LS.setItem('ps_weights',JSON.stringify(W)); }
+function resetTune(){ W={...W0}; saveTune(); rescore(); drawPins(); paintTune(); }
+function openTune(){
+  if(LOADFAIL) return; pick(null);
+  const m=document.getElementById('map'); if(m.hidden) toggleMap();
+  const t=document.getElementById('tune'); t.hidden=false; document.body.classList.add('tuning'); window.scrollTo(0,0);
+  paintTune(); sizeTune(); if(map) fitMap();
+  document.getElementById('w-Potential').focus({preventScroll:true});
+}
+function sizeTune(){ const t=document.getElementById('tune'); if(t.hidden) return;
+  document.body.style.setProperty('--rest',(document.querySelector('header').offsetHeight+t.offsetHeight)+'px'); if(map) map.invalidateSize(); }
+function closeTune(){ const t=document.getElementById('tune'); if(t.hidden) return;
+  t.hidden=true; document.body.classList.remove('tuning'); saveTune(); if(map){ map.invalidateSize(); fitMap(); } render(); document.getElementById('tbtn').focus({preventScroll:true}); }
+document.getElementById('trows').innerHTML=AXES.map(([a])=>`<div class="trow"><label for="w-${a}">${SIGNAL_LABELS[a]}</label><input type="range" id="w-${a}" min="0" max="${WMAX}" step="1" oninput="onTune('${a}',this.value)" onchange="saveTune()"><output for="w-${a}"></output></div>`).join('');
+addEventListener('resize',sizeTune);
 
 // ---- The plan: Scout's own map, drawn like an architect's drawing from the building and
 // plot outlines it already holds (docs/plan.dat, made by build_plan.py). No map service.
@@ -535,24 +623,31 @@ function initMap(){
   [1,2,3].forEach(k=>{ const m=1609.344*k;           // how far from your door
     L.circle(HOME_LL,{radius:m,color:RED,weight:1,dashArray:'5 5',fill:false,interactive:false}).addTo(map);
     lab([HOME_LL[0]+m*.866/111320, HOME_LL[1]+m*.5/(111320*Math.cos(HOME_LL[0]*Math.PI/180))],'ring',k+' MI',40,18).addTo(map); });
-  L.marker(HOME_LL,{interactive:false,keyboard:false,zIndexOffset:800,icon:L.divIcon({className:'',html:'<div class="you"></div><div class="youlab" style="margin-top:-22px">YOU</div>',iconSize:[22,22],iconAnchor:[11,11]})}).addTo(map);
+  L.marker(HOME_LL,{interactive:false,keyboard:false,zIndexOffset:5e5,icon:L.divIcon({className:'',html:'<div class="you"></div><div class="youlab" style="margin:-22px 0 0 -4px;width:22px">YOU</div>',iconSize:[14,14],iconAnchor:[7,7]})}).addTo(map);
   L.control.scale({metric:false,imperial:true,position:'bottomleft',maxWidth:110}).addTo(map);
   const N=L.control({position:'topright'}); N.onAdd=()=>{ const d=L.DomUtil.create('div','north'); d.textContent='N'; d.setAttribute('aria-hidden','true'); return d; }; N.addTo(map);
   map.on('click',()=>pick(null));
   const mc=document.getElementById('mapcard'); mc.onclick=()=>{ if(picked) openDrawer(picked); }; mc.onkeydown=e=>{ if(e.key==='Enter'&&picked) openDrawer(picked); };
 }
+// Leaflet stacks pins by how far south they are, so the offset has to outweigh that:
+// the better score sits on top, and the picked pin above everything.
+const pinZ=(p,on)=> on?1e6:(p.score||0)*4000;
+let best3=new Set();     // the three best homes on show are drawn solid
+function drawPins(){
+  best3=new Set(markers.map(m=>m.p).sort((a,b)=>b.score-a.score).slice(0,3).map(p=>p.id));
+  markers.forEach(m=>{ const on=m.pid===picked; m.setIcon(pinIcon(m.p,on)); m.setZIndexOffset(pinZ(m.p,on)); }); }
 const pinSize=(p,on)=> on?44:Math.round(20+Math.max(0,Math.min(40,(p.score||0)-30))*.35);
-function pinIcon(p,on){ const d=pinSize(p,on); return L.divIcon({className:'',html:`<div class="pin${offer(p)?' uo':''}${on?' on':''}" style="width:${d}px;height:${d}px" aria-label="Score ${p.score}, ${esc(cleanAddr(p))}">${p.score}</div>`,iconSize:[d,d],iconAnchor:[d/2,d/2]}); }
+function pinIcon(p,on){ const d=pinSize(p,on); return L.divIcon({className:'',html:`<div class="pin${offer(p)?' uo':''}${best3.has(p.id)?' top':''}${on?' on':''}" style="width:${d}px;height:${d}px" aria-label="Score ${p.score}, ${esc(cleanAddr(p))}">${p.score}</div>`,iconSize:[d,d],iconAnchor:[d/2,d/2]}); }
 // Tap a pin: it turns red, a line measures it from your door, and a card opens under the map.
 function pick(id){
   if(!map) return; picked=id; dimLayers.forEach(l=>map.removeLayer(l)); dimLayers=[];
-  markers.forEach(m=>{ const on=m.pid===id; m.setIcon(pinIcon(m.p,on)); m.setZIndexOffset(on?1000:0); });
+  drawPins();
   const mc=document.getElementById('mapcard'), p=DATA.find(x=>x.id===id);
   if(!p){ mc.hidden=true; return; }
   const d=mi(p);
   if(d!=null){ const a=L.latLng(HOME_LL), b=L.latLng(p.lat,p.lng);
     dimLayers.push(L.polyline([a,b],{color:RED,weight:1.5,interactive:false}).addTo(map));
-    dimLayers.push(L.marker([(a.lat+b.lat)/2,(a.lng+b.lng)/2],{interactive:false,keyboard:false,zIndexOffset:900,icon:L.divIcon({className:'',html:`<div class="plab dim" style="width:54px">${d} MI</div>`,iconSize:[54,21],iconAnchor:[27,-8]})}).addTo(map)); }
+    dimLayers.push(L.marker([(a.lat+b.lat)/2,(a.lng+b.lng)/2],{interactive:false,keyboard:false,zIndexOffset:9e5,icon:L.divIcon({className:'',html:`<div class="plab dim" style="width:54px">${d} MI</div>`,iconSize:[54,21],iconAnchor:[27,-8]})}).addTo(map)); }
   const ph=(p.media||{}).photo_url||(p.media||{}).thumb_url;
   mc.innerHTML=`${ph?`<img src="${esc(ph)}" alt="" onerror="this.remove()"/>`:''}<div class="mt"><div class="mn">${esc(cleanAddr(p))}</div>
     <div class="ms">${esc([d!=null?d+' miles '+compass(p)+' of you':'Exact spot not known',p.price?k(p.price):null,offer(p)?'Under offer':null].filter(Boolean).join(' \u00b7 '))}</div><div class="mo">Open</div></div>
@@ -610,16 +705,16 @@ function render(){
   hb.style.display=dismissed.size?'block':'none'; hb.textContent='Bring back '+dismissed.size+' hidden';
   const v = visible(), L_ = document.getElementById('list');
   const n=TALLY.low+TALLY.far;
-  document.getElementById('count').textContent = LOADFAIL?'':v.length+(v.length===1?' home':' homes')+(n?', '+n+' hidden by filters':'');
+  document.getElementById('count').textContent = LOADFAIL?'':v.length+(v.length===1?' home':' homes')+(n?', '+n+' hidden by filters':'')+(tuned()?', scored your way':'');
   if(map){
     markers.forEach(m=>map.removeLayer(m)); markers=[];
-    [...v].sort((a,b)=>a.score-b.score).forEach(p=>{     // best scores drawn last, so they sit on top
+    v.forEach(p=>{
       if(p.lat&&p.lng){
-        const m=L.marker([p.lat,p.lng],{icon:pinIcon(p,p.id===picked),zIndexOffset:p.id===picked?1000:0}).addTo(map).on('click',e=>{ L.DomEvent.stopPropagation(e); pick(p.id===picked?null:p.id); });
+        const m=L.marker([p.lat,p.lng],{icon:pinIcon(p,p.id===picked),zIndexOffset:pinZ(p,p.id===picked)}).addTo(map).on('click',e=>{ L.DomEvent.stopPropagation(e); closeTune(); pick(p.id===picked?null:p.id); });
         m.pid=p.id; m.p=p; markers.push(m);
       }
     });
-    if(picked&&!v.some(p=>p.id===picked)) pick(null);
+    if(picked&&!v.some(p=>p.id===picked)) pick(null); else drawPins();
     if(!map._fitted&&markers.length){ map._fitted=true; fitMap(); }
   }
   const manHtml = manual.length&&filter==='all' ? '<div class="sl" style="margin:2px 0 6px">Your added places</div>'+manual.map(manCard).join('') : '';
@@ -757,7 +852,7 @@ function openDrawer(id){
   const p = DATA.find(x=>x.id==id); if(!p) return;
   selected = id;
   const eq=(p.enrichment&&p.enrichment.equity)||{}, saved=shortlist.find(s=>s.id==id);
-  const sigs = Object.entries(p.signals||{}).map(([key,s])=>{
+  const sigs = breakdown(p).map(([key,s])=>{
     // qualitative flags (e.g. Planning) carry a note but no numeric bar — render as a chip row
     if(s.score==null||s.max==null){
       const col = s.consented ? 'var(--eq-ink)' : 'var(--muted)';
@@ -798,7 +893,7 @@ function openDrawer(id){
       </div>
       <div class="sl">Your notes</div>
       <textarea class="notes-ta" rows="3" placeholder="Access, agent chat, gut feel\u2026" onchange="setNote('${id}',this.value)">${esc(notes[id])}</textarea>
-      <div class="sl">Score: ${p.score} out of 100${p.typology?', '+p.typology.toLowerCase():''}</div>
+      <div class="sl">Score: ${p.score} out of 100${tuned()?' on your priorities (Scout’s own is '+p.base+')':''}${p.typology?', '+p.typology.toLowerCase():''}</div>
       ${p.plot_m2&&!plotOK(p)?'<p class="sub" style="margin:0 0 10px">This score leans on a plot size that isn’t confirmed.</p>':''}
       ${sigs}
     </div>
@@ -991,7 +1086,7 @@ function _gate(){
   }
 }
 try{ const vw=JSON.parse(LS.getItem('ps_view')||'null'); if(vw) for(const i of ['ms','md']) document.getElementById(i).value=vw[i]; if(vw) document.getElementById('sort').value=vw.so; }catch(e){}
-document.addEventListener('keydown',e=>{ if(e.key==='Escape'){ closeAdd(); closeDrawer(); closePanel(); } });
+document.addEventListener('keydown',e=>{ if(e.key==='Escape'){ closeAdd(); closeDrawer(); closePanel(); closeTune(); } });
 _gate();
 
 if ("serviceWorker" in navigator) {
