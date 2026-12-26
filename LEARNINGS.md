@@ -127,3 +127,7 @@ fetches from an external service. Every item here cost real debugging time.*
   `make_epc.py` kept them. Either re-upload the bulk download (instant), or let `sweep_epc.py` fill
   them in at 40 postcodes a night. The sweep was written against the search fields `run.py` already
   reads nightly, but had not been run live when merged: read its first log lines.
+- **Don't widen the price comparison to the whole district.** Back-tested on 522 detached sales in
+  GU9/GU10 from 2024: same street is typically 12% out, same sector 16%, but falling back to the
+  district when the sector's prices are too spread is 28% out. "No fair comparison yet" is the
+  honest answer there. Bungalows get no comparison either: sales records don't mark them.

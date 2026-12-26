@@ -71,7 +71,7 @@
   <h2 id="ttitle">What matters to you</h2>
   <p id="tbest" aria-live="polite"></p>
   <div id="trows"></div>
-  <div class="tbtns"><button id="treset" onclick="resetTune()">Reset</button><button id="tdone" onclick="closeTune()">Show homes</button></div>
+  <div class="tbtns"><button id="treset" onclick="resetTune()">Reset</button><button id="tlearn" onclick="learnTune()">Use my saves</button><button id="tdone" onclick="closeTune()">Show homes</button></div>
 </section>
 
 <div class="overlay" id="ov" onclick="closeDrawer()"></div>
@@ -297,6 +297,16 @@ let tuneF=0;
 function onTune(a,v){ W[a]=+v; if(tuneF) return;       // at most one repaint per frame while a finger is moving
   tuneF=requestAnimationFrame(()=>{ tuneF=0; rescore(); drawPins(); paintTune(); }); }
 function saveTune(){ LS.setItem('ps_weights',JSON.stringify(W)); }
+// Set the sliders from what you've saved and hidden: whatever your saved homes have more of than
+// the ones you hid counts for more. It needs three of each before it will say anything.
+function learned(){ const s=DATA.filter(p=>shortlist.some(x=>x.id==p.id)), h=DATA.filter(p=>dismissed.has(p.id));
+  if(s.length<3||h.length<3) return null;
+  const avg=(l,a)=>l.reduce((t,p)=>t+axis(p,a),0)/l.length, w={};
+  AXES.forEach(([a,d])=>{ const diff=avg(s,a)-avg(h,a);
+    w[a]=a==='Country'&&diff<.1?0:Math.max(0,Math.min(WMAX,Math.round((d||12)*Math.exp(3*diff)))); });
+  return {w,saved:s.length,hidden:h.length}; }
+function learnTune(){ const l=learned(); if(!l){ toast('Save 3 homes and hide 3 first, then try again'); return; }
+  W=l.w; saveTune(); rescore(); drawPins(); paintTune(); toast('Set from '+l.saved+' saved and '+l.hidden+' hidden'); }
 function resetTune(){ W={...W0}; saveTune(); rescore(); drawPins(); paintTune(); }
 function openTune(){
   if(LOADFAIL) return; pick(null);
