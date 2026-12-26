@@ -122,9 +122,11 @@ HOME_FLOOR_AREA_M2 = 144                 # home internal floor area (m2), from f
 HOME_FOOTPRINT_M2 = 72                   # home ground-floor footprint (m2) = 144 floor / 2 storeys. The
                                          # home is a SEMI, so its OS footprint is merged with the neighbour
                                          # and can't be read directly - this is the derived baseline.
-# Weydon School has no fixed catchment: places go by priority, then straight-line distance.
-# The furthest Year 7 offer was 4.52 km in 2024, 4.37 km in 2025 and 4.35 km in 2026 (Surrey's
-# allocation reports), so the reach moves a little each year. Check the year's figure.
+# Weydon School has no fixed catchment. Places go to siblings, then to children at a named partner
+# primary by straight-line distance. In 2026 every place went that way: none reached "any other
+# applicant". The furthest partner-primary offer was 4.52 km in 2024, 4.37 km in 2025 and 4.35 km
+# in 2026 (Surrey's allocation reports). So the reach only means something for a child at a
+# partner primary (Steve's is), and it moves a little each year. Check the year's figure.
 WEYDON = (51.2020, -0.8144)              # the school's main buildings, Weydon Lane
 WEYDON_REACH_KM = 4.35
 NO_CARS_FACTOR = 0.85                    # a home with no vehicle access keeps this share of its score
@@ -1049,8 +1051,8 @@ def school_fit(p):
     km = round(_haversine_mi(WEYDON, (lat, lng)) * 1.609344, 1)
     p["school_km"], p["in_reach"] = km, km <= WEYDON_REACH_KM
     if km <= WEYDON_REACH_KM:
-        return 1.0 - 0.35 * km / WEYDON_REACH_KM, f"{km} km from Weydon, inside last year\u2019s reach"
-    return max(0.0, 0.45 - 0.45 * (km - WEYDON_REACH_KM) / 3.0), f"{km} km from Weydon, beyond last year\u2019s reach ({WEYDON_REACH_KM} km)"
+        return 1.0 - 0.35 * km / WEYDON_REACH_KM, f"{km} km from Weydon, inside last year\u2019s reach for partner primaries"
+    return max(0.0, 0.45 - 0.45 * (km - WEYDON_REACH_KM) / 3.0), f"{km} km from Weydon, beyond last year\u2019s reach for partner primaries ({WEYDON_REACH_KM} km)"
 
 
 def project_signal(p):
@@ -1175,7 +1177,18 @@ def score_property(p):
     raw = pot_pts + proj_pts + val_pts + fit_pts + edge_pts
     # No way in for a car is a real cost (builders, deliveries, resale), so it lowers the score.
     no_cars = "no vehicle access" in (p.get("watch") or [])
+    # How far the score could move if the things Scout is guessing turned out well or badly.
+    lo = hi = raw
+    guess = []
+    if not confirmed:
+        lo += 34 * (0.28 - min(potential, 0.35)); hi += 34 * (0.62 - min(potential, 0.62)); guess.append("plot")
+    if not v:
+        lo += 22 * (0.30 - value); hi += 22 * (0.65 - value); guess.append("price")
+    if p.get("school_km") is None:
+        lo += 18 * (0.20 - fit); hi += 18 * (0.90 - fit); guess.append("Weydon distance")
+    p["guesses"] = guess
     p["score_factor"] = NO_CARS_FACTOR if no_cars else 1.0
+    p["score_range"] = [int(round(max(0, min(100, x * feas)) * p["score_factor"])) for x in (lo, hi)] if guess else None
     p["score"] = int(round(min(100, raw * feas) * p["score_factor"]))
     perm = p.get("permission")
     setting = p.get("setting")
@@ -1401,24 +1414,72 @@ def plot_check(props):
     return {"checked": len(both), "agree": len(both) - len(off), "sources": src}
 
 
+CHANGE_DAYS = 21
+
+
+def note_changes(old, shown, before_gates, today):
+    """What changed since the last publish, added to a rolling log: new, back, reduced, raised,
+    under offer, and gone (with the reason where the agent's own status gives one)."""
+    log = [c for c in (old.get("changes") or []) if c.get("d", "") >= (date.fromisoformat(today) - timedelta(days=CHANGE_DAYS)).isoformat()]
+    was = {p["id"]: p for p in old.get("properties") or []}
+    if not was:
+        return log                          # first ever publish: everything would be "new"
+    status = lambda p: ((p.get("enrichment") or {}).get("market") or {}).get("status")
+    add = lambda kind, p, text="": log.append({"d": today, "t": kind, "id": p["id"], "a": _public_safe(p)["address"], "x": text})
+    money = lambda n: f"\u00a3{n:,}"
+    for p in shown:
+        o = was.get(p["id"])
+        if o is None:
+            seen = p.get("first_seen")
+            if p.get("was_status") in ("Sold STC", "Sale Agreed", "Under Offer") and status(p) == "For Sale":
+                add("back", p, "the sale fell through")
+            else:
+                old_hand = seen and (date.fromisoformat(today) - date.fromisoformat(seen)).days >= 7
+                add("new", p, f"new to your list; Scout first saw it on {date.fromisoformat(seen).strftime('%-d %b')}" if old_hand else "")
+            continue
+        a, b = o.get("price") or 0, p.get("price") or 0
+        if a and b and a != b and not p.get("is_probate"):
+            add("reduced" if b < a else "raised", p, f"{money(b)}, was {money(a)}")
+        if status(p) != status(o) and status(p) == "Under Offer":
+            add("offer", p)
+        elif status(o) == "Under Offer" and status(p) == "For Sale":
+            add("back", p, "the sale fell through")
+    now, everything = {p["id"] for p in shown}, {p["id"]: p for p in before_gates}
+    for pid, o in was.items():
+        if pid not in now:
+            why = status(everything[pid]) if pid in everything else None
+            add("gone", o, why if why in UNAVAILABLE else "no longer listed" if pid not in everything else "no longer fits")
+    return log
+
+
 def _publish(props, conn=None):
+    before = list(props)
     props = apply_gates(props, conn)
     OUT_PATH.parent.mkdir(parents=True, exist_ok=True)
+    try:
+        old = json.loads(OUT_PATH.read_text())
+    except (OSError, ValueError):
+        old = {}
+    changes = note_changes(old, props, before, date.today().isoformat())
     OUT_PATH.write_text(json.dumps(
         {"generated_at": datetime.now(timezone.utc).isoformat(),
          "count": len(props), "home_floor_m2": HOME_FLOOR_AREA_M2,
          "home_footprint_m2": HOME_FOOTPRINT_M2,
          "home_plot_m2": HOME_PLOT_M2, "min_plot_m2": MIN_PLOT_M2,
          "school": {"name": "Weydon School", "at": list(WEYDON), "reach_km": WEYDON_REACH_KM},
-         "home_plot_outline": HOME_PLOT_OUTLINE, "plot_check": plot_check(props),
+         "home_plot_outline": HOME_PLOT_OUTLINE, "plot_check": plot_check(props), "changes": changes,
          "properties": [_public_safe(p) for p in props]}, indent=2))
 
 
 def upsert(conn, p):
     today = date.today().isoformat()
-    row = conn.execute("SELECT first_seen, price FROM properties WHERE id=?", (p["id"],)).fetchone()
+    row = conn.execute("SELECT first_seen, price, payload FROM properties WHERE id=?", (p["id"],)).fetchone()
     if row:
         p["first_seen"] = row["first_seen"]
+        try:                                 # what the agent called it last time: spots a sale falling through
+            p["was_status"] = ((json.loads(row["payload"]).get("enrichment") or {}).get("market") or {}).get("status")
+        except (ValueError, TypeError):
+            pass
         if row["price"] != p["price"]:
             conn.execute("INSERT INTO price_history VALUES (?,?,?)", (p["id"], today, p["price"]))
     else:
@@ -3140,7 +3201,7 @@ def agent_to_property(rec):
         # photo_url = the real listing photo (og:image / JSON-LD) when the scraper found
         # one; kept separate from thumb_url, which is later overwritten with an aerial tile.
         "media": {"photo_count": 1 if rec.get("image") else 0, "has_floorplan": False,
-                  "thumb_url": "", "photo_url": rec.get("image") or ""},
+                  "thumb_url": "", "photo_url": rec.get("image") or "", "photos": rec.get("images") or []},
         "description_raw": html.unescape(str(rec.get("desc") or ""))[:600],
         "enrichment": {"market": {"reductions": reductions,
                                   "is_reduced": bool(rec.get("price_reduced")),

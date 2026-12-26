@@ -169,6 +169,9 @@ check("skips the logo, finds this home's photo", f.best_photo(page, "https://a.c
 check("keeps a good share image", f.best_photo(page, "https://a.co/x", "https://a.co/uploads/HUB212181_19.jpg"), "https://a.co/uploads/HUB212181_19.jpg")
 check("no reference: first photo filed as a property", f.best_photo(page, "https://a.co/house-in-farnham", None), "https://cdn.co/pictures/XYZ/26/OTH260001_01.jpg")
 check("nothing usable", f.best_photo("<p>hi</p>", "https://a.co/x", None), None)
+many = "".join(f'<img src="https://cdn.co/i/properties/FAR260055/images/{s}/FAR260055_{n:02}.webp">' for n in (6, 14, 2) for s in ("952x620", "448x314")) \
+       + '<img src="https://cdn.co/i/properties/FAR260055/images/952x620/FAR260055_floorplan.webp"><img src="https://cdn.co/i/properties/OTH111111/images/952x620/OTH111111_01.webp">'
+check("this home's photos, one of each size, no floor plan", [u[-10:] for u in f.photos(many, "https://a.co/sale/far260055/")], ["55_06.webp", "55_14.webp", "55_02.webp"])
 
 # homes on Scout's own list come first, even outside the patch; known sold ones come last
 f.gather_candidate_urls = lambda *_: far + near + [{"loc": "https://x/home/farnham-new", "lastmod": "1"}]
