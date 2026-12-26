@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<title>PropertyScout: Sleepers</title>
+<meta name="theme-color" content="#1c1c1a"/>
+<link rel="manifest" href="manifest.json"/>
+<link rel="apple-touch-icon" href="icon-180.png"/>
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<meta name="mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-status-bar-style" content="default"/>
+<meta name="apple-mobile-web-app-title" content="Scout"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css"/>
+<link rel="stylesheet" href="scout.css?v=2"/>
+<style>
+  .more{width:100%;min-height:48px;border:1.5px solid #151515;background:none;font:inherit;font-size:15px;font-weight:600;color:#151515;cursor:pointer}
+  .decide ol{padding-left:20px;display:flex;flex-direction:column;gap:8px}
+  .decide ol li{display:list-item;border:none;padding:0}
+  .decide a,.kfrow a{color:#0066cc}
+  .check{display:flex;align-items:center;gap:10px;min-height:44px;font-size:14px;color:var(--ink)!important;width:auto!important;white-space:normal!important}
+  .check input{width:22px;height:22px;accent-color:var(--ink);flex:none}
+  .letter{white-space:pre-wrap;font:inherit;font-size:14px;line-height:1.5;background:#fff;border:.5px solid var(--line2);padding:12px;margin:0}
+</style>
+</head>
+<body>
+<div id="lock" class="lock" style="display:none">
+  <div class="lockbox">
+    <h2>PropertyScout</h2>
+    <p>Enter passcode</p>
+    <input id="pc" type="password" inputmode="text" autocomplete="off" autocapitalize="none" aria-label="Passcode"
+           onkeydown="if(event.key==='Enter')unlock()" placeholder="Passcode">
+    <button onclick="unlock()">Unlock</button>
+    <div id="lockerr" class="lockerr" style="display:none">Incorrect passcode</div>
+  </div>
+</div>
+<header>
+  <div><h1>PropertyScout</h1><div class="gen">Sleepers: not for sale, worth a letter</div></div>
+</header>
+<nav class="views" aria-label="Show">
+  <a class="pill" href="index.html">‹ Homes</a>
+  <button class="pill on" data-f="all" aria-pressed="true" onclick="setView('all')">All</button>
+  <button class="pill" data-f="new" aria-pressed="false" onclick="setView('new')">May sell soon</button>
+  <button class="pill" data-f="short" aria-pressed="false" onclick="setView('short')">Shortlist</button>
+</nav>
+<div class="toolrow">
+  <div class="count" id="count" aria-live="polite">Loading…</div>
+  <button class="toolbtn" id="fbtn" aria-expanded="false" aria-controls="filters" onclick="toggleFilters()">Filter</button>
+  <button class="toolbtn" id="abtn" aria-pressed="false" onclick="toggleAerial()">Aerial</button>
+  <button class="toolbtn" id="mbtn" aria-pressed="true" onclick="toggleMap()">Map</button>
+</div>
+<div class="filters" id="filters" hidden>
+  <div class="frow"><label for="sort">Sort by</label>
+  <select id="sort" class="sortsel" onchange="render(true)">
+    <option value="fit">Best fit</option><option value="dist">Nearest Weydon</option><option value="size">Biggest plot</option>
+  </select></div>
+  <div class="frow"><label for="mp">Plot at least</label>
+    <input type="range" id="mp" min="600" max="3000" step="100" value="600" oninput="render(true)"/><span class="fv" id="pv">Any</span></div>
+  <label class="check"><input type="checkbox" id="known" onchange="render(true)"> Only homes tied to an exact address</label>
+  <button id="hid" class="hid" onclick="restoreAll()" style="display:none"></button>
+</div>
+<div id="map"></div>
+<div id="mapcard" hidden role="button" tabindex="0"></div>
+<div class="list" id="list"></div>
+
+<div class="overlay" id="ov" onclick="closeDrawer()"></div>
+<div class="drawer" id="drawer"><div class="dhandle" onclick="closeDrawer()"><div class="handle"></div><button class="dback" onclick="event.stopPropagation();closeDrawer()">‹ Back to list</button></div><div id="dc"></div></div>
+<div class="toast" id="toast"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="shared.js?v=2"></script>
+<script>
+// Homes that aren't for sale but fit: one house on a big plot within Weydon's reach. Built by
+// make_sleepers.py from open records. Nothing here says the owner wants to sell.
+let ALL=[], META={}, view='all', map, markers=[], picked=null, dimLayers=[], aerialLayer=null, showing=20, failed=false;
+const read=key=>{ try{ return JSON.parse(LS.getItem(key)||'[]')||[]; }catch(e){ return []; } };
+let SHORT=read('ps_sleep_short'), HIDDEN=read('ps_sleep_hidden');
+const el=id=>document.getElementById(id), HOME_PLOT=417;
+const find=id=>ALL.find(x=>x.id===id);
+const soon=x=>/^New energy certificate/.test((x.why||[])[0]||'');
+const name=x=>x.known&&x.known.address?x.known.address:x.street?'On or near '+x.street:'Plot '+x.km+' km from Weydon';
+const m2=n=>n.toLocaleString()+' m²';
+const unknowns=x=>[x.known?null:'exact address','owner','condition','whether they’d sell'].filter(Boolean);
+const day=d=>d?new Date(d).toLocaleDateString('en-GB',{month:'short',year:'numeric'}):null;
+
+async function load(){
+  try{ const r=await fetch('sleepers.json',{cache:'no-store'}); if(!r.ok) throw 0; META=await r.json(); ALL=META.sleepers||[]; failed=false; }catch(e){ failed=true; }
+  if(!map&&window.L){ map=baseMap(); map.on('click',()=>pick(null)); map.fitBounds(L.latLng(SCHOOL_LL).toBounds(9200));
+    const mc=el('mapcard'); mc.onclick=()=>picked&&openDrawer(picked); mc.onkeydown=e=>{ if(e.key==='Enter'&&picked) openDrawer(picked); }; }
+  render();
+}
+function visible(){
+  const min=+el('mp').value, by={fit:(a,b)=>b.score-a.score,dist:(a,b)=>a.km-b.km,size:(a,b)=>b.plot_m2-a.plot_m2}[el('sort').value];
+  return ALL.filter(x=>view==='short'?SHORT.includes(x.id):!HIDDEN.includes(x.id)&&x.plot_m2>=min&&(!el('known').checked||x.known)&&(view!=='new'||soon(x))).sort(by);
+}
+let best3=new Set();
+function pinIcon(x,on){ const d=on?44:Math.round(20+Math.max(0,Math.min(40,x.score-35))*.4);
+  return L.divIcon({className:'',html:`<div class="pin${x.known?'':' uo'}${best3.has(x.id)?' top':''}${on?' on':''}" style="width:${d}px;height:${d}px" aria-label="Fit ${x.score}, ${esc(name(x))}">${x.score}</div>`,iconSize:[d,d],iconAnchor:[d/2,d/2]}); }
+function drawPins(){ best3=new Set(markers.map(m=>m.x).sort((a,b)=>b.score-a.score).slice(0,3).map(x=>x.id));
+  markers.forEach(m=>{ const on=m.x.id===picked; m.setIcon(pinIcon(m.x,on)); m.setZIndexOffset(on?1e6:m.x.score*4000); }); }
+function pick(id){
+  if(!map) return; picked=id; dimLayers.forEach(l=>map.removeLayer(l)); dimLayers=[]; drawPins();
+  const mc=el('mapcard'), x=id&&find(id); if(!x){ mc.hidden=true; return; }
+  dimLayers.push(L.polygon(x.ring,{color:RED,weight:2,fill:false,interactive:false}).addTo(map));
+  mc.innerHTML=`<img src="${thumb(x)}" alt="" onerror="this.remove()"/><div class="mt"><div class="mn">${esc(name(x))}</div>
+    <div class="ms">${esc(`${m2(x.plot_m2)} plot · Weydon ${x.km} km`)}</div><div class="mo">Open</div></div><div class="msc">${x.score}<small>fit, of 100</small></div>`;
+  mc.hidden=false; mc.setAttribute('aria-label','Open '+name(x));
+}
+const thumb=x=>{ const t=tileXY(x.lat,x.lng,18); return tileImg(18,t.x,t.y); };
+
+function render(keep){
+  if(!keep) showing=20;
+  el('pv').textContent=+el('mp').value<=600?'Any':m2(+el('mp').value);
+  const hb=el('hid'); hb.style.display=HIDDEN.length?'block':'none'; hb.textContent='Bring back '+HIDDEN.length+' hidden';
+  document.querySelector('[data-f=short]').textContent='Shortlist'+(SHORT.length?' '+SHORT.length:'');
+  const v=visible(), n=v.length, shown=v.slice(0,Math.max(showing,60));
+  el('count').textContent=failed?'':(META.found>ALL.length&&view==='all'&&n===ALL.length-HIDDEN.length?'Best '+n+' of '+META.found.toLocaleString():n+(n===1?' plot':' plots'));
+  if(map){ markers.forEach(m=>map.removeLayer(m)); markers=shown.map(x=>{ const m=L.marker([x.lat,x.lng],{icon:pinIcon(x,false)}).addTo(map).on('click',e=>{ L.DomEvent.stopPropagation(e); pick(x.id===picked?null:x.id); }); m.x=x; return m; });
+    if(picked&&!shown.some(x=>x.id===picked)) pick(null); else drawPins(); }
+  const none=view==='short'?'Nothing shortlisted yet.<br>Tap Shortlist on any plot to keep it here.'
+    :view==='new'?'No new energy certificates on these plots yet.<br>Scout reads a few more postcodes each night.'
+    :'Nothing here with these filters.<br><button class="toolbtn" onclick="clearFilters()">Show all</button>';
+  el('list').innerHTML = failed ? '<div class="empty">Couldn’t load the list. Check your connection.<br><button class="toolbtn" onclick="load()">Try again</button></div>'
+    : !n ? `<div class="empty">${none}</div>`
+    : v.slice(0,showing).map(card).join('')
+      + (n>showing?`<button class="more" onclick="showing+=20;render(true)">Show more (${n-showing} left)</button>`:'')
+      + `<p class="sub" style="padding:8px 4px;text-align:center">A sift of public records, not a sign anyone wants to sell.${META.exact?'':' Exact addresses arrive as Scout reads the energy register, a few postcodes a night.'} Plots © HM Land Registry. Buildings and addresses © Ordnance Survey.</p>`;
+}
+function card(x){
+  const s=SHORT.includes(x.id);
+  return `<article class="card"><button class="open-hit" onclick="openDrawer('${x.id}')">
+      <span class="ph"><img src="${thumb(x)}" loading="lazy" alt="" onerror="this.remove()"/></span>
+      <span class="body"><span class="ctop"><span class="price">${m2(x.plot_m2)}<small>plot, ${(x.plot_m2/HOME_PLOT).toFixed(1)}× yours</small></span>
+          <span class="sc" style="color:var(--ink)">${x.score}<small>fit</small></span></span>
+        <span class="addr" style="display:block">${esc(name(x))}</span>
+        <span class="sub" style="display:block">Weydon ${x.km} km${x.listed?' · for sale now':''}</span></span></button>
+    <div class="facts"><p><b>${esc((x.why||[]).slice(0,3).join('. '))}</b></p><p class="unsure">Not known: ${unknowns(x).join(', ')}</p></div>
+    <div class="cact"><button class="${s?'saved':''}" aria-pressed="${s}" onclick="toggleShort('${x.id}')">${s?'★ Shortlisted':'☆ Shortlist'}</button>
+      ${view==='short'?'':`<button onclick="hide('${x.id}')">Hide</button>`}</div></article>`;
+}
+// the plot from above with its boundary drawn, about 280 m across
+function above(x){ const z=18, n=2**z, fx=l=>(l+180)/360*n, fy=l=>{ const r=l*Math.PI/180; return (1-Math.asinh(Math.tan(r))/Math.PI)/2*n; };
+  const cx=fx(x.lng), cy=fy(x.lat), tx=Math.floor(cx), ty=Math.floor(cy); let p='';
+  for(let dy=-1;dy<=1;dy++) for(let dx=-1;dx<=1;dx++) p+=`<image href="${tileImg(z,tx+dx,ty+dy)}" x="${128+(tx+dx-cx)*256}" y="${128+(ty+dy-cy)*256}" width="256.5" height="256.5"/>`;
+  const pts=x.ring.map(([la,lo])=>(128+(fx(lo)-cx)*256).toFixed(1)+','+(128+(fy(la)-cy)*256).toFixed(1)).join(' ');
+  return `<svg class="aersvg" viewBox="-100 -100 456 456" role="img" aria-label="The plot from above, with its boundary">${p}<polygon points="${pts}" fill="none" stroke="${RED}" stroke-width="3"/></svg>`; }
+const row=(a,b,c)=>`<div class="kfrow"><span>${a}</span><b>${b}${c?`<span class="cmp">${c}</span>`:''}</b></div>`;
+const maps=x=>`https://www.google.com/maps/search/?api=1&query=${x.lat},${x.lng}`;
+const LETTER=`Dear Owner,
+
+I hope you don’t mind me writing. My family and I live locally and are looking for a long-term home in this part of Farnham. Yours is exactly the kind of house we’d love: we aren’t developers.
+
+If you’ve ever thought about selling, now or in a few years, I’d be glad to hear from you. A private sale would save you an agent’s fee, and we can move at whatever pace suits you.
+
+If not, please ignore this, and I’m sorry to have troubled you.
+
+Kind regards,
+[Your name]
+[Phone or email]`;
+function openDrawer(id){
+  const x=find(id); if(!x) return; const s=SHORT.includes(x.id), kn=x.known||{};
+  el('dc').innerHTML=`<div class="dh"><h2>${esc(name(x))}</h2><div class="m">${m2(x.plot_m2)} plot, ${(x.plot_m2/HOME_PLOT).toFixed(1)}× yours</div>
+      <div class="s">Weydon ${x.km} km in a straight line · fit ${x.score} of 100</div></div>
+    <div class="decide"><div>${above(x)}</div>
+      <div><h3>Why this one</h3><p>${esc((x.why||[]).join('. '))}.</p></div>
+      <div><h3>What Scout can’t see</h3><p>${x.known?'':'Which house this is. The pin and outline are exact, the street is a best guess. '}Who owns it, what state it’s in, and whether they’d ever sell.</p></div></div>
+    <div class="kf">${row('Plot',m2(x.plot_m2),(x.plot_m2/4046.86).toFixed(2)+' acres, from the Land Registry outline')}
+      ${row('House footprint',x.house_m2?m2(x.house_m2):'Not on the map',x.cover!=null?x.cover+'% of the plot is built on':'')}
+      ${kn.floor_m2?row('Floor area',m2(kn.floor_m2),'from its energy certificate'):''}
+      ${row('Energy rating',kn.band||'Not known yet',kn.cert?'certificate from '+day(kn.cert):'')}
+      ${row('Last sold',kn.sold?day(kn.sold)+(kn.sold_for?' for '+k(kn.sold_for):''):x.known?'Not since at least 2000':'Not known yet')}
+      ${x.listed?row('On the market','Yes, it’s in your homes list'):''}</div>
+    <div class="decide"><div><h3>What to do next</h3><ol>
+      <li>Open it in Google Maps to get the address and look at the house.</li>
+      <li>Walk or drive past. Tired paintwork and an overgrown garden are good signs.</li>
+      <li>Find the owner. The <a href="https://www.gov.uk/search-property-information-land-registry" target="_blank" rel="noopener">Land Registry</a> sells the title for a small fee.</li>
+      <li>Post a short, friendly letter. Change the words below to sound like you.</li></ol></div>
+      <div><pre class="letter" id="letter">${esc(LETTER)}</pre></div></div>
+    <button class="ovbtn" onclick="copyLetter()">Copy the letter</button>
+    ${HIDDEN.includes(x.id)?'':`<button class="dismisslink" onclick="hide('${x.id}')">Not for me, hide it</button>`}
+    <div class="acts"><button aria-pressed="${s}" onclick="toggleShort('${x.id}');openDrawer('${x.id}')">${s?'★ Shortlisted':'☆ Shortlist'}</button>
+      <button class="primary" onclick="window.open('${maps(x)}','_blank')">Google Maps</button></div>`;
+  const d=el('drawer'); if(!d.classList.contains('open')) d.scrollTop=0;
+  el('ov').classList.add('open'); document.body.classList.add('locked'); d.classList.add('open');
+}
+function copyLetter(){ const t=LETTER; (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast('Letter copied'),()=>toast('Press and hold the letter to copy it')); }
+function closeDrawer(){ document.body.classList.remove('locked'); el('ov').classList.remove('open'); el('drawer').classList.remove('open'); }
+const saveLists=()=>{ LS.setItem('ps_sleep_short',JSON.stringify(SHORT)); LS.setItem('ps_sleep_hidden',JSON.stringify(HIDDEN)); };
+function toggleShort(id){ const i=SHORT.indexOf(id); if(i>-1){ SHORT.splice(i,1); toast('Removed'); } else { SHORT.push(id); toast('Shortlisted'); } saveLists(); render(true); }
+function hide(id){ const i=SHORT.indexOf(id); if(i>-1) SHORT.splice(i,1); HIDDEN.push(id); saveLists(); closeDrawer(); render(true);
+  toast('Hidden',()=>{ HIDDEN=HIDDEN.filter(x=>x!==id); if(i>-1) SHORT.push(id); saveLists(); render(true); }); }
+function restoreAll(){ HIDDEN=[]; saveLists(); render(true); toast('All brought back'); }
+function setView(v){ view=v; document.querySelectorAll('.views [data-f]').forEach(b=>{ b.classList.toggle('on',b.dataset.f===v); b.setAttribute('aria-pressed',String(b.dataset.f===v)); }); pick(null); render(); window.scrollTo(0,0); }
+function clearFilters(){ el('mp').value=600; el('known').checked=false; render(); }
+function toggleFilters(){ const f=el('filters'); f.hidden=!f.hidden; el('fbtn').setAttribute('aria-expanded',String(!f.hidden)); }
+function toggleMap(){ const m=el('map'); m.hidden=!m.hidden; if(m.hidden) pick(null); el('mbtn').setAttribute('aria-pressed',String(!m.hidden)); if(!m.hidden&&map){ map.invalidateSize(); } }
+function toggleAerial(){ if(!map) return; if(el('map').hidden) toggleMap();
+  if(aerialLayer){ map.removeLayer(aerialLayer); aerialLayer=null; }
+  else aerialLayer=L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:18,zIndex:5}).addTo(map);
+  el('abtn').setAttribute('aria-pressed',String(!!aerialLayer)); }
+document.addEventListener('keydown',e=>{ if(e.key==='Escape') closeDrawer(); });
+_gate();
+</script>
+</body>
+</html>

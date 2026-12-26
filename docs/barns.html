@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default"/>
 <meta name="apple-mobile-web-app-title" content="Scout"/>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css"/>
-<link rel="stylesheet" href="scout.css?v=1"/>
+<link rel="stylesheet" href="scout.css?v=2"/>
 <style>
   /* only what the homes page doesn't have: square pins for planning records */
   .pin.sq{border-radius:3px}
@@ -70,7 +70,7 @@
 <div class="toast" id="toast"></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
-<script src="shared.js?v=1"></script>
+<script src="shared.js?v=2"></script>
 <script>
 let BARNS=[], PLANS=[], view='barns', map, markers=[], picked=null, dimLayers=[], aerialLayer=null, showing=20, failed=false;
 const read=key=>{ try{ return JSON.parse(LS.getItem(key)||'[]')||[]; }catch(e){ return []; } };

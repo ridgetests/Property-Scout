@@ -112,3 +112,18 @@ fetches from an external service. Every item here cost real debugging time.*
 - Andrew Lodge: 99% of pins are on an address. Purplebricks: mostly postcode centres.
 - An energy certificate matched on the street alone is usually a neighbour's. It must never move a home or lend it a floor size.
 - When Scout reads a page wrongly, add it to tests/facts_key.json first, then fix listing_facts.py.
+
+## Weydon, doer-uppers and the off-market list (Dec 2026)
+
+- **Weydon School has no fixed catchment.** Places go by priority, then straight-line distance. The
+  furthest Year 7 offer was 4.52 km (2024), 4.37 km (2025), 4.35 km (2026). `WEYDON_REACH_KM` in
+  `run.py` and `REACH_KM` in `make_sleepers.py` must be updated together each spring.
+- **The score has five parts totalling 105:** plot 34, doer-upper 16, price 22, Weydon 18, edge 15.
+  The app's sliders must start at the same numbers (`tests/test_priorities.py`).
+- **Plot sift, measured against 74 homes agents really sold on plots of 600 m2 or more:** the first
+  rules found 45%; allowing up to 30% built on, footprints up to 400 m2 and plots the map shows no
+  building on found 86%. Re-run `audit/sleepcheck.py` style checks before tightening them.
+- **Exact addresses need certificates that carry UPRNs.** `epc_region.json.gz` was built before
+  `make_epc.py` kept them. Either re-upload the bulk download (instant), or let `sweep_epc.py` fill
+  them in at 40 postcodes a night. The sweep was written against the search fields `run.py` already
+  reads nightly, but had not been run live when merged: read its first log lines.

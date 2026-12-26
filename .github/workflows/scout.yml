@@ -27,12 +27,19 @@ jobs:
           GMAIL_USER: ${{ secrets.GMAIL_USER }}                  # inbox kept only for Rightmove alerts
           GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
         run: python run.py
+      - name: Off-market ideas (certificate sweep, then the sleeping doer-uppers list)
+        env:
+          EPC_API_KEY: ${{ secrets.EPC_API_KEY }}
+        run: |
+          python sweep_epc.py
+          python make_sleepers.py || echo "sleepers list skipped"
       - name: Commit results (keeps the price-history database)
         run: |
           git config user.name "scout-bot"
           git config user.email "scout-bot@users.noreply.github.com"
           git add data/scout.db docs/properties.json
           git add agents_state.json agent_listings.json docs/agent_health.json 2>/dev/null || true  # agent-fetcher memory (diffing/history)
+          git add epc_seen.json.gz docs/sleepers.json 2>/dev/null || true  # off-market ideas
           git add alert_listings.json 2>/dev/null || true  # homes from Rightmove alerts
           git commit -m "scout update" || echo "no changes"
           git push || echo "push skipped"

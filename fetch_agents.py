@@ -1505,7 +1505,7 @@ def in_patch(url: str, rec: dict | None = None) -> bool:
 def could_list(rec: dict) -> bool:
     """Could this home make Scout's list? Detached (or unstated), and inside the budget."""
     return (rec.get("price") or 0) <= 850_000 and not re.search(
-        r"semi|terrace|flat|apartment|maisonette|bungalow|land|plot|development", str(rec.get("type") or ""), re.I)
+        r"semi|terrace|flat|apartment|maisonette|land|plot|development", str(rec.get("type") or ""), re.I)
 
 
 def _days_since(iso: str | None) -> float:

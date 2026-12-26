@@ -42,6 +42,8 @@
   .pin.top{background:#151515;color:#fff;border-color:#FBFBF8;box-shadow:0 0 0 1.5px #151515}
   .plab{font:700 10px/1 ui-monospace,"SF Mono",Menlo,Consolas,monospace;letter-spacing:.04em;white-space:nowrap;text-align:center}
   .plab.ring{background:#FBFBF8;color:#E8412C;padding:4px 0}
+  .plab.ring.reach{color:#151515}
+  .school{width:12px;height:12px;border-radius:50%;background:#FBFBF8;border:3px solid #151515;box-sizing:border-box}
   .plab.dim{background:#E8412C;color:#fff;padding:5px 0;font-size:11px}
   .you{width:14px;height:14px;box-shadow:0 0 0 1.5px #FBFBF8;background:#151515;position:relative}
   .you:before,.you:after{content:"";position:absolute;background:#FBFBF8}
@@ -133,6 +135,8 @@
   .vs .vsu{color:var(--hint);font-weight:400}
   .sortsel{margin-left:auto;font-size:12px;padding:5px 8px;border:.5px solid var(--line2);border-radius:8px;background:var(--bg,#fff);color:var(--ink)}
   .hid{font-size:11px;color:var(--muted);background:none;border:none;cursor:pointer;padding:4px}
+  .letter{white-space:pre-wrap;font:inherit;font-size:14px;line-height:1.5;background:#fff;border:.5px solid var(--line2);padding:12px;margin:8px 0 0}
+  a.more{display:flex;align-items:center;justify-content:center;width:100%;min-height:48px;border:1.5px solid #151515;font-size:15px;font-weight:600;color:#151515;text-decoration:none;margin:8px 0;box-sizing:border-box}
   .dismisslink{width:100%;margin-top:8px;padding:9px;border:none;background:none;color:var(--muted);font-size:12px;cursor:pointer;text-decoration:underline}
 .kf{margin:6px 0 12px;border:.5px solid var(--line2);border-radius:12px;overflow:hidden}
   .kfrow{display:flex;justify-content:space-between;gap:12px;padding:10px 12px;font-size:13px;border-bottom:.5px solid var(--line2)}
