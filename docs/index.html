@@ -199,6 +199,7 @@ function whyBits(p){
   const plus=p.plus||[];
   if(plus.includes('could extend')) out.push('Room to extend, says the agent');
   if(plus.includes('annexe')) out.push('Has an annexe');
+  if(plus.includes('annexe potential')) out.push('Could have an annexe, says the agent');
   if(plus.includes('no chain')) out.push('No chain');
   return out;
 }

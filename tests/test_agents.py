@@ -161,6 +161,17 @@ site = Site()
 f.run_agent(site, agent, state)
 check("re-reads old patch homes", sum("farnham" in u for u in site.reads), f.MAX_DETAIL_FETCHES_PER_AGENT)
 
+# homes on Scout's own list come first, even outside the patch; known sold ones come last
+f.gather_candidate_urls = lambda *_: far + near + [{"loc": "https://x/home/farnham-new", "lastmod": "1"}]
+shown, sold = "https://x/home/woking-3", "https://x/home/farnham-5"
+state["listings"][shown].update(read_at=ago(0), fv=0) if shown in state["listings"] else state["listings"].update({shown: {**state["listings"][sold], "read_at": ago(0), "fv": 0}})
+state["listings"][sold].update(status="Sold", v=1)
+site = Site()
+f.run_agent(site, agent, state, frozenset([shown]))
+check("homes on Scout's list are read first", site.reads[0], shown)
+check("new homes come next, sold ones last", (site.reads[1], sold in site.reads[:50]), ("https://x/home/farnham-new", False))
+state["listings"].pop("https://x/home/farnham-new", None)
+
 f.gather_candidate_urls = lambda *_: []
 site = Site(refuse=True)
 f.run_agent(site, agent, state)

@@ -126,6 +126,7 @@ _PLUS = [
                      r"|exten\w+ (?:above|to the (?:side|rear)|into the loft)[^.]{0,40}(?:stpp|subject to)"),
     ("planning granted", r"planning (?:permission |consent |permit )?(?:has been |already |is |was )?(?:granted|approved|passed)|(?:with|full|outline|approved|granted) planning (?:permission|consent)(?! (?:is |would be )?(?:required|needed))|permission has been granted|planning in place"),
     ("annexe", r"\bannexe?\b"),
+    ("annexe potential", r"\bannexe?\b"),
     ("corner plot", r"corner plot"),
     ("generous plot", r"(?:generous|large|substantial|impressive|extensive|good[- ]sized?|sizeable|wonderful|mature)\s(?:\w+\s){0,2}plot\b"),
     ("solar panels", r"solar (?:panels|pv)"),
@@ -144,6 +145,10 @@ def is_gone(body: str) -> bool:
     return bool(_GONE_RE.search(re.sub(r"\s+", " ", body or "")))
 
 
+# "Potential for an annexe" and "could make an ideal annexe room" are not an annexe.
+_MAYBE_RE = re.compile(r"\b(?:potential|scope|could|would|might|may|ideal|suitable|possib\w+|perfect (?:for|as)|convert\w*|conversion|create)\b", re.I)
+
+
 def _hits(rules, text):
     out = []
     for name, rx in rules:
@@ -151,6 +156,10 @@ def _hits(rules, text):
             lead = re.split(r"[.!?•*|]", text[max(0, m.start() - 28):m.start()])[-1]
             if name not in ("no vehicle access", "no chain") and re.search(_NO + r"\s(?!onward|forward|chain)(?:\w+\s){0,2}$", lead, re.I):
                 continue                                   # "no covenants", "not listed"
+            if name.startswith("annexe"):
+                before = re.split(r"[.!?•*|]", text[max(0, m.start() - 60):m.start()])[-1]
+                if bool(_MAYBE_RE.search(before)) != (name == "annexe potential") or (out and out[-1][0] == "annexe"):
+                    continue
             out.append((name, text[max(0, m.start() - 25):m.end() + 25].strip()))
             break
     return out
