@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-25T22:23:52.207487+00:00",
-  "count": 53,
+  "generated_at": "2026-12-26T11:15:22.782811+00:00",
+  "count": 52,
   "home_floor_m2": 144,
   "home_footprint_m2": 72,
   "home_plot_m2": 417,
@@ -71,6 +71,17 @@
       8.9
     ]
   ],
+  "plot_check": {
+    "checked": 1,
+    "agree": 1,
+    "sources": {
+      "not confirmed": 26,
+      "unknown": 18,
+      "address": 1,
+      "agent": 1,
+      "pin": 6
+    }
+  },
   "properties": [
     {
       "id": "gz_5268084",
@@ -168,10 +179,11 @@
         "has_floorplan": false,
         "thumb_url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/17/43792/65229"
       },
-      "first_seen": "2026-12-25",
-      "last_seen": "2026-12-25",
+      "first_seen": "2026-12-26",
+      "last_seen": "2026-12-26",
       "days_on_market": 0,
       "plot_m2": 3605,
+      "plot_source": null,
       "footprints": {
         "main_m2": 207,
         "buildings": 1,
@@ -328,10 +340,11 @@
         "has_floorplan": false,
         "thumb_url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/17/43743/65222"
       },
-      "first_seen": "2026-12-25",
-      "last_seen": "2026-12-25",
+      "first_seen": "2026-12-26",
+      "last_seen": "2026-12-26",
       "days_on_market": 0,
       "plot_m2": null,
+      "plot_source": null,
       "constraints": [
         "Conservation Area"
       ],
@@ -482,10 +495,11 @@
         "has_floorplan": false,
         "thumb_url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/17/43753/65244"
       },
-      "first_seen": "2026-12-25",
-      "last_seen": "2026-12-25",
+      "first_seen": "2026-12-26",
+      "last_seen": "2026-12-26",
       "days_on_market": 0,
       "plot_m2": 3086,
+      "plot_source": null,
       "footprints": {
         "main_m2": 248,
         "buildings": 2,
@@ -642,10 +656,11 @@
         "has_floorplan": false,
         "thumb_url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/17/43764/65302"
       },
-      "first_seen": "2026-12-25",
-      "last_seen": "2026-12-25",
+      "first_seen": "2026-12-26",
+      "last_seen": "2026-12-26",
       "days_on_market": 0,
       "plot_m2": null,
+      "plot_source": null,
       "constraints": [
         "Green Belt"
       ],
@@ -796,10 +811,11 @@
         "has_floorplan": false,
         "thumb_url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/17/43768/65240"
       },
-      "first_seen": "2026-12-25",
-      "last_seen": "2026-12-25",
+      "first_seen": "2026-12-26",
+      "last_seen": "2026-12-26",
       "days_on_market": 0,
       "plot_m2": 808,
+      "plot_source": "address",
       "footprints": {
         "main_m2": 80,
         "buildings": 1,
@@ -955,10 +971,11 @@
         "has_floorplan": false,
         "thumb_url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/17/43776/65309"
       },
-      "first_seen": "2026-12-25",
-      "last_seen": "2026-12-25",
+      "first_seen": "2026-12-26",
+      "last_seen": "2026-12-26",
       "days_on_market": 0,
       "plot_m2": null,
+      "plot_source": null,
       "constraints": [],
       "planning": {
         "n": 100,
@@ -1012,24 +1029,39 @@
       }
     },
     {
-      "id": "ag_f6a803f3e9",
-      "address": "Upper Bourne Lane, Wrecclesham, Farnham, Surrey, GU10",
-      "postcode": "GU10 4RG",
-      "street": "Upper Bourne Lane",
-      "lat": 51.19409,
-      "lng": -0.805124,
+      "id": "ag_ee8489c23b",
+      "address": "Burnt Hill Road, Wrecclesham, Farnham, Surrey, GU10",
+      "postcode": "GU10 4RZ",
+      "street": "Burnt Hill Road",
+      "lat": 51.195847,
+      "lng": -0.809459,
       "pinned": true,
       "agent_floor_m2": null,
+      "plot_stated": null,
+      "tenure": "Freehold",
+      "built": null,
+      "watch": [],
+      "plus": [
+        "no chain",
+        "could extend",
+        "generous plot"
+      ],
+      "said": {
+        "no chain": "e Bedrooms Detached Home No Onward Chain Generous plot Stunning G",
+        "could extend": "opular Schools Fantastic Scope To Extend EPC: D (67) Council Tax",
+        "generous plot": "droom detached home on a generous plot on the south side of Far"
+      },
+      "facts_read": true,
       "property_type": "detached",
-      "beds": 5,
-      "price": 575000,
+      "beds": 3,
+      "price": 700000,
       "price_poa": false,
       "status": "live",
       "streetview_url": "",
       "source": {
         "portal": "agent",
         "name": "Bridges",
-        "url": "https://www.bridges.co.uk/property/5-bedroom-property-for-sale-upper-bourne-lane-wrecclesham-farnham-surrey-lan260314/",
+        "url": "https://www.bridges.co.uk/property/3-bedroom-property-for-sale-burnt-hill-road-wrecclesham-farnham-surrey-hub212181/",
         "agent": "Bridges",
         "uprn": ""
       },
@@ -1037,151 +1069,160 @@
       "media": {
         "photo_count": 1,
         "has_floorplan": false,
-        "thumb_url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/17/43767/65242",
-        "photo_url": "https://www.bridges.co.uk/content/uploads/LAN260314_01.jpg"
+        "thumb_url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/17/43766/65241",
+        "photo_url": "https://www.bridges.co.uk/content/uploads/HUB212181_19.jpg"
       },
-      "description_raw": "Bridges",
+      "description_raw": "EPC Floorplan Gallery Map View Full description THREE BEDROOM DETACHED HOME, In Prime Location A fantastic opportunity to purchase this three bedroom detached home on a generous plot on the south side of Farnham. The ground floor features a cosy, spacious lounge with a working fireplace, along with a separate dining room and kitchen to the rear, both enjoying views of and access to the garden. Upstairs offers three bedrooms, including two generous doubles, plus a family bathroom and separate cloakroom. Property Summary Three Bedrooms Detached Home No Onward Chain Generous plot Stunning Garden ",
       "enrichment": {
         "market": {
           "reductions": 0,
           "is_reduced": false,
-          "status": "For Sale",
+          "status": "Under Offer",
           "dom": null,
           "added_date": "2026-12-25T14:33:32Z"
         },
         "plot": {}
       },
       "comps": [],
-      "dist_mi": 0.2,
-      "est_low": 778481,
-      "est_mid": 918367,
-      "est_high": 1146739,
+      "pin_on_house": false,
+      "dist_mi": 0.3,
+      "est_low": 663043,
+      "est_mid": 716772,
+      "est_high": 844106,
       "est_basis": "same street",
-      "est_n": 7,
+      "est_n": 12,
       "est_basis_type": "detached",
       "est_matched_on": "bedrooms",
       "local_comps": [
         {
-          "addr": "11 Upper Bourne Lane",
-          "price": 1050000,
-          "year": "2026",
-          "adj": 1050000,
-          "pc": "GU10 4RQ"
-        },
-        {
-          "addr": "5 Upper Bourne Lane",
-          "price": 900000,
-          "year": "2024",
-          "adj": 918367,
-          "pc": "GU10 4RQ"
-        },
-        {
-          "addr": "18 Upper Bourne Lane",
-          "price": 1500000,
+          "addr": "77A Burnt Hill Road",
+          "price": 755000,
           "year": "2023",
-          "adj": 1424050,
-          "pc": "GU10 4RQ"
+          "adj": 716772,
+          "pc": "GU10 3LL"
         },
         {
-          "addr": "2 Upper Bourne Lane",
-          "price": 820000,
-          "year": "2023",
-          "adj": 778481,
-          "pc": "GU10 4RQ"
+          "addr": "43 Burnt Hill Road",
+          "price": 635000,
+          "year": "2022",
+          "adj": 635000,
+          "pc": "GU10 4RU"
         },
         {
-          "addr": "7 Upper Bourne Lane",
-          "price": 800000,
-          "year": "2023",
-          "adj": 759493,
-          "pc": "GU10 4RQ"
+          "addr": "89 Burnt Hill Road",
+          "price": 685000,
+          "year": "2022",
+          "adj": 685000,
+          "pc": "GU10 3LH"
         },
         {
-          "addr": "1 Upper Bourne Lane",
-          "price": 1055000,
+          "addr": "30 Burnt Hill Road",
+          "price": 610000,
           "year": "2021",
-          "adj": 1146739,
-          "pc": "GU10 4RQ"
+          "adj": 663043,
+          "pc": "GU10 3LZ"
+        },
+        {
+          "addr": "47 Burnt Hill Road",
+          "price": 630000,
+          "year": "2021",
+          "adj": 684782,
+          "pc": "GU10 4RU"
+        },
+        {
+          "addr": "34A Burnt Hill Road",
+          "price": 740000,
+          "year": "2020",
+          "adj": 844106,
+          "pc": "GU10 3LZ"
         }
       ],
       "plot_confirmed": false,
       "value": {
-        "gap": 343367,
-        "pct": 37,
-        "verdict": "check"
+        "gap": 16772,
+        "pct": 2,
+        "verdict": "fair"
       },
       "planning_potential": {
-        "tags": [],
+        "tags": [
+          "Development angle"
+        ],
         "consented": false,
         "classq": false,
         "agri": false
       },
-      "score": 51,
+      "score": 49,
       "typology": "Candidate",
       "tier": "Medium",
+      "reasons": [
+        "Marketed development potential",
+        "In your target area"
+      ],
       "signals": {
         "Potential": {
-          "score": 19,
+          "score": 17,
           "max": 38,
-          "note": "2,428 m\u00b2 plot (5.8\u00d7 your home) \u00b7 approx, capped \u00b7 10% built (room to develop) \u00b7 not confirmed, counts for less"
+          "note": "592 m\u00b2 plot (1.4\u00d7 your home) \u00b7 9% built (room to develop) \u00b7 not confirmed, counts for less"
         },
         "Value": {
-          "score": 15,
+          "score": 13,
           "max": 26,
-          "note": "asking \u00a3575k, similar homes about \u00a3918k \u00b7 unusually cheap, so check why"
+          "note": "asking \u00a3700k, similar homes about \u00a3717k"
         },
         "Fit": {
           "score": 21,
           "max": 21,
-          "note": "0.2 mi from home"
+          "note": "0.3 mi from home"
         },
         "Edge": {
-          "score": 0,
+          "score": 5,
           "max": 20,
-          "note": "open market"
+          "note": "dev angle"
         },
         "Feasibility": {
-          "score": 92,
+          "score": 87,
           "max": 100,
-          "note": "\u00d70.92 \u00b7 development-friendly \u00b7 89 approved / 8 refused nearby"
+          "note": "\u00d70.87 \u00b7 development-friendly \u00b7 81 approved / 12 refused nearby"
+        },
+        "Planning": {
+          "note": "Development angle",
+          "consented": false
         }
       },
       "flags": [
         "approx-location"
       ],
-      "reasons": [
-        "In your target area"
-      ],
       "first_seen": "2026-12-25",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "price_history": [
         {
           "date": "2026-12-25",
-          "price": 575000
+          "price": 700000
         }
       ],
-      "plot_m2": 2428,
+      "plot_m2": 592,
+      "plot_source": null,
       "footprints": {
-        "main_m2": 210,
-        "buildings": 2,
-        "largest_secondary_m2": 28,
-        "coverage_pct": 10
+        "main_m2": 56,
+        "buildings": 1,
+        "largest_secondary_m2": 0,
+        "coverage_pct": 9
       },
-      "floor_area_est_m2": 378,
+      "floor_area_est_m2": 101,
       "constraints": [],
       "planning": {
         "n": 100,
-        "approved": 89,
-        "refused": 8,
-        "decided": 97,
-        "rate": 0.9175257731958762,
+        "approved": 81,
+        "refused": 12,
+        "decided": 93,
+        "rate": 0.8709677419354839,
         "classq_seen": 0,
         "classq_approved": 0
       },
-      "permission": 0.92,
+      "permission": 0.87,
       "permission_label": "development-friendly",
-      "feasibility": 0.92,
-      "setting": 379
+      "feasibility": 0.87,
+      "setting": 513
     },
     {
       "id": "ag_6517780a59",
@@ -1192,6 +1233,24 @@
       "lng": -0.796753,
       "pinned": true,
       "agent_floor_m2": null,
+      "plot_stated": 1821,
+      "tenure": "Freehold",
+      "built": 1700,
+      "watch": [
+        "no vehicle access",
+        "needs work"
+      ],
+      "plus": [
+        "could extend"
+      ],
+      "said": {
+        "plot": "throom Sitting room Dining room Kitchen 0.45 acre plot",
+        "built": "d cottage dating back to the 1700s offering consi",
+        "no vehicle access": "ease note - the property does not have vehicular access and can only be accessed",
+        "needs work": "period cottage offering scope for improvement/enlargement subject to p",
+        "could extend": "period cottage offering scope for improvement/enlargement subject to planning perm"
+      },
+      "facts_read": true,
       "property_type": "detached",
       "beds": 3,
       "price": 650000,
@@ -1224,8 +1283,9 @@
         "plot": {}
       },
       "comps": [],
+      "pin_on_house": true,
       "dist_mi": 0.7,
-      "plot_confirmed": false,
+      "plot_confirmed": true,
       "value": null,
       "planning_potential": {
         "tags": [
@@ -1235,18 +1295,18 @@
         "classq": true,
         "agri": false
       },
-      "score": 52,
-      "typology": "Candidate",
-      "tier": "Medium",
+      "score": 63,
+      "typology": "Development play",
+      "tier": "High",
       "reasons": [
         "Marketed development potential",
         "In your target area"
       ],
       "signals": {
         "Potential": {
-          "score": 19,
+          "score": 30,
           "max": 38,
-          "note": "1,829 m\u00b2 plot (4.4\u00d7 your home) \u00b7 approx, capped \u00b7 5% built (room to develop) \u00b7 not confirmed, counts for less"
+          "note": "1,821 m\u00b2 plot (4.4\u00d7 your home) \u00b7 5% built (room to develop)"
         },
         "Value": {
           "score": 10,
@@ -1273,11 +1333,9 @@
           "consented": false
         }
       },
-      "flags": [
-        "approx-location"
-      ],
+      "flags": [],
       "first_seen": "2026-08-07",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "price_history": [
         {
           "date": "2026-08-07",
@@ -1288,7 +1346,9 @@
           "price": 650000
         }
       ],
-      "plot_m2": 1829,
+      "plot_measured": 1829,
+      "plot_m2": 1821,
+      "plot_source": "agent",
       "footprints": {
         "main_m2": 64,
         "buildings": 2,
@@ -1312,6 +1372,189 @@
       "setting": 536
     },
     {
+      "id": "ag_4ea3441c52",
+      "address": "Beck Gardens, Farnham, Surrey, GU9",
+      "postcode": "GU9 0SE",
+      "street": "Beck Gardens",
+      "lat": 51.233905,
+      "lng": -0.804962,
+      "pinned": true,
+      "agent_floor_m2": null,
+      "plot_stated": null,
+      "tenure": "Freehold",
+      "built": null,
+      "watch": [],
+      "plus": [
+        "could extend"
+      ],
+      "said": {
+        "could extend": "ll description FANTASTIC SCOPE TO EXTEND (STPP)! Conveniently Clo"
+      },
+      "facts_read": true,
+      "property_type": "detached",
+      "beds": 4,
+      "price": 570000,
+      "price_poa": false,
+      "status": "live",
+      "streetview_url": "",
+      "source": {
+        "portal": "agent",
+        "name": "Bridges",
+        "url": "https://www.bridges.co.uk/property/4-bedroom-property-for-sale-beck-gardens-farnham-surrey-hub241811/",
+        "agent": "Bridges",
+        "uprn": ""
+      },
+      "source_label": "AGENT",
+      "media": {
+        "photo_count": 1,
+        "has_floorplan": false,
+        "thumb_url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/17/43744/65242",
+        "photo_url": "https://www.bridges.co.uk/content/uploads/HUB241811_15-1.jpg"
+      },
+      "description_raw": "EPC Floorplan Gallery Map View Full description FANTASTIC SCOPE TO EXTEND (STPP)! Conveniently Close to Farnham Park The ground floor comprises a welcoming hallway providing access to a spacious dual aspect lounge/diner which boasts plenty of natural light and features double doors opening to the rear patio. In turn, this leads through to the kitchen with space for a range of both integrated and freestanding appliances and offers views of the rear garden. Additionally, there is a separate dining area and a downstairs shower room. To the upstairs, there are four well proportioned bedrooms as we",
+      "enrichment": {
+        "market": {
+          "reductions": 0,
+          "is_reduced": false,
+          "status": "For Sale",
+          "dom": null,
+          "added_date": "2026-12-25T14:33:32Z"
+        },
+        "plot": {}
+      },
+      "comps": [],
+      "pin_on_house": true,
+      "dist_mi": 2.9,
+      "est_low": 538461,
+      "est_mid": 615000,
+      "est_high": 673076,
+      "est_basis": "nearby",
+      "est_n": 12,
+      "est_basis_type": "detached",
+      "est_matched_on": "bedrooms",
+      "local_comps": [
+        {
+          "addr": "2 Elm Road",
+          "price": 471700,
+          "year": "2026",
+          "adj": 471700,
+          "pc": "GU9 0QD"
+        },
+        {
+          "addr": "20 Ambleside Crescent",
+          "price": 569500,
+          "year": "2026",
+          "adj": 569500,
+          "pc": "GU9 0RZ"
+        },
+        {
+          "addr": "20 Heath Lane",
+          "price": 780000,
+          "year": "2026",
+          "adj": 780000,
+          "pc": "GU9 0PU"
+        },
+        {
+          "addr": "14 Old Park Lane",
+          "price": 1150000,
+          "year": "2026",
+          "adj": 1150000,
+          "pc": "GU9 0AH"
+        },
+        {
+          "addr": "21 The Crescent",
+          "price": 615000,
+          "year": "2026",
+          "adj": 615000,
+          "pc": "GU9 0LG"
+        },
+        {
+          "addr": "1 Heath Lane",
+          "price": 615000,
+          "year": "2026",
+          "adj": 615000,
+          "pc": "GU9 0PR"
+        }
+      ],
+      "plot_confirmed": true,
+      "value": {
+        "gap": 45000,
+        "pct": 7,
+        "verdict": "fair"
+      },
+      "planning_potential": {
+        "tags": [
+          "Development angle"
+        ],
+        "consented": false,
+        "classq": true,
+        "agri": false
+      },
+      "score": 47,
+      "typology": "Candidate",
+      "tier": "Low",
+      "reasons": [
+        "Marketed development potential",
+        "In your target area"
+      ],
+      "signals": {
+        "Potential": {
+          "score": 19,
+          "max": 38,
+          "note": "412 m\u00b2 plot (1.0\u00d7 your home)"
+        },
+        "Value": {
+          "score": 15,
+          "max": 26,
+          "note": "asking \u00a3570k, similar homes about \u00a3615k"
+        },
+        "Fit": {
+          "score": 16,
+          "max": 21,
+          "note": "2.9 mi from home"
+        },
+        "Edge": {
+          "score": 5,
+          "max": 20,
+          "note": "dev angle"
+        },
+        "Feasibility": {
+          "score": 87,
+          "max": 100,
+          "note": "\u00d70.87 \u00b7 development-friendly \u00b7 78 approved / 12 refused nearby \u00b7 3 Class-Q approved nearby"
+        },
+        "Planning": {
+          "note": "Development angle",
+          "consented": false
+        }
+      },
+      "flags": [],
+      "first_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
+      "price_history": [
+        {
+          "date": "2026-12-25",
+          "price": 570000
+        }
+      ],
+      "plot_m2": 412,
+      "plot_source": "pin",
+      "constraints": [],
+      "planning": {
+        "n": 100,
+        "approved": 78,
+        "refused": 12,
+        "decided": 90,
+        "rate": 0.8666666666666667,
+        "classq_seen": 4,
+        "classq_approved": 3
+      },
+      "permission": 0.87,
+      "permission_label": "development-friendly",
+      "feasibility": 0.87,
+      "setting": 831
+    },
+    {
       "id": "ag_0985cceeb1",
       "address": "St. James Avenue, Farnham, Surrey, GU9",
       "postcode": "GU9 9QF",
@@ -1320,6 +1563,13 @@
       "lng": -0.789698,
       "pinned": true,
       "agent_floor_m2": 131,
+      "plot_stated": null,
+      "tenure": null,
+      "built": null,
+      "watch": [],
+      "plus": [],
+      "said": {},
+      "facts_read": false,
       "property_type": "detached",
       "beds": 3,
       "price": 550000,
@@ -1352,6 +1602,7 @@
         "plot": {}
       },
       "comps": [],
+      "pin_on_house": false,
       "dist_mi": 2.1,
       "floor_area_m2": 131,
       "est_low": 565098,
@@ -1454,7 +1705,7 @@
         "In your target area"
       ],
       "first_seen": "2026-12-25",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "price_history": [
         {
           "date": "2026-12-25",
@@ -1462,6 +1713,7 @@
         }
       ],
       "plot_m2": 100,
+      "plot_source": null,
       "constraints": [],
       "planning": {
         "n": 100,
@@ -1486,6 +1738,13 @@
       "lng": -0.804646,
       "pinned": true,
       "agent_floor_m2": null,
+      "plot_stated": null,
+      "tenure": null,
+      "built": null,
+      "watch": [],
+      "plus": [],
+      "said": {},
+      "facts_read": false,
       "property_type": "detached",
       "beds": 4,
       "price": 525000,
@@ -1518,6 +1777,7 @@
         "plot": {}
       },
       "comps": [],
+      "pin_on_house": false,
       "dist_mi": 2.7,
       "est_low": 498417,
       "est_mid": 547826,
@@ -1626,7 +1886,7 @@
         "approx-location"
       ],
       "first_seen": "2026-12-25",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "price_history": [
         {
           "date": "2026-12-25",
@@ -1634,6 +1894,7 @@
         }
       ],
       "plot_m2": 335,
+      "plot_source": null,
       "constraints": [],
       "planning": {
         "n": 100,
@@ -1654,10 +1915,17 @@
       "address": "Frensham Road, Lower Bourne, Farnham, Surrey, GU10 3PY",
       "postcode": "GU10 3PY",
       "street": "Frensham Road",
-      "lat": 51.196417,
-      "lng": -0.78998,
+      "lat": 51.196353,
+      "lng": -0.789896,
       "pinned": false,
       "agent_floor_m2": null,
+      "plot_stated": null,
+      "tenure": "Freehold",
+      "built": null,
+      "watch": [],
+      "plus": [],
+      "said": {},
+      "facts_read": true,
       "property_type": "detached",
       "beds": 3,
       "price": 625000,
@@ -1691,10 +1959,6 @@
       },
       "comps": [],
       "dist_mi": 0.7,
-      "precise_location": true,
-      "floor_area_m2": 58,
-      "built_form": "Semi-Detached",
-      "epc_rating": "C",
       "est_low": 572240,
       "est_mid": 659810,
       "est_high": 738188,
@@ -1751,14 +2015,14 @@
         "classq": true,
         "agri": false
       },
-      "score": 44,
+      "score": 45,
       "typology": "Candidate",
       "tier": "Low",
       "signals": {
         "Potential": {
-          "score": 14,
+          "score": 15,
           "max": 38,
-          "note": "211 m\u00b2 plot (0.5\u00d7 your home) \u00b7 not confirmed, counts for less"
+          "note": "509 m\u00b2 plot (1.2\u00d7 your home) \u00b7 not confirmed, counts for less"
         },
         "Value": {
           "score": 14,
@@ -1776,211 +2040,41 @@
           "note": "open market"
         },
         "Feasibility": {
-          "score": 91,
+          "score": 90,
           "max": 100,
-          "note": "\u00d70.91 \u00b7 development-friendly \u00b7 81 approved / 8 refused nearby \u00b7 3 Class-Q approved nearby"
+          "note": "\u00d70.90 \u00b7 development-friendly \u00b7 79 approved / 9 refused nearby \u00b7 2 Class-Q approved nearby"
         }
       },
-      "flags": [],
+      "flags": [
+        "approx-location"
+      ],
       "reasons": [
         "In your target area"
       ],
       "first_seen": "2026-11-26",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "price_history": [
         {
           "date": "2026-11-26",
           "price": 625000
         }
       ],
-      "plot_m2": 211,
+      "plot_m2": 509,
+      "plot_source": null,
       "constraints": [],
       "planning": {
         "n": 100,
-        "approved": 81,
-        "refused": 8,
-        "decided": 89,
-        "rate": 0.9101123595505618,
-        "classq_seen": 5,
-        "classq_approved": 3
+        "approved": 79,
+        "refused": 9,
+        "decided": 88,
+        "rate": 0.8977272727272727,
+        "classq_seen": 4,
+        "classq_approved": 2
       },
-      "permission": 0.91,
+      "permission": 0.9,
       "permission_label": "development-friendly",
-      "feasibility": 0.91,
-      "setting": 414
-    },
-    {
-      "id": "ag_ee8489c23b",
-      "address": "Burnt Hill Road, Wrecclesham, Farnham, Surrey, GU10",
-      "postcode": "GU10 4RZ",
-      "street": "Burnt Hill Road",
-      "lat": 51.195137,
-      "lng": -0.8087,
-      "pinned": true,
-      "agent_floor_m2": null,
-      "property_type": "detached",
-      "beds": 3,
-      "price": 700000,
-      "price_poa": false,
-      "status": "live",
-      "streetview_url": "",
-      "source": {
-        "portal": "agent",
-        "name": "Bridges",
-        "url": "https://www.bridges.co.uk/property/3-bedroom-property-for-sale-burnt-hill-road-wrecclesham-farnham-surrey-hub212181/",
-        "agent": "Bridges",
-        "uprn": ""
-      },
-      "source_label": "AGENT",
-      "media": {
-        "photo_count": 1,
-        "has_floorplan": false,
-        "thumb_url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/17/43766/65241",
-        "photo_url": "https://www.bridges.co.uk/content/uploads/HUB212181_19.jpg"
-      },
-      "description_raw": "Bridges",
-      "enrichment": {
-        "market": {
-          "reductions": 0,
-          "is_reduced": false,
-          "status": "Under Offer",
-          "dom": null,
-          "added_date": "2026-12-25T14:33:32Z"
-        },
-        "plot": {}
-      },
-      "comps": [],
-      "dist_mi": 0.3,
-      "precise_location": true,
-      "floor_area_m2": 306,
-      "built_form": "Detached",
-      "epc_rating": "B",
-      "est_low": 663043,
-      "est_mid": 716772,
-      "est_high": 844106,
-      "est_basis": "same street",
-      "est_n": 12,
-      "est_basis_type": "detached",
-      "est_matched_on": "bedrooms",
-      "local_comps": [
-        {
-          "addr": "77A Burnt Hill Road",
-          "price": 755000,
-          "year": "2023",
-          "adj": 716772,
-          "pc": "GU10 3LL"
-        },
-        {
-          "addr": "43 Burnt Hill Road",
-          "price": 635000,
-          "year": "2022",
-          "adj": 635000,
-          "pc": "GU10 4RU"
-        },
-        {
-          "addr": "89 Burnt Hill Road",
-          "price": 685000,
-          "year": "2022",
-          "adj": 685000,
-          "pc": "GU10 3LH"
-        },
-        {
-          "addr": "30 Burnt Hill Road",
-          "price": 610000,
-          "year": "2021",
-          "adj": 663043,
-          "pc": "GU10 3LZ"
-        },
-        {
-          "addr": "47 Burnt Hill Road",
-          "price": 630000,
-          "year": "2021",
-          "adj": 684782,
-          "pc": "GU10 4RU"
-        },
-        {
-          "addr": "34A Burnt Hill Road",
-          "price": 740000,
-          "year": "2020",
-          "adj": 844106,
-          "pc": "GU10 3LZ"
-        }
-      ],
-      "plot_confirmed": false,
-      "value": {
-        "gap": 16772,
-        "pct": 2,
-        "verdict": "fair"
-      },
-      "planning_potential": {
-        "tags": [],
-        "consented": false,
-        "classq": false,
-        "agri": false
-      },
-      "score": 46,
-      "typology": "Candidate",
-      "tier": "Low",
-      "signals": {
-        "Potential": {
-          "score": 17,
-          "max": 38,
-          "note": "1,347 m\u00b2 plot (3.2\u00d7 your home) \u00b7 not confirmed, counts for less"
-        },
-        "Value": {
-          "score": 13,
-          "max": 26,
-          "note": "asking \u00a3700k, similar homes about \u00a3717k"
-        },
-        "Fit": {
-          "score": 21,
-          "max": 21,
-          "note": "0.3 mi from home"
-        },
-        "Edge": {
-          "score": 0,
-          "max": 20,
-          "note": "open market"
-        },
-        "Feasibility": {
-          "score": 89,
-          "max": 100,
-          "note": "\u00d70.89 \u00b7 development-friendly \u00b7 85 approved / 10 refused nearby"
-        }
-      },
-      "flags": [],
-      "reasons": [
-        "In your target area"
-      ],
-      "first_seen": "2026-12-25",
-      "last_seen": "2026-12-25",
-      "price_history": [
-        {
-          "date": "2026-12-25",
-          "price": 700000
-        }
-      ],
-      "plot_m2": 1347,
-      "footprints": {
-        "main_m2": 200,
-        "buildings": 1,
-        "largest_secondary_m2": 0,
-        "coverage_pct": 15
-      },
-      "constraints": [],
-      "planning": {
-        "n": 100,
-        "approved": 85,
-        "refused": 10,
-        "decided": 95,
-        "rate": 0.8947368421052632,
-        "classq_seen": 0,
-        "classq_approved": 0
-      },
-      "permission": 0.89,
-      "permission_label": "development-friendly",
-      "feasibility": 0.89,
-      "setting": 519
+      "feasibility": 0.9,
+      "setting": 407
     },
     {
       "id": "ag_fd581552c7",
@@ -1991,6 +2085,13 @@
       "lng": -0.808335,
       "pinned": true,
       "agent_floor_m2": null,
+      "plot_stated": null,
+      "tenure": null,
+      "built": null,
+      "watch": [],
+      "plus": [],
+      "said": {},
+      "facts_read": false,
       "property_type": "detached",
       "beds": 3,
       "price": 600000,
@@ -2023,6 +2124,7 @@
         "plot": {}
       },
       "comps": [],
+      "pin_on_house": false,
       "dist_mi": 2.5,
       "est_low": 504807,
       "est_mid": 587500,
@@ -2131,7 +2233,7 @@
         "approx-location"
       ],
       "first_seen": "2026-12-25",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "price_history": [
         {
           "date": "2026-12-25",
@@ -2139,6 +2241,7 @@
         }
       ],
       "plot_m2": 480,
+      "plot_source": null,
       "footprints": {
         "main_m2": 111,
         "buildings": 1,
@@ -2162,6 +2265,198 @@
       "setting": 341
     },
     {
+      "id": "ag_cd73ad6bec",
+      "address": "Farnham, GU10 4QH",
+      "postcode": "GU10 4QH",
+      "street": "Farnham",
+      "lat": 51.194625,
+      "lng": -0.817566,
+      "pinned": true,
+      "agent_floor_m2": null,
+      "plot_stated": null,
+      "tenure": "Freehold",
+      "built": null,
+      "watch": [],
+      "plus": [
+        "could extend"
+      ],
+      "said": {
+        "could extend": "roughout, with excellent potential to extend subject to the usual pla"
+      },
+      "facts_read": true,
+      "property_type": "detached",
+      "beds": 3,
+      "price": 850000,
+      "price_poa": false,
+      "status": "live",
+      "streetview_url": "",
+      "source": {
+        "portal": "agent",
+        "name": "Curchods",
+        "url": "https://curchods.com/display/bwf260198/",
+        "agent": "Curchods",
+        "uprn": ""
+      },
+      "source_label": "AGENT",
+      "media": {
+        "photo_count": 0,
+        "has_floorplan": false,
+        "thumb_url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/17/43767/65238",
+        "photo_url": ""
+      },
+      "description_raw": "An attractive three-bedroom detached house offering spacious and well-balanced accommodation throughout, with excellent potential to extend subject to the usual planning permissions (STPP",
+      "enrichment": {
+        "market": {
+          "reductions": 0,
+          "is_reduced": false,
+          "status": "Under Offer",
+          "dom": null,
+          "added_date": "2026-12-25T14:23:00Z"
+        },
+        "plot": {}
+      },
+      "comps": [],
+      "pin_on_house": false,
+      "dist_mi": 0.6,
+      "est_low": 610000,
+      "est_mid": 695000,
+      "est_high": 830000,
+      "est_basis": "nearby",
+      "est_n": 12,
+      "est_basis_type": "detached",
+      "est_matched_on": "bedrooms",
+      "local_comps": [
+        {
+          "addr": "7 Clifton Close",
+          "price": 750000,
+          "year": "2026",
+          "adj": 750000,
+          "pc": "GU10 4TP"
+        },
+        {
+          "addr": "40 Beacon Close",
+          "price": 610000,
+          "year": "2026",
+          "adj": 610000,
+          "pc": "GU10 4PA"
+        },
+        {
+          "addr": "25 Jubilee Lane",
+          "price": 830000,
+          "year": "2026",
+          "adj": 830000,
+          "pc": "GU10 4TA"
+        },
+        {
+          "addr": "4 Ford Lane",
+          "price": 695000,
+          "year": "2026",
+          "adj": 695000,
+          "pc": "GU10 4SH"
+        },
+        {
+          "addr": "34 High Street",
+          "price": 942000,
+          "year": "2025",
+          "adj": 905769,
+          "pc": "GU10 4BT"
+        },
+        {
+          "addr": "2 Hollis Wood Drive",
+          "price": 720000,
+          "year": "2025",
+          "adj": 692307,
+          "pc": "GU10 4JT"
+        }
+      ],
+      "plot_confirmed": false,
+      "value": {
+        "gap": -155000,
+        "pct": -22,
+        "verdict": "high"
+      },
+      "planning_potential": {
+        "tags": [
+          "Development angle"
+        ],
+        "consented": false,
+        "classq": true,
+        "agri": false
+      },
+      "score": 43,
+      "typology": "Candidate",
+      "tier": "Low",
+      "reasons": [
+        "Marketed development potential",
+        "In your target area"
+      ],
+      "signals": {
+        "Potential": {
+          "score": 15,
+          "max": 38,
+          "note": "474 m\u00b2 plot (1.1\u00d7 your home) \u00b7 not confirmed, counts for less"
+        },
+        "Value": {
+          "score": 7,
+          "max": 26,
+          "note": "asking \u00a3850k, similar homes about \u00a3695k"
+        },
+        "Fit": {
+          "score": 20,
+          "max": 21,
+          "note": "0.6 mi from home"
+        },
+        "Edge": {
+          "score": 5,
+          "max": 20,
+          "note": "dev angle"
+        },
+        "Feasibility": {
+          "score": 91,
+          "max": 100,
+          "note": "\u00d70.91 \u00b7 development-friendly \u00b7 80 approved / 8 refused nearby \u00b7 5 Class-Q approved nearby"
+        },
+        "Planning": {
+          "note": "Development angle",
+          "consented": false
+        }
+      },
+      "flags": [
+        "approx-location"
+      ],
+      "first_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
+      "price_history": [
+        {
+          "date": "2026-12-25",
+          "price": 850000
+        }
+      ],
+      "plot_m2": 474,
+      "plot_source": null,
+      "footprints": {
+        "main_m2": 115,
+        "buildings": 1,
+        "largest_secondary_m2": 0,
+        "coverage_pct": 24
+      },
+      "floor_area_est_m2": 207,
+      "constraints": [],
+      "planning": {
+        "n": 100,
+        "approved": 80,
+        "refused": 8,
+        "decided": 88,
+        "rate": 0.9090909090909091,
+        "classq_seen": 5,
+        "classq_approved": 5
+      },
+      "permission": 0.91,
+      "permission_label": "development-friendly",
+      "feasibility": 0.91,
+      "setting": 723
+    },
+    {
       "id": "ag_ed6f51aed1",
       "address": "Whitmore Green, Farnham, Surrey, GU9",
       "postcode": "GU9 9AF",
@@ -2170,6 +2465,22 @@
       "lng": -0.783551,
       "pinned": true,
       "agent_floor_m2": null,
+      "plot_stated": null,
+      "tenure": "Freehold",
+      "built": null,
+      "watch": [
+        "needs work",
+        "link-detached"
+      ],
+      "plus": [
+        "no chain"
+      ],
+      "said": {
+        "needs work": "s and offering fantastic potential for further improvement and reconfiguration. The",
+        "link-detached": "erty FAVOURITE 5 BEDROOM Link Detached House \u00a3550,000 Offers in",
+        "no chain": "Detached Home Cul-de-Sac No Onward Chain Versatile Accommodation"
+      },
+      "facts_read": true,
       "property_type": "detached",
       "beds": 5,
       "price": 550000,
@@ -2190,7 +2501,7 @@
         "thumb_url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/17/43746/65250",
         "photo_url": "https://www.bridges.co.uk/content/uploads/HUB260312_77.jpg"
       },
-      "description_raw": "Bridges",
+      "description_raw": "EPC Floorplan Gallery Map View Full description FIVE BEDROOM DETACHED HOME CLOSE TO POPULAR SCHOOLS A deceptively spacious five bedroom family home, ideally situated within walking distance of popular local schools and offering fantastic potential for further improvement and reconfiguration. The ground floor comprises an entrance porch leading into a bright and spacious lounge / dining room, creating an immediate sense of space and natural light. To the rear is a fitted kitchen, while the ground floor also benefits from two additional bedrooms, a family bathroom, and an integral garage. Upstai",
       "enrichment": {
         "market": {
           "reductions": 0,
@@ -2202,6 +2513,7 @@
         "plot": {}
       },
       "comps": [],
+      "pin_on_house": false,
       "dist_mi": 2.8,
       "est_low": 576923,
       "est_mid": 612500,
@@ -2303,7 +2615,7 @@
         "In your target area"
       ],
       "first_seen": "2026-12-25",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "price_history": [
         {
           "date": "2026-12-25",
@@ -2311,6 +2623,7 @@
         }
       ],
       "plot_m2": 357,
+      "plot_source": null,
       "constraints": [],
       "planning": {
         "n": 100,
@@ -2335,6 +2648,13 @@
       "lng": -0.785065,
       "pinned": true,
       "agent_floor_m2": null,
+      "plot_stated": null,
+      "tenure": null,
+      "built": null,
+      "watch": [],
+      "plus": [],
+      "said": {},
+      "facts_read": false,
       "property_type": "detached",
       "beds": 3,
       "price": 550000,
@@ -2367,6 +2687,7 @@
         "plot": {}
       },
       "comps": [],
+      "pin_on_house": false,
       "dist_mi": 3.0,
       "est_low": 480612,
       "est_mid": 515204,
@@ -2468,7 +2789,7 @@
         "plot-unverified"
       ],
       "first_seen": "2026-12-25",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "price_history": [
         {
           "date": "2026-12-25",
@@ -2476,6 +2797,7 @@
         }
       ],
       "plot_m2": null,
+      "plot_source": null,
       "constraints": [],
       "planning": {
         "n": 100,
@@ -2492,102 +2814,114 @@
       "setting": 725
     },
     {
-      "id": "ag_4ea3441c52",
-      "address": "Beck Gardens, Farnham, Surrey, GU9",
-      "postcode": "GU9 0SE",
-      "street": "Beck Gardens",
-      "lat": 51.233905,
-      "lng": -0.804962,
-      "pinned": true,
+      "id": "ag_e2e164a322",
+      "address": "Green Lane, FARNHAM, GU9",
+      "postcode": "GU9",
+      "street": "Green Lane",
+      "lat": 51.21917359393933,
+      "lng": -0.7942443999999997,
+      "pinned": false,
       "agent_floor_m2": null,
+      "plot_stated": null,
+      "tenure": null,
+      "built": null,
+      "watch": [],
+      "plus": [],
+      "said": {},
+      "facts_read": false,
       "property_type": "detached",
       "beds": 4,
-      "price": 570000,
+      "price": 725000,
       "price_poa": false,
       "status": "live",
       "streetview_url": "",
       "source": {
-        "portal": "agent",
-        "name": "Bridges",
-        "url": "https://www.bridges.co.uk/property/4-bedroom-property-for-sale-beck-gardens-farnham-surrey-hub241811/",
-        "agent": "Bridges",
-        "uprn": ""
+        "portal": "alert",
+        "name": "Keats Fearn",
+        "url": "https://www.rightmove.co.uk/properties/96373704",
+        "agent": "Keats Fearn",
+        "uprn": "",
+        "seen": "2026-12-11"
       },
-      "source_label": "AGENT",
+      "source_label": "RIGHTMOVE ALERT",
       "media": {
         "photo_count": 1,
         "has_floorplan": false,
-        "thumb_url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/17/43744/65242",
-        "photo_url": "https://www.bridges.co.uk/content/uploads/HUB241811_15-1.jpg"
+        "thumb_url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/17/43752/65246",
+        "photo_url": "https://media.rightmove.co.uk/property-photo/04a393492/96373704/04a393492a784af6c4629204de11acda.jpeg"
       },
-      "description_raw": "Bridges",
+      "description_raw": "",
       "enrichment": {
         "market": {
           "reductions": 0,
           "is_reduced": false,
-          "status": "For Sale",
+          "status": "Listed",
           "dom": null,
-          "added_date": "2026-12-25T14:33:32Z"
+          "added_date": "2026-12-11"
         },
         "plot": {}
       },
       "comps": [],
-      "dist_mi": 2.9,
-      "est_low": 538461,
-      "est_mid": 615000,
-      "est_high": 673076,
-      "est_basis": "nearby",
-      "est_n": 12,
+      "approx_location": true,
+      "flags": [
+        "plot-unverified"
+      ],
+      "dist_mi": 2.0,
+      "est_low": 748782,
+      "est_mid": 751000,
+      "est_high": 1009505,
+      "est_basis": "same street",
+      "est_n": 8,
       "est_basis_type": "detached",
       "est_matched_on": "bedrooms",
       "local_comps": [
         {
-          "addr": "2 Elm Road",
-          "price": 471700,
-          "year": "2026",
-          "adj": 471700,
-          "pc": "GU9 0QD"
+          "addr": "1 Green Lane",
+          "price": 1250000,
+          "year": "2025",
+          "adj": 1201923,
+          "pc": "GU9 8PT"
         },
         {
-          "addr": "20 Ambleside Crescent",
-          "price": 569500,
-          "year": "2026",
-          "adj": 569500,
-          "pc": "GU9 0RZ"
+          "addr": "49 Green Lane",
+          "price": 720000,
+          "year": "2023",
+          "adj": 683544,
+          "pc": "GU9 8QE"
         },
         {
-          "addr": "20 Heath Lane",
-          "price": 780000,
-          "year": "2026",
-          "adj": 780000,
-          "pc": "GU9 0PU"
+          "addr": "8A Green Lane",
+          "price": 625000,
+          "year": "2023",
+          "adj": 593354,
+          "pc": "GU9 8PU"
         },
         {
-          "addr": "14 Old Park Lane",
-          "price": 1150000,
-          "year": "2026",
-          "adj": 1150000,
-          "pc": "GU9 0AH"
+          "addr": "8 Green Lane",
+          "price": 750000,
+          "year": "2022",
+          "adj": 750000,
+          "pc": "GU9 8PU"
         },
         {
-          "addr": "21 The Crescent",
-          "price": 615000,
-          "year": "2026",
-          "adj": 615000,
-          "pc": "GU9 0LG"
+          "addr": "43 Green Lane",
+          "price": 751000,
+          "year": "2022",
+          "adj": 751000,
+          "pc": "GU9 8QD"
         },
         {
-          "addr": "1 Heath Lane",
-          "price": 615000,
-          "year": "2026",
-          "adj": 615000,
-          "pc": "GU9 0PR"
+          "addr": "2 Green Lane",
+          "price": 885000,
+          "year": "2020",
+          "adj": 1009505,
+          "pc": "GU9 8PU"
         }
       ],
       "plot_confirmed": false,
       "value": {
-        "gap": 45000,
-        "pct": 7,
+        "gap": 26000,
+        "pct": 3,
         "verdict": "fair"
       },
       "planning_potential": {
@@ -2596,24 +2930,24 @@
         "classq": true,
         "agri": false
       },
-      "score": 40,
+      "score": 39,
       "typology": "Candidate",
       "tier": "Low",
       "signals": {
         "Potential": {
-          "score": 15,
+          "score": 13,
           "max": 38,
-          "note": "412 m\u00b2 plot (1.0\u00d7 your home) \u00b7 not confirmed, counts for less"
+          "note": "plot unknown"
         },
         "Value": {
-          "score": 15,
+          "score": 14,
           "max": 26,
-          "note": "asking \u00a3570k, similar homes about \u00a3615k"
+          "note": "asking \u00a3725k, similar homes about \u00a3751k"
         },
         "Fit": {
-          "score": 16,
+          "score": 18,
           "max": 21,
-          "note": "2.9 mi from home"
+          "note": "2.0 mi from home"
         },
         "Edge": {
           "score": 0,
@@ -2621,40 +2955,38 @@
           "note": "open market"
         },
         "Feasibility": {
-          "score": 87,
+          "score": 88,
           "max": 100,
-          "note": "\u00d70.87 \u00b7 development-friendly \u00b7 78 approved / 12 refused nearby \u00b7 3 Class-Q approved nearby"
+          "note": "\u00d70.88 \u00b7 development-friendly \u00b7 78 approved / 11 refused nearby \u00b7 3 Class-Q approved nearby"
         }
       },
-      "flags": [
-        "approx-location"
-      ],
       "reasons": [
         "In your target area"
       ],
-      "first_seen": "2026-12-25",
-      "last_seen": "2026-12-25",
+      "first_seen": "2026-12-26",
+      "last_seen": "2026-12-26",
       "price_history": [
         {
-          "date": "2026-12-25",
-          "price": 570000
+          "date": "2026-12-26",
+          "price": 725000
         }
       ],
-      "plot_m2": 412,
+      "plot_m2": null,
+      "plot_source": null,
       "constraints": [],
       "planning": {
         "n": 100,
         "approved": 78,
-        "refused": 12,
-        "decided": 90,
-        "rate": 0.8666666666666667,
-        "classq_seen": 4,
+        "refused": 11,
+        "decided": 89,
+        "rate": 0.8764044943820225,
+        "classq_seen": 5,
         "classq_approved": 3
       },
-      "permission": 0.87,
+      "permission": 0.88,
       "permission_label": "development-friendly",
-      "feasibility": 0.87,
-      "setting": 831
+      "feasibility": 0.88,
+      "setting": 358
     },
     {
       "id": "ag_c401289628",
@@ -2665,6 +2997,17 @@
       "lng": -0.811303,
       "pinned": true,
       "agent_floor_m2": null,
+      "plot_stated": null,
+      "tenure": "Freehold",
+      "built": null,
+      "watch": [],
+      "plus": [
+        "solar panels"
+      ],
+      "said": {
+        "solar panels": "ool Two Year Old Kitchen Solar Panels Owned Outright Garage Dr"
+      },
+      "facts_read": true,
       "property_type": "detached",
       "beds": 3,
       "price": 500000,
@@ -2697,8 +3040,9 @@
         "plot": {}
       },
       "comps": [],
+      "pin_on_house": true,
       "dist_mi": 0.7,
-      "plot_confirmed": false,
+      "plot_confirmed": true,
       "value": null,
       "planning_potential": {
         "tags": [],
@@ -2706,14 +3050,14 @@
         "classq": true,
         "agri": false
       },
-      "score": 41,
+      "score": 43,
       "typology": "Candidate",
       "tier": "Low",
       "signals": {
         "Potential": {
-          "score": 14,
+          "score": 16,
           "max": 38,
-          "note": "263 m\u00b2 plot (0.6\u00d7 your home) \u00b7 not confirmed, counts for less"
+          "note": "263 m\u00b2 plot (0.6\u00d7 your home)"
         },
         "Value": {
           "score": 10,
@@ -2736,14 +3080,12 @@
           "note": "\u00d70.92 \u00b7 development-friendly \u00b7 85 approved / 7 refused nearby \u00b7 1 Class-Q approved nearby"
         }
       },
-      "flags": [
-        "approx-location"
-      ],
+      "flags": [],
       "reasons": [
         "In your target area"
       ],
       "first_seen": "2026-12-25",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "price_history": [
         {
           "date": "2026-12-25",
@@ -2751,6 +3093,7 @@
         }
       ],
       "plot_m2": 263,
+      "plot_source": "pin",
       "footprints": {
         "main_m2": 53,
         "buildings": 1,
@@ -2782,6 +3125,23 @@
       "lng": -0.733645,
       "pinned": true,
       "agent_floor_m2": null,
+      "plot_stated": null,
+      "tenure": "Freehold",
+      "built": 1930,
+      "watch": [
+        "needs work"
+      ],
+      "plus": [
+        "could extend",
+        "generous plot"
+      ],
+      "said": {
+        "built": "charming 1930s built 3 bedroom deta",
+        "needs work": "rous plot with excellent potential for improvement and extension stpp, clos",
+        "could extend": "rous plot with excellent potential for improvement and extension stpp, close to the popul",
+        "generous plot": "family home, occupying a generous plot with excellent potential"
+      },
+      "facts_read": true,
       "property_type": "detached",
       "beds": 3,
       "price": 750000,
@@ -2814,8 +3174,9 @@
         "plot": {}
       },
       "comps": [],
+      "pin_on_house": true,
       "dist_mi": 3.9,
-      "plot_confirmed": false,
+      "plot_confirmed": true,
       "value": null,
       "planning_potential": {
         "tags": [
@@ -2825,8 +3186,8 @@
         "classq": false,
         "agri": false
       },
-      "score": 38,
-      "typology": "Candidate",
+      "score": 44,
+      "typology": "Development play",
       "tier": "Low",
       "reasons": [
         "Marketed development potential",
@@ -2834,9 +3195,9 @@
       ],
       "signals": {
         "Potential": {
-          "score": 17,
+          "score": 24,
           "max": 38,
-          "note": "1,030 m\u00b2 plot (2.5\u00d7 your home) \u00b7 not confirmed, counts for less"
+          "note": "1,030 m\u00b2 plot (2.5\u00d7 your home)"
         },
         "Value": {
           "score": 10,
@@ -2863,11 +3224,9 @@
           "consented": false
         }
       },
-      "flags": [
-        "approx-location"
-      ],
+      "flags": [],
       "first_seen": "2026-11-20",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "price_history": [
         {
           "date": "2026-11-20",
@@ -2875,6 +3234,7 @@
         }
       ],
       "plot_m2": 1030,
+      "plot_source": "pin",
       "footprints": {
         "main_m2": 187,
         "buildings": 1,
@@ -2906,6 +3266,20 @@
       "lng": -0.81207,
       "pinned": true,
       "agent_floor_m2": null,
+      "plot_stated": null,
+      "tenure": null,
+      "built": null,
+      "watch": [
+        "needs work"
+      ],
+      "plus": [
+        "no chain"
+      ],
+      "said": {
+        "needs work": "the residence requires a final degree of work to complete its refurbishment, it pr",
+        "no chain": "(EPC) D COUNCIL TAX E ***NO CHAIN*** Perfectly positioned"
+      },
+      "facts_read": true,
       "property_type": "detached",
       "beds": 4,
       "price": 625000,
@@ -2938,6 +3312,7 @@
         "plot": {}
       },
       "comps": [],
+      "pin_on_house": false,
       "dist_mi": 0.9,
       "plot_confirmed": false,
       "value": null,
@@ -2984,7 +3359,7 @@
         "In your target area"
       ],
       "first_seen": "2026-12-25",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "price_history": [
         {
           "date": "2026-12-25",
@@ -2992,6 +3367,7 @@
         }
       ],
       "plot_m2": null,
+      "plot_source": null,
       "constraints": [],
       "planning": {
         "n": 100,
@@ -3016,6 +3392,17 @@
       "lng": -0.781552,
       "pinned": true,
       "agent_floor_m2": null,
+      "plot_stated": null,
+      "tenure": "Freehold",
+      "built": null,
+      "watch": [],
+      "plus": [
+        "no chain"
+      ],
+      "said": {
+        "no chain": "athrooms Driveway/Garage No Onward Chain EPC: D (68) Council Tax"
+      },
+      "facts_read": true,
       "property_type": "detached",
       "beds": 4,
       "price": 625000,
@@ -3036,7 +3423,7 @@
         "thumb_url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/17/43743/65251",
         "photo_url": "https://www.bridges.co.uk/content/uploads/ALD260155_04.jpg"
       },
-      "description_raw": "Bridges",
+      "description_raw": "EPC Floorplan Gallery Map View Full description FOUR BEDROOM DETACHED FAMILY HOME Set well back from the road, the property enjoys a generous frontage with a lawned garden and established borders, along with a private driveway for up to three vehicles leading to the garage. A pathway through an ornate wrought iron gate provides access to the side entrance. Inside, the entrance porch opens into a bright and spacious sitting room with attractive oak flooring, flowing into the kitchen/breakfast room and creating a superb open plan living space. Large glazed sliding doors provide lovely views acro",
       "enrichment": {
         "market": {
           "reductions": 0,
@@ -3048,6 +3435,7 @@
         "plot": {}
       },
       "comps": [],
+      "pin_on_house": true,
       "dist_mi": 3.2,
       "est_low": 609493,
       "est_mid": 652173,
@@ -3100,7 +3488,7 @@
           "pc": "GU9 9DY"
         }
       ],
-      "plot_confirmed": false,
+      "plot_confirmed": true,
       "value": {
         "gap": 27173,
         "pct": 4,
@@ -3112,14 +3500,14 @@
         "classq": true,
         "agri": false
       },
-      "score": 41,
-      "typology": "Candidate",
+      "score": 45,
+      "typology": "Forever-fit",
       "tier": "Low",
       "signals": {
         "Potential": {
-          "score": 16,
+          "score": 21,
           "max": 38,
-          "note": "610 m\u00b2 plot (1.5\u00d7 your home) \u00b7 not confirmed, counts for less"
+          "note": "610 m\u00b2 plot (1.5\u00d7 your home)"
         },
         "Value": {
           "score": 14,
@@ -3142,14 +3530,12 @@
           "note": "\u00d70.90 \u00b7 development-friendly \u00b7 84 approved / 9 refused nearby \u00b7 1 Class-Q approved nearby"
         }
       },
-      "flags": [
-        "approx-location"
-      ],
+      "flags": [],
       "reasons": [
         "In your target area"
       ],
       "first_seen": "2026-12-25",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "price_history": [
         {
           "date": "2026-12-25",
@@ -3157,6 +3543,7 @@
         }
       ],
       "plot_m2": 610,
+      "plot_source": "pin",
       "footprints": {
         "main_m2": 110,
         "buildings": 1,
@@ -3188,6 +3575,20 @@
       "lng": -0.800216,
       "pinned": false,
       "agent_floor_m2": null,
+      "plot_stated": null,
+      "tenure": "Freehold",
+      "built": null,
+      "watch": [
+        "listed building"
+      ],
+      "plus": [
+        "no chain"
+      ],
+      "said": {
+        "listed building": "nd beautifully presented Grade II listed 2 bedroom cottage situat",
+        "no chain": "e/snug and utility room. No onward chain Prime town centre locati"
+      },
+      "facts_read": true,
       "property_type": "cottage",
       "beds": 2,
       "price": 550000,
@@ -3273,7 +3674,7 @@
         "Period cottage \u2014 doer-upper"
       ],
       "first_seen": "2026-10-24",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "price_history": [
         {
           "date": "2026-10-24",
@@ -3281,6 +3682,7 @@
         }
       ],
       "plot_m2": 378,
+      "plot_source": null,
       "constraints": [
         "Conservation Area"
       ],
@@ -3299,235 +3701,6 @@
       "setting": 713
     },
     {
-      "id": "ag_c165fa5aa9",
-      "address": "Farnham, GU9 7DY",
-      "postcode": "GU9 7DY",
-      "street": "Farnham",
-      "lat": 51.212313,
-      "lng": -0.805456,
-      "pinned": false,
-      "agent_floor_m2": null,
-      "property_type": "cottage",
-      "beds": 2,
-      "price": 375000,
-      "price_poa": false,
-      "status": "live",
-      "streetview_url": "",
-      "source": {
-        "portal": "agent",
-        "name": "Curchods",
-        "url": "https://curchods.com/display/bwf260340/",
-        "agent": "Curchods",
-        "uprn": ""
-      },
-      "source_label": "AGENT",
-      "media": {
-        "photo_count": 0,
-        "has_floorplan": false,
-        "thumb_url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/17/43756/65242",
-        "photo_url": ""
-      },
-      "description_raw": "Award Winning Estate Agents in Surrey and South West London",
-      "enrichment": {
-        "market": {
-          "reductions": 0,
-          "is_reduced": false,
-          "status": "For Sale",
-          "dom": null,
-          "added_date": "2026-12-25T14:23:00Z"
-        },
-        "plot": {}
-      },
-      "comps": [],
-      "dist_mi": 1.4,
-      "plot_confirmed": false,
-      "value": null,
-      "planning_potential": {
-        "tags": [],
-        "consented": false,
-        "classq": false,
-        "agri": false
-      },
-      "score": 34,
-      "typology": "Candidate",
-      "tier": "Low",
-      "signals": {
-        "Potential": {
-          "score": 13,
-          "max": 38,
-          "note": "36 m\u00b2 plot (0.1\u00d7 your home) \u00b7 not confirmed, counts for less"
-        },
-        "Value": {
-          "score": 10,
-          "max": 26,
-          "note": "no fair comparison yet"
-        },
-        "Fit": {
-          "score": 19,
-          "max": 21,
-          "note": "1.4 mi from home"
-        },
-        "Edge": {
-          "score": 0,
-          "max": 20,
-          "note": "open market"
-        },
-        "Feasibility": {
-          "score": 82,
-          "max": 100,
-          "note": "\u00d70.82 \u00b7 development-friendly \u00b7 83 approved / 9 refused nearby"
-        }
-      },
-      "flags": [
-        "approx-location"
-      ],
-      "reasons": [
-        "Period cottage \u2014 doer-upper"
-      ],
-      "first_seen": "2026-12-25",
-      "last_seen": "2026-12-25",
-      "price_history": [
-        {
-          "date": "2026-12-25",
-          "price": 375000
-        }
-      ],
-      "plot_m2": 36,
-      "constraints": [
-        "Conservation Area"
-      ],
-      "planning": {
-        "n": 100,
-        "approved": 83,
-        "refused": 9,
-        "decided": 92,
-        "rate": 0.9021739130434783,
-        "classq_seen": 0,
-        "classq_approved": 0
-      },
-      "permission": 0.82,
-      "permission_label": "development-friendly",
-      "feasibility": 0.82,
-      "setting": 622
-    },
-    {
-      "id": "ag_8710411a26",
-      "address": "Farnham, GU9 8LD",
-      "postcode": "GU9 8LD",
-      "street": "Farnham",
-      "lat": 51.20569,
-      "lng": -0.782351,
-      "pinned": false,
-      "agent_floor_m2": null,
-      "property_type": "house",
-      "beds": 3,
-      "price": 365000,
-      "price_poa": false,
-      "status": "live",
-      "streetview_url": "",
-      "source": {
-        "portal": "agent",
-        "name": "Curchods",
-        "url": "https://curchods.com/display/bwf260343/",
-        "agent": "Curchods",
-        "uprn": ""
-      },
-      "source_label": "AGENT",
-      "media": {
-        "photo_count": 0,
-        "has_floorplan": false,
-        "thumb_url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/17/43760/65251",
-        "photo_url": ""
-      },
-      "description_raw": "Award Winning Estate Agents in Surrey and South West London",
-      "enrichment": {
-        "market": {
-          "reductions": 0,
-          "is_reduced": false,
-          "status": "For Sale",
-          "dom": null,
-          "added_date": "2026-12-25T14:23:00Z"
-        },
-        "plot": {}
-      },
-      "comps": [],
-      "dist_mi": 1.4,
-      "plot_confirmed": false,
-      "value": null,
-      "planning_potential": {
-        "tags": [],
-        "consented": false,
-        "classq": true,
-        "agri": false
-      },
-      "score": 43,
-      "typology": "Candidate",
-      "tier": "Low",
-      "signals": {
-        "Potential": {
-          "score": 19,
-          "max": 38,
-          "note": "3,336 m\u00b2 plot (8.0\u00d7 your home) \u00b7 approx, capped \u00b7 11% built (room to develop) \u00b7 not confirmed, counts for less"
-        },
-        "Value": {
-          "score": 10,
-          "max": 26,
-          "note": "no fair comparison yet"
-        },
-        "Fit": {
-          "score": 19,
-          "max": 21,
-          "note": "1.4 mi from home"
-        },
-        "Edge": {
-          "score": 0,
-          "max": 20,
-          "note": "open market"
-        },
-        "Feasibility": {
-          "score": 90,
-          "max": 100,
-          "note": "\u00d70.90 \u00b7 development-friendly \u00b7 83 approved / 9 refused nearby \u00b7 1 Class-Q approved nearby"
-        }
-      },
-      "flags": [
-        "approx-location"
-      ],
-      "reasons": [
-        "In your target area"
-      ],
-      "first_seen": "2026-12-25",
-      "last_seen": "2026-12-25",
-      "price_history": [
-        {
-          "date": "2026-12-25",
-          "price": 365000
-        }
-      ],
-      "plot_m2": 3336,
-      "footprints": {
-        "main_m2": 356,
-        "buildings": 1,
-        "largest_secondary_m2": 0,
-        "coverage_pct": 11
-      },
-      "floor_area_est_m2": 641,
-      "constraints": [],
-      "planning": {
-        "n": 100,
-        "approved": 83,
-        "refused": 9,
-        "decided": 92,
-        "rate": 0.9021739130434783,
-        "classq_seen": 1,
-        "classq_approved": 1
-      },
-      "permission": 0.9,
-      "permission_label": "development-friendly",
-      "feasibility": 0.9,
-      "setting": 172
-    },
-    {
       "id": "ag_b3c4418f34",
       "address": "Southern Way, GU9",
       "postcode": "GU9 8DF",
@@ -3536,6 +3709,13 @@
       "lng": -0.792377,
       "pinned": true,
       "agent_floor_m2": null,
+      "plot_stated": null,
+      "tenure": null,
+      "built": null,
+      "watch": [],
+      "plus": [],
+      "said": {},
+      "facts_read": false,
       "property_type": "detached",
       "beds": 3,
       "price": 550000,
@@ -3568,6 +3748,7 @@
         "plot": {}
       },
       "comps": [],
+      "pin_on_house": false,
       "dist_mi": 1.4,
       "plot_confirmed": false,
       "value": null,
@@ -3614,7 +3795,7 @@
         "In your target area"
       ],
       "first_seen": "2026-12-25",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "price_history": [
         {
           "date": "2026-12-25",
@@ -3622,6 +3803,7 @@
         }
       ],
       "plot_m2": 331,
+      "plot_source": null,
       "footprints": {
         "main_m2": 57,
         "buildings": 1,
@@ -3649,10 +3831,19 @@
       "address": "Farnham, GU9 9FT",
       "postcode": "GU9 9FT",
       "street": "Farnham",
-      "lat": 51.227423,
-      "lng": -0.763246,
-      "pinned": false,
+      "lat": 51.227829,
+      "lng": -0.761519,
+      "pinned": true,
       "agent_floor_m2": null,
+      "plot_stated": null,
+      "tenure": "Freehold",
+      "built": 2020,
+      "watch": [],
+      "plus": [],
+      "said": {
+        "built": "] => )  . Originally constructed in 2020 on the popular"
+      },
+      "facts_read": true,
       "property_type": "detached",
       "beds": 3,
       "price": 575000,
@@ -3670,10 +3861,10 @@
       "media": {
         "photo_count": 0,
         "has_floorplan": false,
-        "thumb_url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/17/43748/65258",
+        "thumb_url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/17/43747/65258",
         "photo_url": ""
       },
-      "description_raw": "Award Winning Estate Agents in Surrey and South West London",
+      "description_raw": "A wonderful modern home tucked away in a very quiet cul-de-sac in this modern development. The deceptive accommodation comprises on the ground floor a sizeable and welcoming entrance hall, a dual aspect sitting room with bespoke fitted shelving and cupboards, a downstairs cloakroom a utility room with a door leading outside, and the main feature of the house the 19ft kitchen/breakfast room and takes advantage of the views to the rear. The kitchen has modern fitted units with integrated appliances, quartz work surfaces and a breakfast bar. The breakfast area boasts a bay with French doors leadi",
       "enrichment": {
         "market": {
           "reductions": 0,
@@ -3685,6 +3876,7 @@
         "plot": {}
       },
       "comps": [],
+      "pin_on_house": true,
       "dist_mi": 3.1,
       "est_low": 500000,
       "est_mid": 557692,
@@ -3737,7 +3929,7 @@
           "pc": "GU9 9HA"
         }
       ],
-      "plot_confirmed": false,
+      "plot_confirmed": true,
       "value": {
         "gap": -17308,
         "pct": -3,
@@ -3749,14 +3941,14 @@
         "classq": true,
         "agri": false
       },
-      "score": 35,
+      "score": 36,
       "typology": "Candidate",
       "tier": "Low",
       "signals": {
         "Potential": {
-          "score": 14,
+          "score": 16,
           "max": 38,
-          "note": "179 m\u00b2 plot (0.4\u00d7 your home) \u00b7 not confirmed, counts for less"
+          "note": "217 m\u00b2 plot (0.5\u00d7 your home)"
         },
         "Value": {
           "score": 12,
@@ -3774,212 +3966,39 @@
           "note": "open market"
         },
         "Feasibility": {
-          "score": 85,
+          "score": 83,
           "max": 100,
-          "note": "\u00d70.85 \u00b7 development-friendly \u00b7 72 approved / 13 refused nearby \u00b7 4 Class-Q approved nearby"
+          "note": "\u00d70.83 \u00b7 development-friendly \u00b7 71 approved / 15 refused nearby \u00b7 2 Class-Q approved nearby"
         }
       },
-      "flags": [
-        "approx-location"
-      ],
+      "flags": [],
       "reasons": [
         "In your target area"
       ],
       "first_seen": "2026-12-25",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "price_history": [
         {
           "date": "2026-12-25",
           "price": 575000
         }
       ],
-      "plot_m2": 179,
+      "plot_m2": 217,
+      "plot_source": "pin",
       "constraints": [],
       "planning": {
         "n": 100,
-        "approved": 72,
-        "refused": 13,
-        "decided": 85,
-        "rate": 0.8470588235294118,
-        "classq_seen": 7,
-        "classq_approved": 4
+        "approved": 71,
+        "refused": 15,
+        "decided": 86,
+        "rate": 0.8255813953488372,
+        "classq_seen": 2,
+        "classq_approved": 2
       },
-      "permission": 0.85,
+      "permission": 0.83,
       "permission_label": "development-friendly",
-      "feasibility": 0.85,
-      "setting": 526
-    },
-    {
-      "id": "ag_cd73ad6bec",
-      "address": "Farnham, GU10 4QH",
-      "postcode": "GU10 4QH",
-      "street": "Farnham",
-      "lat": 51.194622,
-      "lng": -0.817549,
-      "pinned": false,
-      "agent_floor_m2": null,
-      "property_type": "detached",
-      "beds": 3,
-      "price": 850000,
-      "price_poa": false,
-      "status": "live",
-      "streetview_url": "",
-      "source": {
-        "portal": "agent",
-        "name": "Curchods",
-        "url": "https://curchods.com/display/bwf260198/",
-        "agent": "Curchods",
-        "uprn": ""
-      },
-      "source_label": "AGENT",
-      "media": {
-        "photo_count": 0,
-        "has_floorplan": false,
-        "thumb_url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/17/43767/65238",
-        "photo_url": ""
-      },
-      "description_raw": "Award Winning Estate Agents in Surrey and South West London",
-      "enrichment": {
-        "market": {
-          "reductions": 0,
-          "is_reduced": false,
-          "status": "Under Offer",
-          "dom": null,
-          "added_date": "2026-12-25T14:23:00Z"
-        },
-        "plot": {}
-      },
-      "comps": [],
-      "dist_mi": 0.6,
-      "est_low": 610000,
-      "est_mid": 695000,
-      "est_high": 830000,
-      "est_basis": "nearby",
-      "est_n": 12,
-      "est_basis_type": "detached",
-      "est_matched_on": "bedrooms",
-      "local_comps": [
-        {
-          "addr": "7 Clifton Close",
-          "price": 750000,
-          "year": "2026",
-          "adj": 750000,
-          "pc": "GU10 4TP"
-        },
-        {
-          "addr": "40 Beacon Close",
-          "price": 610000,
-          "year": "2026",
-          "adj": 610000,
-          "pc": "GU10 4PA"
-        },
-        {
-          "addr": "25 Jubilee Lane",
-          "price": 830000,
-          "year": "2026",
-          "adj": 830000,
-          "pc": "GU10 4TA"
-        },
-        {
-          "addr": "4 Ford Lane",
-          "price": 695000,
-          "year": "2026",
-          "adj": 695000,
-          "pc": "GU10 4SH"
-        },
-        {
-          "addr": "34 High Street",
-          "price": 942000,
-          "year": "2025",
-          "adj": 905769,
-          "pc": "GU10 4BT"
-        },
-        {
-          "addr": "2 Hollis Wood Drive",
-          "price": 720000,
-          "year": "2025",
-          "adj": 692307,
-          "pc": "GU10 4JT"
-        }
-      ],
-      "plot_confirmed": false,
-      "value": {
-        "gap": -155000,
-        "pct": -22,
-        "verdict": "high"
-      },
-      "planning_potential": {
-        "tags": [],
-        "consented": false,
-        "classq": true,
-        "agri": false
-      },
-      "score": 38,
-      "typology": "Candidate",
-      "tier": "Low",
-      "signals": {
-        "Potential": {
-          "score": 15,
-          "max": 38,
-          "note": "474 m\u00b2 plot (1.1\u00d7 your home) \u00b7 not confirmed, counts for less"
-        },
-        "Value": {
-          "score": 7,
-          "max": 26,
-          "note": "asking \u00a3850k, similar homes about \u00a3695k"
-        },
-        "Fit": {
-          "score": 20,
-          "max": 21,
-          "note": "0.6 mi from home"
-        },
-        "Edge": {
-          "score": 0,
-          "max": 20,
-          "note": "open market"
-        },
-        "Feasibility": {
-          "score": 90,
-          "max": 100,
-          "note": "\u00d70.90 \u00b7 development-friendly \u00b7 79 approved / 9 refused nearby \u00b7 5 Class-Q approved nearby"
-        }
-      },
-      "flags": [
-        "approx-location"
-      ],
-      "reasons": [
-        "In your target area"
-      ],
-      "first_seen": "2026-12-25",
-      "last_seen": "2026-12-25",
-      "price_history": [
-        {
-          "date": "2026-12-25",
-          "price": 850000
-        }
-      ],
-      "plot_m2": 474,
-      "footprints": {
-        "main_m2": 115,
-        "buildings": 1,
-        "largest_secondary_m2": 0,
-        "coverage_pct": 24
-      },
-      "floor_area_est_m2": 207,
-      "constraints": [],
-      "planning": {
-        "n": 100,
-        "approved": 79,
-        "refused": 9,
-        "decided": 88,
-        "rate": 0.8977272727272727,
-        "classq_seen": 5,
-        "classq_approved": 5
-      },
-      "permission": 0.9,
-      "permission_label": "development-friendly",
-      "feasibility": 0.9,
-      "setting": 723
+      "feasibility": 0.83,
+      "setting": 446
     },
     {
       "id": "ag_2315a42305",
@@ -3989,7 +4008,18 @@
       "lat": 51.219641,
       "lng": -0.781018,
       "pinned": true,
-      "agent_floor_m2": null,
+      "agent_floor_m2": 88,
+      "plot_stated": null,
+      "tenure": "Freehold",
+      "built": null,
+      "watch": [
+        "listed building"
+      ],
+      "plus": [],
+      "said": {
+        "listed building": "enities, this delightful Grade II listed home blends period chara"
+      },
+      "facts_read": true,
       "property_type": "house",
       "beds": 2,
       "price": 350000,
@@ -4010,7 +4040,7 @@
         "thumb_url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/17/43752/65251",
         "photo_url": "https://www.winkworth.co.uk/getContentAsset/cca1a15f-b114-4e00-aa6b-7380c1c839aa/9289da90-1e8c-43d3-a5eb-3e6d62a07c65/FAR250197_01-jpg.jpg?language=en"
       },
-      "description_raw": "Local area surrounding the property",
+      "description_raw": "\u00a3350,000 Freehold Ref : FAR250197 2 bedroom house Conveniently located within easy reach of Farnham\u2019s amenities, this delightful Grade II listed home blends period character with practical everyday living. A charming, characterful and well presented Grade II listed cottage, ideally positioned close to Farnham town centre, offering well-proportioned accommodation arranged over three floors and enhanced by a courtyard garden and a unique millstream running alongside the property. The ground floor centres around a generous and light sitting/family room, rich in period charm with exposed ceiling b",
       "enrichment": {
         "market": {
           "reductions": 0,
@@ -4022,7 +4052,9 @@
         "plot": {}
       },
       "comps": [],
+      "pin_on_house": false,
       "dist_mi": 2.2,
+      "floor_area_m2": 88,
       "plot_confirmed": false,
       "value": null,
       "planning_potential": {
@@ -4068,7 +4100,7 @@
         "In your target area"
       ],
       "first_seen": "2026-12-25",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "price_history": [
         {
           "date": "2026-12-25",
@@ -4076,6 +4108,7 @@
         }
       ],
       "plot_m2": 1561,
+      "plot_source": null,
       "footprints": {
         "main_m2": 217,
         "buildings": 2,
@@ -4083,7 +4116,6 @@
         "coverage_pct": 24,
         "outbuilding": "large"
       },
-      "floor_area_est_m2": 391,
       "constraints": [
         "Flood zone"
       ],
@@ -4110,6 +4142,13 @@
       "lng": -0.84872,
       "pinned": true,
       "agent_floor_m2": null,
+      "plot_stated": null,
+      "tenure": null,
+      "built": null,
+      "watch": [],
+      "plus": [],
+      "said": {},
+      "facts_read": false,
       "property_type": "detached",
       "beds": 6,
       "price": 850000,
@@ -4142,6 +4181,7 @@
         "plot": {}
       },
       "comps": [],
+      "pin_on_house": false,
       "dist_mi": 2.4,
       "est_low": 722826,
       "est_mid": 783227,
@@ -4243,7 +4283,7 @@
         "In your target area"
       ],
       "first_seen": "2026-12-25",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "price_history": [
         {
           "date": "2026-12-25",
@@ -4251,6 +4291,7 @@
         }
       ],
       "plot_m2": 463,
+      "plot_source": null,
       "constraints": [
         "National Park"
       ],
@@ -4277,6 +4318,17 @@
       "lng": -0.789217,
       "pinned": true,
       "agent_floor_m2": null,
+      "plot_stated": null,
+      "tenure": "Freehold",
+      "built": null,
+      "watch": [],
+      "plus": [
+        "no chain"
+      ],
+      "said": {
+        "no chain": "house. In addition, with no onward chain, the property offers pot"
+      },
+      "facts_read": true,
       "property_type": "detached",
       "beds": 4,
       "price": 565000,
@@ -4309,6 +4361,7 @@
         "plot": {}
       },
       "comps": [],
+      "pin_on_house": false,
       "dist_mi": 2.9,
       "est_low": 501901,
       "est_mid": 530418,
@@ -4410,7 +4463,7 @@
         "In your target area"
       ],
       "first_seen": "2026-08-08",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "price_history": [
         {
           "date": "2026-08-08",
@@ -4418,6 +4471,7 @@
         }
       ],
       "plot_m2": 380,
+      "plot_source": null,
       "footprints": {
         "main_m2": 215,
         "buildings": 1,
@@ -4449,6 +4503,13 @@
       "lng": -0.861424,
       "pinned": false,
       "agent_floor_m2": null,
+      "plot_stated": null,
+      "tenure": null,
+      "built": null,
+      "watch": [],
+      "plus": [],
+      "said": {},
+      "facts_read": false,
       "property_type": "detached",
       "beds": 4,
       "price": 725000,
@@ -4534,7 +4595,7 @@
         "In your target area"
       ],
       "first_seen": "2026-10-23",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "price_history": [
         {
           "date": "2026-10-23",
@@ -4542,6 +4603,7 @@
         }
       ],
       "plot_m2": 889,
+      "plot_source": null,
       "constraints": [
         "National Park"
       ],
@@ -4567,7 +4629,14 @@
       "lat": 51.2281,
       "lng": -0.78354,
       "pinned": true,
-      "agent_floor_m2": null,
+      "agent_floor_m2": 102,
+      "plot_stated": null,
+      "tenure": null,
+      "built": null,
+      "watch": [],
+      "plus": [],
+      "said": {},
+      "facts_read": true,
       "property_type": "house",
       "beds": 3,
       "price": 550000,
@@ -4600,7 +4669,9 @@
         "plot": {}
       },
       "comps": [],
+      "pin_on_house": false,
       "dist_mi": 2.7,
+      "floor_area_m2": 102,
       "plot_confirmed": false,
       "value": null,
       "planning_potential": {
@@ -4646,7 +4717,7 @@
         "In your target area"
       ],
       "first_seen": "2026-12-25",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "price_history": [
         {
           "date": "2026-12-25",
@@ -4654,6 +4725,7 @@
         }
       ],
       "plot_m2": null,
+      "plot_source": null,
       "constraints": [],
       "planning": {
         "n": 100,
@@ -4670,174 +4742,6 @@
       "setting": 369
     },
     {
-      "id": "ag_bbb80cb972",
-      "address": "Parkhurst Fields, Churt, Farnham, Surrey, GU10",
-      "postcode": "GU10",
-      "street": "Parkhurst Fields",
-      "lat": 51.13606,
-      "lng": -0.77581,
-      "pinned": true,
-      "agent_floor_m2": null,
-      "property_type": "detached",
-      "beds": 4,
-      "price": 775000,
-      "price_poa": false,
-      "status": "live",
-      "streetview_url": "",
-      "source": {
-        "portal": "agent",
-        "name": "Seymours (Godalming)",
-        "url": "https://seymours-estates.co.uk/property/parkhurst-fields-churt-farnham-surrey-gu10-gra260111/",
-        "agent": "Seymours (Godalming)",
-        "uprn": ""
-      },
-      "source_label": "AGENT",
-      "media": {
-        "photo_count": 1,
-        "has_floorplan": false,
-        "thumb_url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/17/43801/65253",
-        "photo_url": "https://wp.seymours-estates.co.uk/content/uploads/2026/12/seymours-logo-blue.jpeg"
-      },
-      "description_raw": "Independent, partner-owned estate agents serving Surrey and South West London.",
-      "enrichment": {
-        "market": {
-          "reductions": 0,
-          "is_reduced": false,
-          "status": "For Sale",
-          "dom": null,
-          "added_date": "2026-12-25T14:23:00Z"
-        },
-        "plot": {}
-      },
-      "comps": [],
-      "dist_mi": 4.1,
-      "est_low": 769961,
-      "est_mid": 783227,
-      "est_high": 820652,
-      "est_basis": "same street",
-      "est_n": 8,
-      "est_basis_type": "detached",
-      "est_matched_on": "bedrooms",
-      "local_comps": [
-        {
-          "addr": "60 Parkhurst Fields",
-          "price": 825000,
-          "year": "2023",
-          "adj": 783227,
-          "pc": "GU10 2PQ"
-        },
-        {
-          "addr": "10 Parkhurst Fields",
-          "price": 825000,
-          "year": "2023",
-          "adj": 783227,
-          "pc": "GU10 2PG"
-        },
-        {
-          "addr": "7 Parkhurst Fields",
-          "price": 780000,
-          "year": "2022",
-          "adj": 780000,
-          "pc": "GU10 2PG"
-        },
-        {
-          "addr": "65 Parkhurst Fields",
-          "price": 755000,
-          "year": "2021",
-          "adj": 820652,
-          "pc": "GU10 2PQ"
-        },
-        {
-          "addr": "73 Parkhurst Fields",
-          "price": 586000,
-          "year": "2021",
-          "adj": 636956,
-          "pc": "GU10 2PQ"
-        },
-        {
-          "addr": "68 Parkhurst Fields",
-          "price": 605000,
-          "year": "2020",
-          "adj": 690114,
-          "pc": "GU10 2PQ"
-        }
-      ],
-      "plot_confirmed": false,
-      "value": {
-        "gap": 8227,
-        "pct": 1,
-        "verdict": "fair"
-      },
-      "planning_potential": {
-        "tags": [],
-        "consented": false,
-        "classq": true,
-        "agri": false
-      },
-      "score": 17,
-      "typology": "Candidate",
-      "tier": "Low",
-      "signals": {
-        "Potential": {
-          "score": 15,
-          "max": 38,
-          "note": "417 m\u00b2 plot (1.0\u00d7 your home) \u00b7 not confirmed, counts for less"
-        },
-        "Value": {
-          "score": 13,
-          "max": 26,
-          "note": "asking \u00a3775k, similar homes about \u00a3783k"
-        },
-        "Fit": {
-          "score": 14,
-          "max": 21,
-          "note": "4.1 mi from home"
-        },
-        "Edge": {
-          "score": 0,
-          "max": 20,
-          "note": "open market"
-        },
-        "Feasibility": {
-          "score": 40,
-          "max": 100,
-          "note": "\u00d70.40 \u00b7 restricted \u00b7 78 approved / 15 refused nearby \u00b7 1 Class-Q approved nearby"
-        }
-      },
-      "flags": [
-        "approx-location"
-      ],
-      "reasons": [
-        "In your target area"
-      ],
-      "first_seen": "2026-12-25",
-      "last_seen": "2026-12-25",
-      "price_history": [
-        {
-          "date": "2026-12-25",
-          "price": 775000
-        }
-      ],
-      "plot_m2": 417,
-      "constraints": [
-        "AONB",
-        "Green Belt"
-      ],
-      "planning": {
-        "n": 100,
-        "approved": 78,
-        "refused": 15,
-        "decided": 93,
-        "rate": 0.8387096774193549,
-        "classq_seen": 1,
-        "classq_approved": 1
-      },
-      "permission": 0.39,
-      "permission_label": "restricted",
-      "feasibility": 0.4,
-      "setting": 194
-    },
-    {
       "id": "ag_8bb028a8e9",
       "address": "Upper Springfield, Elstead, Godalming, Surrey, GU8",
       "postcode": "GU8",
@@ -4846,6 +4750,13 @@
       "lng": -0.699261,
       "pinned": true,
       "agent_floor_m2": null,
+      "plot_stated": null,
+      "tenure": null,
+      "built": null,
+      "watch": [],
+      "plus": [],
+      "said": {},
+      "facts_read": false,
       "property_type": "detached",
       "beds": 4,
       "price": 800000,
@@ -4878,6 +4789,7 @@
         "plot": {}
       },
       "comps": [],
+      "pin_on_house": false,
       "dist_mi": 4.6,
       "est_low": 712500,
       "est_mid": 827000,
@@ -4979,7 +4891,7 @@
         "In your target area"
       ],
       "first_seen": "2026-12-25",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "price_history": [
         {
           "date": "2026-12-25",
@@ -4987,6 +4899,7 @@
         }
       ],
       "plot_m2": 1114,
+      "plot_source": null,
       "footprints": {
         "main_m2": 133,
         "buildings": 1,
@@ -5020,6 +4933,13 @@
       "lng": -0.78977,
       "pinned": true,
       "agent_floor_m2": null,
+      "plot_stated": null,
+      "tenure": null,
+      "built": null,
+      "watch": [],
+      "plus": [],
+      "said": {},
+      "facts_read": false,
       "property_type": "detached",
       "beds": 4,
       "price": 600000,
@@ -5052,6 +4972,7 @@
         "plot": {}
       },
       "comps": [],
+      "pin_on_house": false,
       "dist_mi": 3.3,
       "est_low": 477000,
       "est_mid": 565217,
@@ -5153,7 +5074,7 @@
         "In your target area"
       ],
       "first_seen": "2026-12-25",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "price_history": [
         {
           "date": "2026-12-25",
@@ -5161,6 +5082,7 @@
         }
       ],
       "plot_m2": 372,
+      "plot_source": null,
       "constraints": [],
       "planning": {
         "n": 100,
@@ -5185,6 +5107,13 @@
       "lng": -0.777704,
       "pinned": true,
       "agent_floor_m2": null,
+      "plot_stated": null,
+      "tenure": "Freehold",
+      "built": null,
+      "watch": [],
+      "plus": [],
+      "said": {},
+      "facts_read": true,
       "property_type": "detached",
       "beds": 4,
       "price": 650000,
@@ -5205,7 +5134,7 @@
         "thumb_url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/17/43742/65252",
         "photo_url": "https://www.bridges.co.uk/content/uploads/FAN230079_18.jpg"
       },
-      "description_raw": "Bridges",
+      "description_raw": "EPC Floorplan Gallery Map View Full description OUTSTANDING DETACHED HOME, IN HIGHLY DESIRABLE LOCATION Available to the market is this outstanding four bedroom detached home, recently refurbished throughout and positioned within walking distance of popular schools. A welcoming hallway leads to a lounge with a wood burning stove and access to the rear garden, flowing through to a stunning double aspect kitchen/dining area with bi-fold doors, fully integrated appliances and Quartz worktops. The ground floor also includes two double bedrooms and a refitted three piece shower suite. Upstairs, the",
       "enrichment": {
         "market": {
           "reductions": 0,
@@ -5217,6 +5146,7 @@
         "plot": {}
       },
       "comps": [],
+      "pin_on_house": false,
       "dist_mi": 3.4,
       "est_low": 570342,
       "est_mid": 612500,
@@ -5318,7 +5248,7 @@
         "In your target area"
       ],
       "first_seen": "2026-12-25",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "price_history": [
         {
           "date": "2026-12-25",
@@ -5326,6 +5256,7 @@
         }
       ],
       "plot_m2": 737,
+      "plot_source": null,
       "footprints": {
         "main_m2": 120,
         "buildings": 1,
@@ -5353,10 +5284,17 @@
       "address": "Oast House Crescent, Farnham, Surrey, GU9",
       "postcode": "GU9 0NP",
       "street": "Oast House Crescent",
-      "lat": 51.229778,
-      "lng": -0.790653,
+      "lat": 51.230314,
+      "lng": -0.791719,
       "pinned": true,
       "agent_floor_m2": null,
+      "plot_stated": null,
+      "tenure": "Freehold",
+      "built": null,
+      "watch": [],
+      "plus": [],
+      "said": {},
+      "facts_read": true,
       "property_type": "detached",
       "beds": 4,
       "price": 600000,
@@ -5374,10 +5312,10 @@
       "media": {
         "photo_count": 1,
         "has_floorplan": false,
-        "thumb_url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/17/43746/65248",
+        "thumb_url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/17/43746/65247",
         "photo_url": "https://www.bridges.co.uk/content/uploads/FAN260078_22.jpg"
       },
-      "description_raw": "Bridges",
+      "description_raw": "EPC Floorplan Gallery Map View Full description Superbly Positioned Moments from Farnham Park \u2013 Offering Spacious and Versatile Accommodation Occupying a desirable position on the edge of the stunning approx. 320 acre Farnham Park, this beautifully presented four bedroom detached home is tucked away within a sought after cul-de-sac, offering both privacy and convenience. Thoughtfully extended on the ground floor, the property now features an impressive family and dining room overlooking the private rear garden, creating a superb social space suited to modern family life. The kitchen and breakf",
       "enrichment": {
         "market": {
           "reductions": 0,
@@ -5389,11 +5327,8 @@
         "plot": {}
       },
       "comps": [],
+      "pin_on_house": false,
       "dist_mi": 2.7,
-      "precise_location": true,
-      "floor_area_m2": 185,
-      "built_form": "Detached",
-      "epc_rating": "C",
       "est_low": 461538,
       "est_mid": 541139,
       "est_high": 596938,
@@ -5454,17 +5389,17 @@
       "planning_potential": {
         "tags": [],
         "consented": false,
-        "classq": false,
+        "classq": true,
         "agri": false
       },
-      "score": 37,
+      "score": 36,
       "typology": "Candidate",
       "tier": "Low",
       "signals": {
         "Potential": {
-          "score": 16,
+          "score": 14,
           "max": 38,
-          "note": "556 m\u00b2 plot (1.3\u00d7 your home) \u00b7 not confirmed, counts for less"
+          "note": "254 m\u00b2 plot (0.6\u00d7 your home) \u00b7 not confirmed, counts for less"
         },
         "Value": {
           "score": 10,
@@ -5482,44 +5417,402 @@
           "note": "open market"
         },
         "Feasibility": {
-          "score": 89,
+          "score": 88,
           "max": 100,
-          "note": "\u00d70.89 \u00b7 development-friendly \u00b7 85 approved / 11 refused nearby"
+          "note": "\u00d70.88 \u00b7 development-friendly \u00b7 86 approved / 12 refused nearby \u00b7 1 Class-Q approved nearby"
         }
       },
-      "flags": [],
+      "flags": [
+        "approx-location"
+      ],
       "reasons": [
         "In your target area"
       ],
       "first_seen": "2026-12-25",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "price_history": [
         {
           "date": "2026-12-25",
           "price": 600000
         }
       ],
-      "plot_m2": 556,
+      "plot_m2": 254,
+      "plot_source": null,
       "footprints": {
-        "main_m2": 107,
+        "main_m2": 104,
         "buildings": 2,
-        "largest_secondary_m2": 25,
-        "coverage_pct": 24
+        "largest_secondary_m2": 26,
+        "coverage_pct": 51
       },
+      "floor_area_est_m2": 187,
       "constraints": [],
       "planning": {
         "n": 100,
-        "approved": 85,
-        "refused": 11,
-        "decided": 96,
-        "rate": 0.8854166666666666,
-        "classq_seen": 0,
-        "classq_approved": 0
+        "approved": 86,
+        "refused": 12,
+        "decided": 98,
+        "rate": 0.8775510204081632,
+        "classq_seen": 1,
+        "classq_approved": 1
+      },
+      "permission": 0.88,
+      "permission_label": "development-friendly",
+      "feasibility": 0.88,
+      "setting": 420
+    },
+    {
+      "id": "ag_f616dbbe0a",
+      "address": "Farnham, GU10 5RF",
+      "postcode": "GU10 5RF",
+      "street": "Farnham",
+      "lat": 51.236927,
+      "lng": -0.856277,
+      "pinned": true,
+      "agent_floor_m2": null,
+      "plot_stated": null,
+      "tenure": null,
+      "built": null,
+      "watch": [],
+      "plus": [],
+      "said": {},
+      "facts_read": true,
+      "property_type": "detached",
+      "beds": 2,
+      "price": 675000,
+      "price_poa": false,
+      "status": "live",
+      "streetview_url": "",
+      "source": {
+        "portal": "agent",
+        "name": "Curchods",
+        "url": "https://curchods.com/display/bwf260302/",
+        "agent": "Curchods",
+        "uprn": ""
+      },
+      "source_label": "AGENT",
+      "media": {
+        "photo_count": 0,
+        "has_floorplan": false,
+        "thumb_url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/17/43742/65224",
+        "photo_url": ""
+      },
+      "description_raw": "An excellent opportunity to purchase a rarely available, two bedroom detached house located in the ever popular village of Crondall. This home is presented in excellent order throughout and is located at the end of a quiet no through road. The property also has off road parking for plenty of vehicles and a spacious summer house. Internal viewing is highly recommended.",
+      "enrichment": {
+        "market": {
+          "reductions": 0,
+          "is_reduced": false,
+          "status": "Under Offer",
+          "dom": null,
+          "added_date": "2026-12-25T14:23:00Z"
+        },
+        "plot": {}
+      },
+      "comps": [],
+      "pin_on_house": false,
+      "dist_mi": 3.8,
+      "est_low": 543478,
+      "est_mid": 625000,
+      "est_high": 727040,
+      "est_basis": "nearby",
+      "est_n": 12,
+      "est_basis_type": "detached",
+      "est_matched_on": "bedrooms",
+      "local_comps": [
+        {
+          "addr": "3 Bonners Field",
+          "price": 495000,
+          "year": "2025",
+          "adj": 475961,
+          "pc": "GU10 5LH"
+        },
+        {
+          "addr": "2 Eggars Field",
+          "price": 725000,
+          "year": "2025",
+          "adj": 697115,
+          "pc": "GU10 5LD"
+        },
+        {
+          "addr": "2 Broadlands Close",
+          "price": 487500,
+          "year": "2025",
+          "adj": 468750,
+          "pc": "GU10 5LE"
+        },
+        {
+          "addr": "JENKYN PLACE C Hole Lane",
+          "price": 905000,
+          "year": "2024",
+          "adj": 923469,
+          "pc": "GU10 5LT"
+        },
+        {
+          "addr": "10 Bury Court Cottages",
+          "price": 712500,
+          "year": "2024",
+          "adj": 727040,
+          "pc": "GU10 5LZ"
+        },
+        {
+          "addr": "THE WILLOWS Hole Lane",
+          "price": 540000,
+          "year": "2024",
+          "adj": 551020,
+          "pc": "GU10 5LP"
+        }
+      ],
+      "plot_confirmed": false,
+      "value": {
+        "gap": -50000,
+        "pct": -8,
+        "verdict": "fair"
+      },
+      "planning_potential": {
+        "tags": [],
+        "consented": false,
+        "classq": true,
+        "agri": false
+      },
+      "score": 34,
+      "typology": "Candidate",
+      "tier": "Low",
+      "signals": {
+        "Potential": {
+          "score": 13,
+          "max": 38,
+          "note": "plot unknown"
+        },
+        "Value": {
+          "score": 11,
+          "max": 26,
+          "note": "asking \u00a3675k, similar homes about \u00a3625k"
+        },
+        "Fit": {
+          "score": 15,
+          "max": 21,
+          "note": "3.8 mi from home"
+        },
+        "Edge": {
+          "score": 0,
+          "max": 20,
+          "note": "open market"
+        },
+        "Feasibility": {
+          "score": 89,
+          "max": 100,
+          "note": "\u00d70.89 \u00b7 development-friendly \u00b7 75 approved / 9 refused nearby \u00b7 4 Class-Q approved nearby"
+        }
+      },
+      "flags": [
+        "plot-unverified"
+      ],
+      "reasons": [
+        "In your target area"
+      ],
+      "first_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
+      "price_history": [
+        {
+          "date": "2026-12-25",
+          "price": 675000
+        }
+      ],
+      "plot_m2": null,
+      "plot_source": null,
+      "constraints": [],
+      "planning": {
+        "n": 100,
+        "approved": 75,
+        "refused": 9,
+        "decided": 84,
+        "rate": 0.8928571428571429,
+        "classq_seen": 5,
+        "classq_approved": 4
       },
       "permission": 0.89,
       "permission_label": "development-friendly",
       "feasibility": 0.89,
-      "setting": 422
+      "setting": 80
+    },
+    {
+      "id": "ag_3e49cf5f92",
+      "address": "Alma Way, Farnham, Surrey, GU9",
+      "postcode": "GU9 0QH",
+      "street": "Alma Way",
+      "lat": 51.235377,
+      "lng": -0.790166,
+      "pinned": true,
+      "agent_floor_m2": null,
+      "plot_stated": null,
+      "tenure": "Freehold",
+      "built": null,
+      "watch": [],
+      "plus": [
+        "could extend",
+        "annexe"
+      ],
+      "said": {
+        "could extend": "ommodation and excellent potential for further enlargement, subject to the necessar",
+        "annexe": "ption SPACIOUS HOME WITH ANNEXE \u2013 In Sought After Locati"
+      },
+      "facts_read": true,
+      "property_type": "detached",
+      "beds": 4,
+      "price": 750000,
+      "price_poa": false,
+      "status": "live",
+      "streetview_url": "",
+      "source": {
+        "portal": "agent",
+        "name": "Bridges",
+        "url": "https://www.bridges.co.uk/property/4-bedroom-property-for-sale-alma-way-farnham-surrey-hub262248/",
+        "agent": "Bridges",
+        "uprn": ""
+      },
+      "source_label": "AGENT",
+      "media": {
+        "photo_count": 1,
+        "has_floorplan": false,
+        "thumb_url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/17/43743/65248",
+        "photo_url": "https://www.bridges.co.uk/content/uploads/HUB262248_02.jpg"
+      },
+      "description_raw": "EPC Floorplan Gallery Map View Full description SPACIOUS HOME WITH ANNEXE \u2013 In Sought After Location A beautifully presented three bedroom family home that has been thoughtfully enhanced by the current owners, offering versatile accommodation and excellent potential for further enlargement, subject to the necessary planning permissions. Ideally positioned within easy reach of local schools, shops and amenities, the property also enjoys close proximity to Farnham\u2019s historic 320 acre Deer Park. The accommodation comprises a welcoming entrance hall, a comfortable sitting room centred around an at",
+      "enrichment": {
+        "market": {
+          "reductions": 0,
+          "is_reduced": false,
+          "status": "For Sale",
+          "dom": null,
+          "added_date": "2026-12-25T14:33:32Z"
+        },
+        "plot": {}
+      },
+      "comps": [],
+      "pin_on_house": false,
+      "dist_mi": 3.1,
+      "est_low": 569572,
+      "est_mid": 572115,
+      "est_high": 593354,
+      "est_basis": "same street",
+      "est_n": 5,
+      "est_basis_type": "detached",
+      "est_matched_on": "bedrooms",
+      "local_comps": [
+        {
+          "addr": "40 Alma Way",
+          "price": 595000,
+          "year": "2025",
+          "adj": 572115,
+          "pc": "GU9 0QH"
+        },
+        {
+          "addr": "2 Alma Way",
+          "price": 625000,
+          "year": "2023",
+          "adj": 593354,
+          "pc": "GU9 0QN"
+        },
+        {
+          "addr": "1A Alma Way",
+          "price": 599950,
+          "year": "2023",
+          "adj": 569572,
+          "pc": "GU9 0QN"
+        },
+        {
+          "addr": "29 Alma Way",
+          "price": 485000,
+          "year": "2020",
+          "adj": 553231,
+          "pc": "GU9 0QN"
+        },
+        {
+          "addr": "36 Alma Way",
+          "price": 492000,
+          "year": "2019",
+          "adj": 599025,
+          "pc": "GU9 0QH"
+        }
+      ],
+      "plot_confirmed": false,
+      "value": {
+        "gap": -177885,
+        "pct": -31,
+        "verdict": "high"
+      },
+      "planning_potential": {
+        "tags": [
+          "Development angle"
+        ],
+        "consented": false,
+        "classq": false,
+        "agri": false
+      },
+      "score": 39,
+      "typology": "Candidate",
+      "tier": "Low",
+      "reasons": [
+        "Marketed development potential",
+        "In your target area"
+      ],
+      "signals": {
+        "Potential": {
+          "score": 15,
+          "max": 38,
+          "note": "362 m\u00b2 plot (0.9\u00d7 your home) \u00b7 not confirmed, counts for less"
+        },
+        "Value": {
+          "score": 5,
+          "max": 26,
+          "note": "asking \u00a3750k, similar homes about \u00a3572k"
+        },
+        "Fit": {
+          "score": 16,
+          "max": 21,
+          "note": "3.1 mi from home"
+        },
+        "Edge": {
+          "score": 5,
+          "max": 20,
+          "note": "dev angle"
+        },
+        "Feasibility": {
+          "score": 96,
+          "max": 100,
+          "note": "\u00d70.96 \u00b7 development-friendly \u00b7 85 approved / 4 refused nearby"
+        },
+        "Planning": {
+          "note": "Development angle",
+          "consented": false
+        }
+      },
+      "flags": [
+        "approx-location"
+      ],
+      "first_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
+      "price_history": [
+        {
+          "date": "2026-12-25",
+          "price": 750000
+        }
+      ],
+      "plot_m2": 362,
+      "plot_source": null,
+      "constraints": [],
+      "planning": {
+        "n": 100,
+        "approved": 85,
+        "refused": 4,
+        "decided": 89,
+        "rate": 0.9550561797752809,
+        "classq_seen": 0,
+        "classq_approved": 0
+      },
+      "permission": 0.96,
+      "permission_label": "development-friendly",
+      "feasibility": 0.96,
+      "setting": 790
     },
     {
       "id": "ag_3c86b3dcf6",
@@ -5530,6 +5823,13 @@
       "lng": -0.803591,
       "pinned": true,
       "agent_floor_m2": null,
+      "plot_stated": null,
+      "tenure": null,
+      "built": null,
+      "watch": [],
+      "plus": [],
+      "said": {},
+      "facts_read": false,
       "property_type": "detached",
       "beds": 5,
       "price": 700000,
@@ -5562,6 +5862,7 @@
         "plot": {}
       },
       "comps": [],
+      "pin_on_house": false,
       "dist_mi": 3.0,
       "est_low": 569500,
       "est_mid": 615000,
@@ -5663,7 +5964,7 @@
         "In your target area"
       ],
       "first_seen": "2026-12-25",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "price_history": [
         {
           "date": "2026-12-25",
@@ -5671,6 +5972,7 @@
         }
       ],
       "plot_m2": 472,
+      "plot_source": null,
       "footprints": {
         "main_m2": 178,
         "buildings": 1,
@@ -5694,173 +5996,6 @@
       "setting": 775
     },
     {
-      "id": "ag_f616dbbe0a",
-      "address": "Farnham, GU10 5RF",
-      "postcode": "GU10 5RF",
-      "street": "Farnham",
-      "lat": 51.237163,
-      "lng": -0.858044,
-      "pinned": false,
-      "agent_floor_m2": null,
-      "property_type": "detached",
-      "beds": 2,
-      "price": 675000,
-      "price_poa": false,
-      "status": "live",
-      "streetview_url": "",
-      "source": {
-        "portal": "agent",
-        "name": "Curchods",
-        "url": "https://curchods.com/display/bwf260302/",
-        "agent": "Curchods",
-        "uprn": ""
-      },
-      "source_label": "AGENT",
-      "media": {
-        "photo_count": 0,
-        "has_floorplan": false,
-        "thumb_url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/17/43742/65223",
-        "photo_url": ""
-      },
-      "description_raw": "Award Winning Estate Agents in Surrey and South West London",
-      "enrichment": {
-        "market": {
-          "reductions": 0,
-          "is_reduced": false,
-          "status": "Under Offer",
-          "dom": null,
-          "added_date": "2026-12-25T14:23:00Z"
-        },
-        "plot": {}
-      },
-      "comps": [],
-      "dist_mi": 3.9,
-      "est_low": 543478,
-      "est_mid": 625000,
-      "est_high": 727040,
-      "est_basis": "nearby",
-      "est_n": 12,
-      "est_basis_type": "detached",
-      "est_matched_on": "bedrooms",
-      "local_comps": [
-        {
-          "addr": "3 Bonners Field",
-          "price": 495000,
-          "year": "2025",
-          "adj": 475961,
-          "pc": "GU10 5LH"
-        },
-        {
-          "addr": "2 Eggars Field",
-          "price": 725000,
-          "year": "2025",
-          "adj": 697115,
-          "pc": "GU10 5LD"
-        },
-        {
-          "addr": "2 Broadlands Close",
-          "price": 487500,
-          "year": "2025",
-          "adj": 468750,
-          "pc": "GU10 5LE"
-        },
-        {
-          "addr": "JENKYN PLACE C Hole Lane",
-          "price": 905000,
-          "year": "2024",
-          "adj": 923469,
-          "pc": "GU10 5LT"
-        },
-        {
-          "addr": "10 Bury Court Cottages",
-          "price": 712500,
-          "year": "2024",
-          "adj": 727040,
-          "pc": "GU10 5LZ"
-        },
-        {
-          "addr": "THE WILLOWS Hole Lane",
-          "price": 540000,
-          "year": "2024",
-          "adj": 551020,
-          "pc": "GU10 5LP"
-        }
-      ],
-      "plot_confirmed": false,
-      "value": {
-        "gap": -50000,
-        "pct": -8,
-        "verdict": "fair"
-      },
-      "planning_potential": {
-        "tags": [],
-        "consented": false,
-        "classq": true,
-        "agri": false
-      },
-      "score": 33,
-      "typology": "Candidate",
-      "tier": "Low",
-      "signals": {
-        "Potential": {
-          "score": 15,
-          "max": 38,
-          "note": "446 m\u00b2 plot (1.1\u00d7 your home) \u00b7 not confirmed, counts for less"
-        },
-        "Value": {
-          "score": 11,
-          "max": 26,
-          "note": "asking \u00a3675k, similar homes about \u00a3625k"
-        },
-        "Fit": {
-          "score": 14,
-          "max": 21,
-          "note": "3.9 mi from home"
-        },
-        "Edge": {
-          "score": 0,
-          "max": 20,
-          "note": "open market"
-        },
-        "Feasibility": {
-          "score": 83,
-          "max": 100,
-          "note": "\u00d70.83 \u00b7 development-friendly \u00b7 74 approved / 10 refused nearby \u00b7 4 Class-Q approved nearby"
-        }
-      },
-      "flags": [
-        "approx-location"
-      ],
-      "reasons": [
-        "In your target area"
-      ],
-      "first_seen": "2026-12-25",
-      "last_seen": "2026-12-25",
-      "price_history": [
-        {
-          "date": "2026-12-25",
-          "price": 675000
-        }
-      ],
-      "plot_m2": 446,
-      "constraints": [
-        "Flood zone"
-      ],
-      "planning": {
-        "n": 100,
-        "approved": 74,
-        "refused": 10,
-        "decided": 84,
-        "rate": 0.8809523809523809,
-        "classq_seen": 5,
-        "classq_approved": 4
-      },
-      "permission": 0.83,
-      "permission_label": "development-friendly",
-      "feasibility": 0.83,
-      "setting": 139
-    },
-    {
       "id": "ag_754e52bce0",
       "address": "Holmes Field Court Main Road, Bentley, Farnham, GU10",
       "postcode": "GU10 5DF",
@@ -5869,6 +6004,17 @@
       "lng": -0.887394,
       "pinned": true,
       "agent_floor_m2": null,
+      "plot_stated": null,
+      "tenure": "Freehold",
+      "built": null,
+      "watch": [],
+      "plus": [
+        "no chain"
+      ],
+      "said": {
+        "no chain": "tion and local amenities No onward chain Material Information Uti"
+      },
+      "facts_read": true,
       "property_type": "house",
       "beds": 2,
       "price": 475000,
@@ -5889,7 +6035,7 @@
         "thumb_url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/17/43770/65212",
         "photo_url": "https://www.winkworth.co.uk/getContentAsset/fd5b4bf9-8986-4f16-8072-d6ac1bcc0d14/9289da90-1e8c-43d3-a5eb-3e6d62a07c65/FAR260219_26-jpg.jpg?language=en"
       },
-      "description_raw": "Local area surrounding the property",
+      "description_raw": "\u00a3475,000 Freehold Ref : FAR260219 2 bedroom house Beautifully presented home in sought-after Bentley village with driveway parking and a spacious garden. Located within an attractive and sought-after modern development of just nine properties in the desirable village of Bentley, this beautifully presented two bedroom home built by local developer Compton Homes, offers stylish contemporary living, private driveway parking and an impressive rear garden. Upon entering, a welcoming entrance hall provides access to the main living area and staircase to the first floor. The real focal point of the h",
       "enrichment": {
         "market": {
           "reductions": 0,
@@ -5901,6 +6047,7 @@
         "plot": {}
       },
       "comps": [],
+      "pin_on_house": false,
       "dist_mi": 3.6,
       "plot_confirmed": false,
       "value": null,
@@ -5947,7 +6094,7 @@
         "In your target area"
       ],
       "first_seen": "2026-12-25",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "price_history": [
         {
           "date": "2026-12-25",
@@ -5955,6 +6102,7 @@
         }
       ],
       "plot_m2": null,
+      "plot_source": null,
       "constraints": [
         "Conservation Area"
       ],
@@ -5973,6 +6121,367 @@
       "setting": 0
     },
     {
+      "id": "ag_bbb80cb972",
+      "address": "Parkhurst Fields, Churt, Farnham, Surrey, GU10",
+      "postcode": "GU10",
+      "street": "Parkhurst Fields",
+      "lat": 51.13606,
+      "lng": -0.77581,
+      "pinned": true,
+      "agent_floor_m2": 130,
+      "plot_stated": null,
+      "tenure": "Freehold",
+      "built": null,
+      "watch": [],
+      "plus": [],
+      "said": {},
+      "facts_read": true,
+      "property_type": "detached",
+      "beds": 4,
+      "price": 775000,
+      "price_poa": false,
+      "status": "live",
+      "streetview_url": "",
+      "source": {
+        "portal": "agent",
+        "name": "Seymours (Godalming)",
+        "url": "https://seymours-estates.co.uk/property/parkhurst-fields-churt-farnham-surrey-gu10-gra260111/",
+        "agent": "Seymours (Godalming)",
+        "uprn": ""
+      },
+      "source_label": "AGENT",
+      "media": {
+        "photo_count": 1,
+        "has_floorplan": false,
+        "thumb_url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/17/43801/65253",
+        "photo_url": "https://wp.seymours-estates.co.uk/content/uploads/2026/12/seymours-logo-blue.jpeg"
+      },
+      "description_raw": "Spacious well presented four/five bedroom detached family home positioned within a sought-after cul de sac in the highly desirable village of Churt. Generous accommodation extending over 1,400 sq ft plus garage; the accommodation offers incredible versatility with en suite...",
+      "enrichment": {
+        "market": {
+          "reductions": 0,
+          "is_reduced": false,
+          "status": "For Sale",
+          "dom": null,
+          "added_date": "2026-12-25T14:23:00Z"
+        },
+        "plot": {}
+      },
+      "comps": [],
+      "pin_on_house": false,
+      "dist_mi": 4.1,
+      "floor_area_m2": 130,
+      "est_low": 675984,
+      "est_mid": 696776,
+      "est_high": 740866,
+      "est_basis": "same street",
+      "est_n": 10,
+      "est_basis_type": "detached",
+      "est_matched_on": "floor area",
+      "local_comps": [
+        {
+          "addr": "60 Parkhurst Fields",
+          "price": 825000,
+          "year": "2023",
+          "adj": 707080,
+          "pc": "GU10 2PQ"
+        },
+        {
+          "addr": "10 Parkhurst Fields",
+          "price": 825000,
+          "year": "2023",
+          "adj": 692650,
+          "pc": "GU10 2PG"
+        },
+        {
+          "addr": "79 Parkhurst Fields",
+          "price": 850000,
+          "year": "2022",
+          "adj": 767361,
+          "pc": "GU10 2PQ"
+        },
+        {
+          "addr": "7 Parkhurst Fields",
+          "price": 780000,
+          "year": "2022",
+          "adj": 768181,
+          "pc": "GU10 2PG"
+        },
+        {
+          "addr": "5 Parkhurst Fields",
+          "price": 715000,
+          "year": "2021",
+          "adj": 696776,
+          "pc": "GU10 2PG"
+        },
+        {
+          "addr": "65 Parkhurst Fields",
+          "price": 755000,
+          "year": "2021",
+          "adj": 740866,
+          "pc": "GU10 2PQ"
+        }
+      ],
+      "plot_confirmed": false,
+      "value": {
+        "gap": -78224,
+        "pct": -11,
+        "verdict": "high"
+      },
+      "planning_potential": {
+        "tags": [],
+        "consented": false,
+        "classq": true,
+        "agri": false
+      },
+      "score": 15,
+      "typology": "Candidate",
+      "tier": "Low",
+      "signals": {
+        "Potential": {
+          "score": 15,
+          "max": 38,
+          "note": "417 m\u00b2 plot (1.0\u00d7 your home) \u00b7 not confirmed, counts for less"
+        },
+        "Value": {
+          "score": 9,
+          "max": 26,
+          "note": "asking \u00a3775k, similar homes about \u00a3697k"
+        },
+        "Fit": {
+          "score": 14,
+          "max": 21,
+          "note": "4.1 mi from home"
+        },
+        "Edge": {
+          "score": 0,
+          "max": 20,
+          "note": "open market"
+        },
+        "Feasibility": {
+          "score": 40,
+          "max": 100,
+          "note": "\u00d70.40 \u00b7 restricted \u00b7 78 approved / 15 refused nearby \u00b7 1 Class-Q approved nearby"
+        }
+      },
+      "flags": [
+        "approx-location"
+      ],
+      "reasons": [
+        "In your target area"
+      ],
+      "first_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
+      "price_history": [
+        {
+          "date": "2026-12-25",
+          "price": 775000
+        }
+      ],
+      "plot_m2": 417,
+      "plot_source": null,
+      "constraints": [
+        "AONB",
+        "Green Belt"
+      ],
+      "planning": {
+        "n": 100,
+        "approved": 78,
+        "refused": 15,
+        "decided": 93,
+        "rate": 0.8387096774193549,
+        "classq_seen": 1,
+        "classq_approved": 1
+      },
+      "permission": 0.39,
+      "permission_label": "restricted",
+      "feasibility": 0.4,
+      "setting": 194
+    },
+    {
+      "id": "ag_2bd015fa50",
+      "address": "Farnham Park Close, GU9",
+      "postcode": "GU9 0HT",
+      "street": "Farnham Park Close",
+      "lat": 51.232085,
+      "lng": -0.802188,
+      "pinned": true,
+      "agent_floor_m2": null,
+      "plot_stated": null,
+      "tenure": "Freehold",
+      "built": null,
+      "watch": [],
+      "plus": [
+        "generous plot"
+      ],
+      "said": {
+        "generous plot": "his property is set on a generous plot and benefits from a tand"
+      },
+      "facts_read": true,
+      "property_type": "detached",
+      "beds": 4,
+      "price": 750000,
+      "price_poa": false,
+      "status": "live",
+      "streetview_url": "",
+      "source": {
+        "portal": "agent",
+        "name": "Bourne",
+        "url": "https://bourneestateagents.com/property/farnham-surrey-far250040/",
+        "agent": "Bourne",
+        "uprn": ""
+      },
+      "source_label": "AGENT",
+      "media": {
+        "photo_count": 1,
+        "has_floorplan": false,
+        "thumb_url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/17/43745/65243",
+        "photo_url": "https://assets.reapit.net/bou/live/pictures/FAR/25/FAR250040_54.jpg"
+      },
+      "description_raw": "\u00a3750,000 Detached House 4 3 3 Book a Viewing Farnham Park Close, Surrey Farnham, GU9 4 Bed Detached House For Sale Plans EPC Farnham Park Close, Surrey For Sale Detached House 4 3 3 Offers Over \u00a3750,000 Property Features Extended Detached Family Home Versatile Living Space Three Reception Rooms Three Bedrooms Three Bathrooms Ample Parking Garage Large Rear Garden Gas Central Heating Easy Access into Farnham Park About this property This exceptional family home is tucked away within a highly sought-after close, ideally positioned for local schools and shops, and within easy reach of Farnham Par",
+      "enrichment": {
+        "market": {
+          "reductions": 0,
+          "is_reduced": false,
+          "status": "For Sale",
+          "dom": null,
+          "added_date": "2026-12-26T10:58:04Z"
+        },
+        "plot": {}
+      },
+      "comps": [],
+      "pin_on_house": true,
+      "dist_mi": 2.8,
+      "est_low": 538461,
+      "est_mid": 615000,
+      "est_high": 673076,
+      "est_basis": "nearby",
+      "est_n": 12,
+      "est_basis_type": "detached",
+      "est_matched_on": "bedrooms",
+      "local_comps": [
+        {
+          "addr": "2 Elm Road",
+          "price": 471700,
+          "year": "2026",
+          "adj": 471700,
+          "pc": "GU9 0QD"
+        },
+        {
+          "addr": "20 Ambleside Crescent",
+          "price": 569500,
+          "year": "2026",
+          "adj": 569500,
+          "pc": "GU9 0RZ"
+        },
+        {
+          "addr": "20 Heath Lane",
+          "price": 780000,
+          "year": "2026",
+          "adj": 780000,
+          "pc": "GU9 0PU"
+        },
+        {
+          "addr": "14 Old Park Lane",
+          "price": 1150000,
+          "year": "2026",
+          "adj": 1150000,
+          "pc": "GU9 0AH"
+        },
+        {
+          "addr": "21 The Crescent",
+          "price": 615000,
+          "year": "2026",
+          "adj": 615000,
+          "pc": "GU9 0LG"
+        },
+        {
+          "addr": "1 Heath Lane",
+          "price": 615000,
+          "year": "2026",
+          "adj": 615000,
+          "pc": "GU9 0PR"
+        }
+      ],
+      "plot_confirmed": true,
+      "value": {
+        "gap": -135000,
+        "pct": -22,
+        "verdict": "high"
+      },
+      "planning_potential": {
+        "tags": [],
+        "consented": false,
+        "classq": false,
+        "agri": false
+      },
+      "score": 39,
+      "typology": "Forever-fit",
+      "tier": "Low",
+      "signals": {
+        "Potential": {
+          "score": 21,
+          "max": 38,
+          "note": "597 m\u00b2 plot (1.4\u00d7 your home)"
+        },
+        "Value": {
+          "score": 7,
+          "max": 26,
+          "note": "asking \u00a3750k, similar homes about \u00a3615k"
+        },
+        "Fit": {
+          "score": 16,
+          "max": 21,
+          "note": "2.8 mi from home"
+        },
+        "Edge": {
+          "score": 0,
+          "max": 20,
+          "note": "open market"
+        },
+        "Feasibility": {
+          "score": 88,
+          "max": 100,
+          "note": "\u00d70.88 \u00b7 development-friendly \u00b7 83 approved / 11 refused nearby"
+        }
+      },
+      "flags": [],
+      "reasons": [
+        "In your target area"
+      ],
+      "first_seen": "2026-12-26",
+      "last_seen": "2026-12-26",
+      "price_history": [
+        {
+          "date": "2026-12-26",
+          "price": 750000
+        }
+      ],
+      "plot_m2": 597,
+      "plot_source": "pin",
+      "footprints": {
+        "main_m2": 99,
+        "buildings": 1,
+        "largest_secondary_m2": 0,
+        "coverage_pct": 17
+      },
+      "floor_area_est_m2": 178,
+      "constraints": [],
+      "planning": {
+        "n": 100,
+        "approved": 83,
+        "refused": 11,
+        "decided": 94,
+        "rate": 0.8829787234042553,
+        "classq_seen": 1,
+        "classq_approved": 0
+      },
+      "permission": 0.88,
+      "permission_label": "development-friendly",
+      "feasibility": 0.88,
+      "setting": 578
+    },
+    {
       "id": "ag_2b47198fdc",
       "address": "Hookley Close, Elstead, Godalming, Surrey, GU8",
       "postcode": "GU8",
@@ -5981,6 +6490,13 @@
       "lng": -0.695522,
       "pinned": true,
       "agent_floor_m2": null,
+      "plot_stated": null,
+      "tenure": null,
+      "built": null,
+      "watch": [],
+      "plus": [],
+      "said": {},
+      "facts_read": false,
       "property_type": "house",
       "beds": 2,
       "price": 335000,
@@ -6013,6 +6529,7 @@
         "plot": {}
       },
       "comps": [],
+      "pin_on_house": false,
       "dist_mi": 4.8,
       "plot_confirmed": false,
       "value": null,
@@ -6059,7 +6576,7 @@
         "In your target area"
       ],
       "first_seen": "2026-12-25",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "price_history": [
         {
           "date": "2026-12-25",
@@ -6067,6 +6584,7 @@
         }
       ],
       "plot_m2": 174,
+      "plot_source": null,
       "constraints": [
         "AONB"
       ],
@@ -6093,6 +6611,18 @@
       "lng": -0.771768,
       "pinned": true,
       "agent_floor_m2": null,
+      "plot_stated": null,
+      "tenure": "Freehold",
+      "built": 2017,
+      "watch": [],
+      "plus": [
+        "no chain"
+      ],
+      "said": {
+        "built": "mily home built circa 2017 to offer the b",
+        "no chain": "ve Bedroom Detached Home No Onward Chain Cul-de-Sac Location Clos"
+      },
+      "facts_read": true,
       "property_type": "detached",
       "beds": 5,
       "price": 750000,
@@ -6113,7 +6643,7 @@
         "thumb_url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/17/43742/65255",
         "photo_url": "https://www.bridges.co.uk/content/uploads/FAN250058_32.jpg"
       },
-      "description_raw": "Bridges",
+      "description_raw": "EPC Floorplan Gallery Map View Full description A MODERN FIVE BEDROOM FAMILY HOME! Close To Popular Schools An exceptional five-bedroom detached family home built circa 2017 to offer the best of contemporary/versatile living, ideally close to sought after schools. The ground floor comprises a generous double aspect lounge, an outstanding kitchen/diner with integrated appliances and central island/breakfast bar making this the ideal place to entertain. Additionally, there is a downstairs cloakroom that completes the ground floor. To the first floor there are three well-proportioned bedrooms, wi",
       "enrichment": {
         "market": {
           "reductions": 0,
@@ -6125,6 +6655,7 @@
         "plot": {}
       },
       "comps": [],
+      "pin_on_house": false,
       "dist_mi": 3.4,
       "est_low": 576923,
       "est_mid": 612500,
@@ -6226,7 +6757,7 @@
         "In your target area"
       ],
       "first_seen": "2026-12-25",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "price_history": [
         {
           "date": "2026-12-25",
@@ -6234,6 +6765,7 @@
         }
       ],
       "plot_m2": null,
+      "plot_source": null,
       "constraints": [
         "Flood zone"
       ],
@@ -6256,10 +6788,21 @@
       "address": "Farnham, GU9 0RE",
       "postcode": "GU9 0RE",
       "street": "Farnham",
-      "lat": 51.235498,
-      "lng": -0.788154,
-      "pinned": false,
+      "lat": 51.235447,
+      "lng": -0.787526,
+      "pinned": true,
       "agent_floor_m2": null,
+      "plot_stated": null,
+      "tenure": "Freehold",
+      "built": null,
+      "watch": [],
+      "plus": [
+        "no chain"
+      ],
+      "said": {
+        "no chain": "fered to the market with no onward chain is this excellent family"
+      },
+      "facts_read": true,
       "property_type": "detached",
       "beds": 4,
       "price": 775000,
@@ -6280,7 +6823,7 @@
         "thumb_url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/17/43743/65249",
         "photo_url": ""
       },
-      "description_raw": "Award Winning Estate Agents in Surrey and South West London",
+      "description_raw": "An excellent opportunity to purchase an extended four bedroom detached house situated in this popular residential area on the north side of Farnham. This home offers well proportioned and flexible accommodation arranged over 2 floors. The house is located in a no through road, has off road parking, large rear garden and is within close proximity to local amenities. Offered to the market with no onward chain is this excellent family home. Accommodation on offer is larger than you think and consists of; Entrance hallway, There are two separate reception rooms one set up as a sitting room the oth",
       "enrichment": {
         "market": {
           "reductions": 0,
@@ -6292,6 +6835,7 @@
         "plot": {}
       },
       "comps": [],
+      "pin_on_house": false,
       "dist_mi": 3.1,
       "est_low": 538461,
       "est_mid": 615000,
@@ -6356,14 +6900,14 @@
         "classq": false,
         "agri": false
       },
-      "score": 34,
+      "score": 36,
       "typology": "Candidate",
       "tier": "Low",
       "signals": {
         "Potential": {
-          "score": 15,
+          "score": 16,
           "max": 38,
-          "note": "438 m\u00b2 plot (1.1\u00d7 your home) \u00b7 not confirmed, counts for less"
+          "note": "648 m\u00b2 plot (1.6\u00d7 your home) \u00b7 not confirmed, counts for less"
         },
         "Value": {
           "score": 6,
@@ -6381,9 +6925,9 @@
           "note": "open market"
         },
         "Feasibility": {
-          "score": 92,
+          "score": 94,
           "max": 100,
-          "note": "\u00d70.92 \u00b7 development-friendly \u00b7 86 approved / 7 refused nearby"
+          "note": "\u00d70.94 \u00b7 development-friendly \u00b7 90 approved / 6 refused nearby"
         }
       },
       "flags": [
@@ -6393,35 +6937,36 @@
         "In your target area"
       ],
       "first_seen": "2026-12-25",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "price_history": [
         {
           "date": "2026-12-25",
           "price": 775000
         }
       ],
-      "plot_m2": 438,
+      "plot_m2": 648,
+      "plot_source": null,
       "footprints": {
-        "main_m2": 193,
+        "main_m2": 179,
         "buildings": 1,
         "largest_secondary_m2": 0,
-        "coverage_pct": 44
+        "coverage_pct": 28
       },
-      "floor_area_est_m2": 347,
+      "floor_area_est_m2": 322,
       "constraints": [],
       "planning": {
         "n": 100,
-        "approved": 86,
-        "refused": 7,
-        "decided": 93,
-        "rate": 0.9247311827956989,
+        "approved": 90,
+        "refused": 6,
+        "decided": 96,
+        "rate": 0.9375,
         "classq_seen": 0,
         "classq_approved": 0
       },
-      "permission": 0.92,
+      "permission": 0.94,
       "permission_label": "development-friendly",
-      "feasibility": 0.92,
-      "setting": 851
+      "feasibility": 0.94,
+      "setting": 827
     },
     {
       "id": "ag_f9b1d87d9b",
@@ -6432,6 +6977,13 @@
       "lng": -0.695987,
       "pinned": true,
       "agent_floor_m2": null,
+      "plot_stated": null,
+      "tenure": null,
+      "built": null,
+      "watch": [],
+      "plus": [],
+      "said": {},
+      "facts_read": false,
       "property_type": "detached",
       "beds": 4,
       "price": 850000,
@@ -6464,6 +7016,7 @@
         "plot": {}
       },
       "comps": [],
+      "pin_on_house": false,
       "dist_mi": 4.8,
       "est_low": 608766,
       "est_mid": 735576,
@@ -6558,7 +7111,7 @@
         "In your target area"
       ],
       "first_seen": "2026-12-25",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "price_history": [
         {
           "date": "2026-12-25",
@@ -6566,6 +7119,7 @@
         }
       ],
       "plot_m2": 896,
+      "plot_source": null,
       "footprints": {
         "main_m2": 267,
         "buildings": 1,
@@ -6599,6 +7153,13 @@
       "lng": -0.745216,
       "pinned": true,
       "agent_floor_m2": null,
+      "plot_stated": null,
+      "tenure": null,
+      "built": null,
+      "watch": [],
+      "plus": [],
+      "said": {},
+      "facts_read": false,
       "property_type": "house",
       "beds": 4,
       "price": 699950,
@@ -6631,16 +7192,17 @@
         "plot": {}
       },
       "comps": [],
+      "pin_on_house": false,
       "dist_mi": 5.3,
       "plot_confirmed": false,
       "value": null,
       "planning_potential": {
         "tags": [],
         "consented": false,
-        "classq": false,
+        "classq": true,
         "agri": false
       },
-      "score": 27,
+      "score": 30,
       "typology": "Candidate",
       "tier": "Low",
       "signals": {
@@ -6665,9 +7227,9 @@
           "note": "open market"
         },
         "Feasibility": {
-          "score": 75,
+          "score": 86,
           "max": 100,
-          "note": "\u00d70.75 \u00b7 development-friendly"
+          "note": "\u00d70.86 \u00b7 development-friendly \u00b7 78 approved / 13 refused nearby \u00b7 7 Class-Q approved nearby"
         }
       },
       "flags": [
@@ -6677,7 +7239,7 @@
         "In your target area"
       ],
       "first_seen": "2026-12-25",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "price_history": [
         {
           "date": "2026-12-25",
@@ -6685,10 +7247,20 @@
         }
       ],
       "plot_m2": null,
+      "plot_source": null,
       "constraints": [],
-      "permission": 0.75,
+      "planning": {
+        "n": 100,
+        "approved": 78,
+        "refused": 13,
+        "decided": 91,
+        "rate": 0.8571428571428571,
+        "classq_seen": 7,
+        "classq_approved": 7
+      },
+      "permission": 0.86,
       "permission_label": "development-friendly",
-      "feasibility": 0.75,
+      "feasibility": 0.86,
       "setting": 0
     },
     {
@@ -6700,6 +7272,13 @@
       "lng": -0.876818,
       "pinned": false,
       "agent_floor_m2": null,
+      "plot_stated": null,
+      "tenure": null,
+      "built": null,
+      "watch": [],
+      "plus": [],
+      "said": {},
+      "facts_read": false,
       "property_type": "house",
       "beds": 0,
       "price": 400000,
@@ -6778,7 +7357,7 @@
         "In your target area"
       ],
       "first_seen": "2026-11-04",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "price_history": [
         {
           "date": "2026-11-04",
@@ -6786,6 +7365,7 @@
         }
       ],
       "plot_m2": null,
+      "plot_source": null,
       "constraints": [
         "Article 4",
         "Conservation Area"
@@ -6805,155 +7385,6 @@
       "setting": 0
     },
     {
-      "id": "ag_3e49cf5f92",
-      "address": "Alma Way, Farnham, Surrey, GU9",
-      "postcode": "GU9 0QH",
-      "street": "Alma Way",
-      "lat": 51.235377,
-      "lng": -0.790166,
-      "pinned": true,
-      "agent_floor_m2": null,
-      "property_type": "detached",
-      "beds": 4,
-      "price": 750000,
-      "price_poa": false,
-      "status": "live",
-      "streetview_url": "",
-      "source": {
-        "portal": "agent",
-        "name": "Bridges",
-        "url": "https://www.bridges.co.uk/property/4-bedroom-property-for-sale-alma-way-farnham-surrey-hub262248/",
-        "agent": "Bridges",
-        "uprn": ""
-      },
-      "source_label": "AGENT",
-      "media": {
-        "photo_count": 1,
-        "has_floorplan": false,
-        "thumb_url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/17/43743/65248",
-        "photo_url": "https://www.bridges.co.uk/content/uploads/HUB262248_02.jpg"
-      },
-      "description_raw": "Bridges",
-      "enrichment": {
-        "market": {
-          "reductions": 0,
-          "is_reduced": false,
-          "status": "For Sale",
-          "dom": null,
-          "added_date": "2026-12-25T14:33:32Z"
-        },
-        "plot": {}
-      },
-      "comps": [],
-      "dist_mi": 3.1,
-      "est_low": 569572,
-      "est_mid": 572115,
-      "est_high": 593354,
-      "est_basis": "same street",
-      "est_n": 5,
-      "est_basis_type": "detached",
-      "est_matched_on": "bedrooms",
-      "local_comps": [
-        {
-          "addr": "40 Alma Way",
-          "price": 595000,
-          "year": "2025",
-          "adj": 572115,
-          "pc": "GU9 0QH"
-        },
-        {
-          "addr": "2 Alma Way",
-          "price": 625000,
-          "year": "2023",
-          "adj": 593354,
-          "pc": "GU9 0QN"
-        },
-        {
-          "addr": "1A Alma Way",
-          "price": 599950,
-          "year": "2023",
-          "adj": 569572,
-          "pc": "GU9 0QN"
-        },
-        {
-          "addr": "29 Alma Way",
-          "price": 485000,
-          "year": "2020",
-          "adj": 553231,
-          "pc": "GU9 0QN"
-        },
-        {
-          "addr": "36 Alma Way",
-          "price": 492000,
-          "year": "2019",
-          "adj": 599025,
-          "pc": "GU9 0QH"
-        }
-      ],
-      "plot_confirmed": false,
-      "value": {
-        "gap": -177885,
-        "pct": -31,
-        "verdict": "high"
-      },
-      "planning_potential": {
-        "tags": [],
-        "consented": false,
-        "classq": false,
-        "agri": false
-      },
-      "score": 27,
-      "typology": "Candidate",
-      "tier": "Low",
-      "signals": {
-        "Potential": {
-          "score": 15,
-          "max": 38,
-          "note": "362 m\u00b2 plot (0.9\u00d7 your home) \u00b7 not confirmed, counts for less"
-        },
-        "Value": {
-          "score": 5,
-          "max": 26,
-          "note": "asking \u00a3750k, similar homes about \u00a3572k"
-        },
-        "Fit": {
-          "score": 16,
-          "max": 21,
-          "note": "3.1 mi from home"
-        },
-        "Edge": {
-          "score": 0,
-          "max": 20,
-          "note": "open market"
-        },
-        "Feasibility": {
-          "score": 75,
-          "max": 100,
-          "note": "\u00d70.75 \u00b7 development-friendly"
-        }
-      },
-      "flags": [
-        "approx-location"
-      ],
-      "reasons": [
-        "In your target area"
-      ],
-      "first_seen": "2026-12-25",
-      "last_seen": "2026-12-25",
-      "price_history": [
-        {
-          "date": "2026-12-25",
-          "price": 750000
-        }
-      ],
-      "plot_m2": 362,
-      "constraints": [],
-      "permission": 0.75,
-      "permission_label": "development-friendly",
-      "feasibility": 0.75,
-      "setting": 790
-    },
-    {
       "id": "ag_3d43238fac",
       "address": "Amberley Farm Cottages, Amberley Lane, Milford, Godalming, GU8 5EB",
       "postcode": "GU8 5EB",
@@ -6962,6 +7393,13 @@
       "lng": -0.654517,
       "pinned": false,
       "agent_floor_m2": null,
+      "plot_stated": null,
+      "tenure": null,
+      "built": null,
+      "watch": [],
+      "plus": [],
+      "said": {},
+      "facts_read": false,
       "property_type": "house",
       "beds": 0,
       "price": 625000,
@@ -7040,7 +7478,7 @@
         "In your target area"
       ],
       "first_seen": "2026-08-08",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "price_history": [
         {
           "date": "2026-08-08",
@@ -7048,6 +7486,7 @@
         }
       ],
       "plot_m2": 1405,
+      "plot_source": null,
       "footprints": {
         "main_m2": 189,
         "buildings": 2,
@@ -7083,6 +7522,13 @@
       "lng": -0.672775,
       "pinned": false,
       "agent_floor_m2": null,
+      "plot_stated": null,
+      "tenure": null,
+      "built": null,
+      "watch": [],
+      "plus": [],
+      "said": {},
+      "facts_read": false,
       "property_type": "house",
       "beds": 0,
       "price": 500000,
@@ -7161,7 +7607,7 @@
         "In your target area"
       ],
       "first_seen": "2026-08-08",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "price_history": [
         {
           "date": "2026-08-08",
@@ -7169,6 +7615,7 @@
         }
       ],
       "plot_m2": null,
+      "plot_source": null,
       "constraints": [],
       "planning": {
         "n": 100,
@@ -7193,6 +7640,13 @@
       "lng": -0.65589,
       "pinned": true,
       "agent_floor_m2": null,
+      "plot_stated": null,
+      "tenure": null,
+      "built": null,
+      "watch": [],
+      "plus": [],
+      "said": {},
+      "facts_read": false,
       "property_type": "detached",
       "beds": 3,
       "price": 600000,
@@ -7225,6 +7679,7 @@
         "plot": {}
       },
       "comps": [],
+      "pin_on_house": false,
       "dist_mi": 6.8,
       "plot_confirmed": false,
       "value": null,
@@ -7271,7 +7726,7 @@
         "In your target area"
       ],
       "first_seen": "2026-12-25",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "price_history": [
         {
           "date": "2026-12-25",
@@ -7279,6 +7734,7 @@
         }
       ],
       "plot_m2": null,
+      "plot_source": null,
       "constraints": [],
       "planning": {
         "n": 100,
@@ -7303,6 +7759,13 @@
       "lng": -0.646964,
       "pinned": true,
       "agent_floor_m2": null,
+      "plot_stated": null,
+      "tenure": null,
+      "built": null,
+      "watch": [],
+      "plus": [],
+      "said": {},
+      "facts_read": false,
       "property_type": "detached",
       "beds": 2,
       "price": 525000,
@@ -7335,6 +7798,7 @@
         "plot": {}
       },
       "comps": [],
+      "pin_on_house": false,
       "dist_mi": 7.5,
       "plot_confirmed": false,
       "value": null,
@@ -7381,7 +7845,7 @@
         "In your target area"
       ],
       "first_seen": "2026-12-25",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "price_history": [
         {
           "date": "2026-12-25",
@@ -7389,6 +7853,7 @@
         }
       ],
       "plot_m2": null,
+      "plot_source": null,
       "constraints": [
         "AONB",
         "Conservation Area"
@@ -7416,6 +7881,13 @@
       "lng": -0.648887,
       "pinned": true,
       "agent_floor_m2": null,
+      "plot_stated": null,
+      "tenure": null,
+      "built": null,
+      "watch": [],
+      "plus": [],
+      "said": {},
+      "facts_read": false,
       "property_type": "house",
       "beds": 3,
       "price": 795000,
@@ -7448,16 +7920,17 @@
         "plot": {}
       },
       "comps": [],
+      "pin_on_house": false,
       "dist_mi": 7.4,
       "plot_confirmed": false,
       "value": null,
       "planning_potential": {
         "tags": [],
         "consented": false,
-        "classq": false,
+        "classq": true,
         "agri": false
       },
-      "score": 21,
+      "score": 24,
       "typology": "Candidate",
       "tier": "Low",
       "signals": {
@@ -7482,9 +7955,9 @@
           "note": "open market"
         },
         "Feasibility": {
-          "score": 67,
+          "score": 76,
           "max": 100,
-          "note": "\u00d70.67 \u00b7 mixed"
+          "note": "\u00d70.76 \u00b7 development-friendly \u00b7 81 approved / 15 refused nearby \u00b7 4 Class-Q approved nearby"
         }
       },
       "flags": [
@@ -7494,7 +7967,7 @@
         "In your target area"
       ],
       "first_seen": "2026-12-25",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "price_history": [
         {
           "date": "2026-12-25",
@@ -7502,12 +7975,22 @@
         }
       ],
       "plot_m2": null,
+      "plot_source": null,
       "constraints": [
         "Conservation Area"
       ],
-      "permission": 0.67,
-      "permission_label": "mixed",
-      "feasibility": 0.67,
+      "planning": {
+        "n": 100,
+        "approved": 81,
+        "refused": 15,
+        "decided": 96,
+        "rate": 0.84375,
+        "classq_seen": 6,
+        "classq_approved": 4
+      },
+      "permission": 0.76,
+      "permission_label": "development-friendly",
+      "feasibility": 0.76,
       "setting": 0
     },
     {
@@ -7519,6 +8002,13 @@
       "lng": -0.6446352162162159,
       "pinned": false,
       "agent_floor_m2": null,
+      "plot_stated": null,
+      "tenure": null,
+      "built": null,
+      "watch": [],
+      "plus": [],
+      "said": {},
+      "facts_read": false,
       "property_type": "detached",
       "beds": 4,
       "price": 0,
@@ -7649,7 +8139,7 @@
         "In your target area"
       ],
       "first_seen": "2026-12-16",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "price_history": [
         {
           "date": "2026-12-16",
@@ -7657,6 +8147,7 @@
         }
       ],
       "plot_m2": null,
+      "plot_source": null,
       "constraints": [
         "Conservation Area",
         "Green Belt"
@@ -7684,6 +8175,13 @@
       "lng": -0.610726,
       "pinned": false,
       "agent_floor_m2": null,
+      "plot_stated": null,
+      "tenure": null,
+      "built": null,
+      "watch": [],
+      "plus": [],
+      "said": {},
+      "facts_read": false,
       "property_type": "house",
       "beds": 0,
       "price": 699950,
@@ -7762,7 +8260,7 @@
         "In your target area"
       ],
       "first_seen": "2026-08-11",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "price_history": [
         {
           "date": "2026-08-11",
@@ -7770,6 +8268,7 @@
         }
       ],
       "plot_m2": null,
+      "plot_source": null,
       "constraints": [],
       "planning": {
         "n": 100,
