@@ -18,3 +18,5 @@ jobs:
       - run: python tests/test_plan.py
       - run: python tests/test_priorities.py
       - run: python tests/test_alerts.py
+      - run: python tests/test_sleepers.py
+      - run: python tests/test_weydon.py

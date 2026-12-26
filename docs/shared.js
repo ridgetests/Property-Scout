@@ -8,7 +8,7 @@ const esc = t => String(t==null?'':t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&
 
 // ---- The plan: Scout's own map, drawn like an architect's drawing from the building and
 // plot outlines it already holds (docs/plan.dat, made by build_plan.py). No map service.
-const HOME_LL=[51.1918,-0.8054], INK='#151515', RED='#E8412C', PAPER='#FBFBF8';
+const HOME_LL=[51.1918,-0.8054], SCHOOL_LL=[51.2020,-0.8144], SCHOOL_REACH_M=4350, INK='#151515', RED='#E8412C', PAPER='#FBFBF8';
 let PLAN=null;
 const merc=(lat,lng)=>{ const f=lat*Math.PI/180; return [(lng+180)/360, (1-Math.log(Math.tan(f)+1/Math.cos(f))/Math.PI)/2]; };
 async function loadPlan(){
@@ -81,6 +81,10 @@ function baseMap(){
     L.circle(HOME_LL,{radius:m,color:RED,weight:1,dashArray:'5 5',fill:false,interactive:false}).addTo(map);
     lab([HOME_LL[0]+m*.866/111320, HOME_LL[1]+m*.5/(111320*Math.cos(HOME_LL[0]*Math.PI/180))],'ring',k+' MI',40,18).addTo(map); });
   L.marker(HOME_LL,{interactive:false,keyboard:false,zIndexOffset:5e5,icon:L.divIcon({className:'',html:'<div class="you"></div><div class="youlab" style="margin:-22px 0 0 -4px;width:22px">YOU</div>',iconSize:[14,14],iconAnchor:[7,7]})}).addTo(map);
+  // Weydon School and how far last year's offers reached
+  L.circle(SCHOOL_LL,{radius:SCHOOL_REACH_M,color:INK,weight:1.5,dashArray:'2 6',fill:false,interactive:false}).addTo(map);
+  lab([SCHOOL_LL[0]+SCHOOL_REACH_M/111320, SCHOOL_LL[1]],'ring reach','WEYDON REACH',104,18).addTo(map);
+  L.marker(SCHOOL_LL,{interactive:false,keyboard:false,zIndexOffset:4e5,icon:L.divIcon({className:'',html:'<div class="school"></div><div class="youlab" style="margin:-22px 0 0 -18px;width:50px">WEYDON</div>',iconSize:[12,12],iconAnchor:[6,6]})}).addTo(map);
   L.control.scale({metric:false,imperial:true,position:'bottomleft',maxWidth:110}).addTo(map);
   const N=L.control({position:'topright'}); N.onAdd=()=>{ const d=L.DomUtil.create('div','north'); d.textContent='N'; d.setAttribute('aria-hidden','true'); return d; }; N.addTo(map);
   return map;

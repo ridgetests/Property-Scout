@@ -122,6 +122,11 @@ HOME_FLOOR_AREA_M2 = 144                 # home internal floor area (m2), from f
 HOME_FOOTPRINT_M2 = 72                   # home ground-floor footprint (m2) = 144 floor / 2 storeys. The
                                          # home is a SEMI, so its OS footprint is merged with the neighbour
                                          # and can't be read directly - this is the derived baseline.
+# Weydon School has no fixed catchment: places go by priority, then straight-line distance.
+# The furthest Year 7 offer was 4.52 km in 2024, 4.37 km in 2025 and 4.35 km in 2026 (Surrey's
+# allocation reports), so the reach moves a little each year. Check the year's figure.
+WEYDON = (51.2020, -0.8144)              # the school's main buildings, Weydon Lane
+WEYDON_REACH_KM = 4.35
 HOME_PLOT_M2 = 417                       # home plot (m2) in the same Land Registry layer used to
                                          # measure every candidate, so comparisons are like for like
 HOME_PLOT_OUTLINE = [[-6.98, 18.9], [-2.09, 7.78], [-1.4, 6.67], [-0.7, 5.56], [0.7, 3.34], [16.05, -11.12], [8.37, -18.9], [2.09, -13.34], [-3.49, -8.9], [-3.49, -7.78], [-11.16, 2.22], [-12.56, 4.45], [-13.26, 5.56], [-13.95, 6.67], [-14.65, 6.67], [-16.05, 8.9]]  # plot shape, centred metres
@@ -764,13 +769,13 @@ def analyze_buildings(parcel):
 def _excluded_type(typ):
     """True if a listing's type is NOT a detached house. Drops attached dwellings
     (semi/terrace/flat/maisonette/apartment) AND non-house types the estate-agent
-    feed shouldn't carry (bungalow, land/plot, development, farm/smallholding/
+    feed shouldn't carry (land/plot, development, farm/smallholding/
     equestrian, barn -- the barn engine handles those). A bare 'house'/'property'/
     'detached' is kept (pragmatic: the source often doesn't label detachment, so we
     keep the ambiguous ones rather than bin real detached houses)."""
     t = (typ or "").lower()
     return any(k in t for k in ("semi", "terrace", "flat", "maisonette", "apartment",
-                                "bungalow", "land", "plot", "development", "farm",
+                                "land", "plot", "development", "farm",
                                 "smallholding", "equestrian", "barn", "webpage"))
 
 
@@ -1027,6 +1032,48 @@ def own_plot(p, parcel):
     return area, ("pin" if p.get("pin_on_house") else None), parcel
 
 
+_NEEDS_WORK_RE = re.compile(r"(?:in need of|requir\w+|scope for|ready for)\s+(?:\w+\s+){0,3}?(?:moderni[sz]|updat|refurbish|renovat|improve|restor)"
+                            r"|opportunity to (?:moderni[sz]e|update|refurbish|renovate|improve|restore)\b"
+                            r"|renovation project|\bunmoderni[sz]ed\b|\bdated\b|blank canvas|put (?:your|their) own stamp|\bproject\b", re.I)
+_DONE_UP_RE = re.compile(r"(?:recently|newly|fully|completely|extensively|beautifully|stylishly|tastefully)\s+(?:and \w+ )?(?:refurbished|renovated|modernised|remodelled|updated|extended|rebuilt)"
+                         r"|immaculate|turn[- ]?key|show ?home|new(?:ly)?[- ]buil[td]|brand new|high specification|finished to (?:a|an) \w+ (?:standard|specification)", re.I)
+
+
+def school_fit(p):
+    """How well a home sits for Weydon School, 0 to 1, with the straight-line distance."""
+    lat, lng = p.get("lat"), p.get("lng")
+    if lat is None or p.get("approx_location"):
+        p["school_km"], p["in_reach"] = None, None
+        return 0.45, "distance to Weydon not known"
+    km = round(_haversine_mi(WEYDON, (lat, lng)) * 1.609344, 1)
+    p["school_km"], p["in_reach"] = km, km <= WEYDON_REACH_KM
+    if km <= WEYDON_REACH_KM:
+        return 1.0 - 0.35 * km / WEYDON_REACH_KM, f"{km} km from Weydon, inside last year\u2019s reach"
+    return max(0.0, 0.45 - 0.45 * (km - WEYDON_REACH_KM) / 3.0), f"{km} km from Weydon, beyond last year\u2019s reach ({WEYDON_REACH_KM} km)"
+
+
+def project_signal(p):
+    """Is this a doer-upper? 0 to 1 from what the agent says, the home's age and energy rating."""
+    desc = p.get("description_raw") or ""
+    watch, plus = p.get("watch") or [], p.get("plus") or []
+    built, band = p.get("built") or 0, str(p.get("epc_rating") or "").upper()[:1]
+    s, bits = 0.35, []
+    if "needs work" in watch or _NEEDS_WORK_RE.search(desc):
+        s = 0.85; bits.append("needs work, says the agent")
+    elif _DONE_UP_RE.search(desc) or built >= 2010:
+        s = 0.08; bits.append(f"built {built}" if built >= 2010 else "already done up, says the agent")
+    elif "probate" in (p.get("flags") or []):
+        s = 0.6; bits.append("probate, so often unmodernised")
+    if band in "EFG" and band:
+        s += 0.15; bits.append(f"energy rating {band}")
+    elif band in "AB" and band:
+        s -= 0.15; bits.append(f"energy rating {band}")
+    if "could extend" in plus:
+        s += 0.05
+    p["doer_upper"] = s >= 0.6
+    return max(0.0, min(1.0, s)), ", ".join(bits) or "no sign either way"
+
+
 def score_property(p):
     """Differentiated composite score across five axes. Feasibility is a
     placeholder (1.0) until the constraint layer (Green Belt / AONB) is added."""
@@ -1089,9 +1136,9 @@ def score_property(p):
     if psig["boost"]:
         potential = min(1.0, potential + psig["boost"])
         pot_note += " · " + psig["tags"][0].lower()
-    d = p.get("dist_mi")
-    fit = max(0.0, 1.0 - (d if d is not None else 6) / 12.0)
-    fit_note = f"{d} mi from home" if d is not None else "distance n/a"
+    fit, fit_note = school_fit(p)
+    p["fit"] = round(fit, 3)
+    project, proj_note = project_signal(p)
     edge, ebits = 0.0, []
     fl = p.get("flags") or []
     if "probate" in fl:
@@ -1119,11 +1166,12 @@ def score_property(p):
     # so the breakdown reconciles with the headline (the old bars summed to 140 and
     # never matched). The composite is numerically unchanged - only reporting is honest:
     # 0.45*85*pot + 0.30*85*val + 0.25*85*fit == old core*85.
-    pot_pts = 0.45 * 85 * potential   # up to ~38
-    val_pts = 0.30 * 85 * value       # up to ~26
-    fit_pts = 0.25 * 85 * fit         # up to ~21
-    edge_pts = edge * 100             # up to 20 (edge already capped at 0.20)
-    raw = pot_pts + val_pts + fit_pts + edge_pts
+    pot_pts = 34 * potential          # the plot and room to extend
+    proj_pts = 16 * project           # a doer-upper
+    val_pts = 22 * value
+    fit_pts = 18 * fit                # Weydon School
+    edge_pts = edge * 75              # up to 15 (edge already capped at 0.20)
+    raw = pot_pts + proj_pts + val_pts + fit_pts + edge_pts
     p["score"] = int(round(min(100, raw * feas)))
     perm = p.get("permission")
     setting = p.get("setting")
@@ -1156,10 +1204,11 @@ def score_property(p):
     p["typology"] = typ
     p["tier"] = "High" if p["score"] >= 62 else ("Medium" if p["score"] >= 48 else "Low")
     sig = {
-        "Potential": {"score": round(pot_pts), "max": 38, "note": pot_note},
-        "Value": {"score": round(val_pts), "max": 26, "note": val_note},
-        "Fit": {"score": round(fit_pts), "max": 21, "note": fit_note},
-        "Edge": {"score": round(edge_pts), "max": 20, "note": edge_note},
+        "Potential": {"score": round(pot_pts), "max": 34, "note": pot_note},
+        "Project": {"score": round(proj_pts), "max": 16, "note": proj_note},
+        "Value": {"score": round(val_pts), "max": 22, "note": val_note},
+        "Fit": {"score": round(fit_pts), "max": 18, "note": fit_note},
+        "Edge": {"score": round(edge_pts), "max": 15, "note": edge_note},
     }
     if perm is not None:
         # feasibility is a MULTIPLIER on the whole score, not an additive axis - show it
@@ -1354,6 +1403,7 @@ def _publish(props, conn=None):
          "count": len(props), "home_floor_m2": HOME_FLOOR_AREA_M2,
          "home_footprint_m2": HOME_FOOTPRINT_M2,
          "home_plot_m2": HOME_PLOT_M2, "min_plot_m2": MIN_PLOT_M2,
+         "school": {"name": "Weydon School", "at": list(WEYDON), "reach_km": WEYDON_REACH_KM},
          "home_plot_outline": HOME_PLOT_OUTLINE, "plot_check": plot_check(props),
          "properties": [_public_safe(p) for p in props]}, indent=2))
 
@@ -2975,9 +3025,9 @@ def enrich_listings(conn, props, budget):
 _KIND_NOUN = r"(?:\w+\s+){0,3}?(?:house|home|bungalow|cottage|property|residence|villa)"
 _KIND_RES = [
     ("flat", re.compile(r"\b(?:flat|apartment|maisonette|penthouse|studio)\b", re.I)),
-    ("bungalow", re.compile(r"\b(?:bungalow|chalet)\b", re.I)),
-    ("semi", re.compile(r"\bsemi[\s-]*detached\b", re.I)),
+    ("semi", re.compile(r"\bsemi[\s-]*detached\b", re.I)),          # before bungalow: a semi-detached bungalow is a semi
     ("terrace", re.compile(r"\bterraced?\b|\btown\s?house\b", re.I)),
+    ("bungalow", re.compile(r"\b(?:bungalow|chalet)\b", re.I)),
     ("detached", re.compile(r"\bdetached\b", re.I)),
 ]
 _KIND_DESC_RES = [

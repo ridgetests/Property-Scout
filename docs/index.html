@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default"/>
 <meta name="apple-mobile-web-app-title" content="Scout"/>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css"/>
-<link rel="stylesheet" href="scout.css?v=1"/>
+<link rel="stylesheet" href="scout.css?v=2"/>
 </head>
 <body>
 <div id="lock" class="lock" style="display:none">
@@ -32,8 +32,10 @@
 
 <nav class="views" aria-label="Show">
   <button class="pill on" data-f="all" onclick="setFilter('all')">All</button>
+  <button class="pill" id="rbtn" aria-pressed="true" onclick="toggleReach()">Weydon only</button>
   <button class="pill" data-f="off" onclick="setFilter('off')">Off-market</button>
   <button class="pill" data-f="drop" onclick="setFilter('drop')">Price drops</button>
+  <a class="pill" href="sleepers.html">Sleepers ›</a>
   <a class="pill" href="barns.html">Barns ›</a>
 </nav>
 <div class="toolrow">
@@ -83,7 +85,7 @@
 <div class="toast" id="toast"></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
-<script src="shared.js?v=1"></script>
+<script src="shared.js?v=2"></script>
 <div class="ov" id="addov" onclick="closeAdd()"></div>
 <div class="addsheet" id="addsheet">
   <h3>Add a place</h3>
@@ -106,7 +108,7 @@ const SIGNAL_LABELS = {
   equity_residual:"Equity / residual", plot_size:"Plot size", structural:"Structural potential",
   motivation:"Probate / seller", competition:"Low competition", location:"Location / schools",
   Planning:"Planning", Potential:"Plot and room to extend", Value:"Price against similar",
-  Fit:"Close to home", Edge:"Off-market or planning angle", Country:"Countryside", Feasibility:"Nearby planning"
+  Fit:"Close to Weydon School", Project:"A doer-upper", Edge:"Off-market or planning angle", Country:"Countryside", Feasibility:"Nearby planning"
 };
 const SRC_LABEL = {auction:"AUCTION","off-market":"OFF-MKT"};
 
@@ -136,6 +138,23 @@ function hd(p){const t=(p.property_type||'property').replace(/_/g,' ');return p.
 // Some listings give only a district ("GU10"). Their pin is the middle of that district, so
 // any distance from it would be invented.
 const mi = p => p.approx_location ? null : p.dist_mi;
+// Weydon has no fixed catchment. REACH is how far last year's offers went, so it's a guide.
+let SCHOOL={name:'Weydon School',at:[51.2020,-0.8144],reach_km:4.35}, reachOnly=LS.getItem('ps_reach')!=='0';
+const wey = p => p.school_km==null ? '' : p.in_reach ? 'Weydon '+p.school_km+' km' : 'Weydon '+p.school_km+' km, beyond reach';
+const needsWork = p => (p.watch||[]).includes('needs work') || p.doer_upper===true;
+const PROBATE_LETTER=`Dear Sir or Madam,
+
+I’m writing about the house you are handling as executor, and I’m sorry to be in touch at what may be a difficult time.
+
+My family lives locally and we are looking for a long-term home in this part of Farnham. If the house is to be sold, we would be glad to be considered. We could buy it as it stands, with no need to clear it or do any work first.
+
+There is no pressure at all, and please ignore this letter if it isn’t welcome.
+
+Kind regards,
+[Your name]
+[Phone or email]`;
+function copyText(t){ (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast('Letter copied'),()=>toast('Press and hold the letter to copy it')); }
+function toggleReach(){ reachOnly=!reachOnly; LS.setItem('ps_reach',reachOnly?'1':'0'); render(); }
 const offer = p => ((p.enrichment&&p.enrichment.market)||{}).status==='Under Offer';
 const isOff = p => !!p.is_probate || (p.source&&/^(auction|off-market)$/.test(p.source.portal||''));
 // Probate leads have no asking price: the feed's "price" is only the middle of an area
@@ -173,7 +192,7 @@ const plotShared = p => DATA.some(o=>o.id!==p.id&&o.plot_m2===p.plot_m2&&o.lat==
 // on the house, or the home's numbered address. No source means it was only found near by.
 const plotOK = p => !!p.plot_m2 && (p.plot_source==='agent' || (!!p.plot_source||(p.plot_source===undefined&&(p.plot_confirmed??true)&&exact(p))) && !plotShared(p));
 const PLOT_FROM={agent:'says the agent',pin:'measured at the agent’s map pin',address:'measured at this address'};
-const watchText = p => (p.watch||[]).length ? p.watch.map((w,i)=>i?w:w.charAt(0).toUpperCase()+w.slice(1)).join(', ') : '';
+const watchText = p => (p.watch||[]).filter(w=>w!=='needs work').length ? p.watch.filter(w=>w!=='needs work').map((w,i)=>i?w:w.charAt(0).toUpperCase()+w.slice(1)).join(', ') : '';
 const floorOdd = p => !!p.floor_area_m2 && (p.beds||0)>=2 && p.floor_area_m2<45;
 const floorOK = p => !!p.floor_area_m2 && (exact(p)||p.agent_floor_m2===p.floor_area_m2) && !floorOdd(p);
 const stat = p => ((p.enrichment&&p.enrichment.market)||{}).status;
@@ -186,6 +205,7 @@ function sureness(p){ return [
 function whyBits(p){
   const out=[], drop=priceDrop(p), pp=p.planning_potential||{}, f=p.footprints||{};
   if(p.is_probate) out.push('Probate, so it may sell before it’s advertised');
+  if((p.watch||[]).includes('needs work')) out.push('Needs work, says the agent'); else if(p.doer_upper) out.push('Could be a doer-upper');
   if(p.market_window) out.push(p.market_window.replace(/^Est\. on market/,'Estimated on market').replace(/~/g,'about '));
   if(p.by_auction) out.push('Sold by auction, so the price is only a guide');
   if(p.value&&p.value.verdict==='low') out.push(`Asking ${k(p.value.gap)} less than similar homes`);
@@ -195,7 +215,6 @@ function whyBits(p){
   if(p.plot_m2&&HOME_PLOT_M2){ const x=p.plot_m2/HOME_PLOT_M2;
     if(x>=1.3) out.push(plotOK(p)?`Plot ${x.toFixed(1)}× yours`:`Plot could be ${x.toFixed(1)}× yours`); }
   if(f.outbuilding==='large'&&plotOK(p)) out.push('Large outbuilding');
-  if(mi(p)!=null&&mi(p)<=2) out.push('Close to home');
   const plus=p.plus||[];
   if(plus.includes('could extend')) out.push('Room to extend, says the agent');
   if(plus.includes('annexe')) out.push('Has an annexe');
@@ -224,7 +243,7 @@ async function load(){
   try{
     const r = await fetch('https://ridgetests.github.io/Property-Scout/properties.json?t='+Date.now(),{cache:'no-store'});
     const j = await r.json();
-    DATA = j.properties||[]; ACC = j.plot_check||null; HOME_FLOOR = j.home_floor_m2||null; HOME_PLOT = j.home_plot_outline||null; HOME_PLOT_M2 = j.home_plot_m2||null; HOME_FOOTPRINT = j.home_footprint_m2||null;
+    DATA = j.properties||[]; ACC = j.plot_check||null; HOME_FLOOR = j.home_floor_m2||null; HOME_PLOT = j.home_plot_outline||null; HOME_PLOT_M2 = j.home_plot_m2||null; HOME_FOOTPRINT = j.home_footprint_m2||null; if(j.school) SCHOOL=j.school;
     document.getElementById('gen').textContent =
       'Updated '+new Date(j.generated_at).toLocaleDateString('en-GB',{day:'numeric',month:'short'});
     GEN=new Date(j.generated_at); LOADFAIL=false; rescore(); agentOptions();
@@ -240,7 +259,7 @@ function fitMap(){ if(!map) return; // open on the two miles or so around your d
 
 // ---- What matters to you. Scout scores every home 0 to 1 on each of these; the sliders only
 // change how much each one counts. At the starting positions the score is exactly Scout's own.
-const AXES=[['Potential',38],['Value',26],['Fit',21],['Edge',20],['Country',0]], WMAX=50, POINTS=105;
+const AXES=[['Potential',34],['Project',16],['Value',22],['Fit',18],['Edge',15],['Country',0]], WMAX=50, POINTS=105;
 const W0=Object.fromEntries(AXES);
 let W={...W0};
 try{ const w=JSON.parse(LS.getItem('ps_weights')||'null'); if(w) AXES.forEach(([a])=>{ if(Number.isFinite(w[a])) W[a]=Math.max(0,Math.min(WMAX,w[a])); }); }catch(e){}
@@ -251,7 +270,7 @@ const tuned=()=>AXES.some(([a,d])=>W[a]!==d)&&total(W)>0;
 const knowSetting=p=>p.setting!=null&&p.setting>=10;
 function axis(p,a){
   if(a==='Country') return knowSetting(p)?1-Math.min(1,p.setting/600):.4;
-  if(a==='Fit') return Math.max(0,1-(p.dist_mi==null?6:p.dist_mi)/12);
+  if(a==='Fit'&&p.fit!=null) return p.fit;
   const s=(p.signals||{})[a]; return s&&s.max?Math.min(1,s.score/s.max):.4; }
 const scoreWith=(p,w)=>AXES.reduce((t,[a])=>t+w[a]*axis(p,a),0)*POINTS/total(w)*(p.feasibility==null?1:p.feasibility);
 function rescore(){ const t=tuned();
@@ -326,16 +345,16 @@ function pick(id){
 }
 function dom_(p){ return (p.enrichment&&p.enrichment.market&&p.enrichment.market.dom)||0; }
 const PRICE_CAP = 850000, MIN_BEDS = 2;
-// keep only DETACHED HOUSES: drop attached dwellings AND non-house types (bungalow,
+// keep only DETACHED HOMES, bungalows included: drop attached dwellings AND non-house types (
 // land, development, farm, barn...). A bare 'house'/'property'/'detached' is kept --
 // the source often doesn't state detachment, so we keep the ambiguous ones for now.
 function offThesis(p){
   const t=(p.property_type||'').toLowerCase(), a=(p.address||'').toLowerCase();
-  return /semi|terrace|flat|maisonette|apartment|bungalow|land|plot|development|farm|smallholding|equestrian|barn|webpage/.test(t)
+  return /semi|terrace|flat|maisonette|apartment|land|plot|development|farm|smallholding|equestrian|barn|webpage/.test(t)
     || /\b(flat|apartment|maisonette)\b/.test(a)
     || t==='semi'||t==='flat'
     // many agents put the type only in the title, so check that too
-    || /(semi-detached|terraced?|town ?house|bungalow|land|plot)\b.*\bfor sale\b/.test(a)
+    || /(semi-detached|terraced?|town ?house|land|plot)\b.*\bfor sale\b/.test(a)
     || /^properties for sale/.test(a);
 }
 function visible(anyAgent){
@@ -343,13 +362,14 @@ function visible(anyAgent){
   const val=(id,d)=>+(document.getElementById(id)||{}).value||d;
   const min = val('ms',0), maxd = val('md',25);
   const so = (document.getElementById('sort')||{}).value || 'score';
-  TALLY={hidden:0,off:0,low:0,far:0};
+  TALLY={hidden:0,off:0,low:0,far:0,reach:0};
   const arr = DATA.filter(p => {
     if(dismissed.has(p.id)){ TALLY.hidden++; return false; }
     if(((p.is_probate||!p.price?p.est_low:p.price)>PRICE_CAP)||(p.beds&&p.beds<MIN_BEDS)||offThesis(p)){ TALLY.off++; return false; }
     if(ag&&srcName(p)!==ag) return false;
     if(filter==='off'&&!isOff(p)) return false;
     if(filter==='drop'&&!priceDrop(p)) return false;
+    if(reachOnly&&p.in_reach===false){ TALLY.reach++; return false; }
     if(p.score<min){ TALLY.low++; return false; }
     if(maxd<25&&!(mi(p)!=null&&mi(p)<=maxd)){ TALLY.far++; return false; }
     return true; });
@@ -363,7 +383,7 @@ function visible(anyAgent){
   return arr.sort(cmp);
 }
 let TALLY={};
-function clearFilters(){ document.getElementById('ag').value=''; document.getElementById('ms').value=0; document.getElementById('md').value=25; setFilter('all'); }
+function clearFilters(){ reachOnly=false; LS.setItem('ps_reach','0'); document.getElementById('ag').value=''; document.getElementById('ms').value=0; document.getElementById('md').value=25; setFilter('all'); }
 
 function render(){
   const ms=document.getElementById('ms'), md=document.getElementById('md'), so=document.getElementById('sort');
@@ -374,7 +394,8 @@ function render(){
   hb.style.display=dismissed.size?'block':'none'; hb.textContent='Bring back '+dismissed.size+' hidden';
   const v = visible(), L_ = document.getElementById('list');
   const n=TALLY.low+TALLY.far;
-  document.getElementById('count').textContent = LOADFAIL?'':v.length+(v.length===1?' home':' homes')+(document.getElementById('ag').value?' with this agent':'')+(n?', '+n+' hidden by filters':'')+(tuned()?', scored your way':'');
+  document.getElementById('count').textContent = LOADFAIL?'':v.length+(v.length===1?' home':' homes')+(document.getElementById('ag').value?' with this agent':'')+(TALLY.reach?', '+TALLY.reach+' beyond Weydon hidden':'')+(n?', '+n+' hidden by filters':'')+(tuned()?', scored your way':'');
+  const rb=document.getElementById('rbtn'); rb.setAttribute('aria-pressed',String(reachOnly)); rb.classList.toggle('on',reachOnly);
   if(map){
     markers.forEach(m=>map.removeLayer(m)); markers=[];
     v.forEach(p=>{
@@ -391,6 +412,7 @@ function render(){
     ? '<div class="empty">Couldn’t load the homes. Check your connection.<br><button class="toolbtn" onclick="load()">Try again</button></div>'
     : `<div class="empty">Nothing here with these filters.<br><button class="toolbtn" onclick="clearFilters()">Show all homes</button></div>`;
   L_.innerHTML = manHtml + (v.length?v.map(card).join(''):empty)
+    + (!LOADFAIL&&filter==='all'?'<a class="more" href="sleepers.html">Sleepers: big plots that aren’t for sale ›</a>':'')
     + (!LOADFAIL&&filter==='all'&&TALLY.off?`<p class="sub" style="padding:8px 4px;text-align:center">${TALLY.off} left out: wrong type of home, over ${k(PRICE_CAP)}, or under ${MIN_BEDS} beds.</p>`:'')
     + (!LOADFAIL&&filter==='all'?'<button class="dismisslink" onclick="openHealth()">Agents compared</button>':'');
 }
@@ -436,7 +458,7 @@ function card(p){
   const m = p.media||{}, aerial = m.thumb_url||'', photo = (/logo|yoast|placeholder/i.test(m.photo_url||'')?'':m.photo_url)||aerial;   // an agent's logo is not a photo
   const thumb = photo ? `<img src="${esc(photo)}" loading="lazy" alt="" onerror="${m.photo_url&&aerial?`this.onerror=()=>this.remove();this.src='${esc(aerial)}'`:'this.remove()'}"/>` : '';
   const saved = shortlist.some(s=>s.id==p.id), guess = sureness(p).filter(x=>!x[2]).map(x=>x[0].toLowerCase());
-  const meta = [hd(p), mi(p)!=null?mi(p)+' mi':'distance unknown', ageText(p)].filter(Boolean).join(' · ');
+  const meta = [hd(p), wey(p)||(mi(p)!=null?mi(p)+' mi':'distance unknown'), ageText(p)].filter(Boolean).join(' · ');
   return `<article class="card">
     <button class="open-hit" onclick="openDrawer('${p.id}')">
       <span class="ph">${thumb}</span>
@@ -460,6 +482,7 @@ function keyFacts(p){
   const ov=[], land=[], pv=[], con=[];
   // --- Overview: location, timing, status ---
   ov.push(`<div class="kfrow"><span>Location</span><b>${p.postcode||'\u2014'}${mi(p)!=null?` \u00b7 ${mi(p)} mi from home`:' \u00b7 district only'}</b></div>`);
+  if(p.school_km!=null) ov.push(`<div class="kfrow"><span>Weydon School</span><b>${p.school_km} km in a straight line<span class="cmp">${p.in_reach?'Inside':'Beyond'} last year’s furthest offer, ${SCHOOL.reach_km} km. It moves each year, so check with admissions.</span></b></div>`);
   if(p.market_window) ov.push(`<div class="kfrow"><span>Likely on market</span><b>${p.market_window}</b></div>`);
   if(p.owner_note&&!p.is_probate) ov.push(`<div class="kfrow"><span>Status</span><b>${p.owner_note}</b></div>`);
   // --- Planning & Value: estimated value ---
@@ -579,7 +602,7 @@ function openDrawer(id){
   document.getElementById('dc').innerHTML = `
     <div class="dh"><h2>${esc(cleanAddr(p))}</h2>
       <div class="m">${pmf(p)}</div>
-      <div class="s">${[hd(p),mi(p)!=null?mi(p)+' mi from home':'distance unknown',ageText(p)].filter(Boolean).map(esc).join(' \u00b7 ')}</div>${agentLine(p)}</div>
+      <div class="s">${[hd(p),wey(p)||(mi(p)!=null?mi(p)+' mi from home':'distance unknown'),ageText(p)].filter(Boolean).map(esc).join(' \u00b7 ')}</div>${agentLine(p)}</div>
     <div class="tabs">
       <button class="tab active" onclick="switchTab(this,0)">Overview</button>
       <button class="tab" onclick="switchTab(this,1)">Land</button>
@@ -590,7 +613,8 @@ function openDrawer(id){
     <div class="tabpanel active">
       <div class="decide">
         <div><h3>Why this one</h3><p>${esc(whyBits(p).join('. ')||'Nothing stands out yet')}.</p></div>
-        ${watchText(p)?`<div><h3>Watch out for</h3>${p.watch.map(w=>`<p class="watch">${esc(w.charAt(0).toUpperCase()+w.slice(1))}</p>${(p.said||{})[w]?`<p class="words">From the agent’s page: “…${esc(p.said[w])}…”</p>`:''}`).join('')}</div>`:''}
+        ${(p.watch||[]).includes('needs work')&&(p.said||{})['needs work']?`<div><h3>The work it needs</h3><p class="words">From the agent’s page: “…${esc(p.said['needs work'])}…”</p></div>`:''}
+        ${watchText(p)?`<div><h3>Watch out for</h3>${p.watch.filter(w=>w!=='needs work').map(w=>`<p class="watch">${esc(w.charAt(0).toUpperCase()+w.slice(1))}</p>${(p.said||{})[w]?`<p class="words">From the agent’s page: “…${esc(p.said[w])}…”</p>`:''}`).join('')}</div>`:''}
         <div><h3>How sure we are</h3><ul>${sureness(p).map(x=>`<li><span>${x[0]}</span><span class="${x[2]?'':'guess'}">${esc(x[1])}</span></li>`).join('')}</ul></div>
         <div><h3>What to do next</h3><p>${nextStep(p)}</p></div>
       </div>
@@ -622,6 +646,7 @@ function openDrawer(id){
       ${kf.contact || ((p.source_label==='PROBATE'||(p.source&&p.source.name==='The Gazette'))&&p.source&&p.source.url
         ? `<div class="kf"><div class="kfrow"><span>Executor / solicitor</span><b><a href="${p.source.url}" target="_blank" rel="noopener">Open the probate notice \u2197</a><span class="cmp">Contact details are in the public notice</span></b></div></div>`
         : `<p class="tabthin">No contact details on file for this lead yet.</p>`)}
+      ${p.is_probate?`<div class="decide"><div><h3>A letter to the executor</h3><p class="words">Change the words to sound like you. The executor’s address is in the notice.</p><pre class="letter">${esc(PROBATE_LETTER)}</pre></div></div><button class="ovbtn" onclick="copyText(PROBATE_LETTER)">Copy the letter</button>`:''}
       <div class="kf"><div class="kfrow"><span>Source</span><b>${esc((p.source&&(p.source.name||p.source.portal))||'\u2014')}${p.source_label?' \u00b7 '+esc(p.source_label):''}</b></div></div>
     </div>
 
