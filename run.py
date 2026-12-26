@@ -3128,6 +3128,56 @@ def fetch_rightmove_leads_safe():
         return []
 
 
+# Rightmove writes agents' names its own way; use Scout's, so their homes group together.
+_ALERT_AGENTS = {"bourne estate agents": "Bourne", "seymours estate agents": "Seymours (Godalming)", "winkworth": "Winkworth (Farnham)",
+                 "strutt & parker": "Strutt & Parker (Farnham)", "purplebricks": "Purplebricks (online / ex-Strike)"}
+
+
+def alert_to_property(h):
+    """A home from a Rightmove alert email (fetch_alerts.py) in the shape the engine scores."""
+    name = h.get("agent") or "Agent on Rightmove"
+    p = agent_to_property({
+        "address": h.get("address"), "postcode": h.get("postcode"), "price": h.get("price"), "beds": h.get("beds"),
+        "type": h.get("type"), "link": h.get("link"), "image": h.get("photo"), "price_reduced": h.get("reduced"),
+        "price_qualifier": h.get("price_qualifier"), "first_seen": h.get("first_seen"), "status": "Listed",
+        "source": _ALERT_AGENTS.get(name.lower(), name)})
+    if p:
+        p["source"]["portal"], p["source_label"] = "alert", "RIGHTMOVE ALERT"
+        p["source"]["seen"] = h.get("seen")
+    return p
+
+
+def fetch_alert_leads():
+    """Homes from Rightmove's own alert emails. Guarded: a failure can never break the run."""
+    if USE_MOCK:
+        return []
+    try:
+        from fetch_alerts import fetch_alert_listings
+        out = [p for p in (alert_to_property(h) for h in fetch_alert_listings()) if p]
+    except Exception as e:
+        print(f"- Rightmove alerts unavailable: {type(e).__name__}")
+        return []
+    print(f"- {len(out)} home(s) from Rightmove alerts")
+    return out
+
+
+def drop_known_alerts(alerts, others):
+    """Leave out alert homes Scout already has from the agent's own site, which says far more.
+    Same street, bedrooms and district, and either the same price or the same agent within 15%
+    (an alert is a snapshot, so the price may have moved since)."""
+    def key(p):
+        st = re.sub(r"[^a-z ]", "", (p.get("address") or "").split(",")[0].lower())
+        return " ".join(st.split()), p.get("beds"), (p.get("postcode") or "").split(" ")[0].upper()
+    known = {}
+    for p in others:
+        known.setdefault(key(p), []).append(p)
+
+    def same(a, b):
+        x, y = a.get("price") or 0, b.get("price") or 0
+        return x == y or ((a["source"].get("agent") == (b.get("source") or {}).get("agent")) and abs(x - y) <= 0.15 * max(x, y))
+    return [a for a in alerts if not any(same(a, b) for b in known.get(key(a), []))]
+
+
 def _source_rank(p):
     # richest-first so dedup keeps the best copy: Rightmove (real coords/type/status/photos)
     # > agent website > Homedata/other.
@@ -3175,6 +3225,7 @@ def main():
 
     agent_leads = fetch_agent_leads()
     rightmove_leads = fetch_rightmove_leads_safe()
+    alert_leads = fetch_alert_leads()
 
     rows = fetch_listings(conn)
     print(f"- {len(rows)} Homedata listing(s) fetched")
@@ -3186,8 +3237,11 @@ def main():
             props.append(p)
     props.extend(agent_leads)       # agent-website listings run through the same pipeline
     props.extend(rightmove_leads)   # Rightmove/Firecrawl: complete on-market coverage
+    new_alerts = drop_known_alerts(alert_leads, props)
+    if alert_leads:
+        print(f"- Rightmove alerts: {len(new_alerts)} new to Scout, {len(alert_leads) - len(new_alerts)} already known")
     before = len(props)
-    props = _dedup_sources(props)
+    props = _dedup_sources(props) + new_alerts
     print(f"- {len(props)} listing(s) to process "
           f"({before - len(agent_leads) - len(rightmove_leads)} Homedata + {len(agent_leads)} agent "
           f"+ {len(rightmove_leads)} Rightmove; {before - len(props)} cross-source dupes removed)")
