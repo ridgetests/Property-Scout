@@ -226,7 +226,7 @@ function sureness(p){ return [
 function whyBits(p){
   const out=[], drop=priceDrop(p), pp=p.planning_potential||{}, f=p.footprints||{};
   if(p.is_probate) out.push('Probate, so it may sell before it’s advertised');
-  if((p.watch||[]).includes('needs work')) out.push('Needs work, says the agent'); else if(p.doer_upper) out.push('Could be a doer-upper');
+  if((p.watch||[]).includes('needs work')) out.push('Needs work, says the agent'); else if((p.photo_look||{}).look==='dated') out.push('Photos look dated'); else if(p.doer_upper) out.push('Could be a doer-upper');
   if(p.market_window) out.push(p.market_window.replace(/^Est\. on market/,'Estimated on market').replace(/~/g,'about '));
   if(p.by_auction) out.push('Sold by auction, so the price is only a guide');
   if(p.value&&p.value.verdict==='low') out.push(`Asking ${k(p.value.gap)} less than similar homes`);
@@ -647,6 +647,7 @@ function openDrawer(id){
       <div class="decide">
         <div><h3>Why this one</h3><p>${esc(whyBits(p).join('. ')||'Nothing stands out yet')}.</p></div>
         ${(p.watch||[]).includes('needs work')&&(p.said||{})['needs work']?`<div><h3>The work it needs</h3><p class="words">From the agent’s page: “…${esc(p.said['needs work'])}…”</p></div>`:''}
+        ${p.photo_look?`<div><h3>What the photos suggest</h3><p>${{dated:'Looks dated',mixed:'Some of it looks dated',modern:'Looks modern'}[p.photo_look.look]}${(p.photo_look.rooms||[]).length?', '+p.photo_look.rooms.join(' and ')+' especially':''}.</p><p class="words">A computer’s first impression from ${p.photo_look.n} indoor photos. It sees decor, not damp, wiring or structure.</p></div>`:''}
         ${watchText(p)?`<div><h3>Watch out for</h3>${p.watch.filter(w=>w!=='needs work').map(w=>`<p class="watch">${esc(w.charAt(0).toUpperCase()+w.slice(1))}</p>${(p.said||{})[w]?`<p class="words">From the agent’s page: “…${esc(p.said[w])}…”</p>`:''}`).join('')}</div>`:''}
         <div><h3>How sure we are</h3><p><b>${band(p.score)}.</b> ${rangeText(p)?esc(rangeText(p))+'.':'Scored '+p.score+' of 100 on confirmed facts.'}</p><ul>${sureness(p).map(x=>`<li><span>${x[0]}</span><span class="${x[2]?'':'guess'}">${esc(x[1])}</span></li>`).join('')}</ul></div>
         <div><h3>What to do next</h3><p>${nextStep(p)}</p></div>

@@ -32,6 +32,10 @@ check("'fully refurbished' is not a project", sig(description_raw="A fantastic o
 check("a new build is not a project", sig(built=2019)[1], "built 2019")
 check("probate leans towards a project", 0.5 < sig(flags=["probate"])[0] < 0.85, True)
 check("a poor energy rating adds to it", sig(watch=["needs work"], epc_rating="F")[0] > sig(watch=["needs work"])[0] - 1e-9 and "energy rating F" in sig(epc_rating="F")[1], True)
+run._PHOTO_READ = {"d": {"look": "dated", "rooms": ["kitchen"], "n": 6}, "m": {"look": "modern", "n": 6}, "x": {"look": None, "n": 1}}
+check("dated photos count when the agent says nothing", (sig(id="d"), sig(id="m"), sig(id="x")[1]), ((0.65, "photos look dated"), (0.15, "photos look modern"), "no sign either way"))
+check("modern photos temper 'needs work'; dated ones back it up", [round(sig(id=i, watch=["needs work"])[0], 2) for i in "dm"], [0.95, 0.65])
+run._PHOTO_READ = {}
 check("nothing known sits in the middle", sig()[0], 0.35)
 
 check("a detached bungalow is kept, a semi-detached one isn't",
