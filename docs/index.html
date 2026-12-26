@@ -318,7 +318,7 @@ function pick(id){
   if(d!=null){ const a=L.latLng(HOME_LL), b=L.latLng(p.lat,p.lng);
     dimLayers.push(L.polyline([a,b],{color:RED,weight:1.5,interactive:false}).addTo(map));
     dimLayers.push(L.marker([(a.lat+b.lat)/2,(a.lng+b.lng)/2],{interactive:false,keyboard:false,zIndexOffset:9e5,icon:L.divIcon({className:'',html:`<div class="plab dim" style="width:54px">${d} MI</div>`,iconSize:[54,21],iconAnchor:[27,-8]})}).addTo(map)); }
-  const ph=(p.media||{}).photo_url||(p.media||{}).thumb_url;
+  const ph=(/logo|yoast|placeholder/i.test((p.media||{}).photo_url||'')?'':(p.media||{}).photo_url)||(p.media||{}).thumb_url;
   mc.innerHTML=`${ph?`<img src="${esc(ph)}" alt="" onerror="this.remove()"/>`:''}<div class="mt"><div class="mn">${esc(cleanAddr(p))}</div>
     <div class="ms">${esc([d!=null?d+' miles '+compass(p)+' of you':'Exact spot not known',p.price?k(p.price):null,offer(p)?'Under offer':null,(p.watch||[])[0]].filter(Boolean).join(' \u00b7 '))}</div><div class="mrow">${agentLine(p)}<span class="mo">Open</span></div></div>
     <div class="msc">${p.score}<small>of 100</small></div>`;
@@ -433,7 +433,7 @@ function agentOptions(){ const s=document.getElementById('ag'), was=s.value, nam
   s.innerHTML='<option value="">All agents</option>'+names.map(n=>`<option value="${esc(n)}">${esc(n==='The Gazette'?'Probate notices':shortName(n))}</option>`).join('');
   s.value=names.includes(was)?was:''; }
 function card(p){
-  const m = p.media||{}, aerial = m.thumb_url||'', photo = m.photo_url||aerial;
+  const m = p.media||{}, aerial = m.thumb_url||'', photo = (/logo|yoast|placeholder/i.test(m.photo_url||'')?'':m.photo_url)||aerial;   // an agent's logo is not a photo
   const thumb = photo ? `<img src="${esc(photo)}" loading="lazy" alt="" onerror="${m.photo_url&&aerial?`this.onerror=()=>this.remove();this.src='${esc(aerial)}'`:'this.remove()'}"/>` : '';
   const saved = shortlist.some(s=>s.id==p.id), guess = sureness(p).filter(x=>!x[2]).map(x=>x[0].toLowerCase());
   const meta = [hd(p), mi(p)!=null?mi(p)+' mi':'distance unknown', ageText(p)].filter(Boolean).join(' · ');

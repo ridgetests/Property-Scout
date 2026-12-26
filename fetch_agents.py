@@ -853,6 +853,30 @@ def extract_jsonld(html: str) -> dict:
     return out
 
 
+_NOT_PHOTO_RE = re.compile(r"logo|favicon|icon|placeholder|sprite|avatar|homepage|banner|no-?image|coming-?soon|yoast|default", re.I)
+_IMG_URL_RE = re.compile(r"https?:\\?/\\?/[^\"'\s)<>]+?\.(?:jpe?g|webp|png)", re.I)
+_REF_RE = re.compile(r"[a-z]{3}\d{6}", re.I)
+
+
+def poor_image(url) -> bool:
+    """No photo, or the agent's logo standing in for one."""
+    return not url or bool(_NOT_PHOTO_RE.search(str(url).split("//", 1)[-1].partition("/")[2]))
+
+
+def best_photo(page_html: str, url: str, first=None):
+    """The home's own photo. Some sites give their logo as the page's share image, or none at
+    all; then take the first photo on the page filed under this home's reference."""
+    if not poor_image(first):
+        return first
+    seen = [u.replace("\\/", "/") for u in _IMG_URL_RE.findall(page_html or "")]
+    seen = [html.unescape(u) for u in dict.fromkeys(seen) if not poor_image(u)]
+    refs = [m.lower() for m in _REF_RE.findall(url or "")]
+    for u in seen:
+        if any(ref in u.lower() for ref in refs):
+            return u
+    return next((u for u in seen if re.search(r"/(?:properties|pictures)/", u, re.I)), None)
+
+
 def extract_meta(html: str) -> dict:
     """OpenGraph / meta fallback."""
     out = {}
@@ -1273,6 +1297,7 @@ def extract_listing(page_html: str, url: str) -> dict:
     for k in ("address", "price", "image"):
         if not rec.get(k) and meta.get(k):
             rec[k] = meta[k]
+    rec["image"] = best_photo(page_html, url, rec.get("image"))
 
     text = _visible_text(page_html)
     # decode entities in the combined blob too: og:title/description come through raw, so
@@ -1559,7 +1584,8 @@ def run_agent(fetcher: Fetcher, agent: dict, state: dict, listed: frozenset = fr
         if rec is None:
             rank = 0 if close and not old(e) else 5
         elif e["loc"] in listed and (rec.get("v", 1) < PARSER_V or rec.get("fv", 0) < FACTS_V
-                                     or _days_since(rec.get("read_at")) >= RECHECK_DAYS):
+                                     or _days_since(rec.get("read_at")) >= RECHECK_DAYS
+                                     or (poor_image(rec.get("image")) and _days_since(rec.get("read_at")) >= 0.9)):
             rank = -1                         # on Scout's list: get these right before anything else
         elif rec.get("v", 1) < PARSER_V:
             rank = 7 if gone else 1 if close else 6

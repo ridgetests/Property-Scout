@@ -161,6 +161,15 @@ site = Site()
 f.run_agent(site, agent, state)
 check("re-reads old patch homes", sum("farnham" in u for u in site.reads), f.MAX_DETAIL_FETCHES_PER_AGENT)
 
+# photos: a logo is not a photo
+page = '<meta property="og:image" content="https://a.co/uploads/agent-logo-blue.jpeg"><img src="https://a.co/img/homepage-mobile.webp">' \
+       '<img src="https://cdn.co/pictures/XYZ/26/OTH260001_01.jpg"><img src="https://cdn.co/pictures/BWF/26/BWF260343_23.jpg">'
+check("skips the logo, finds this home's photo", f.best_photo(page, "https://a.co/display/bwf260343/", "https://a.co/uploads/agent-logo-blue.jpeg"),
+      "https://cdn.co/pictures/BWF/26/BWF260343_23.jpg")
+check("keeps a good share image", f.best_photo(page, "https://a.co/x", "https://a.co/uploads/HUB212181_19.jpg"), "https://a.co/uploads/HUB212181_19.jpg")
+check("no reference: first photo filed as a property", f.best_photo(page, "https://a.co/house-in-farnham", None), "https://cdn.co/pictures/XYZ/26/OTH260001_01.jpg")
+check("nothing usable", f.best_photo("<p>hi</p>", "https://a.co/x", None), None)
+
 # homes on Scout's own list come first, even outside the patch; known sold ones come last
 f.gather_candidate_urls = lambda *_: far + near + [{"loc": "https://x/home/farnham-new", "lastmod": "1"}]
 shown, sold = "https://x/home/woking-3", "https://x/home/farnham-5"
