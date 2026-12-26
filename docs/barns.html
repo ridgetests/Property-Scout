@@ -2,273 +2,247 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"/>
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"/>
-<title>PropertyScout — Barns</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<title>PropertyScout: Barns</title>
 <meta name="theme-color" content="#1c1c1a"/>
+<link rel="manifest" href="manifest.json"/>
 <link rel="apple-touch-icon" href="icon-180.png"/>
 <meta name="apple-mobile-web-app-capable" content="yes"/>
+<meta name="mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-status-bar-style" content="default"/>
+<meta name="apple-mobile-web-app-title" content="Scout"/>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css"/>
+<link rel="stylesheet" href="scout.css?v=1"/>
 <style>
-  :root{ --bg:#FAFAFA; --surface:#fff; --line:#e7e5e0; --line2:#d6d3cc;
-    --ink:#1c1c1a; --muted:#6b6a66; --hint:#9a988f;
-    --ok:#16a34a; --no:#dc2626; --unk:#94a3b8; }
-  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-  html,body{height:100%}
-  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,sans-serif;background:var(--bg);color:var(--ink);display:flex;flex-direction:column}
-  .lock{position:fixed;inset:0;z-index:1000;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:24px}
-  .lockbox{width:100%;max-width:300px;text-align:center}
-  .lockbox h2{margin:0 0 4px;font-size:22px}
-  .lockbox p{color:var(--muted);margin:0 0 16px;font-size:14px}
-  .lockbox input{width:100%;padding:13px;border:1px solid var(--line2);border-radius:10px;font-size:16px;margin-bottom:10px;background:var(--surface);color:var(--ink)}
-  .lockbox button{width:100%;padding:13px;border:none;border-radius:10px;background:#0a84ff;color:#fff;font-size:15px;font-weight:600;cursor:pointer}
-  .lockerr{color:#ff3b30;font-size:13px;margin-top:10px}
-  header{background:var(--surface);border-bottom:.5px solid var(--line);padding:10px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex:0 0 auto}
-  header h1{font-size:15px;font-weight:600;letter-spacing:-.01em}
-  header .sub{font-size:11px;color:var(--hint)}
-  header a.back{font-size:13px;color:#0a84ff;text-decoration:none}
-  .bar{background:var(--surface);border-bottom:.5px solid var(--line);padding:8px 16px;display:flex;align-items:center;gap:12px;flex:0 0 auto;font-size:12px;color:var(--muted);flex-wrap:wrap}
-  .bar label{display:flex;align-items:center;gap:6px;cursor:pointer}
-  .leg{display:inline-flex;align-items:center;gap:4px}
-  .dot{width:10px;height:10px;border-radius:50%;display:inline-block}
-  #map{flex:1 1 auto;min-height:0}
-  .homeicon{font-size:20px;line-height:26px;text-align:center;filter:drop-shadow(0 1px 2px rgba(0,0,0,.6))}
-  .pop{font-family:inherit;min-width:190px}
-  .pop b{font-size:13px}
-  .pop .row{font-size:12px;color:var(--muted);margin-top:3px}
-  .pop .badge{display:inline-block;font-size:11px;font-weight:600;border-radius:6px;padding:2px 7px;margin-top:6px;color:#fff}
-  .pop .links{margin-top:8px;display:flex;gap:8px}
-  .pop .links a{font-size:12px;color:#0a84ff;text-decoration:none;font-weight:600}
-  .pop .slbtn{margin-top:8px;width:100%;padding:8px;border:1px solid var(--line2);border-radius:8px;
-    background:var(--surface);color:var(--ink);font-size:13px;font-weight:600;cursor:pointer}
-  .pop .slbtn.on{background:#fef9c3;border-color:#eab308;color:#854d0e}
-  .pop .rmbtn{margin-top:6px;width:100%;padding:7px;border:1px solid var(--line2);border-radius:8px;
-    background:var(--surface);color:#dc2626;font-size:12.5px;font-weight:600;cursor:pointer}
-  .pop details.steps{margin-top:8px}
-  .pop details.steps summary{font-size:12px;font-weight:600;color:#0a84ff;cursor:pointer}
-  .pop details.steps ol{margin:6px 0 0;padding-left:16px;font-size:11.5px;color:var(--ink);line-height:1.5}
-  .pop details.steps li{margin-bottom:4px}
-  .pop details.steps a{color:#0a84ff;font-weight:600;text-decoration:none}
-  footer{background:var(--surface);border-top:.5px solid var(--line);padding:6px 16px;font-size:10px;color:var(--hint);flex:0 0 auto;line-height:1.4}
+  /* only what the homes page doesn't have: square pins for planning records */
+  .pin.sq{border-radius:3px}
+  .more{width:100%;min-height:48px;border:1.5px solid #151515;background:none;font:inherit;font-size:15px;font-weight:600;color:#151515;cursor:pointer}
+  .decide ol{padding-left:20px;display:flex;flex-direction:column;gap:8px}
+  .decide ol li{display:list-item;border:none;padding:0}
+  .decide a,.kfrow a{color:#0066cc}
+  .check{display:flex;align-items:center;gap:10px;min-height:44px;font-size:14px;color:var(--ink)!important;width:auto!important;white-space:normal!important}
+  .check input{width:22px;height:22px;accent-color:var(--ink);flex:none}
 </style>
 </head>
 <body>
 <div id="lock" class="lock" style="display:none">
-  <div class="lockbox"><h2>PropertyScout</h2><p>Enter passcode</p>
-    <input id="pc" type="password" inputmode="numeric" onkeydown="if(event.key==='Enter')unlock()" placeholder="Passcode">
+  <div class="lockbox">
+    <h2>PropertyScout</h2>
+    <p>Enter passcode</p>
+    <input id="pc" type="password" inputmode="text" autocomplete="off" autocapitalize="none" aria-label="Passcode"
+           onkeydown="if(event.key==='Enter')unlock()" placeholder="Passcode">
     <button onclick="unlock()">Unlock</button>
     <div id="lockerr" class="lockerr" style="display:none">Incorrect passcode</div>
   </div>
 </div>
-
 <header>
-  <div><h1>Barn candidates · Class Q</h1><div class="sub" id="sub">loading…</div></div>
-  <a class="back" href="index.html">‹ Scout</a>
+  <div><h1>PropertyScout</h1><div class="gen">Barns that could become homes</div></div>
 </header>
-<div class="bar">
-  <label><input type="checkbox" id="onlyElig" checked onchange="draw()"> Eligible only</label>
-  <label style="display:none"><input type="checkbox" id="hHouse" onchange="draw()"> Hide house-like (LIDAR)</label>
-  <label><input type="checkbox" id="showPlan" checked onchange="draw()"> Planning leads</label>
-  <label><input type="checkbox" id="shortOnly" onchange="draw()"> ★ Shortlist only</label>
-  <span id="restoreBar" class="leg" style="display:none;cursor:pointer;color:#0a84ff;font-weight:600" onclick="restoreBarns()"></span>
-  <label id="distTog" style="display:none"><input type="checkbox" id="showDist" checked onchange="draw()"> Distress signals</label>
-  <span class="leg"><span class="dot" style="background:var(--ok)"></span>eligible barn</span>
-  <span class="leg"><span class="dot" style="background:var(--no)"></span>excluded</span>
-  <span class="leg"><span class="dot" style="background:#f59e0b"></span>approved, dormant</span>
-  <span class="leg"><span class="dot" style="background:#7c3aed"></span>refused</span>
-  <span class="leg"><span class="dot" style="background:#e11d48"></span>receiver / distress</span>
-  <span class="leg">🏠 home</span>
-  <span class="leg"><span style="display:inline-block;width:14px;border-top:2px dashed #38bdf8"></span>search area</span>
+<nav class="views" aria-label="Show">
+  <a class="pill" href="index.html">‹ Homes</a>
+  <button class="pill on" data-f="barns" aria-pressed="true" onclick="setView('barns')">Barns</button>
+  <button class="pill" data-f="plan" aria-pressed="false" onclick="setView('plan')">Planning</button>
+  <button class="pill" data-f="short" aria-pressed="false" onclick="setView('short')">Shortlist</button>
+</nav>
+<div class="toolrow">
+  <div class="count" id="count" aria-live="polite">Loading…</div>
+  <button class="toolbtn" id="fbtn" aria-expanded="false" aria-controls="filters" onclick="toggleFilters()">Filter</button>
+  <button class="toolbtn" id="abtn" aria-pressed="false" onclick="toggleAerial()">Aerial</button>
+  <button class="toolbtn" id="mbtn" aria-pressed="true" onclick="toggleMap()">Map</button>
+</div>
+<div class="filters" id="filters" hidden>
+  <div class="frow"><label for="sort">Sort by</label>
+  <select id="sort" class="sortsel" onchange="render(true)">
+    <option value="fit">Best fit</option><option value="dist">Nearest</option><option value="size">Largest</option><option value="price">Cheapest guide</option>
+  </select></div>
+  <div class="frow"><label for="md">Within</label>
+    <input type="range" id="md" min="1" max="10" value="10" oninput="render(true)"/><span class="fv" id="dv">Any</span></div>
+  <label class="check"><input type="checkbox" id="ruled" onchange="render(true)"> Include barns that are ruled out, such as in the Surrey Hills</label>
+  <label class="check"><input type="checkbox" id="farm" onchange="render(true)"> Include planning records that aren’t for homes</label>
+  <button id="hid" class="hid" onclick="restoreBarns()" style="display:none"></button>
 </div>
 <div id="map"></div>
-<footer id="attrib">Building outlines © OpenStreetMap contributors (ODbL) · Parcels © HM Land Registry (INSPIRE) · Designations © planning.data.gov.uk · Imagery © Esri. Class-Q eligibility is a triage flag, not planning advice — verify before acting.</footer>
+<div id="mapcard" hidden role="button" tabindex="0"></div>
+<div class="list" id="list"></div>
+
+<div class="overlay" id="ov" onclick="closeDrawer()"></div>
+<div class="drawer" id="drawer"><div class="dhandle" onclick="closeDrawer()"><div class="handle"></div><button class="dback" onclick="event.stopPropagation();closeDrawer()">‹ Back to list</button></div><div id="dc"></div></div>
+<div class="toast" id="toast"></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="shared.js?v=1"></script>
 <script>
-// --- passcode gate: shares localStorage with the main app, so unlocking Scout unlocks this too ---
-function _h(s){let h=5381;for(let i=0;i<s.length;i++)h=((h*33)^s.charCodeAt(i))>>>0;return h;}
-const PASS_H=4157867882;
-function unlock(){const v=document.getElementById('pc').value;
-  if(_h(v)===PASS_H){localStorage.setItem('ps_auth',String(PASS_H));document.getElementById('lock').style.display='none';boot();}
-  else{document.getElementById('lockerr').style.display='block';}}
-function gate(){ if(localStorage.getItem('ps_auth')===String(PASS_H)){boot();} else {document.getElementById('lock').style.display='flex';} }
+let BARNS=[], PLANS=[], view='barns', map, markers=[], picked=null, dimLayers=[], aerialLayer=null, showing=20, failed=false;
+const read=key=>{ try{ return JSON.parse(LS.getItem(key)||'[]')||[]; }catch(e){ return []; } };
+let SHORT=read('ps_barn_short'), HIDDEN=read('ps_barn_dismissed');
+const el=id=>document.getElementById(id), cap=t=>t?t[0].toUpperCase()+t.slice(1):'';
+const miles=(lat,lng)=>Math.round(Math.hypot((lat-HOME_LL[0])*111320,(lng-HOME_LL[1])*111320*Math.cos(HOME_LL[0]*Math.PI/180))/160.9344)/10;
 
-// Home anchor + the search-area outline, for orientation. (Mirrors run.py HOME /
-// AREA_POLYGON; refresh if that polygon is ever widened.)
-const HOME_LABEL='Home';
-const HOME=[51.1918,-0.8054];   // postcode centre, not the house (public repo)
-const AREA_POLY=[[51.1126,-0.8303],[51.1502,-0.8904],[51.2691,-0.912],[51.2876,-0.8437],
-  [51.2327,-0.6324],[51.1846,-0.5961],[51.1498,-0.628],[51.1231,-0.6991]];
-let MAP, LAYER, PLAYER, DLAYER, DATA=[], PLAN=[], HEIGHTS={}, DISTRESS=[];
-// shortlist of barns to investigate (persisted on this device)
-let SHORT = JSON.parse(localStorage.getItem('ps_barn_short')||'[]');
-const bKey = c => c.lat+','+c.lon;
-const isShort = k => SHORT.indexOf(k)>=0;
-function toggleShort(k){
-  const i=SHORT.indexOf(k);
-  if(i>=0) SHORT.splice(i,1); else SHORT.push(k);
-  localStorage.setItem('ps_barn_short', JSON.stringify(SHORT));
-  draw();
-}
-// removed / no-go barns (hidden from the map; restorable)
-let DISMISS = JSON.parse(localStorage.getItem('ps_barn_dismissed')||'[]');
-const isDismissed = k => DISMISS.indexOf(k)>=0;
-function dismissBarn(k){
-  if(!isDismissed(k)) DISMISS.push(k);
-  const si=SHORT.indexOf(k); if(si>=0){ SHORT.splice(si,1); localStorage.setItem('ps_barn_short',JSON.stringify(SHORT)); }
-  localStorage.setItem('ps_barn_dismissed', JSON.stringify(DISMISS));
-  if(MAP) MAP.closePopup();
-  draw();
-}
-function restoreBarns(){ DISMISS=[]; localStorage.removeItem('ps_barn_dismissed'); draw(); }
-// distress-signal styling (Gazette: receiver = hottest)
-const DCOL={receiver:'#e11d48',administration:'#f97316',winding_up:'#a16207'};
-const DLABEL={receiver:'Receiver appointed (pre-repossession)',administration:'Company in administration',winding_up:'Winding-up / liquidation'};
-// planning-lead pin colours by category (hottest = gold)
-const PCOL={approved_dormant:'#f59e0b',approved_lapsed:'#ea580c',refused:'#7c3aed',
-  approved_recent:'#0a84ff',pending:'#64748b',other:'#94a3b8'};
-const PLABEL={approved_dormant:'Approved but dormant (hottest)',approved_lapsed:'Approved, window lapsed',
-  refused:'Refused (maybe fixable)',approved_recent:'Approved recently',pending:'Pending',other:'Other'};
-function dwellings(c){ if(c.max_dwellings) return c.max_dwellings;
-  return Math.min(10, Math.max(1, Math.floor(Math.min(c.area_m2||0,1000)/150))); }
-function eligState(c){ const d=c.designation||{}; if(d.eligible===true) return 'ok';
-  if(d.eligible===false) return 'no'; return 'unk'; }
-const COL={ok:'#16a34a',no:'#dc2626',unk:'#94a3b8'};
+// ---- Barns, in plain words
+const WHAT={farm_auxiliary:'Farm building',warehouse:'Warehouse',barn:'Barn',greenhouse:'Greenhouse',stable:'Stables',shed:'Large shed',farm:'Farm building',
+  abandoned:'Disused building',ruins:'Ruin',hangar:'Hangar',cowshed:'Cowshed'};
+const AREAS={AONB:'the Surrey Hills or another protected landscape','National Park':'a National Park','Conservation Area':'a conservation area','Green Belt':'the Green Belt'};
+const areas=l=>(l||[]).map(a=>AREAS[a]||a).join(' and ');
+function toBarn(c,heights){ const d=c.designation||{};
+  return {id:c.lat+','+c.lon, kind:'barn', lat:c.lat, lng:c.lon, fit:Math.round((c.score||0)*100), dist:miles(c.lat,c.lon), what:WHAT[c.use_tag]||'Field building',
+    size:c.area_m2, usable:c.class_q_floorspace_m2, homes:c.max_dwellings||1, land:c.parcel_m2, near:c.neighbours_150m, deal:c.deal||null, tag:c.use_tag,
+    ok:d.eligible, bar:d.excluded_by||[], belt:!!d.green_belt, height:heights[c.lat+','+c.lon]||null}; }
+const guide=b=>b.deal?k(b.deal.offer_low_k*1000)+'–'+k(b.deal.offer_high_k*1000):'No price guide';
+const watchFor=b=>[b.ok===false?'ruled out, it’s in '+(areas(b.bar)||'a protected area'):null, b.ok==null?'protected areas not checked':null,
+  b.tag==='greenhouse'?'a greenhouse is unlikely to pass':null, b.tag==='ruins'?'a ruin is unlikely to pass':null,
+  b.height&&/^tall/.test(b.height.kind)?'tall, so it may already be a house':null].filter(Boolean);
+const why=b=>[`Room for about ${b.homes} home${b.homes===1?'':'s'}`, b.near===0?'Nothing else within 150 m':b.near<=3?`Only ${b.near} building${b.near===1?'':'s'} within 150 m`:`${b.near} buildings within 150 m`,
+  b.dist<=2?'Close to home':null, b.height&&/^low/.test(b.height.kind)?'Low, like a barn':null].filter(Boolean);
 
-function boot(){
-  if(window._booted) return; window._booted=true;
-  MAP=L.map('map',{zoomControl:true});
-  L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
-    {maxZoom:19, attribution:'Imagery © Esri'}).addTo(MAP);
-  // orientation: dashed search-area boundary + a home marker
-  L.polygon(AREA_POLY,{color:'#38bdf8',weight:2,fill:false,dashArray:'6 5',opacity:0.85}).addTo(MAP);
-  L.marker(HOME,{icon:L.divIcon({html:'🏠',className:'homeicon',iconSize:[26,26],iconAnchor:[13,13]}),
-    zIndexOffset:1000}).addTo(MAP).bindPopup('<div class="pop"><b>Your home</b><div class="row">'+HOME_LABEL+'</div></div>');
-  // planning leads + heights are optional (separate workflows) - load if present
-  Promise.all([
-    fetch('barn_planning.json').then(r=>r.ok?r.json():null).then(j=>{ if(j) PLAN=j.leads||[]; }).catch(()=>{}),
-    fetch('building_heights.json').then(r=>r.ok?r.json():null).then(j=>{ if(j) HEIGHTS=j.heights||{}; }).catch(()=>{}),
-    fetch('distress.json').then(r=>r.ok?r.json():null).then(j=>{ if(j) DISTRESS=j.distress||[]; }).catch(()=>{}),
-  ]).finally(()=>{
-    fetch('barn_candidates.json').then(r=>r.json()).then(j=>{
-      DATA=j.candidates||[];
-      if(Object.keys(HEIGHTS).length) document.getElementById('hHouse').parentElement.style.display='';
-      if(DISTRESS.length) document.getElementById('distTog').style.display='';
-      draw();
-    }).catch(e=>{document.getElementById('sub').textContent='could not load barn_candidates.json';});
-  });
-}
+// ---- Planning records nearby
+const RESULT={approved_dormant:['Approved 1 to 3 years ago','✓'],approved_lapsed:['Approved over 3 years ago, may have expired','✓'],approved_recent:['Approved in the last year','✓'],
+  refused:['Refused, so the reason is worth reading','×'],pending:['Waiting for a decision','?'],other:['Other decision','·']};
+const ORDER=['approved_dormant','approved_lapsed','refused','pending','approved_recent','other'];
+const FOR_HOMES=/class q\b|dwelling|residential|\bc3\b|\bconver/i;
+function toPlan(p){ const r=RESULT[p.category]||RESULT.other;
+  return {id:'pl_'+p.name, kind:'plan', lat:p.lat, lng:p.lon, dist:miles(p.lat,p.lon), cat:p.category, result:r[0], mark:r[1], where:p.address||p.postcode||'Address not given',
+    text:p.description||'', date:p.decided_date, url:/^https?:/.test(p.url||'')?p.url:null, council:p.area_name, ref:(p.name||'').replace(/^[^/]*\//,''), homes:FOR_HOMES.test(p.description||'')}; }
+const day=d=>d?new Date(d).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}):null;
 
-function draw(){
-  if(LAYER) LAYER.remove();
-  const onlyElig=document.getElementById('onlyElig').checked;
-  LAYER=L.layerGroup().addTo(MAP);
-  const pts=[];
-  DATA.forEach(c=>{
-    const st=eligState(c);
-    // Class Q is only the route for agricultural/field/derelict; chapels, schools, halls,
-    // commercial convert via full planning / Class MA, where designation is a constraint,
-    // not a hard bar. So the eligible/excluded gate only applies to the Class-Q types.
-    const classQ = !c.building_class || ['agricultural','field','derelict'].includes(c.building_class);
-    if(onlyElig && classQ && st!=='ok') return;
-    const key=bKey(c), sl=isShort(key);
-    if(isDismissed(key)) return;                       // removed as no-go
-    if(document.getElementById('shortOnly').checked && !sl) return;
-    const h = HEIGHTS[c.lat+','+c.lon];
-    if(document.getElementById('hHouse').checked && h && h.kind && h.kind.indexOf('tall')===0) return;
-    const fill = classQ ? COL[st] : '#0a84ff';   // blue = other conversion route
-    // shortlisted barns get a gold ring so they stand out
-    const m=L.circleMarker([c.lat,c.lon],{radius:sl?8:7,color:sl?'#eab308':'#fff',
-      weight:sl?3:1.5,fillColor:fill,fillOpacity:0.9});
-    const d=c.designation||{};
-    const eligTxt = st==='ok' ? 'Class-Q ELIGIBLE' : (st==='no'
-        ? 'Excluded: '+((d.excluded_by||[]).join(', ')||'designation') : 'Not checked — verify');
-    const gb = (st==='ok' && d.green_belt) ? ' · Green Belt (fine for Class Q)' : '';
-    const gmaps=`https://www.google.com/maps/search/?api=1&query=${c.lat},${c.lon}`;
-    const gearth=`https://earth.google.com/web/@${c.lat},${c.lon},0a,240d,35y,0h,0t,0r`;
-    const deal = c.deal ? `<div class="row" style="color:var(--ink)">Rough offer
-        <b>~£${c.deal.offer_low_k}k–£${c.deal.offer_high_k}k</b>
-        <span style="color:var(--muted)">(end ~£${c.deal.end_k}k − build ~£${c.deal.cost_k}k · indicative)</span></div>` : '';
-    const hLine = h ? `<div class="row">LIDAR height <b>${h.ridge_m} m</b> to ridge · ${h.kind}</div>` : '';
-    const der = c.derelict ? ' <span style="color:#b45309;font-weight:600">· ⚠ disused/derelict</span>' : '';
-    const title = (c.building_class && c.building_class!=='field' && c.building_class!=='other')
-        ? c.building_class : (c.use_tag||'building');
-    const route = c.conversion_route ? `<div class="row" style="color:var(--ink)">Route: <b>${c.conversion_route}</b></div>` : '';
-    // badge: Class-Q types show the eligibility gate; other routes show designations as constraints
-    const desigList = (d.all||[]).join(', ');
-    const badge = classQ
-        ? `<div class="badge" style="background:${COL[st]}">${eligTxt}${gb}</div>`
-        : `<div class="row" style="color:var(--muted)">Full-planning route${desigList?' · in: '+desigList+' (adds constraints, not a bar)':''}</div>`;
-    m.bindPopup(`<div class="pop"><b>${title} · ${c.area_m2} m²${der}</b>
-      ${route}
-      <div class="row">~${dwellings(c)} home(s) · ${c.class_q_floorspace_m2} m² usable</div>
-      ${hLine}
-      ${deal}
-      <div class="row">Parcel ${c.parcel_m2? (c.parcel_m2.toLocaleString()+' m²'):'—'} · ${c.neighbours_150m} building(s) within 150 m</div>
-      ${badge}
-      <div class="links"><a href="${gmaps}" target="_blank" rel="noopener">Google Maps</a>
-        <a href="${gearth}" target="_blank" rel="noopener">Google Earth</a></div>
-      <button class="slbtn ${sl?'on':''}" onclick="toggleShort('${key}')">${sl?'★ Shortlisted — tap to remove':'☆ Shortlist for investigation'}</button>
-      <button class="rmbtn" onclick="dismissBarn('${key}')">✕ Remove — no-go</button>
-      <details class="steps"><summary>▸ Next steps</summary>
-        <ol>
-          <li><b>Confirm the building</b> on the satellite/Earth links above.</li>
-          <li><b>Find who owns it</b> — HM Land Registry <a href="https://www.gov.uk/search-property-information-land-registry" target="_blank" rel="noopener">Search for land &amp; property information</a> (~£3): locate this spot on their map and buy the <i>title register</i> for the owner + a correspondence address.</li>
-          <li><b>Check planning history</b> — any 🟠/🟣 pins near here are existing Class-Q applications; also search the local council's planning portal for this parcel.</li>
-          <li><b>Class-Q sense-check</b> — was it agricultural on/before 20 Mar 2013 and in agricultural use within the last 10 yrs? Not listed / AONB / National Park (this one: ${eligTxt})? Structurally sound enough to convert? If yes → a <b>prior-approval application</b> to the council.</li>
-          <li><b>Approach the owner</b> — a polite letter expressing interest in buying.</li>
-        </ol>
-      </details></div>`);
-    m.addTo(LAYER); pts.push([c.lat,c.lon]);
-  });
-  // planning-lead layer (approved-dormant / refused Class-Q applications)
-  if(PLAYER) PLAYER.remove();
-  let nPlan=0;
-  if(document.getElementById('showPlan').checked && PLAN.length){
-    PLAYER=L.layerGroup().addTo(MAP);
-    PLAN.forEach(p=>{
-      const col=PCOL[p.category]||'#94a3b8';
-      const m=L.circleMarker([p.lat,p.lon],{radius:8,color:'#1c1c1a',weight:2,
-        fillColor:col,fillOpacity:0.95});
-      const age=(p.age_years!=null)?` · decided ${p.age_years} yr ago`:'';
-      const link=p.url?`<div class="links"><a href="${p.url}" target="_blank" rel="noopener">Council record</a></div>`:'';
-      m.bindPopup(`<div class="pop"><b>${PLABEL[p.category]||p.category}</b>
-        <div class="row">${p.app_state||''}${age}</div>
-        <div class="row">${(p.address||p.postcode||'')}</div>
-        <div class="row" style="color:var(--ink)">${(p.description||'').slice(0,200)}</div>
-        ${link}</div>`);
-      m.addTo(PLAYER); pts.push([p.lat,p.lon]); nPlan++;
-    });
-  }
-  // distress-signal layer (Gazette receivers / corporate insolvency near your patch)
-  if(DLAYER) DLAYER.remove();
-  let nDist=0;
-  if(document.getElementById('showDist') && document.getElementById('showDist').checked && DISTRESS.length){
-    DLAYER=L.layerGroup().addTo(MAP);
-    DISTRESS.forEach(d=>{
-      if(d.lat==null||d.lon==null) return;   // couldn't geocode the postcode -> no pin
-      const col=DCOL[d.type]||'#e11d48';
-      const m=L.circleMarker([d.lat,d.lon],{radius:8,color:'#1c1c1a',weight:2,
-        fillColor:col,fillOpacity:0.95,dashArray:'2 2'});
-      const link=d.url?`<div class="links"><a href="${d.url}" target="_blank" rel="noopener">Gazette notice</a></div>`:'';
-      m.bindPopup(`<div class="pop"><b>${DLABEL[d.type]||d.type}</b>
-        <div class="row">${d.postcode||''}${d.date?' · '+d.date:''}</div>
-        <div class="row" style="color:var(--muted)">Public record (The Gazette) · postcode-level — open the notice to confirm the property</div>
-        ${link}</div>`);
-      m.addTo(DLAYER); pts.push([d.lat,d.lon]); nDist++;
-    });
-  }
-  const n=pts.length;
-  document.getElementById('sub').textContent =
-    `${DATA.length} barns (${document.getElementById('onlyElig').checked?'eligible shown':'all shown'})`
-    + (PLAN.length?` · ${nPlan} planning leads`:'')
-    + (nDist?` · ${nDist} distress`:'')
-    + (SHORT.length?` · ★ ${SHORT.length} shortlisted`:'');
-  const rb=document.getElementById('restoreBar');
-  if(rb){ if(DISMISS.length){ rb.style.display=''; rb.textContent='↺ '+DISMISS.length+' removed — restore'; } else rb.style.display='none'; }
-  // fit the view once on first load; don't yank the map on later filter/shortlist toggles
-  if(n && !window._fitted){ MAP.fitBounds(pts,{padding:[40,40],maxZoom:14}); window._fitted=true; }
+async function load(){
+  const get=async(u,need)=>{ try{ const r=await fetch(u); if(!r.ok) throw 0; return await r.json(); }catch(e){ if(need) throw e; return {}; } };
+  try{
+    const [b,p,h]=await Promise.all([get('barn_candidates.json',true),get('barn_planning.json'),get('building_heights.json')]);
+    BARNS=(b.candidates||[]).map(c=>toBarn(c,h.heights||{})); PLANS=(p.leads||[]).filter(x=>x.lat!=null).map(toPlan); failed=false;
+  }catch(e){ failed=true; }
+  if(!map&&window.L){ map=baseMap(); map.on('click',()=>pick(null)); fitMap();
+    const mc=el('mapcard'); mc.onclick=()=>picked&&openDrawer(picked); mc.onkeydown=e=>{ if(e.key==='Enter'&&picked) openDrawer(picked); }; }
+  render();
 }
-gate();
+const find=id=>BARNS.find(x=>x.id===id)||PLANS.find(x=>x.id===id);
+function visible(){
+  const max=+el('md').value, near=x=>max>=10||x.dist<=max;
+  if(view==='plan') return PLANS.filter(p=>near(p)&&(p.homes||el('farm').checked)).sort((a,b)=>ORDER.indexOf(a.cat)-ORDER.indexOf(b.cat)||a.dist-b.dist);
+  const by={fit:(a,b)=>b.fit-a.fit,dist:(a,b)=>a.dist-b.dist,size:(a,b)=>b.size-a.size,price:(a,b)=>(a.deal?a.deal.offer_low_k:1e9)-(b.deal?b.deal.offer_low_k:1e9)}[el('sort').value];
+  // a shortlisted barn always shows on the shortlist, whatever the filters say
+  return BARNS.filter(b=>view==='short'?SHORT.includes(b.id):!HIDDEN.includes(b.id)&&near(b)&&(b.ok===true||el('ruled').checked)).sort(by);
+}
+function pinIcon(x,on){
+  if(x.kind==='plan'){ const d=on?40:24; return L.divIcon({className:'',html:`<div class="pin sq${on?' on':''}" style="width:${d}px;height:${d}px" aria-label="${esc(x.result)}, ${esc(x.where)}">${x.mark}</div>`,iconSize:[d,d],iconAnchor:[d/2,d/2]}); }
+  const d=on?44:Math.round(20+Math.max(0,Math.min(40,x.fit-55))*.35);
+  return L.divIcon({className:'',html:`<div class="pin${x.ok===true?'':' uo'}${best3.has(x.id)?' top':''}${on?' on':''}" style="width:${d}px;height:${d}px" aria-label="Fit ${x.fit}, ${esc(x.what)}">${x.fit}</div>`,iconSize:[d,d],iconAnchor:[d/2,d/2]}); }
+let best3=new Set();
+const pinZ=(x,on)=>on?1e6:(x.fit||0)*4000;
+function drawPins(){ best3=new Set(markers.map(m=>m.x).filter(x=>x.kind==='barn').sort((a,b)=>b.fit-a.fit).slice(0,3).map(x=>x.id));
+  markers.forEach(m=>{ const on=m.x.id===picked; m.setIcon(pinIcon(m.x,on)); m.setZIndexOffset(pinZ(m.x,on)); }); }
+function pick(id){
+  if(!map) return; picked=id; dimLayers.forEach(l=>map.removeLayer(l)); dimLayers=[]; drawPins();
+  const mc=el('mapcard'), x=id&&find(id); if(!x){ mc.hidden=true; return; }
+  const a=L.latLng(HOME_LL), b=L.latLng(x.lat,x.lng);
+  dimLayers.push(L.polyline([a,b],{color:RED,weight:1.5,interactive:false}).addTo(map));
+  dimLayers.push(L.marker([(a.lat+b.lat)/2,(a.lng+b.lng)/2],{interactive:false,keyboard:false,zIndexOffset:9e5,icon:L.divIcon({className:'',html:`<div class="plab dim" style="width:54px">${x.dist} MI</div>`,iconSize:[54,21],iconAnchor:[27,-8]})}).addTo(map));
+  const barn=x.kind==='barn', name=barn?`${x.what}, ${x.size.toLocaleString()} m²`:x.where;
+  mc.innerHTML=`<img src="${thumb(x)}" alt="" onerror="this.remove()"/><div class="mt"><div class="mn">${esc(name)}</div>
+    <div class="ms">${esc(`${x.dist} miles ${compass(x)} of you · ${barn?guide(x):x.result}`)}</div><div class="mo">Open</div></div>
+    ${barn?`<div class="msc">${x.fit}<small>fit, of 100</small></div>`:''}`;
+  mc.hidden=false; mc.setAttribute('aria-label','Open '+name);
+}
+const thumb=x=>{ const t=tileXY(x.lat,x.lng,18); return tileImg(18,t.x,t.y); };
+
+function render(keep){
+  if(!keep) showing=20;
+  el('dv').textContent=+el('md').value>=10?'Any':el('md').value+' mi';
+  const hb=el('hid'); hb.style.display=HIDDEN.length?'block':'none'; hb.textContent='Bring back '+HIDDEN.length+' hidden';
+  document.querySelector('[data-f=short]').textContent='Shortlist'+(SHORT.length?' '+SHORT.length:'');
+  const v=visible(), barns=view!=='plan', n=v.length;
+  el('count').textContent=failed?'':n+(barns?(n===1?' barn':' barns'):(n===1?' record':' records'));
+  if(map){ markers.forEach(m=>map.removeLayer(m)); markers=v.map(x=>{ const m=L.marker([x.lat,x.lng],{icon:pinIcon(x,false)}).addTo(map).on('click',e=>{ L.DomEvent.stopPropagation(e); pick(x.id===picked?null:x.id); }); m.x=x; return m; });
+    if(picked&&!v.some(x=>x.id===picked)) pick(null); else drawPins(); }
+  el('list').innerHTML = failed ? '<div class="empty">Couldn’t load the barns. Check your connection.<br><button class="toolbtn" onclick="load()">Try again</button></div>'
+    : !n ? `<div class="empty">${view==='short'?'Nothing shortlisted yet.<br>Tap Shortlist on any barn to keep it here.':'Nothing here with these filters.<br><button class="toolbtn" onclick="clearFilters()">Show all</button>'}</div>`
+    : v.slice(0,showing).map(barns?barnCard:planCard).join('')
+      + (n>showing?`<button class="more" onclick="showing+=20;render(true)">Show more (${n-showing} left)</button>`:'')
+      + `<p class="sub" style="padding:8px 4px;text-align:center">${barns?'A first sift from maps and public records, not planning advice.':'From council planning records.'} Buildings © OpenStreetMap contributors. Plots © HM Land Registry. Aerials © Esri.</p>`;
+}
+function barnCard(b){
+  const s=SHORT.includes(b.id), w=watchFor(b);
+  return `<article class="card"><button class="open-hit" onclick="openDrawer('${b.id}')">
+      <span class="ph"><img src="${thumb(b)}" loading="lazy" alt="" onerror="this.remove()"/></span>
+      <span class="body"><span class="ctop"><span class="price">${guide(b)}<small>rough offer guide</small></span>
+          <span class="sc" style="color:var(--ink)">${b.fit}<small>fit</small></span></span>
+        <span class="addr" style="display:block">${esc(b.what)}, ${b.size.toLocaleString()} m²</span>
+        <span class="sub" style="display:block">${b.dist} miles ${compass(b)} of you</span></span></button>
+    <div class="facts"><p><b>${esc(why(b).slice(0,3).join('. '))}</b></p>${w.length?`<p class="watch">Watch out: ${esc(w.join(', '))}</p>`:''}
+      <p class="unsure">Not known: owner, structure, access</p></div>
+    <div class="cact"><button class="${s?'saved':''}" aria-pressed="${s}" onclick="toggleShort('${b.id}')">${s?'★ Shortlisted':'☆ Shortlist'}</button>
+      ${view==='short'?'':`<button onclick="hideBarn('${b.id}')">Hide</button>`}</div></article>`;
+}
+function planCard(p){
+  return `<article class="card"><button class="open-hit" onclick="openDrawer('${esc(p.id)}')">
+      <span class="ph"><img src="${thumb(p)}" loading="lazy" alt="" onerror="this.remove()"/></span>
+      <span class="body"><span class="addr" style="display:block;margin-top:0;font-weight:650">${esc(p.result)}</span>
+        <span class="addr" style="display:block">${esc(p.where)}</span>
+        <span class="sub" style="display:block">${p.dist} miles ${compass(p)} of you${p.date?' · '+day(p.date):''}</span></span></button>
+    <div class="facts"><p>${esc(short(p.text))}</p></div></article>`; }
+const short=t=>t.length>170?t.slice(0,170).replace(/\s+\S*$/,'')+'…':t;
+
+// the building from above, centred, about 200 m across
+function above(x){ const z=18, t=tileXY(x.lat,x.lng,z); let p='';
+  for(let dy=-1;dy<=1;dy++) for(let dx=-1;dx<=1;dx++) p+=`<image href="${tileImg(z,t.x+dx,t.y+dy)}" x="${128-t.fx*256+dx*256}" y="${128-t.fy*256+dy*256}" width="256.5" height="256.5"/>`;
+  return `<svg class="aersvg" viewBox="-50 -50 356 356" role="img" aria-label="The site from above">${p}<circle cx="128" cy="128" r="30" fill="none" stroke="${RED}" stroke-width="3"/></svg>`; }
+const row=(a,b,c)=>`<div class="kfrow"><span>${a}</span><b>${b}${c?`<span class="cmp">${c}</span>`:''}</b></div>`;
+function openDrawer(id){
+  const x=find(id); if(!x) return; el('dc').innerHTML=x.kind==='barn'?barnPage(x):planPage(x);
+  const d=el('drawer'); if(!d.classList.contains('open')) d.scrollTop=0;
+  el('ov').classList.add('open'); document.body.classList.add('locked'); d.classList.add('open');
+}
+function closeDrawer(){ document.body.classList.remove('locked'); el('ov').classList.remove('open'); el('drawer').classList.remove('open'); }
+const maps=x=>`https://www.google.com/maps/search/?api=1&query=${x.lat},${x.lng}`, earth=x=>`https://earth.google.com/web/@${x.lat},${x.lng},0a,240d,35y,0h,0t,0r`;
+function barnPage(b){
+  const s=SHORT.includes(b.id), w=watchFor(b), d=b.deal;
+  const by=PLANS.filter(p=>p.homes).map(p=>[Math.hypot((p.lat-b.lat)*69.2,(p.lng-b.lng)*43.4),p]).filter(q=>q[0]<=.75).sort((p,q)=>p[0]-q[0]).slice(0,4);
+  return `<div class="dh"><h2>${esc(b.what)}, ${b.size.toLocaleString()} m²</h2><div class="m">${guide(b)}${d?', rough offer guide':''}</div>
+      <div class="s">${b.dist} miles ${compass(b)} of you · fit ${b.fit} of 100</div></div>
+    <div class="decide"><div>${above(b)}</div>
+      <div><h3>Why this one</h3><p>${esc(why(b).join('. '))}.</p></div>
+      ${w.length?`<div><h3>Watch out for</h3>${w.map(t=>`<p class="watch">${esc(cap(t))}</p>`).join('')}</div>`:''}
+      <div><h3>Can it become a home?</h3><p>${b.ok===true?`Possibly. It isn’t in an area that rules out Class Q, the rule that lets farm buildings become homes without full planning permission.${b.belt?' It is in the Green Belt, which Class Q allows.':''}`
+        :b.ok===false?`Not under Class Q, the shortcut for farm buildings, because it’s in ${esc(areas(b.bar)||'a protected area')}. It would need full planning permission.`:'Not checked yet. See whether it’s in a protected area first.'}</p>
+        <p class="words">A plan to extend the Surrey Hills went to the government in September 2026, with no date for a decision. It would rule out Class Q on the new land, so check the <a href="https://www.gov.uk/government/publications/surrey-hills-area-of-outstanding-natural-beauty-boundary-variation-submission" target="_blank" rel="noopener">proposed maps</a>.</p></div></div>
+    <div class="kf">${row('Building',b.size.toLocaleString()+' m²',b.usable?b.usable.toLocaleString()+' m² could be converted':'')}
+      ${row('Homes it could make','About '+b.homes)}${row('Land',b.land?b.land.toLocaleString()+' m²':'Unknown',b.land?(b.land/4046.86).toFixed(1)+' acres in the plot it stands on, which may not all be for sale':'')}
+      ${b.height?row('Height',b.height.ridge_m+' m','from laser survey'):''}
+      ${d?row('Worth once converted','About '+k(d.end_k*1000),'at local prices for detached homes')+row('Cost to convert','About '+k(d.cost_k*1000))+row('Rough offer guide',guide(b),'what’s left after costs and a margin. Not a valuation'):''}</div>
+    ${by.length?`<div class="sl">Conversions decided nearby</div><div class="kf">${by.map(([m,p])=>row(esc(p.where.split(',')[0]),esc(p.result),`${m.toFixed(1)} miles away${p.date?', '+day(p.date):''}${p.url?` · <a href="${esc(p.url)}" target="_blank" rel="noopener">council record</a>`:''}`)).join('')}</div>`:''}
+    <div class="decide"><div><h3>What to do next</h3><ol>
+      <li>Look at it on Google Earth. Is it sound, and is there a way in for cars?</li>
+      <li>Find the owner. The <a href="https://www.gov.uk/search-property-information-land-registry" target="_blank" rel="noopener">Land Registry</a> sells the title for a small fee.</li>
+      <li>Check it was part of a farm on 24 July 2023 and isn’t listed. Class Q depends on both.</li>
+      <li>Search the council’s planning site for this spot.</li>
+      <li>Write to the owner to say you’re interested.</li></ol></div></div>
+    <button class="ovbtn" onclick="window.open('${maps(b)}','_blank')">Google Maps</button>
+    ${HIDDEN.includes(b.id)?'':`<button class="dismisslink" onclick="hideBarn('${b.id}')">Not for me, hide it</button>`}
+    <div class="acts"><button aria-pressed="${s}" onclick="toggleShort('${b.id}');openDrawer('${b.id}')">${s?'★ Shortlisted':'☆ Shortlist'}</button>
+      <button class="primary" onclick="window.open('${earth(b)}','_blank')">Google Earth</button></div>`;
+}
+function planPage(p){
+  return `<div class="dh"><h2>${esc(p.where)}</h2><div class="m">${esc(p.result)}</div><div class="s">${p.dist} miles ${compass(p)} of you</div></div>
+    <div class="decide"><div>${above(p)}</div><div><h3>What was asked for</h3><p>${esc(p.text)}${p.text.length>=290?'…':''}</p></div></div>
+    <div class="kf">${row('Decided',day(p.date)||'Not yet')}${row('Council',esc(p.council||'Unknown'))}${row('Reference',esc(p.ref))}</div>
+    <div class="acts"><button onclick="window.open('${earth(p)}','_blank')">Google Earth</button>${p.url?`<button class="primary" onclick="window.open('${esc(p.url)}','_blank')">Council record</button>`:''}</div>`;
+}
+const saveLists=()=>{ LS.setItem('ps_barn_short',JSON.stringify(SHORT)); LS.setItem('ps_barn_dismissed',JSON.stringify(HIDDEN)); };
+function toggleShort(id){ const i=SHORT.indexOf(id); if(i>-1){ SHORT.splice(i,1); toast('Removed'); } else { SHORT.push(id); toast('Shortlisted'); } saveLists(); render(true); }
+function hideBarn(id){ const i=SHORT.indexOf(id); if(i>-1) SHORT.splice(i,1); HIDDEN.push(id); saveLists(); closeDrawer(); render(true);
+  toast('Hidden',()=>{ HIDDEN=HIDDEN.filter(x=>x!==id); if(i>-1) SHORT.push(id); saveLists(); render(true); }); }
+function restoreBarns(){ HIDDEN=[]; saveLists(); render(true); toast('All brought back'); }
+function setView(v){ view=v; document.querySelectorAll('.views [data-f]').forEach(b=>{ b.classList.toggle('on',b.dataset.f===v); b.setAttribute('aria-pressed',String(b.dataset.f===v)); }); pick(null); render(); window.scrollTo(0,0); }
+function clearFilters(){ el('md').value=10; render(); }
+function toggleFilters(){ const f=el('filters'); f.hidden=!f.hidden; el('fbtn').setAttribute('aria-expanded',String(!f.hidden)); }
+function toggleMap(){ const m=el('map'); m.hidden=!m.hidden; if(m.hidden) pick(null); el('mbtn').setAttribute('aria-pressed',String(!m.hidden)); if(!m.hidden&&map){ map.invalidateSize(); } }
+function fitMap(){ map.fitBounds(L.latLng(HOME_LL).toBounds(7400)); }
+// the site as it looks from the air, under the same pins
+function toggleAerial(){ if(!map) return; if(el('map').hidden) toggleMap();
+  if(aerialLayer){ map.removeLayer(aerialLayer); aerialLayer=null; }
+  else aerialLayer=L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:18,zIndex:5}).addTo(map);
+  el('abtn').setAttribute('aria-pressed',String(!!aerialLayer)); }
+document.addEventListener('keydown',e=>{ if(e.key==='Escape') closeDrawer(); });
+_gate();
 </script>
 </body>
 </html>
