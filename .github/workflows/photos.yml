@@ -5,6 +5,9 @@ name: Read photos (trial)
 # docs/photo_read.json and prints how well it agrees with the agents' own words.
 on:
   workflow_dispatch:
+    inputs:
+      mode:
+        default: gather
 permissions:
   contents: write
 jobs:
@@ -17,6 +20,12 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Diagnose
+        if: inputs.mode == 'diag'
+        run: |
+          pip install -q -r requirements.txt
+          python photo_diag.py
+          exit 1
       - uses: actions/cache@v4
         with:
           path: ~/.cache
@@ -29,7 +38,7 @@ jobs:
       - name: Gather the trial set
         run: python photo_trial.py
       - name: Keep the numbers on this branch only
-        if: always()
+        if: always() && inputs.mode != 'diag'
         run: |
           git config user.name "scout-bot"
           git config user.email "scout-bot@users.noreply.github.com"
