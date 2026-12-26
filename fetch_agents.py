@@ -877,13 +877,16 @@ def best_photo(page_html: str, url: str, first=None):
     return next((u for u in seen if re.search(r"/(?:properties|pictures)/", u, re.I)), None)
 
 
+_IMG_PATH_RE = re.compile(r"(?<=[\"'(\s,=])/(?!/)[^\"'\s)<>]+?\.(?:jpe?g|webp|png)", re.I)
 _SIZE_RE = re.compile(r"[-_/]\d{2,4}x\d{2,4}(?=[-_/.])|_(?:max|hd|sm|md|lg|thumb)\w*(?=\.)", re.I)
 
 
 def photos(page_html: str, url: str, limit: int = 8) -> list:
     """This home's own photos, one of each (sites list the same picture at several sizes)."""
-    from urllib.parse import unquote
-    seen = list(dict.fromkeys(unquote(html.unescape(u.replace("\\/", "/"))) for u in _IMG_URL_RE.findall(page_html or "")))
+    from urllib.parse import unquote, urljoin
+    page = (page_html or "").replace("\\/", "/")
+    found = _IMG_URL_RE.findall(page) + [urljoin(url, u) for u in _IMG_PATH_RE.findall(page)]     # some sites leave their own name off
+    seen = list(dict.fromkeys(unquote(html.unescape(u)) for u in found))
     seen = [u for u in seen if not poor_image(u) and "{" not in u and not re.search(r"openstreetmap|/tiles?[/.]|\btile\.|maps\.g|arcgis|staticmap", u, re.I)]
     refs = [m.lower() for m in _REF_RE.findall(url or "")]
     mine = [u for u in seen if any(ref in u.lower() for ref in refs)] \

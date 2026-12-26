@@ -65,11 +65,15 @@ check("promising unseen postcodes first, then the longest unseen",
       S.order({"A": 1, "B": 5, "C": 0, "D": 2}, {"C": "2026-12-01", "D": "2026-11-01"}, 3), ["B", "A", "D"])
 
 import read_photos as R  # noqa: E402
-shots = [{"kind": "kitchen", "dated": 0.9}, {"kind": "room", "dated": 0.6}, {"kind": None, "dated": None}, {"kind": "outside", "dated": 0.3}]
-check("photos: one answer per home, floor plans ignored", R.summarise(shots), {"v": 1, "n": 3, "dated": 0.6, "seen": ["kitchen looks dated", "room looks dated"]})
-check("photos: too few to say", R.summarise(shots[1:3])["dated"], None)
-check("photos: agreement with the agents' words", R.agreement([(True, 0.8), (True, 0.4), (False, 0.5), (False, 0.2), (None, 0.9), (True, None)]),
-      {"needs_work": 2, "done_up": 2, "ranked_right": 0.75, "avg_needs_work": 0.6, "avg_done_up": 0.35})
+room = lambda s, r="kitchen": {"room": r, "s": s}
+check("photos: rooms averaged, gardens ignored", {k: v for k, v in R.summarise([room(1.2), room(.8, "bathroom"), room(.1, "bedroom"), {"room": None, "s": None}]).items() if k != "v"},
+      {"n": 3, "s": 0.7, "look": "dated", "rooms": ["bathroom", "kitchen"]})
+check("photos: modern, mixed, and too few to say", [R.summarise([room(x)] * n)["look"] for x, n in ((-1, 3), (0.1, 3), (2, 2))], ["modern", "mixed", None])
+sims = {**{w: .2 for w in R.INDOORS + R.ELSEWHERE + R.DATED + R.MODERN}, "a kitchen": .3, **{w: .25 for w in R.DATED}}
+check("photos: one dated kitchen", R.judge(sims), {"room": "kitchen", "s": 5.0})
+check("photos: a garden says nothing", R.judge({**sims, "a back garden": .4}), {"room": None, "s": None})
+check("photos: agreement with the agents' words", R.agreement([(True, 0.8), (True, 0.4), (False, 0.5), (False, 0.2), (None, 0.9), (True, None)]), {"needs_work": 2, "done_up": 2, "ranked_right": 0.75})
+check("photos: only homes with photos not yet read", [p["id"] for p in R.to_do([{"id": "a", "media": {"photos": ["x"]}}, {"id": "b", "media": {}}, {"id": "c", "media": {"photos": ["x"]}}], {"c": {"v": R.V}})], ["a"])
 
 print(f"\n{len(fails)} failed" if fails else "\nAll passed")
 sys.exit(1 if fails else 0)

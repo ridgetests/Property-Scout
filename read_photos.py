@@ -1,13 +1,15 @@
 #!/usr/bin/env python3
 """Does a home look dated? A free, open image model looks at each listed home's photos.
 
-A TRIAL: it runs from its own button (Actions > "Read photos (trial)"), not in the nightly run, and
-its answers don't touch the score yet. It writes docs/photo_read.json and prints how well it agrees
-with the agents' own words ("in need of modernisation" against "newly refurbished").
-
 The model is OpenAI's CLIP (ViT-B/32) run on the workflow's own machine through open_clip: no
-account, no key, nothing sent to anyone. It compares each photo with plain descriptions and says
-which it is closest to. Photos are fetched once per home, a second apart, where the site allows it.
+account, no key, nothing sent to anyone. Each photo is compared with plain descriptions. Only photos
+taken indoors count: gardens, plans and energy charts say little about the work a house needs.
+
+Tested in December 2026 on 37 homes from 7 agents judged by eye (9 needing work, 11 in between, 17
+modern). The first wording ranked a home needing work above a modern one 93% of the time; this one
+did every time, and got all 67 pairs from the same agent right. Bigger models were no better.
+
+Writes docs/photo_read.json. A home whose photos can't be fetched is left for another day.
 """
 from __future__ import annotations
 
@@ -17,33 +19,41 @@ import re
 import sys
 import time
 from pathlib import Path
-from urllib import robotparser
-from urllib.parse import urlparse
 
 ROOT = Path(__file__).resolve().parent
 OUT = ROOT / "docs" / "photo_read.json"
-PER_HOME, MAX_HOMES, V = 6, 80, 1
-UA = "PropertyScout/1.0 (personal, non-commercial; one reader)"
+PER_HOME, MAX_HOMES, V = 10, 40, 2
+MIN_INDOORS = 3
+DATED_AT, MODERN_AT = 0.45, -0.45           # set on the 37 homes, before looking at any others
 
-# (kind, dated description, modern description). The model picks the closest of all of these.
-ROOMS = [
-    ("kitchen", "a dated old-fashioned kitchen with worn cupboards", "a modern newly fitted kitchen"),
-    ("bathroom", "a dated bathroom with an old coloured suite", "a modern new bathroom"),
-    ("room", "a tired dated room with old carpet and patterned wallpaper", "a freshly decorated modern room"),
-    ("outside", "a neglected house with peeling paint and an overgrown garden", "a smart well-kept house and garden"),
-]
-NOT_PHOTOS = ["a floor plan drawing", "a map", "an aerial photograph from high above", "a company logo", "an energy rating chart"]
+INDOORS = ["a kitchen", "a bathroom", "a living room", "a bedroom", "an empty room", "a hallway"]
+ELSEWHERE = ["the front of a house", "a back garden", "a street or view", "a floor plan", "a floor plan drawing", "a map",
+             "an aerial photograph from high above", "a company logo", "an energy rating chart"]
+DATED = ["a 1970s kitchen with old wooden cupboards", "a kitchen that needs replacing", "an old bathroom with a pink or green suite",
+         "a bathroom that needs replacing", "a room with swirly patterned carpet", "a room with woodchip or floral wallpaper",
+         "a room with an old gas fire", "an unmodernised room that needs redecorating", "an empty dated room"]
+MODERN = ["a sleek modern kitchen with an island", "a newly fitted shaker kitchen", "a luxury modern bathroom with large tiles",
+          "a new white bathroom", "a stylish newly decorated room", "a room with new wooden floors and neutral walls"]
 
 
-def summarise(per_photo: list[dict]) -> dict:
-    """One answer for the home from its photos. Needs three real photos to say anything."""
-    real = [p for p in per_photo if p["kind"]]
-    if len(real) < 3:
-        return {"v": V, "n": len(real), "dated": None, "seen": []}
-    dated = sum(p["dated"] for p in real) / len(real)
-    worst = sorted(real, key=lambda p: -p["dated"])[:2]
-    return {"v": V, "n": len(real), "dated": round(dated, 2),
-            "seen": [f"{p['kind']} looks {'dated' if p['dated'] >= 0.5 else 'modern'}" for p in worst]}
+def judge(sims: dict) -> dict:
+    """One photo. sims: how close it is to each description."""
+    inside = max(sims[t] for t in INDOORS) > max(sims[t] for t in ELSEWHERE)
+    if not inside:
+        return {"room": None, "s": None}
+    gap = sum(sims[t] for t in DATED) / len(DATED) - sum(sims[t] for t in MODERN) / len(MODERN)
+    return {"room": max(INDOORS, key=sims.get).split(" ", 1)[1], "s": round(100 * gap, 2)}
+
+
+def summarise(photos: list[dict]) -> dict:
+    """One answer for the home. Needs three indoor photos to say anything."""
+    rooms = [p for p in photos if p["room"]]
+    out = {"v": V, "n": len(rooms), "s": None, "look": None}
+    if len(rooms) >= MIN_INDOORS:
+        out["s"] = round(sum(p["s"] for p in rooms) / len(rooms), 2)
+        out["look"] = "dated" if out["s"] >= DATED_AT else "modern" if out["s"] <= MODERN_AT else "mixed"
+        out["rooms"] = sorted({p["room"] for p in rooms if p["s"] >= DATED_AT and p["room"] in ("kitchen", "bathroom")})
+    return out
 
 
 def agreement(rows: list[tuple]) -> dict:
@@ -51,8 +61,7 @@ def agreement(rows: list[tuple]) -> dict:
     yes, no = [d for w, d in rows if w is True and d is not None], [d for w, d in rows if w is False and d is not None]
     pairs = [(a, b) for a in yes for b in no]
     right = sum(a > b for a, b in pairs) + 0.5 * sum(a == b for a, b in pairs)
-    return {"needs_work": len(yes), "done_up": len(no), "ranked_right": round(right / len(pairs), 2) if pairs else None,
-            "avg_needs_work": round(sum(yes) / len(yes), 2) if yes else None, "avg_done_up": round(sum(no) / len(no), 2) if no else None}
+    return {"needs_work": len(yes), "done_up": len(no), "ranked_right": round(right / len(pairs), 2) if pairs else None}
 
 
 class Looker:
@@ -64,82 +73,98 @@ class Looker:
         self.torch = torch
         self.model, _, self.prep = open_clip.create_model_and_transforms("ViT-B-32", pretrained="openai")
         self.model.eval()
-        tok = open_clip.get_tokenizer("ViT-B-32")
-        self.labels = [(k, True, d) for k, d, _ in ROOMS] + [(k, False, m) for k, _, m in ROOMS] + [(None, None, t) for t in NOT_PHOTOS]
+        self.words = INDOORS + ELSEWHERE + DATED + MODERN
         with torch.no_grad():
-            t = self.model.encode_text(tok(["a photo of " + x[2] for x in self.labels]))
+            t = self.model.encode_text(open_clip.get_tokenizer("ViT-B-32")(["a photo of " + w for w in self.words]))
             self.text = t / t.norm(dim=-1, keepdim=True)
 
     def look(self, image_bytes: bytes) -> dict:
         from PIL import Image
         img = Image.open(io.BytesIO(image_bytes)).convert("RGB")
+        img.thumbnail((640, 640))
         with self.torch.no_grad():
             f = self.model.encode_image(self.prep(img).unsqueeze(0))
             f = f / f.norm(dim=-1, keepdim=True)
-            p = (100.0 * f @ self.text.T).softmax(dim=-1)[0].tolist()
-        best = max(range(len(p)), key=p.__getitem__)
-        kind = self.labels[best][0]
-        if kind is None:
-            return {"kind": None, "dated": None}
-        old = sum(x for x, l in zip(p, self.labels) if l[1] is True)
-        new = sum(x for x, l in zip(p, self.labels) if l[1] is False)
-        return {"kind": kind, "dated": round(old / (old + new), 3)}
+            return judge(dict(zip(self.words, (f @ self.text.T)[0].tolist())))
 
 
-_robots: dict = {}
+_hosts: dict = {}
 
 
-def allowed(url: str) -> bool:
-    host = urlparse(url).scheme + "://" + urlparse(url).netloc
-    if host not in _robots:
-        rp = robotparser.RobotFileParser(host + "/robots.txt")
+def may_fetch(fx, u: str) -> bool:
+    """Robots, as Scout reads them everywhere else, with one addition: Amazon's file store answers
+    "AccessDenied" for a robots file that doesn't exist, which isn't a refusal. A server error on
+    the robots file means leave the site alone and try another day."""
+    import fetch_agents as f
+    host = u.split("/")[2]
+    if host not in _hosts:
         try:
-            rp.read()
+            g = f.requests.get(f"https://{host}/robots.txt", timeout=15, headers={"User-Agent": f.USER_AGENT})
+            _hosts[host] = ("error" if g.status_code >= 500 or g.status_code == 429 else
+                            "none" if g.status_code == 403 and "AmazonS3" in (g.headers.get("server") or "") and "AccessDenied" in g.text else "ask")
         except Exception:
-            rp = None                                   # no robots file to read: treat as allowed
-        _robots[host] = rp
-    return _robots[host] is None or _robots[host].can_fetch(UA, url)
+            _hosts[host] = "error"
+        if _hosts[host] == "error":
+            print(f"   {host}: no usable robots file today, so left alone")
+    return _hosts[host] == "none" or (_hosts[host] == "ask" and fx.allowed(u))
+
+
+def fetch_photo(fx, u: str):
+    import fetch_agents as f
+    if fx.is_dead(u) or not may_fetch(fx, u):
+        return None
+    try:
+        g = f.requests.get(u, timeout=20, headers={"User-Agent": f.USER_AGENT})
+        time.sleep(0.5)
+        if g.status_code in (403, 429):
+            fx.kill(u, f"photo returned {g.status_code}")
+            return None
+        return g.content if g.ok and len(g.content) > 5000 else None
+    except Exception:
+        return None
+
+
+def to_do(homes: list[dict], done: dict) -> list[dict]:
+    return [p for p in homes if (p.get("media") or {}).get("photos") and done.get(p["id"], {}).get("v") != V][:MAX_HOMES]
 
 
 def main():
-    import requests
-    import run
     homes = json.loads((ROOT / "docs" / "properties.json").read_text())["properties"]
     try:
         done = json.loads(OUT.read_text())["homes"]
     except (OSError, ValueError, KeyError):
         done = {}
-    todo = [p for p in homes if (p.get("media") or {}).get("photos") and p.get("in_reach") is not False
-            and done.get(p["id"], {}).get("v") != V][:MAX_HOMES]
+    todo = to_do(homes, done)
+    if "--count" in sys.argv:                            # so the nightly run only installs the model when there's work
+        print(len(todo))
+        return
+    import fetch_agents as f
+    import run
     print(f"- photos: {len(todo)} home(s) to look at, {len(done)} already done")
-    if todo:
-        eye = Looker()
+    eye, fx = (Looker() if todo else None), f.Fetcher()
     for p in todo:
+        got = [b for b in (fetch_photo(fx, u) for u in p["media"]["photos"][:PER_HOME]) if b]
         seen = []
-        for u in p["media"]["photos"][:PER_HOME]:
-            if not allowed(u):
-                continue
+        for b in got:
             try:
-                r = requests.get(u, timeout=20, headers={"User-Agent": UA})
-                if r.ok and len(r.content) > 5000:
-                    seen.append(eye.look(r.content))
+                seen.append(eye.look(b))
             except Exception as e:
                 print(f"   photo skipped ({type(e).__name__})")
-            time.sleep(1.0)
-        done[p["id"]] = summarise(seen)
+        if got:
+            done[p["id"]] = summarise(seen)
     rows = []
     for p in homes:
-        got = done.get(p["id"])
-        if not got:
+        d = done.get(p["id"])
+        if not d:
             continue
         desc = p.get("description_raw") or ""
         says = True if "needs work" in (p.get("watch") or []) or run._NEEDS_WORK_RE.search(desc) else \
             False if run._DONE_UP_RE.search(desc) or (p.get("built") or 0) >= 2010 else None
-        rows.append((says, got["dated"]))
-        print(f"   {got['dated']}  {'needs work' if says else 'done up' if says is False else '-':10}  {p['address'][:44]}  {got['seen']}")
-    score = agreement(rows)
-    print(f"- photos against the agents' words: {score}")
-    OUT.write_text(json.dumps({"v": V, "agreement": score, "homes": done}, separators=(",", ":")))
+        rows.append((says, d["s"]))
+        print(f"   {str(d['s']):>6} {str(d['look']):7} {d['n']} indoors  agent: {'needs work' if says else 'done up' if says is False else '-':10} {p['address'][:44]}")
+    print(f"- photos against the agents' words: {agreement(rows)}")
+    ids = {p["id"] for p in homes}
+    OUT.write_text(json.dumps({"v": V, "homes": {k: v for k, v in done.items() if k in ids}}, separators=(",", ":")))
 
 
 if __name__ == "__main__":

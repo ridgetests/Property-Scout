@@ -36,11 +36,11 @@ jobs:
           pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
           pip install open_clip_torch pillow transformers sentencepiece
       - name: Gather the trial set
-        run: python photo_trial.py
+        run: python photo_holdout.py
       - name: Keep the numbers on this branch only
         if: always() && inputs.mode != 'diag'
         run: |
           git config user.name "scout-bot"
           git config user.email "scout-bot@users.noreply.github.com"
-          git add photo_trial.npz photo_trial.json sheets.enc
+          git add sheets2.enc docs/photo_read.json
           git commit -m "photo trial numbers" && git push
