@@ -40,6 +40,8 @@ def main():
             pick[r["source"]].append((r, y))
     print("- homes picked:", dict(Counter(y for v in pick.values() for _, y in v)))
 
+    log = []
+
     def pages(item):
         src, rows = item
         fx, out = f.Fetcher(), []
@@ -49,21 +51,41 @@ def main():
                 continue
             urls = f.photos(resp.text, r["link"], PHOTOS)
             shots = []
+            why = Counter()
             for u in urls:
                 if fx.is_dead(u) or not R.allowed(u):
+                    why["robots"] += 1
                     continue
                 try:
                     g = f.requests.get(u, timeout=20, headers={"User-Agent": R.UA})
                     if g.ok and len(g.content) > 5000:
                         shots.append((u, g.content))
-                except Exception:
-                    pass
+                    else:
+                        why[f"http {g.status_code}, {len(g.content)} bytes"] += 1
+                except Exception as e:
+                    why[type(e).__name__] += 1
                 time.sleep(0.5)
+            r["_urls"] = urls
+            log.append((src, len(urls), len(shots), dict(why), urls[0].split("/")[2] if urls else ""))
             out.append((r, y, shots))
         return out
     with ThreadPoolExecutor(8) as pool:
         homes = [h for part in pool.map(pages, pick.items()) for h in part]
     print("- pages read:", len(homes), "with 3+ photos:", sum(len(s) >= 3 for *_, s in homes), "photos:", sum(len(s) for *_, s in homes))
+
+    seen = defaultdict(lambda: [0, 0, 0, Counter(), ""])
+    for src, a, b, why, host in log:
+        s = seen[src]; s[0] += 1; s[1] += a; s[2] += b; s[3].update(why); s[4] = s[4] or host
+    for src, s in seen.items():
+        print(f"-   {src}: {s[0]} pages, {s[1]} photo links, {s[2]} fetched, {dict(s[3])} {s[4]}")
+    json.dump([{"src": r["source"], "y": y, "link": r["link"], "urls": r["_urls"]} for r, y, _ in homes], open("photo_urls.json", "w"))
+
+    for host in sorted({u.split("/")[2] for r, *_ in homes for u in r["_urls"][:1]}):
+        try:
+            g = f.requests.get(f"https://{host}/robots.txt", timeout=15, headers={"User-Agent": R.UA})
+            print(f"-   robots {host}: {g.status_code} {g.headers.get('server')} {g.text[:110]!r}")
+        except Exception as e:
+            print(f"-   robots {host}: {type(e).__name__}")
 
     import open_clip
     import torch
