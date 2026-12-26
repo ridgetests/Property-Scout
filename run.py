@@ -127,6 +127,7 @@ HOME_FOOTPRINT_M2 = 72                   # home ground-floor footprint (m2) = 14
 # allocation reports), so the reach moves a little each year. Check the year's figure.
 WEYDON = (51.2020, -0.8144)              # the school's main buildings, Weydon Lane
 WEYDON_REACH_KM = 4.35
+NO_CARS_FACTOR = 0.85                    # a home with no vehicle access keeps this share of its score
 HOME_PLOT_M2 = 417                       # home plot (m2) in the same Land Registry layer used to
                                          # measure every candidate, so comparisons are like for like
 HOME_PLOT_OUTLINE = [[-6.98, 18.9], [-2.09, 7.78], [-1.4, 6.67], [-0.7, 5.56], [0.7, 3.34], [16.05, -11.12], [8.37, -18.9], [2.09, -13.34], [-3.49, -8.9], [-3.49, -7.78], [-11.16, 2.22], [-12.56, 4.45], [-13.26, 5.56], [-13.95, 6.67], [-14.65, 6.67], [-16.05, 8.9]]  # plot shape, centred metres
@@ -1172,7 +1173,9 @@ def score_property(p):
     fit_pts = 18 * fit                # Weydon School
     edge_pts = edge * 75              # up to 15 (edge already capped at 0.20)
     raw = pot_pts + proj_pts + val_pts + fit_pts + edge_pts
-    p["score"] = int(round(min(100, raw * feas)))
+    # No way in for a car is a real cost (builders, deliveries, resale), so it lowers the score.
+    no_cars = "no vehicle access" in (p.get("watch") or [])
+    p["score"] = int(round(min(100, raw * feas) * (NO_CARS_FACTOR if no_cars else 1.0)))
     perm = p.get("permission")
     setting = p.get("setting")
     rural = setting is not None and setting <= 12
@@ -1220,6 +1223,8 @@ def score_property(p):
         if ph.get("classq_approved"):
             note += f" · {ph['classq_approved']} Class-Q approved nearby"
         sig["Feasibility"] = {"score": round(feas * 100), "max": 100, "note": note}
+    if no_cars:
+        sig["Access"] = {"tag": "lowers the score", "note": f"No vehicle access, so the score is cut by {round((1 - NO_CARS_FACTOR) * 100)}%"}
     if psig["tags"]:
         sig["Planning"] = {"note": " · ".join(psig["tags"]),
                            "consented": psig["consented"]}

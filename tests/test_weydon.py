@@ -40,6 +40,8 @@ check("a detached bungalow is kept, a semi-detached one isn't",
 p = {"lat": near["lat"], "lng": near["lng"], "price": 600000, "watch": ["needs work"], "plot_m2": 1200, "plot_source": "agent", "flags": []}
 run.score_property(p)
 check("the parts add up to the score", abs(sum(p["signals"][a]["score"] for a in ("Potential", "Project", "Value", "Fit", "Edge")) * p.get("feasibility", 1.0) - p["score"]) <= 3, True)
+q = dict(p, watch=["needs work", "no vehicle access"]); q.pop("signals"); run.score_property(q)
+check("no vehicle access lowers the score by 15%, and says so", (abs(q["score"] - p["score"] * 0.85) <= 1, "cut by 15%" in q["signals"]["Access"]["note"]), (True, True))
 check("the weights total 105", sum(p["signals"][a]["max"] for a in ("Potential", "Project", "Value", "Fit", "Edge")), 105)
 
 print(f"\n{len(fails)} failed" if fails else "\nAll passed")
