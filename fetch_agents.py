@@ -1019,6 +1019,7 @@ PARSER_V = 3
 # re-read for these first; the rest pick them up at their usual re-read.
 FACTS_V = 1
 FACTS_REREADS = 15       # at most this many of those per agent per run
+LISTED_FILE = os.environ.get("LISTED_FILE", "docs/properties.json")   # what Scout is showing now
 MAX_REREADS_PER_AGENT = int(os.environ.get("AGENTS_MAX_REREADS", "40"))
 MAX_OUTSIDE_PATCH = int(os.environ.get("AGENTS_MAX_OUTSIDE", "10"))  # per agent per run
 RECHECK_DAYS = 4        # re-read a patch home this often, so "sold" is noticed
@@ -1491,7 +1492,16 @@ def _days_since(iso: str | None) -> float:
         return 9999.0
 
 
-def run_agent(fetcher: Fetcher, agent: dict, state: dict) -> tuple[int, int]:
+def listed_now() -> frozenset:
+    """Pages of the homes Scout is showing. They are read first, wherever they are."""
+    try:
+        with open(LISTED_FILE, encoding="utf-8") as fh:
+            return frozenset(u for p in json.load(fh)["properties"] if (u := (p.get("source") or {}).get("url")))
+    except (OSError, ValueError, KeyError, TypeError):
+        return frozenset()
+
+
+def run_agent(fetcher: Fetcher, agent: dict, state: dict, listed: frozenset = frozenset()) -> tuple[int, int]:
     """Fetch/refresh one agent. Returns (new_or_changed_fetched, total_live)."""
     listings = state.setdefault("listings", {})
     note = state.setdefault("agents", {}).setdefault(agent["key"], {})
@@ -1548,8 +1558,11 @@ def run_agent(fetcher: Fetcher, agent: dict, state: dict) -> tuple[int, int]:
         gone = (rec or {}).get("status") in _DONE
         if rec is None:
             rank = 0 if close and not old(e) else 5
+        elif e["loc"] in listed and (rec.get("v", 1) < PARSER_V or rec.get("fv", 0) < FACTS_V
+                                     or _days_since(rec.get("read_at")) >= RECHECK_DAYS):
+            rank = -1                         # on Scout's list: get these right before anything else
         elif rec.get("v", 1) < PARSER_V:
-            rank = 1 if close else 6
+            rank = 7 if gone else 1 if close else 6
         elif close and not gone and rec.get("fv", 0) < FACTS_V and could_list(rec) and extra < FACTS_REREADS:
             rank, extra = 1, extra + 1
         elif e.get("lastmod") and e["lastmod"] != rec.get("lastmod"):
@@ -1769,12 +1782,14 @@ def fetch_agent_listings(agents: list[dict] | None = None,
     # at a time at its own crawl delay.
     from concurrent.futures import ThreadPoolExecutor
 
+    listed = listed_now()
+
     def work(agent):
         mine = {"listings": {u: r for u, r in state["listings"].items() if r.get("agent") == agent["key"]},
                 "agents": {agent["key"]: dict(state["agents"].get(agent["key"], {}))}}
         fetcher = Fetcher()
         try:
-            run_agent(fetcher, agent, mine)
+            run_agent(fetcher, agent, mine, listed)
         except Exception as e:  # never let one agent kill the run
             fetcher.log(f"{agent.get('name','?')}: unexpected error {e!r}")
             mine["agents"][agent["key"]]["outcome"] = "error"
