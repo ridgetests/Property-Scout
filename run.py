@@ -1055,8 +1055,23 @@ def school_fit(p):
     return max(0.0, 0.45 - 0.45 * (km - WEYDON_REACH_KM) / 3.0), f"{km} km from Weydon, beyond last year\u2019s reach for partner primaries ({WEYDON_REACH_KM} km)"
 
 
+_PHOTO_READ = None
+
+
+def photo_look(p):
+    """What read_photos.py made of the home's photos: {"look": dated|mixed|modern, "rooms": [...]} or {}."""
+    global _PHOTO_READ
+    if _PHOTO_READ is None:
+        try:
+            _PHOTO_READ = json.loads((OUT_PATH.parent / "photo_read.json").read_text()).get("homes") or {}
+        except (OSError, ValueError):
+            _PHOTO_READ = {}
+    d = _PHOTO_READ.get(p.get("id")) or {}
+    return {"look": d["look"], "rooms": d.get("rooms") or [], "n": d.get("n")} if d.get("look") else {}
+
+
 def project_signal(p):
-    """Is this a doer-upper? 0 to 1 from what the agent says, the home's age and energy rating."""
+    """Is this a doer-upper? 0 to 1 from what the agent says, its photos, its age and energy rating."""
     desc = p.get("description_raw") or ""
     watch, plus = p.get("watch") or [], p.get("plus") or []
     built, band = p.get("built") or 0, str(p.get("epc_rating") or "").upper()[:1]
@@ -1067,6 +1082,17 @@ def project_signal(p):
         s = 0.08; bits.append(f"built {built}" if built >= 2010 else "already done up, says the agent")
     elif "probate" in (p.get("flags") or []):
         s = 0.6; bits.append("probate, so often unmodernised")
+    # Photos show decor, so they speak loudest where the agent is silent and only nudge otherwise.
+    seen = photo_look(p)
+    p["photo_look"] = seen or None
+    look = seen.get("look")
+    if look and not bits:
+        s = {"dated": 0.65, "mixed": 0.42, "modern": 0.15}[look]
+        bits.append({"dated": "photos look dated", "mixed": "photos show some dating", "modern": "photos look modern"}[look])
+    elif look == "dated":
+        s += 0.10; bits.append("photos look dated")
+    elif look == "modern" and s > 0.5:
+        s -= 0.20; bits.append("but photos look modern")
     if band in "EFG" and band:
         s += 0.15; bits.append(f"energy rating {band}")
     elif band in "AB" and band:
