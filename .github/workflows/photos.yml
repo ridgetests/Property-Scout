@@ -1,0 +1,32 @@
+name: Read photos (trial)
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  look:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q -r requirements.txt
+      - run: python live.py
+      - name: Is there a home whose photos haven't been read?
+        id: photos
+        run: echo "todo=$(python read_photos.py --count 2>/dev/null | tail -1)" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache@v4
+        if: steps.photos.outputs.todo != '0' && steps.photos.outputs.todo != ''
+        with:
+          path: ~/.cache
+          key: clip-vit-b32-openai-2
+      - name: Read the photos (free model, runs on this machine; counts from the next run)
+        if: steps.photos.outputs.todo != '0' && steps.photos.outputs.todo != ''
+        timeout-minutes: 20
+        continue-on-error: true
+        run: |
+          pip install -q torch torchvision --index-url https://download.pytorch.org/whl/cpu
+          pip install -q open_clip_torch pillow
+          python read_photos.py
+      - run: cat docs/photo_read.json
