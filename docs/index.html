@@ -272,7 +272,7 @@ function axis(p,a){
   if(a==='Country') return knowSetting(p)?1-Math.min(1,p.setting/600):.4;
   if(a==='Fit'&&p.fit!=null) return p.fit;
   const s=(p.signals||{})[a]; return s&&s.max?Math.min(1,s.score/s.max):.4; }
-const scoreWith=(p,w)=>AXES.reduce((t,[a])=>t+w[a]*axis(p,a),0)*POINTS/total(w)*(p.feasibility==null?1:p.feasibility);
+const scoreWith=(p,w)=>AXES.reduce((t,[a])=>t+w[a]*axis(p,a),0)*POINTS/total(w)*(p.feasibility==null?1:p.feasibility)*(p.score_factor||1);
 function rescore(){ const t=tuned();
   DATA.forEach(p=>{ if(p.base==null) p.base=p.score||0;
     p.score=t?Math.max(0,Math.min(100,Math.round(p.base+scoreWith(p,W)-scoreWith(p,W0)))):p.base; });

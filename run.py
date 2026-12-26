@@ -1175,7 +1175,8 @@ def score_property(p):
     raw = pot_pts + proj_pts + val_pts + fit_pts + edge_pts
     # No way in for a car is a real cost (builders, deliveries, resale), so it lowers the score.
     no_cars = "no vehicle access" in (p.get("watch") or [])
-    p["score"] = int(round(min(100, raw * feas) * (NO_CARS_FACTOR if no_cars else 1.0)))
+    p["score_factor"] = NO_CARS_FACTOR if no_cars else 1.0
+    p["score"] = int(round(min(100, raw * feas) * p["score_factor"]))
     perm = p.get("permission")
     setting = p.get("setting")
     rural = setting is not None and setting <= 12
