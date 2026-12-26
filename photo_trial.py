@@ -31,65 +31,75 @@ def label(r):
     return None if nw == du else int(nw)
 
 
+def may_fetch(fx, u):
+    """Robots as Scout reads them, with one addition: Amazon's file store answers 403 'AccessDenied' for a
+    robots file that doesn't exist, which isn't a refusal. A server error on robots means leave it alone."""
+    host = u.split("/")[2]
+    if host not in ROBOTS:
+        try:
+            g = f.requests.get(f"https://{host}/robots.txt", timeout=15, headers={"User-Agent": f.USER_AGENT})
+            if g.status_code >= 500 or g.status_code == 429:
+                ROBOTS[host] = "error"
+            elif g.status_code == 403 and "AmazonS3" in (g.headers.get("server") or "") and "AccessDenied" in g.text:
+                ROBOTS[host] = "none"
+            else:
+                ROBOTS[host] = "scout"
+        except Exception:
+            ROBOTS[host] = "error"
+        print(f"-   robots {host}: {ROBOTS[host]}")
+    return ROBOTS[host] == "none" or (ROBOTS[host] == "scout" and fx.allowed(u))
+
+
+ROBOTS = {}
+
+
 def main():
-    pick, n = defaultdict(list), Counter()
-    for r in json.load(open("agent_listings.json")):
-        y = label(r)
-        if y is not None and n[(r["source"], y)] < PER_AGENT:
-            n[(r["source"], y)] += 1
-            pick[r["source"]].append((r, y))
-    print("- homes picked:", dict(Counter(y for v in pick.values() for _, y in v)))
+    H = json.load(open("photo_urls.json"))
+    by = defaultdict(list)
+    for h in H:
+        by[h["src"]].append(h)
+    log = Counter()
 
-    log = []
-
-    def pages(item):
-        src, rows = item
+    def get(item):
+        src, hs = item
         fx, out = f.Fetcher(), []
-        for r, y in rows:                                   # one site at a time, at its own crawl delay
-            resp = fx.get(r["link"])
-            if resp is None:
-                continue
-            urls = f.photos(resp.text, r["link"], PHOTOS)
+        for h in hs:
             shots = []
-            why = Counter()
-            for u in urls:
-                if fx.is_dead(u) or not R.allowed(u):
-                    why["robots"] += 1
+            for u in h["urls"]:
+                if not may_fetch(fx, u):
+                    log[(src, "robots")] += 1
                     continue
                 try:
-                    g = f.requests.get(u, timeout=20, headers={"User-Agent": R.UA})
+                    g = f.requests.get(u, timeout=20, headers={"User-Agent": f.USER_AGENT})
                     if g.ok and len(g.content) > 5000:
-                        shots.append((u, g.content))
+                        shots.append((u, g.content)); log[(src, "ok")] += 1
                     else:
-                        why[f"http {g.status_code}, {len(g.content)} bytes"] += 1
+                        log[(src, f"http {g.status_code}")] += 1
+                        if g.status_code in (403, 429):
+                            break
                 except Exception as e:
-                    why[type(e).__name__] += 1
+                    log[(src, type(e).__name__)] += 1
                 time.sleep(0.5)
-            r["_urls"] = urls
-            log.append((src, len(urls), len(shots), dict(why), urls[0].split("/")[2] if urls else ""))
-            out.append((r, y, shots))
+            out.append((h, h["y"], shots))
         return out
     with ThreadPoolExecutor(8) as pool:
-        homes = [h for part in pool.map(pages, pick.items()) for h in part]
-    print("- pages read:", len(homes), "with 3+ photos:", sum(len(s) >= 3 for *_, s in homes), "photos:", sum(len(s) for *_, s in homes))
+        homes = [h for part in pool.map(get, by.items()) for h in part]
+    for k, v in sorted(log.items()):
+        print("-  ", k, v)
 
-    seen = defaultdict(lambda: [0, 0, 0, Counter(), ""])
-    for src, a, b, why, host in log:
-        s = seen[src]; s[0] += 1; s[1] += a; s[2] += b; s[3].update(why); s[4] = s[4] or host
-    for src, s in seen.items():
-        print(f"-   {src}: {s[0]} pages, {s[1]} photo links, {s[2]} fetched, {dict(s[3])} {s[4]}")
-    json.dump([{"src": r["source"], "y": y, "link": r["link"], "urls": r["_urls"]} for r, y, _ in homes], open("photo_urls.json", "w"))
-
-    for host in sorted({u.split("/")[2] for r, *_ in homes for u in r["_urls"][:1]}):
-        try:
-            g = f.requests.get(f"https://{host}/robots.txt", timeout=15, headers={"User-Agent": R.UA})
-            print(f"-   robots {host}: {g.status_code} {g.headers.get('server')} {g.text[:110]!r}")
-        except Exception as e:
-            print(f"-   robots {host}: {type(e).__name__}")
+    # why do some live pages show one photo? look at how one Bridges and one Grantley page name theirs
+    fx = f.Fetcher()
+    for src in ("Bridges", "Grantley"):
+        link = next(h["link"] for h in H if h["src"] == src)
+        r = fx.get(link)
+        if r is not None:
+            t = r.text
+            found = re.findall(r"""[^"'\\s(,]{8,160}\\.(?:jpe?g|webp|png)""", t, re.I)
+            print(f"-   {src}: {len(t)} chars, {len(set(found))} image names, e.g.", list(dict.fromkeys(found))[:14])
 
     import open_clip
     import torch
-    from PIL import Image
+    from PIL import Image, ImageDraw
     ims, meta = [], []
     for i, (r, y, shots) in enumerate(homes):
         for u, b in shots:
@@ -97,6 +107,20 @@ def main():
                 im = Image.open(io.BytesIO(b)).convert("RGB"); im.thumbnail((640, 640)); ims.append(im); meta.append((i, u))
             except Exception:
                 pass
+    # contact sheets for judging by eye, encrypted so the agents' photos aren't republished
+    import os, subprocess, tarfile
+    os.makedirs("sheets", exist_ok=True)
+    order = sorted(set(i for i, _ in meta))
+    for s0 in range(0, len(order), 5):
+        rows = order[s0:s0 + 5]
+        sheet = Image.new("RGB", (10 * 156 + 4, len(rows) * 134), "white"); d = ImageDraw.Draw(sheet)
+        for a, i in enumerate(rows):
+            for b, k in enumerate([k for k, (x, _) in enumerate(meta) if x == i][:10]):
+                th = ims[k].copy(); th.thumbnail((152, 114)); sheet.paste(th, (b * 156 + 4, a * 134 + 16)); d.text((b * 156 + 6, a * 134 + 3), f"home {i} photo {k}", fill="black")
+        sheet.save(f"sheets/s{s0 // 5:02}.jpg", quality=82)
+    with tarfile.open("sheets.tar", "w") as t:
+        t.add("sheets")
+    subprocess.run(["openssl", "smime", "-encrypt", "-binary", "-aes256", "-outform", "DER", "-in", "sheets.tar", "-out", "sheets.enc", "photo_trial_cert.pem"], check=True)
     save = {}
     for name, pre in MODELS:
         t0 = time.time()
@@ -112,7 +136,7 @@ def main():
             print(f"- {name} failed: {type(e).__name__}: {e}")
     np.savez_compressed("photo_trial.npz", home=np.array([i for i, _ in meta]), **save)
     json.dump({"prompts": PROMPTS, "urls": [u for _, u in meta],
-               "homes": [{"src": r["source"], "y": y, "link": r["link"], "address": r["address"], "type": r.get("type"), "beds": r.get("beds"), "price": r.get("price")} for r, y, _ in homes]},
+               "homes": [{"src": r["src"], "y": y, "link": r["link"]} for r, y, _ in homes]},
               open("photo_trial.json", "w"))
 
 

@@ -25,7 +25,7 @@ jobs:
         run: |
           pip install -r requirements.txt
           pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
-          pip install open_clip_torch pillow
+          pip install open_clip_torch pillow transformers sentencepiece
       - name: Gather the trial set
         run: python photo_trial.py
       - name: Keep the numbers on this branch only
@@ -33,5 +33,5 @@ jobs:
         run: |
           git config user.name "scout-bot"
           git config user.email "scout-bot@users.noreply.github.com"
-          git add photo_trial.npz photo_trial.json photo_urls.json 2>/dev/null || git add photo_urls.json
+          git add photo_trial.npz photo_trial.json sheets.enc
           git commit -m "photo trial numbers" && git push
