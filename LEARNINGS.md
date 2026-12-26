@@ -137,3 +137,8 @@ fetches from an external service. Every item here cost real debugging time.*
 - **GitHub Models was retired on 30 July 2026**, so there is no free hosted image model in Actions.
   `read_photos.py` runs open CLIP on the runner instead. It is a trial: judge it by the
   "ranked_right" figure it prints (0.5 is a coin toss) before letting it near the score.
+- **Photo reading works, free (Dec 2026).** Judge indoor photos only, averaging many descriptions
+  rather than one per room. `read_photos.py` has the figures. Test any change against homes judged by
+  eye from several agents: labels from agents' wording track who took the photos.
+- **Bourne, Curchods and Mackenzie Smith photos sit on assets.reapit.net, whose robots file returned a
+  server error all day.** That is treated as "leave alone"; the reader asks again each night.
