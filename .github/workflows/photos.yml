@@ -11,6 +11,7 @@ jobs:
   look:
     runs-on: ubuntu-latest
     timeout-minutes: 40
+    if: github.ref == 'refs/heads/photo-trial'
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -19,19 +20,17 @@ jobs:
       - uses: actions/cache@v4
         with:
           path: ~/.cache
-          key: clip-vit-b32-openai
+          key: clip-trial-1
       - name: Install
         run: |
           pip install -r requirements.txt
           pip install torch --index-url https://download.pytorch.org/whl/cpu
           pip install open_clip_torch pillow
-      - name: Look at the photos
-        run: python read_photos.py
-      - name: Save what it found
+      - name: Gather the trial set
+        run: python photo_trial.py
+      - name: Keep the numbers on this branch only
         run: |
           git config user.name "scout-bot"
           git config user.email "scout-bot@users.noreply.github.com"
-          git add docs/photo_read.json
-          git commit -m "photo read (trial)" || echo "no changes"
-          git pull --rebase -X theirs || true
-          git push || echo "push skipped"
+          git add photo_trial.npz photo_trial.json
+          git commit -m "photo trial numbers" && git push
