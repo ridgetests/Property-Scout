@@ -207,6 +207,10 @@
   .facts p b{font-weight:650}
   .facts .watch,.decide .watch{color:#B3261E;font-weight:600}
   .decide .words{color:var(--muted);font-size:13px;margin-top:3px}
+  .facts .band span{font-weight:500;color:var(--muted);letter-spacing:.02em;text-transform:none}
+  .facts .band{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink)}
+  .news{display:block;width:calc(100% - 24px);margin:0 12px 8px;min-height:44px;padding:8px 12px;border:1.5px solid #151515;background:#151515;color:#fff;font:inherit;font-size:14px;font-weight:600;text-align:left;cursor:pointer}
+  .news[hidden]{display:none}
   .facts .unsure{color:var(--muted);font-size:13px}
   .off{display:inline-block;font-size:12px;font-weight:600;background:var(--flag-bg);color:var(--flag-ink);border-radius:6px;padding:3px 7px;margin-bottom:4px}
   .cact{display:flex;border-top:1px solid var(--line)}

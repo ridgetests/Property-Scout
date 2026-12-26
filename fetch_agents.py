@@ -877,6 +877,30 @@ def best_photo(page_html: str, url: str, first=None):
     return next((u for u in seen if re.search(r"/(?:properties|pictures)/", u, re.I)), None)
 
 
+_SIZE_RE = re.compile(r"[-_/]\d{2,4}x\d{2,4}(?=[-_/.])|_(?:max|hd|sm|md|lg|thumb)\w*(?=\.)", re.I)
+
+
+def photos(page_html: str, url: str, limit: int = 8) -> list:
+    """This home's own photos, one of each (sites list the same picture at several sizes)."""
+    from urllib.parse import unquote
+    seen = list(dict.fromkeys(unquote(html.unescape(u.replace("\\/", "/"))) for u in _IMG_URL_RE.findall(page_html or "")))
+    seen = [u for u in seen if not poor_image(u) and "{" not in u and not re.search(r"openstreetmap|/tiles?[/.]|\btile\.|maps\.g|arcgis|staticmap", u, re.I)]
+    refs = [m.lower() for m in _REF_RE.findall(url or "")]
+    mine = [u for u in seen if any(ref in u.lower() for ref in refs)] \
+        or [u for u in seen if re.search(r"/(?:properties|pictures)/", u, re.I)]
+    if not mine:                             # no reference in the address: take the page's one big gallery
+        groups: dict = {}
+        for u in seen:
+            groups.setdefault(u.rsplit("/", 2)[0], []).append(u)
+        top = max(groups.values(), key=len, default=[])
+        mine = top if len(top) >= 4 else []
+    out = {}
+    for u in mine:
+        if not re.search(r"floor[-_ ]?plan|epc|\bmap\b", u, re.I):
+            out.setdefault(_SIZE_RE.sub("", "/" + "/".join(u.rsplit("/", 2)[-2:])).lower(), u)
+    return list(out.values())[:limit]
+
+
 def extract_meta(html: str) -> dict:
     """OpenGraph / meta fallback."""
     out = {}
@@ -1298,6 +1322,7 @@ def extract_listing(page_html: str, url: str) -> dict:
         if not rec.get(k) and meta.get(k):
             rec[k] = meta[k]
     rec["image"] = best_photo(page_html, url, rec.get("image"))
+    rec["images"] = photos(page_html, url)
 
     text = _visible_text(page_html)
     # decode entities in the combined blob too: og:title/description come through raw, so
@@ -1585,7 +1610,7 @@ def run_agent(fetcher: Fetcher, agent: dict, state: dict, listed: frozenset = fr
             rank = 0 if close and not old(e) else 5
         elif e["loc"] in listed and (rec.get("v", 1) < PARSER_V or rec.get("fv", 0) < FACTS_V
                                      or _days_since(rec.get("read_at")) >= RECHECK_DAYS
-                                     or (poor_image(rec.get("image")) and _days_since(rec.get("read_at")) >= 0.9)):
+                                     or ((poor_image(rec.get("image")) or rec.get("images") is None) and _days_since(rec.get("read_at")) >= 0.9)):
             rank = -1                         # on Scout's list: get these right before anything else
         elif rec.get("v", 1) < PARSER_V:
             rank = 7 if gone else 1 if close else 6
@@ -1777,6 +1802,7 @@ def _to_output(rec: dict) -> dict:
         "type": rec.get("type"),
         "link": rec.get("link"),
         "image": rec.get("image"),                      # main listing photo (og:image / JSON-LD)
+        "images": rec.get("images") or [],              # up to eight of the home's own photos
         "desc": rec.get("desc"),                        # short snippet for planning-signal detection
         # extras (safe to ignore downstream)
         "source": rec.get("agent_name"),

@@ -64,5 +64,12 @@ check("copes with an empty answer", (S.read_search("GU9 8AA", None), S.read_sear
 check("promising unseen postcodes first, then the longest unseen",
       S.order({"A": 1, "B": 5, "C": 0, "D": 2}, {"C": "2026-12-01", "D": "2026-11-01"}, 3), ["B", "A", "D"])
 
+import read_photos as R  # noqa: E402
+shots = [{"kind": "kitchen", "dated": 0.9}, {"kind": "room", "dated": 0.6}, {"kind": None, "dated": None}, {"kind": "outside", "dated": 0.3}]
+check("photos: one answer per home, floor plans ignored", R.summarise(shots), {"v": 1, "n": 3, "dated": 0.6, "seen": ["kitchen looks dated", "room looks dated"]})
+check("photos: too few to say", R.summarise(shots[1:3])["dated"], None)
+check("photos: agreement with the agents' words", R.agreement([(True, 0.8), (True, 0.4), (False, 0.5), (False, 0.2), (None, 0.9), (True, None)]),
+      {"needs_work": 2, "done_up": 2, "ranked_right": 0.75, "avg_needs_work": 0.6, "avg_done_up": 0.35})
+
 print(f"\n{len(fails)} failed" if fails else "\nAll passed")
 sys.exit(1 if fails else 0)

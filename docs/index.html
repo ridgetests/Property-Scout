@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default"/>
 <meta name="apple-mobile-web-app-title" content="Scout"/>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css"/>
-<link rel="stylesheet" href="scout.css?v=2"/>
+<link rel="stylesheet" href="scout.css?v=3"/>
 </head>
 <body>
 <div id="lock" class="lock" style="display:none">
@@ -44,6 +44,7 @@
   <button class="toolbtn" id="tbtn" aria-haspopup="dialog" onclick="openTune()">Priorities</button>
   <button class="toolbtn" id="mbtn" aria-pressed="true" onclick="toggleMap()">Map</button>
 </div>
+<button id="news" class="news" hidden onclick="openNews()"></button>
 <div class="filters" id="filters" hidden>
   <div class="frow"><label for="sort">Sort by</label>
   <select id="sort" class="sortsel" onchange="render()">
@@ -154,6 +155,26 @@ Kind regards,
 [Your name]
 [Phone or email]`;
 function copyText(t){ (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast('Letter copied'),()=>toast('Press and hold the letter to copy it')); }
+// ---- What changed since you last looked. Scout keeps three weeks of changes; this shows the ones
+// newer than the last time you opened the list of them.
+let CHANGES=[];
+const KIND={new:'New',back:'Back on the market',reduced:'Reduced',raised:'Price raised',offer:'Under offer',gone:'Gone'};
+const seenTo=()=>LS.getItem('ps_news')||'';
+const fresh=()=>CHANGES.filter(c=>c.d>seenTo());
+function paintNews(){ const b=document.getElementById('news'), f=fresh(); b.hidden=!f.length||LOADFAIL; if(b.hidden) return;
+  const n={}; f.forEach(c=>n[c.t]=(n[c.t]||0)+1);
+  const say=[['new','new'],['back','back'],['reduced','reduced'],['offer','under offer'],['gone','gone']].filter(([t])=>n[t]).map(([t,w])=>n[t]+' '+w).join(', ');
+  b.textContent=(seenTo()?'Since you last looked: ':'Lately: ')+(say||f.length+' changes')+' ›'; }
+function openNews(){ const f=fresh().sort((a,b)=>b.d.localeCompare(a.d)||Object.keys(KIND).indexOf(a.t)-Object.keys(KIND).indexOf(b.t));
+  document.getElementById('ptitle').textContent='What changed';
+  document.getElementById('sl-body').innerHTML=f.map(c=>{ const p=DATA.find(x=>x.id===c.id), when=new Date(c.d).toLocaleDateString('en-GB',{day:'numeric',month:'short'});
+    return `<div class="kf"><div class="kfrow"><span>${KIND[c.t]||c.t}<span class="cmp" style="display:block">${when}</span></span><b>${p?`<a href="#" style="color:inherit" onclick="closePanel();openDrawer('${p.id}');return false">${esc(cleanAddr(p))}</a>`:esc((c.a||'').replace(/\s+—\s+/g,', '))}${c.x?`<span class="cmp">${esc(c.x)}</span>`:''}${p&&p.in_reach===false?'<span class="cmp">Beyond Weydon’s reach</span>':''}</b></div></div>`; }).join('')
+    +'<p class="sub" style="padding:10px 4px">Scout compares each morning’s list with the one before. “Gone” can mean sold, withdrawn, or that it no longer fits.</p>';
+  document.getElementById('panel').classList.add('open');
+  if(CHANGES.length){ LS.setItem('ps_news',CHANGES.reduce((m,c)=>c.d>m?c.d:m,'')); } paintNews(); }
+// A word for the score, and how far it could move where Scout is guessing.
+const band = s => s>=55?'View this week':s>=45?'Worth a look':s>=35?'Keep an eye on':'Probably not';
+const rangeText = p => p.score_range&&!tuned()&&p.score_range[1]-p.score_range[0]>=8 ? `Could score ${p.score_range[0]} to ${p.score_range[1]}: ${(p.guesses||[]).join(' and ')} not confirmed` : '';
 function toggleReach(){ reachOnly=!reachOnly; LS.setItem('ps_reach',reachOnly?'1':'0'); render(); }
 const offer = p => ((p.enrichment&&p.enrichment.market)||{}).status==='Under Offer';
 const isOff = p => !!p.is_probate || (p.source&&/^(auction|off-market)$/.test(p.source.portal||''));
@@ -243,7 +264,7 @@ async function load(){
   try{
     const r = await fetch('https://ridgetests.github.io/Property-Scout/properties.json?t='+Date.now(),{cache:'no-store'});
     const j = await r.json();
-    DATA = j.properties||[]; ACC = j.plot_check||null; HOME_FLOOR = j.home_floor_m2||null; HOME_PLOT = j.home_plot_outline||null; HOME_PLOT_M2 = j.home_plot_m2||null; HOME_FOOTPRINT = j.home_footprint_m2||null; if(j.school) SCHOOL=j.school;
+    DATA = j.properties||[]; ACC = j.plot_check||null; HOME_FLOOR = j.home_floor_m2||null; HOME_PLOT = j.home_plot_outline||null; HOME_PLOT_M2 = j.home_plot_m2||null; HOME_FOOTPRINT = j.home_footprint_m2||null; if(j.school) SCHOOL=j.school; CHANGES=j.changes||[];
     document.getElementById('gen').textContent =
       'Updated '+new Date(j.generated_at).toLocaleDateString('en-GB',{day:'numeric',month:'short'});
     GEN=new Date(j.generated_at); LOADFAIL=false; rescore(); agentOptions();
@@ -300,13 +321,14 @@ function saveTune(){ LS.setItem('ps_weights',JSON.stringify(W)); }
 // Set the sliders from what you've saved and hidden: whatever your saved homes have more of than
 // the ones you hid counts for more. It needs three of each before it will say anything.
 function learned(){ const s=DATA.filter(p=>shortlist.some(x=>x.id==p.id)), h=DATA.filter(p=>dismissed.has(p.id));
-  if(s.length<3||h.length<3) return null;
+  if(s.length<5||h.length<5) return null;
   const avg=(l,a)=>l.reduce((t,p)=>t+axis(p,a),0)/l.length, w={};
   AXES.forEach(([a,d])=>{ const diff=avg(s,a)-avg(h,a);
     w[a]=a==='Country'&&diff<.1?0:Math.max(0,Math.min(WMAX,Math.round((d||12)*Math.exp(3*diff)))); });
   return {w,saved:s.length,hidden:h.length}; }
-function learnTune(){ const l=learned(); if(!l){ toast('Save 3 homes and hide 3 first, then try again'); return; }
-  W=l.w; saveTune(); rescore(); drawPins(); paintTune(); toast('Set from '+l.saved+' saved and '+l.hidden+' hidden'); }
+function learnTune(){ const l=learned(); if(!l){ toast('Save 5 homes and hide 5 first, then try again'); return; }
+  const before={...W}; W=l.w; saveTune(); rescore(); drawPins(); paintTune();
+  toast('Suggested from '+l.saved+' saved and '+l.hidden+' hidden',()=>{ W=before; saveTune(); rescore(); drawPins(); paintTune(); }); }
 function resetTune(){ W={...W0}; saveTune(); rescore(); drawPins(); paintTune(); }
 function openTune(){
   if(LOADFAIL) return; pick(null);
@@ -405,6 +427,7 @@ function render(){
   const v = visible(), L_ = document.getElementById('list');
   const n=TALLY.low+TALLY.far;
   document.getElementById('count').textContent = LOADFAIL?'':v.length+(v.length===1?' home':' homes')+(document.getElementById('ag').value?' with this agent':'')+(TALLY.reach?', '+TALLY.reach+' beyond Weydon hidden':'')+(n?', '+n+' hidden by filters':'')+(tuned()?', scored your way':'');
+  paintNews();
   const rb=document.getElementById('rbtn'); rb.setAttribute('aria-pressed',String(reachOnly)); rb.classList.toggle('on',reachOnly);
   if(map){
     markers.forEach(m=>map.removeLayer(m)); markers=[];
@@ -480,7 +503,7 @@ function card(p){
         <span class="sub" style="display:block">${esc(meta)}</span>
         ${agentLine(p)}
       </span></button>
-    <div class="facts"><p><b>${esc(whyText(p))}</b></p>
+    <div class="facts"><p class="band">${band(p.score)}${rangeText(p)?`<span> · could be ${p.score_range[0]}–${p.score_range[1]}</span>`:''}</p><p><b>${esc(whyText(p))}</b></p>
       ${watchText(p)?`<p class="watch">Watch out: ${esc(watchText(p).replace(/^./,c=>c.toLowerCase()).replace(/^japanese/,'Japanese'))}</p>`:''}
       ${guess.length?`<p class="unsure">Not confirmed: ${guess.join(', ')}</p>`:''}
       ${notes[p.id]?`<p class="unsure">Your note: ${esc(notes[p.id])}</p>`:''}</div>
@@ -492,7 +515,7 @@ function keyFacts(p){
   const ov=[], land=[], pv=[], con=[];
   // --- Overview: location, timing, status ---
   ov.push(`<div class="kfrow"><span>Location</span><b>${p.postcode||'\u2014'}${mi(p)!=null?` \u00b7 ${mi(p)} mi from home`:' \u00b7 district only'}</b></div>`);
-  if(p.school_km!=null) ov.push(`<div class="kfrow"><span>Weydon School</span><b>${p.school_km} km in a straight line<span class="cmp">${p.in_reach?'Inside':'Beyond'} last year’s furthest offer, ${SCHOOL.reach_km} km. It moves each year, so check with admissions.</span></b></div>`);
+  if(p.school_km!=null) ov.push(`<div class="kfrow"><span>Weydon School</span><b>${p.school_km} km in a straight line<span class="cmp">${p.in_reach?'Inside':'Beyond'} ${SCHOOL.reach_km} km, the furthest place offered last year to children at a partner primary. Siblings come first, and it moves each year, so check with admissions.</span></b></div>`);
   if(p.market_window) ov.push(`<div class="kfrow"><span>Likely on market</span><b>${p.market_window}</b></div>`);
   if(p.owner_note&&!p.is_probate) ov.push(`<div class="kfrow"><span>Status</span><b>${p.owner_note}</b></div>`);
   // --- Planning & Value: estimated value ---
@@ -625,7 +648,7 @@ function openDrawer(id){
         <div><h3>Why this one</h3><p>${esc(whyBits(p).join('. ')||'Nothing stands out yet')}.</p></div>
         ${(p.watch||[]).includes('needs work')&&(p.said||{})['needs work']?`<div><h3>The work it needs</h3><p class="words">From the agent’s page: “…${esc(p.said['needs work'])}…”</p></div>`:''}
         ${watchText(p)?`<div><h3>Watch out for</h3>${p.watch.filter(w=>w!=='needs work').map(w=>`<p class="watch">${esc(w.charAt(0).toUpperCase()+w.slice(1))}</p>${(p.said||{})[w]?`<p class="words">From the agent’s page: “…${esc(p.said[w])}…”</p>`:''}`).join('')}</div>`:''}
-        <div><h3>How sure we are</h3><ul>${sureness(p).map(x=>`<li><span>${x[0]}</span><span class="${x[2]?'':'guess'}">${esc(x[1])}</span></li>`).join('')}</ul></div>
+        <div><h3>How sure we are</h3><p><b>${band(p.score)}.</b> ${rangeText(p)?esc(rangeText(p))+'.':'Scored '+p.score+' of 100 on confirmed facts.'}</p><ul>${sureness(p).map(x=>`<li><span>${x[0]}</span><span class="${x[2]?'':'guess'}">${esc(x[1])}</span></li>`).join('')}</ul></div>
         <div><h3>What to do next</h3><p>${nextStep(p)}</p></div>
       </div>
       <div class="sl">Your notes</div>

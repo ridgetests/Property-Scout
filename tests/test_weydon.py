@@ -44,5 +44,22 @@ q = dict(p, watch=["needs work", "no vehicle access"]); q.pop("signals"); run.sc
 check("no vehicle access lowers the score by 15%, and says so", (abs(q["score"] - p["score"] * 0.85) <= 1, "cut by 15%" in q["signals"]["Access"]["note"]), (True, True))
 check("the weights total 105", sum(p["signals"][a]["max"] for a in ("Potential", "Project", "Value", "Fit", "Edge")), 105)
 
+rng = lambda **k: (lambda h: (run.score_property(h), h)[1])({"lat": near["lat"], "lng": near["lng"], "price": 600000, "flags": [], **k})
+sure, unsure = rng(plot_m2=1200, plot_source="agent"), rng()
+check("guesses are named and give a range around the score",
+      (unsure["guesses"], unsure["score_range"][0] <= unsure["score"] <= unsure["score_range"][1], unsure["score_range"][1] - unsure["score_range"][0] >= 10), (["plot", "price"], True, True))
+check("a confirmed plot narrows it", "plot" in sure["guesses"], False)
+
+# what changed since the last publish
+H = lambda i, price=500000, st="For Sale", **k: {"id": i, "address": "Home " + i, "price": price, "enrichment": {"market": {"status": st}}, **k}
+old = {"properties": [H("a"), H("b", 600000), H("c"), H("d", st="Under Offer"), H("e"), H("f")], "changes": [{"d": "2026-12-20", "t": "new", "id": "z", "a": "Z", "x": ""}, {"d": "2026-11-01", "t": "new", "id": "y", "a": "Y", "x": ""}]}
+shown = [H("a"), H("b", 550000), H("c", st="Under Offer"), H("d"), H("g"), H("h", first_seen="2026-08-01"), H("i", first_seen="2026-08-01", was_status="Sold STC")]
+log = run.note_changes(old, shown, shown + [H("e", st="Sold STC")], "2026-12-27")
+got = {c["id"]: (c["t"], c["x"]) for c in log if c["d"] == "2026-12-27"}
+check("changes since yesterday", got, {"b": ("reduced", "\u00a3550,000, was \u00a3600,000"), "c": ("offer", ""), "d": ("back", "the sale fell through"), "g": ("new", ""),
+                                      "h": ("new", "new to your list; Scout first saw it on 1 Aug"), "i": ("back", "the sale fell through"), "e": ("gone", "Sold STC"), "f": ("gone", "no longer listed")})
+check("keeps three weeks of history, no more", [c["id"] for c in log if c["d"] < "2026-12-27"], ["z"])
+check("the first publish isn't all 'new'", run.note_changes({}, shown, shown, "2026-12-27"), [])
+
 print(f"\n{len(fails)} failed" if fails else "\nAll passed")
 sys.exit(1 if fails else 0)

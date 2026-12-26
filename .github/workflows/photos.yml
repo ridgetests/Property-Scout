@@ -1,0 +1,37 @@
+name: Read photos (trial)
+
+# Manual button. A free, open image model looks at the listed homes' photos on this machine and
+# says how dated each looks. Nothing is sent anywhere and the score isn't touched: it writes
+# docs/photo_read.json and prints how well it agrees with the agents' own words.
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  look:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache
+          key: clip-vit-b32-openai
+      - name: Install
+        run: |
+          pip install -r requirements.txt
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install open_clip_torch pillow
+      - name: Look at the photos
+        run: python read_photos.py
+      - name: Save what it found
+        run: |
+          git config user.name "scout-bot"
+          git config user.email "scout-bot@users.noreply.github.com"
+          git add docs/photo_read.json
+          git commit -m "photo read (trial)" || echo "no changes"
+          git pull --rebase -X theirs || true
+          git push || echo "push skipped"

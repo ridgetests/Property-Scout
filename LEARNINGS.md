@@ -131,3 +131,9 @@ fetches from an external service. Every item here cost real debugging time.*
   GU9/GU10 from 2024: same street is typically 12% out, same sector 16%, but falling back to the
   district when the sector's prices are too spread is 28% out. "No fair comparison yet" is the
   honest answer there. Bungalows get no comparison either: sales records don't mark them.
+- **Weydon's 4.35 km is the partner-primary reach, not a catchment.** In 2026 all 352 offers went
+  to looked-after children, staff, siblings (113) and named partner primaries (215); "any other
+  applicant" got none. The filter is right for a child at a partner primary and wrong for anyone else.
+- **GitHub Models was retired on 30 July 2026**, so there is no free hosted image model in Actions.
+  `read_photos.py` runs open CLIP on the runner instead. It is a trial: judge it by the
+  "ranked_right" figure it prints (0.5 is a coin toss) before letting it near the score.

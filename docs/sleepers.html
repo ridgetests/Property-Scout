@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default"/>
 <meta name="apple-mobile-web-app-title" content="Scout"/>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css"/>
-<link rel="stylesheet" href="scout.css?v=2"/>
+<link rel="stylesheet" href="scout.css?v=3"/>
 <style>
   .more{width:100%;min-height:48px;border:1.5px solid #151515;background:none;font:inherit;font-size:15px;font-weight:600;color:#151515;cursor:pointer}
   .decide ol{padding-left:20px;display:flex;flex-direction:column;gap:8px}
@@ -124,7 +124,7 @@ function render(keep){
     : !n ? `<div class="empty">${none}</div>`
     : v.slice(0,showing).map(card).join('')
       + (n>showing?`<button class="more" onclick="showing+=20;render(true)">Show more (${n-showing} left)</button>`:'')
-      + `<p class="sub" style="padding:8px 4px;text-align:center">A sift of public records, not a sign anyone wants to sell.${META.exact?'':' Exact addresses arrive as Scout reads the energy register, a few postcodes a night.'} Plots © HM Land Registry. Buildings and addresses © Ordnance Survey.</p>`;
+      + `<p class="sub" style="padding:8px 4px;text-align:center">A sift of public records, not a sign anyone wants to sell. All within 4.35 km of Weydon, last year’s reach for partner primaries.${META.exact?'':' Exact addresses arrive as Scout reads the energy register, a few postcodes a night.'} Plots © HM Land Registry. Buildings and addresses © Ordnance Survey.</p>`;
 }
 function card(x){
   const s=SHORT.includes(x.id);
