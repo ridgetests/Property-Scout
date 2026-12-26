@@ -36,7 +36,7 @@ with tempfile.TemporaryDirectory() as d:
     build_plan.build(Path(d) / "plan.dat")
     check("matches the building and plot files (run build_plan.py if not)",
           gzip.decompress((Path(d) / "plan.dat").read_bytes()) == raw)   # packing differs by machine; contents must not
-page = (ROOT / "docs" / "index.html").read_text()
+page = (ROOT / "docs" / "shared.js").read_text()
 check("the app loads it, and falls back to a stock map", "plan.dat?v=" in page and "basemaps.cartocdn.com" in page)
 check("the app keeps it for offline", "/plan.dat" in (ROOT / "docs" / "sw.js").read_text())
 
