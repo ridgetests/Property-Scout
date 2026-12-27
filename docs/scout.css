@@ -96,6 +96,11 @@ body.mapfull:has(#mapcard:not([hidden])) .leaflet-bottom{bottom:110px}
 .open-hit{display:block;width:100%;text-align:left}
 .shot,.aer{display:block;position:relative;overflow:hidden;width:100%;aspect-ratio:3/2;background:var(--fill)}
 .shot>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cgal{position:absolute;inset:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.cgal::-webkit-scrollbar{display:none}
+.cgal>*{flex:0 0 100%;width:100%;height:100%;scroll-snap-align:start;scroll-snap-stop:always;object-fit:cover;display:block}.cgal i img{width:100%;height:100%;object-fit:cover;display:block}
+.stag,.lab,.pcount{pointer-events:none}.shotwrap{cursor:pointer}
+.cgal,.gal,.gal button,#viewer .vs{touch-action:pan-x pan-y pinch-zoom}
 .shot>.aer{position:absolute;inset:0;height:100%;aspect-ratio:auto!important}
 .aer img{position:absolute;max-width:none!important}.aer svg{position:absolute;inset:0;width:100%;height:100%}
 .stag{position:absolute;left:0;bottom:0;min-width:58px;padding:9px 10px 8px;background:var(--ink);color:#fff;font:800 25px/1 var(--wide);letter-spacing:-.045em;text-align:center}
@@ -167,11 +172,11 @@ body.locked{overflow:hidden}
 .sl{font-size:15px;font-weight:650;margin:16px 0 4px}
 .aerialbox{position:relative;line-height:0;margin:0 0 8px}.aersvg{display:block;width:100%;aspect-ratio:4/3;background:var(--fill)}
 .aerctl{display:flex;align-items:center;gap:10px;margin:8px 0}.aerctl input{flex:1;height:44px;accent-color:var(--ink)}.aerhint{font-size:13px;color:var(--muted)}
-.ovbtn{width:100%;min-height:46px;margin:8px 0;border:1.5px solid var(--ink);background:var(--white);font-size:15px;font-weight:600}
+.ovbtn{display:flex;align-items:center;justify-content:center;text-decoration:none;width:100%;min-height:46px;margin:8px 0;border:1.5px solid var(--ink);background:var(--white);font-size:15px;font-weight:600}
 .notes-ta,.addsheet input,.addsheet textarea,.sl-item textarea{width:100%;border:1.5px solid var(--ink);padding:11px;font-size:16px;background:var(--white);resize:vertical}
 .letter{white-space:pre-wrap;font:inherit;background:var(--white);border:1.5px solid var(--ink);padding:14px;margin:8px 0 0}
 .acts{position:sticky;bottom:0;display:flex;gap:8px;margin:16px -16px 0;padding:10px 16px calc(10px + var(--safe));background:var(--paper);border-top:1.5px solid var(--ink);z-index:4}
-.acts button{flex:1;min-height:50px;border:1.5px solid var(--ink);background:var(--white);font-size:15px;font-weight:600;white-space:nowrap}
+.acts :is(button,a){display:flex;align-items:center;justify-content:center;text-decoration:none;flex:1;min-height:50px;border:1.5px solid var(--ink);background:var(--white);font-size:15px;font-weight:600;white-space:nowrap}
 .acts .primary{background:var(--ink);color:#fff;flex:1.5}
 #viewer{position:fixed;inset:0;z-index:2000;background:#000;color:#fff}
 #viewer .vs{display:flex;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}

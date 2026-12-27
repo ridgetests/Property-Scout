@@ -14,7 +14,7 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css"/>
 <link rel="preload" href="fonts/inter-tight.woff2" as="font" type="font/woff2" crossorigin/>
 <link rel="preload" href="fonts/archivo-wide.woff2" as="font" type="font/woff2" crossorigin/>
-<link rel="stylesheet" href="scout.css?v=5"/>
+<link rel="stylesheet" href="scout.css?v=6"/>
 </head>
 <body>
 <div id="lock" class="lock" style="display:none">
@@ -75,7 +75,7 @@
 <div class="toast" id="toast"></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
-<script src="shared.js?v=3"></script>
+<script src="shared.js?v=4"></script>
 <div class="ov" id="addov" onclick="closeAdd()"></div>
 <div class="addsheet" id="addsheet">
   <h3>Add a place</h3>
@@ -255,6 +255,7 @@ async function load(){
     GEN=new Date(j.generated_at); LOADFAIL=false; rescore(); agentOptions();
   }catch(e){ DATA=[]; LOADFAIL=true; }
   if(!map) initMap(); render(); updateCount(); if(location.hash==='#saved'){ history.replaceState(null,'',location.pathname); openPanel(); }
+  comeBack(id=>allById(id)&&openById(id));
 }
 let LOADFAIL=false;
 
@@ -475,9 +476,11 @@ function agentOptions(){ const s=document.getElementById('ag'), was=s.value, nam
 // The agent's photos, or none. A logo is not a photo.
 const photosOf=p=>{ const m=p.media||{}, ok=u=>u&&!/logo|yoast|placeholder/i.test(u); return (m.photos||[]).filter(ok).length?m.photos.filter(ok):ok(m.photo_url)?[m.photo_url]:[]; };
 const fromAbove=p=>p.lat==null?'':wideAerial(p,exact(p)||p.plot_source==='pin'?null:undefined);
+// The other photos load only once you start to swipe, so the list stays quick.
+function fillShots(g,id){ if(g.dataset.full) return; g.dataset.full=1; const ph=photosOf(DATA.find(x=>x.id==id)); g.querySelectorAll('i').forEach((e,i)=>{ e.innerHTML=`<img src="${esc(ph[i+1])}" alt="" onerror="this.remove()">`; }); }
 function noPhoto(img,id){ const p=DATA.find(x=>x.id==id), box=img.parentNode; if(!p||!box) return; box.querySelectorAll('.pcount').forEach(e=>e.remove()); img.outerHTML=fromAbove(p); }
 function shot(p){ const ph=photosOf(p), tags=[isOff(p)?'Off-market':'',offer(p)?'Under offer':'',isNew(p)?'New':''].filter(Boolean);
-  return `<span class="shot">${ph.length?`<img src="${esc(ph[0])}" loading="lazy" alt="" onerror="noPhoto(this,'${p.id}')"/>`:fromAbove(p)}
+  return `<span class="shot">${ph.length?`<span class="cgal" ontouchstart="fillShots(this,'${p.id}')" onscroll="fillShots(this,'${p.id}');this.parentNode.querySelector('.pcount').textContent=Math.round(this.scrollLeft/this.clientWidth)+1+' of ${ph.length}'"><img src="${esc(ph[0])}" loading="lazy" alt="" onerror="noPhoto(this.parentNode,'${p.id}')"/>${ph.slice(1).map(()=>'<i></i>').join('')}</span>`:fromAbove(p)}
     ${tags.length?`<span class="lab">${tags.map(t=>`<span>${t}</span>`).join('')}</span>`:''}<span class="stag">${p.score}</span>
     <span class="pcount">${ph.length>1?ph.length+' photos':ph.length?'1 photo':'Seen from above'}</span></span>`; }
 const isNew=p=>CHANGES.some(c=>c.t==='new'&&c.id===p.id&&(GEN-new Date(c.d))/864e5<3)&&!/first saw/.test((CHANGES.find(c=>c.t==='new'&&c.id===p.id)||{}).x||'');
@@ -485,7 +488,8 @@ function card(p){
   const saved = shortlist.some(s=>s.id==p.id), guess = sureness(p).filter(x=>!x[2]).map(x=>x[0].toLowerCase()), name=esc(cleanAddr(p));
   const meta = [hd(p), wey(p)||(mi(p)!=null?mi(p)+' mi':'distance unknown'), ageText(p)].filter(Boolean).join(' · ');
   return `<article class="card">
-    <button class="open-hit" onclick="openDrawer('${p.id}')">${shot(p)}
+    <div class="shotwrap" onclick="openDrawer('${p.id}')">${shot(p)}</div>
+    <button class="open-hit" onclick="openDrawer('${p.id}')">
       <span class="cb"><span class="band">${band(p.score)}${rangeText(p)?`<span>, could score ${p.score_range[0]}–${p.score_range[1]}</span>`:''}</span>
         <span class="price">${pmk(p)}${p.is_probate?'<small>estimate</small>':''}</span>
         <span class="addr">${name}</span><span class="meta">${esc(meta)}</span>
@@ -640,26 +644,20 @@ function openDrawer(id){
       ${eq.equity_gain!=null?`<div class="kf"><div class="kfrow"><span>Possible gain after works</span><b>About \u00a3${eq.equity_gain.toLocaleString()}</b></div></div>`:''}${kf.planval}
       ${comps?`<details style="margin-top:10px"><summary style="font:600 16px/1.3 var(--text);letter-spacing:0">The sales behind it</summary><div class="comps">${comps}</div></details>`:''}</section>
     <section class="sec"><h3>Where it is</h3>${kf.overview}
-      ${p.streetview_url&&exact(p)?`<button class="ovbtn" onclick="window.open('${esc(p.streetview_url)}','_blank')">Street View</button>`:''}</section>
+      ${p.streetview_url&&exact(p)?`<a class="ovbtn" href="${esc(p.streetview_url)}" target="_blank" rel="noopener">Street View</a>`:''}</section>
     <details class="sec"><summary>How the ${p.score} adds up</summary>${tuned()?`<p>On your priorities. Scout’s own score is ${p.base}.</p>`:''}
       ${rangeText(p)?`<p>${esc(rangeText(p))}.</p>`:''}${p.plot_m2&&!plotOK(p)?'<p class="words">It leans on a plot size that isn’t confirmed.</p>':''}${scoreRows(p)}</details>
     <details class="sec"><summary>What’s confirmed</summary><div class="kf">${sureness(p).map(x=>`<div class="kfrow"><span>${x[0]}</span><b><span class="${x[2]?'':'guess'}">${esc(x[1])}</span></b></div>`).join('')}</div></details>
     <button class="dismisslink" onclick="dismiss('${id}')">Not for me, hide it</button>
-    <div class="acts"><button aria-pressed="${!!saved}" onclick="toggleSave('${id}')">${saved?'★ Saved':'☆ Save'}</button><button onclick="share('${id}')">Share</button>
-      <button class="primary" onclick="viewListing('${id}')">${list}</button></div>`;
+    <div class="acts"><button aria-pressed="${!!saved}" onclick="toggleSave('${id}')">${saved?'★ Saved':'☆ Save'}</button><a href="${esc(shareUrl(p))}" target="_blank" rel="noopener">Share</a>
+      <a class="primary" href="${esc(listingUrl(p))}" target="_blank" rel="noopener">${list}</a></div>`;
   showDrawer(); if(at) document.querySelector('#dc .gal').scrollLeft=at;
   if(p.lat!=null) setupOverlay(p);
 }
 function showDrawer(){ const d=document.getElementById('drawer'); if(!d.classList.contains('open')) d.scrollTop=0;
   document.getElementById('ov').classList.add('open'); document.body.classList.add('locked'); d.classList.add('open'); syncBack(); }
 function closeDrawer(){selected=null;document.body.classList.remove('locked');document.getElementById('ov').classList.remove('open');document.getElementById('drawer').classList.remove('open');syncBack();}
-function viewListing(id){
-  const p = DATA.find(x=>x.id==id); if(!p) return;
-  const u = p.source&&p.source.url;
-  if(u && u!=='' && u!=='#'){ window.open(u,'_blank'); return; }
-  const q = encodeURIComponent((p.address||'')+' for sale');
-  window.open('https://www.google.com/search?q='+q,'_blank');
-}
+const listingUrl=p=>{ const u=p.source&&p.source.url; return u&&u!=='#'?u:'https://www.google.com/search?q='+encodeURIComponent((p.address||'')+' for sale'); };
 
 function toggleSave(id,fromList){
   const i = shortlist.findIndex(s=>s.id==id);
@@ -675,13 +673,8 @@ function toggleSave(id,fromList){
 }
 function updateCount(){ tabBar(panelIs('Saved')?'saved':'homes'); }
 
-function share(id){
-  const p = DATA.find(x=>x.id==id); if(!p) return;
-  const txt = [cleanAddr(p), pmf(p), [hd(p), ageText(p)].filter(Boolean).join(' · '), whyText(p),
-    (p.source&&p.source.url)||''].filter(Boolean).join('\n');
-  const wa = 'https://wa.me/?text='+encodeURIComponent(txt);
-  window.open(wa,'_blank'); toast('Opening WhatsApp…');
-}
+const shareUrl=p=>'https://wa.me/?text='+encodeURIComponent([cleanAddr(p), pmf(p), [hd(p), ageText(p)].filter(Boolean).join(' · '), whyText(p),
+  (p.source&&p.source.url)||''].filter(Boolean).join('\n'));
 
 // These work like switches: tap one again to turn it off.
 function setFilter(f){ filter=f===filter?'all':f; document.querySelectorAll('.views [data-f]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.f===filter))); render(); }
@@ -754,7 +747,7 @@ function openManual(id){
     <textarea class="notes-ta" rows="4" placeholder="Access, agent chat, gut feel…" onchange="setNote('${id}',this.value)">${esc(notes[id])}</textarea>
     <div class="acts">
       <button onclick="toggleSave('${id}')">${saved?'★ Saved':'☆ Save'}</button>
-      <button class="primary" onclick="window.open('${esc(m.url)}','_blank')">Open listing</button>
+      <a class="primary" href="${esc(m.url)}" target="_blank" rel="noopener">Open listing</a>
       <button onclick="delManual('${id}')">Remove</button>
     </div>`;
   showDrawer();
@@ -783,6 +776,7 @@ function addPlace(){
 try{ const vw=JSON.parse(LS.getItem('ps_view')||'null'); if(vw) for(const i of ['ms','md']) document.getElementById(i).value=vw[i]; if(vw) document.getElementById('sort').value=vw.so; }catch(e){}
 document.addEventListener('keydown',e=>{ if(e.key==='Escape'){ const l=LAYERS.find(x=>x[0]()); if(l) l[1](); } });
 LAYERS=[[viewerOpen,closeViewer],[isOpen('addsheet'),closeAdd],[isOpen('drawer'),closeDrawer],[isOpen('panel'),closePanel],[()=>!document.getElementById('tune').hidden,closeTune],[()=>document.body.classList.contains('mapfull'),()=>fullMap(map,false)]];
+window.openId=()=>isOpen('drawer')()?(selected||null):null;
 window.onTab=h=>{ if(h==='index.html#saved'){ openPanel(); return true; } if(h==='index.html'){ if(isOpen('panel')()) closePanel(); else { if(map) fullMap(map,false); scrollTo(0,0); } return true; } };
 _gate();
 

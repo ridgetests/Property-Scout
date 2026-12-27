@@ -14,7 +14,7 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css"/>
 <link rel="preload" href="fonts/inter-tight.woff2" as="font" type="font/woff2" crossorigin/>
 <link rel="preload" href="fonts/archivo-wide.woff2" as="font" type="font/woff2" crossorigin/>
-<link rel="stylesheet" href="scout.css?v=5"/>
+<link rel="stylesheet" href="scout.css?v=6"/>
 </head>
 <body>
 <div id="lock" class="lock" style="display:none">
@@ -52,10 +52,11 @@
 <div class="toast" id="toast"></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
-<script src="shared.js?v=3"></script>
+<script src="shared.js?v=4"></script>
 <script>
 // Homes that aren't for sale but fit: one house on a big plot within Weydon's reach. Built by
 // make_sleepers.py from open records. Nothing here says the owner wants to sell.
+let opened=null;
 const PAGE='sleepers';
 let ALL=[], META={}, view='all', map, markers=[], picked=null, dimLayers=[], aerialLayer=null, showing=20, failed=false;
 const read=key=>{ try{ return JSON.parse(LS.getItem(key)||'[]')||[]; }catch(e){ return []; } };
@@ -75,7 +76,7 @@ async function load(){
   try{ const r=await fetch('sleepers.json',{cache:'no-store'}); if(!r.ok) throw 0; META=await r.json(); ALL=META.sleepers||[]; failed=false; }catch(e){ failed=true; }
   if(!map&&window.L){ map=baseMap(); mapButtons(map,'<button type="button" class="mapbtn" id="abtn" aria-pressed="false" onclick="toggleAerial()">Aerial</button>'); map.on('zoomend',spread); map.on('click',()=>pick(null)); map.fitBounds(L.latLng(SCHOOL_LL).toBounds(9200));
     const mc=el('mapcard'); mc.onclick=()=>picked&&openDrawer(picked); mc.onkeydown=e=>{ if(e.key==='Enter'&&picked) openDrawer(picked); }; }
-  render();
+  render(); comeBack(openDrawer);
 }
 function visible(){
   const min=+el('mp').value, by={fit:(a,b)=>b.score-a.score,dist:(a,b)=>a.km-b.km,size:(a,b)=>b.plot_m2-a.plot_m2}[el('sort').value];
@@ -136,7 +137,7 @@ Kind regards,
 [Your name]
 [Phone or email]`;
 function openDrawer(id){
-  const x=find(id); if(!x) return; const s=SHORT.includes(x.id);
+  const x=find(id); if(!x) return; opened=id; const s=SHORT.includes(x.id);
   el('dc').innerHTML=`<div style="margin:0 -16px">${wideAerial(x,x.ring,1.2)}</div>
     <div class="dh"><div><div class="m">${m2(x.plot_m2)}</div><h2>${esc(name(x))}</h2><div class="s">Weydon ${x.km} km in a straight line</div></div><div class="big">${x.score}<small>fit, of 100</small></div></div>
     <div class="tiles"><div><h4>Plot</h4><b>${(x.plot_m2/HOME_PLOT).toFixed(1)}× yours</b><p>${(x.plot_m2/4046.86).toFixed(2)} acres, from the Land Registry outline</p></div>
@@ -153,7 +154,7 @@ function openDrawer(id){
       <pre class="letter" id="letter">${esc(LETTER)}</pre><button class="ovbtn" onclick="copyLetter()">Copy the letter</button></section>
     ${HIDDEN.includes(x.id)?'':`<button class="dismisslink" onclick="hide('${x.id}')">Not for me, hide it</button>`}
     <div class="acts"><button aria-pressed="${s}" onclick="toggleShort('${x.id}');openDrawer('${x.id}')">${s?'★ Shortlisted':'☆ Shortlist'}</button>
-      <button class="primary" onclick="window.open('${maps(x)}','_blank')">Google Maps</button></div>`;
+      <a class="primary" href="${maps(x)}" target="_blank" rel="noopener">Google Maps</a></div>`;
   const d=el('drawer'); if(!d.classList.contains('open')) d.scrollTop=0;
   el('ov').classList.add('open'); document.body.classList.add('locked'); d.classList.add('open'); syncBack();
 }
@@ -173,6 +174,7 @@ function toggleAerial(){ if(!map) return;
   el('abtn').setAttribute('aria-pressed',String(!!aerialLayer)); }
 document.addEventListener('keydown',e=>{ if(e.key==='Escape'){ const l=LAYERS.find(x=>x[0]()); if(l) l[1](); } });
 LAYERS=[[isOpen('drawer'),closeDrawer],[()=>document.body.classList.contains('mapfull'),()=>fullMap(map,false)]];
+window.openId=()=>isOpen('drawer')()?opened:null;
 window.onTab=h=>{ if(h!==PAGE+'.html') return false; if(map) fullMap(map,false); scrollTo(0,0); return true; };
 if(location.hash==='#short'){ history.replaceState(null,'',location.pathname); setView('short'); }
 _gate();
