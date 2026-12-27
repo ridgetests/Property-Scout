@@ -12,7 +12,9 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default"/>
 <meta name="apple-mobile-web-app-title" content="Scout"/>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css"/>
-<link rel="stylesheet" href="scout.css?v=4"/>
+<link rel="preload" href="fonts/inter-tight.woff2" as="font" type="font/woff2" crossorigin/>
+<link rel="preload" href="fonts/archivo-wide.woff2" as="font" type="font/woff2" crossorigin/>
+<link rel="stylesheet" href="scout.css?v=5"/>
 </head>
 <body>
 <div id="lock" class="lock" style="display:none">
@@ -636,7 +638,7 @@ function openDrawer(id){
       <div class="aerctl" id="aerctl" style="display:none"><input type="range" min="0" max="359" value="0" id="aovrot" aria-label="Turn your plot"><span class="aerhint">Drag it, or slide to turn</span></div>`:''}`:''}${kf.land}</section>
     <section class="sec"><h3>Price and planning</h3>
       ${eq.equity_gain!=null?`<div class="kf"><div class="kfrow"><span>Possible gain after works</span><b>About \u00a3${eq.equity_gain.toLocaleString()}</b></div></div>`:''}${kf.planval}
-      ${comps?`<details style="margin-top:10px"><summary style="font-size:16px">The sales behind it</summary><div class="comps">${comps}</div></details>`:''}</section>
+      ${comps?`<details style="margin-top:10px"><summary style="font:600 16px/1.3 var(--text);letter-spacing:0">The sales behind it</summary><div class="comps">${comps}</div></details>`:''}</section>
     <section class="sec"><h3>Where it is</h3>${kf.overview}
       ${p.streetview_url&&exact(p)?`<button class="ovbtn" onclick="window.open('${esc(p.streetview_url)}','_blank')">Street View</button>`:''}</section>
     <details class="sec"><summary>How the ${p.score} adds up</summary>${tuned()?`<p>On your priorities. Scout’s own score is ${p.base}.</p>`:''}

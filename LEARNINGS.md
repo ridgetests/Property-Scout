@@ -154,3 +154,8 @@ fetches from an external service. Every item here cost real debugging time.*
 - Map numbers may never overlap (`declutter` in shared.js): the best score keeps its number, the rest become dots until you zoom in. Tapping a crowd of dots zooms in.
 - The phone's back button closes the top layer (`LAYERS`, `syncBack`). Any new sheet or panel must be added to `LAYERS` and call `syncBack()`.
 - Red means "look here" and nothing else. No green or amber scores.
+
+## 27 Dec 2026: fonts
+- Steve chose blend A: wide, heavy Archivo (`--wide`) for prices, scores, headings and key facts; Inter Tight (`--text`) for everything you read. He liked Nike's site; its own fonts are paid.
+- Both are free and served from `docs/fonts`. Archivo is cut to one width and weight, 15 KB instead of 103 KB.
+- Test copies of the site must include `docs/fonts`, or the checks quietly measure the fallback font.
