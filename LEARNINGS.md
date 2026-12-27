@@ -142,3 +142,9 @@ fetches from an external service. Every item here cost real debugging time.*
   eye from several agents: labels from agents' wording track who took the photos.
 - **Bourne, Curchods and Mackenzie Smith photos sit on assets.reapit.net, whose robots file returned a
   server error all day.** That is treated as "leave alone"; the reader asks again each night.
+
+## 27 Dec 2026: neighbours hidden, Sleepers tidied
+- **Same street and postcode isn't the same home.** `_combine` merged on those alone and hid 9 real homes (4 in Weydon's reach). What looked like Oast House Crescent "relisted" at £575,000 was two neighbours: pins 14 m apart, different plots and wording. `same_house` now decides.
+- A true relisting needs the same agent, street, postcode, beds and a pin within 3 m (`relisted`).
+- Sleepers leaves out plots with an agent's pin on them (sold, under offer, for sale) and those estimated 20%+ over budget. On 65 plots agents really priced: 1 of 18 in-budget homes wrongly dropped, 20 of 30 over £1m caught. Small sample.
+- Certificates by address live in `private/` (Actions cache), never in the repo. Losing the cache only means re-reading.

@@ -65,5 +65,36 @@ check("changes since yesterday", got, {"b": ("reduced", "\u00a3550,000, was \u00
 check("keeps three weeks of history, no more", [c["id"] for c in log if c["d"] < "2026-12-27"], ["z"])
 check("the first publish isn't all 'new'", run.note_changes({}, shown, shown, "2026-12-27"), [])
 
+# neighbours, relistings and slow planning lookups
+A = lambda i, price, lng=-0.79, beds=4, agent="Bridges", **k: {"id": i, "address": "Oast Crescent, Farnham", "postcode": "GU9 0NP", "price": price, "beds": beds, "pinned": True,
+                                                              "lat": 51.23, "lng": lng, "score": 50, "source": {"name": agent, "agent": agent, "url": "u/" + i}, "enrichment": {"market": {"status": "For Sale"}}, **k}
+two = [A("a", 600000), A("b", 575000, -0.7902)]
+check("two homes for sale on one street both stay", len(run._combine(two)), 2)
+check("one agent's home entered twice is one home", len(run._combine([A("a", 600000), A("b", 600000)])), 1)
+check("one home with two agents is one home", len(run._combine([A("a", 600000), A("b", 595000, -0.7901, agent="Bourne")])), 1)
+check("different bedrooms, different homes", len(run._combine([A("a", 600000), A("b", 595000, beds=3, agent="Bourne")])), 2)
+day = lambda was, now, everything=None, log=(): [(c["t"], c["id"], c["x"]) for c in run.note_changes({"properties": was, "changes": list(log)}, now, everything or now, "2026-12-28")]
+check("the same home under a new link is one price change", day([A("a", 600000)], [A("b", 575000)]), [("reduced", "b", "\u00a3575,000, was \u00a3600,000")])
+check("a neighbour isn't a relisting", day([A("a", 600000)], [A("b", 575000, -0.7902)]), [("new", "b", ""), ("gone", "a", "no longer listed")])
+wrong = [{"d": "2026-12-27", "t": "gone", "id": "a", "a": "Oast Crescent", "x": "no longer listed"}]
+check("a home wrongly logged as gone is put right", day([two[1]], two, log=wrong), [])
+
+import requests  # noqa: E402
+calls, naps, clock = [], [], [1000.0]
+class Reply:
+    def __init__(self, code): self.status_code, self.headers = code, {"Retry-After": "30"} if code == 429 else {}
+    def raise_for_status(self):
+        if self.status_code != 200: raise requests.HTTPError(f"{self.status_code} Too Many Requests")
+    def json(self): return {"records": [{"app_state": "Permitted"}]}
+codes = [200, 200, 429, 200, 429, 200]
+real = (requests.get, run.time.sleep, run.time.monotonic)
+requests.get = lambda *a, **k: (calls.append(1), Reply(codes[len(calls) - 1]))[1]
+run.time.sleep = lambda s: (naps.append(round(s)), clock.__setitem__(0, clock[0] + s))
+run.time.monotonic = lambda: clock[0]
+run._DEAD.discard("planit")
+got = [bool(run.fetch_planning_history(51 + i / 100, -0.8)) for i in range(5)]
+requests.get, run.time.sleep, run.time.monotonic = real
+check("planning lookups: spaced out, one wait when told to slow down, then stop", (got, len(calls), naps), ([True, True, True, False, False], 5, [0, 3, 3, 30, 3]))
+
 print(f"\n{len(fails)} failed" if fails else "\nAll passed")
 sys.exit(1 if fails else 0)

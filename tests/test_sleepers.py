@@ -46,9 +46,22 @@ ev = M.evidence(c, cert(rating="F", date="2014-02-02"), sales, today)
 check("ties the plot to its address and last sale", (ev["address"], ev["band"], ev["sold"]), ("Oak Lodge, GU9 8AA", "F", "2004-05-01"))
 base = M.score(c, {}, False, today)[0]
 pts, why, drop = M.score(c, ev, True, today)
-check("long held with a poor rating scores well above the plot alone", (pts - base >= 20, drop, "Energy rating F" in why, "Last sold 2004" in why), (True, False, True, True))
+check("long held with a poor rating scores well above the plot alone", (pts - base >= 20, drop, "Poor energy rating" in why, "No sale on record for 15 years or more" in why), (True, False, True, True))
 pts2, why2, _ = M.score(c, M.evidence(c, cert(rating="E", date="2026-11-20"), sales, today), True, today)
-check("a new certificate is flagged first", why2[0], "New energy certificate, so it may be coming to market")
+old2 = M.score(c, M.evidence(c, cert(rating="E", date="2014-11-20"), sales, today), True, today)
+check("a new certificate lifts the score but is never spelled out", (pts2 - old2[0], why2 == old2[1]), (14, True))
+check("an annexe's records aren't taken for the house's", M.evidence(c, cert(paon="ANNEXE OAK LODGE"), sales, today), {})
+spot = lambda **k: {"lat": W[0], "lng": W[1], "postcode": "GU9 8AA", "price": 1500000, "status": "Sold STC", **k}
+seen = lambda L, geo={}: sum(len(v) for v in M.on_market(L, geo).values())
+check("sold, under offer and for sale count as on the market; rentals and postcode-centre pins don't",
+      [seen([spot(status=s)]) for s in ("Sold STC", "Sold", "Under Offer", "For Sale", None, "To Let")] + [seen([spot()], {"GU9 8AA": W})], [1, 1, 1, 1, 1, 0, 0])
+class Prices:                                    # stand-in for run.py's price helpers
+    _restate = staticmethod(lambda p, t, y: p * 2)
+    value_from_similar = staticmethod(lambda *a, **k: {"est_mid": 1000000})
+check("worth: the lower of its own last sale and similar homes", M.worth({"sold_for": 400000, "sold": "2004-05-01", "floor_m2": 120}, "GU9 8AA", "X", {}, Prices), 800000)
+check("worth: no records, so the cheaper end of the street", M.worth({}, "GU9 8AA", "X", {("X", "GU9"): [4, 1, 3, 2, 5]}, Prices), 2)
+check("worth: too few sales to say", M.worth({}, "GU9 8AA", "X", {("X", "GU9"): [4, 1]}, Prices), None)
+check("ids carry no address number", (M.new_id("100061608123"), "100061608123" in M.new_id("100061608123")), ("s1e1c43b9", False))
 check("bought recently: left out", M.score(c, M.evidence(c, cert(paon="7", rating="D", date="2023-01-01"), sales, today), True, today)[2], True)
 check("a semi on a big plot: left out", M.score(c, {"form": "Semi-Detached"}, True, today)[2], True)
 check("no certificate counts only where every certificate was looked at",
@@ -84,6 +97,14 @@ try:
     check("photos: the same picture twice counts once", len(R.distinct([pic(37, (160, 120)), pic(37, (80, 60)), pic(91, (160, 120))])), 2)
 except ImportError:
     pass
+
+import json  # noqa: E402
+pub = json.load(open(os.path.join(ROOT, "docs", "sleepers.json")))["sleepers"]
+allowed = {"id", "lat", "lng", "plot_m2", "house_m2", "buildings", "cover", "km", "homes", "score", "why", "street", "checked", "priced", "ring"}
+check("the public file holds no address, record or sign of a sale", (set().union(*pub) - allowed, [w for x in pub for w in x["why"] if "market" in w or "certificate, so it" in w or "Last sold" in w],
+                                                                    [x["id"] for x in pub if x["id"].startswith("sl_")]), (set(), [], []))
+git_kept = os.popen(f"git -C {ROOT} ls-files private epc_seen.json.gz").read().strip()
+check("certificates by address aren't committed", git_kept, "")
 
 print(f"\n{len(fails)} failed" if fails else "\nAll passed")
 sys.exit(1 if fails else 0)

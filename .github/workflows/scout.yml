@@ -27,12 +27,28 @@ jobs:
           GMAIL_USER: ${{ secrets.GMAIL_USER }}                  # inbox kept only for Rightmove alerts
           GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
         run: python run.py
+      - name: Energy certificates read so far (by address, so kept out of the public repo)
+        uses: actions/cache/restore@v4
+        with:
+          path: private
+          key: epc-seen-${{ github.run_id }}
+          restore-keys: epc-seen-
+      - name: First night only, carry over the certificates already read
+        run: |
+          [ -f private/epc_seen.json.gz ] && exit 0
+          mkdir -p private
+          git fetch -q --depth 1 origin c3d93a678371c68e6641c23c00b34a438474eefc 2>/dev/null && git show FETCH_HEAD:epc_seen.json.gz > private/epc_seen.json.gz || rm -f private/epc_seen.json.gz
       - name: Off-market ideas (certificate sweep, then the sleeping doer-uppers list)
         env:
           EPC_API_KEY: ${{ secrets.EPC_API_KEY }}
         run: |
           python sweep_epc.py
           python make_sleepers.py || echo "sleepers list skipped"
+      - uses: actions/cache/save@v4
+        if: hashFiles('private/epc_seen.json.gz') != ''
+        with:
+          path: private
+          key: epc-seen-${{ github.run_id }}-${{ github.run_attempt }}
       - name: Is there a home whose photos haven't been read?
         id: photos
         run: echo "todo=$(python read_photos.py --count 2>/dev/null | tail -1)" >> "$GITHUB_OUTPUT"
@@ -55,7 +71,7 @@ jobs:
           git config user.email "scout-bot@users.noreply.github.com"
           git add data/scout.db docs/properties.json
           git add agents_state.json agent_listings.json docs/agent_health.json 2>/dev/null || true  # agent-fetcher memory (diffing/history)
-          git add epc_seen.json.gz docs/sleepers.json 2>/dev/null || true  # off-market ideas
+          git add docs/sleepers.json 2>/dev/null || true  # off-market ideas
           git add docs/photo_read.json 2>/dev/null || true  # how dated each home's photos look
           git add alert_listings.json 2>/dev/null || true  # homes from Rightmove alerts
           git commit -m "scout update" || echo "no changes"
