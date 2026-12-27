@@ -1,25 +1,25 @@
 {
- "generated_at": "2026-12-26T11:14:50Z",
+ "generated_at": "2026-12-27T11:20:28Z",
  "agents": [
   {
    "key": "winkworth_farnham",
    "name": "Winkworth (Farnham)",
    "verdict": "patchy",
    "problems": [
-    "type on only 40%"
+    "type on only 38%"
    ],
-   "found": 15,
-   "for_sale": 15,
+   "found": 13,
+   "for_sale": 13,
    "expect": null,
    "unread": 0,
    "complete": {
     "price": 100,
     "beds": 100,
-    "type": 40,
+    "type": 38,
     "status": 100,
     "location": 100
    },
-   "last_ok": "2026-12-26T10:56:20Z"
+   "last_ok": "2026-12-27T11:05:05Z"
   },
   {
    "key": "grantley",
@@ -39,7 +39,7 @@
     "status": 100,
     "location": 100
    },
-   "last_ok": "2026-12-26T10:56:24Z"
+   "last_ok": "2026-12-27T11:05:09Z"
   },
   {
    "key": "warren_powell_richards",
@@ -122,26 +122,6 @@
    "last_ok": null
   },
   {
-   "key": "bourne",
-   "name": "Bourne",
-   "verdict": "catching up",
-   "problems": [
-    "51 still to read"
-   ],
-   "found": 262,
-   "for_sale": 39,
-   "expect": 65,
-   "unread": 51,
-   "complete": {
-    "price": 100,
-    "beds": 100,
-    "type": 100,
-    "status": 100,
-    "location": 100
-   },
-   "last_ok": "2026-12-26T10:58:04Z"
-  },
-  {
    "key": "charters",
    "name": "Charters",
    "verdict": "catching up",
@@ -159,25 +139,43 @@
     "status": 100,
     "location": 100
    },
-   "last_ok": "2026-12-26T10:53:14Z"
+   "last_ok": "2026-12-27T11:01:19Z"
+  },
+  {
+   "key": "bourne",
+   "name": "Bourne",
+   "verdict": "good",
+   "problems": [],
+   "found": 320,
+   "for_sale": 39,
+   "expect": 65,
+   "unread": 0,
+   "complete": {
+    "price": 100,
+    "beds": 100,
+    "type": 100,
+    "status": 100,
+    "location": 100
+   },
+   "last_ok": "2026-12-27T11:05:57Z"
   },
   {
    "key": "curchods",
    "name": "Curchods",
    "verdict": "good",
    "problems": [],
-   "found": 156,
-   "for_sale": 56,
+   "found": 157,
+   "for_sale": 57,
    "expect": 39,
    "unread": 0,
    "complete": {
     "price": 100,
     "beds": 100,
-    "type": 96,
+    "type": 98,
     "status": 95,
     "location": 100
    },
-   "last_ok": "2026-12-26T10:53:14Z"
+   "last_ok": "2026-12-27T11:01:19Z"
   },
   {
    "key": "bridges",
@@ -195,7 +193,7 @@
     "status": 96,
     "location": 100
    },
-   "last_ok": "2026-12-26T10:58:18Z"
+   "last_ok": "2026-12-27T11:06:38Z"
   },
   {
    "key": "trueman_grundy",
@@ -213,7 +211,7 @@
     "status": 100,
     "location": 100
    },
-   "last_ok": "2026-12-26T10:53:14Z"
+   "last_ok": "2026-12-27T11:01:19Z"
   },
   {
    "key": "andrew_lodge",
@@ -231,7 +229,7 @@
     "status": 100,
     "location": 100
    },
-   "last_ok": "2026-12-26T10:53:14Z"
+   "last_ok": "2026-12-27T11:01:19Z"
   },
   {
    "key": "mackenzie_smith",
@@ -249,7 +247,7 @@
     "status": 22,
     "location": 100
    },
-   "last_ok": "2026-12-26T10:53:14Z"
+   "last_ok": "2026-12-27T11:01:19Z"
   },
   {
    "key": "strutt_parker_farnham",
@@ -267,7 +265,7 @@
     "status": 60,
     "location": 100
    },
-   "last_ok": "2026-12-26T10:57:02Z"
+   "last_ok": "2026-12-27T11:05:32Z"
   },
   {
    "key": "seymours_godalming",
@@ -285,7 +283,7 @@
     "status": 100,
     "location": 100
    },
-   "last_ok": "2026-12-26T10:53:14Z"
+   "last_ok": "2026-12-27T11:01:19Z"
   },
   {
    "key": "purplebricks",
@@ -303,7 +301,7 @@
     "status": 100,
     "location": 100
    },
-   "last_ok": "2026-12-26T10:57:34Z"
+   "last_ok": "2026-12-27T11:05:55Z"
   },
   {
    "key": "clarke_gammon",
@@ -321,7 +319,7 @@
     "status": 100,
     "location": 100
    },
-   "last_ok": "2026-12-26T10:55:21Z"
+   "last_ok": "2026-12-27T11:02:32Z"
   }
  ]
 }
