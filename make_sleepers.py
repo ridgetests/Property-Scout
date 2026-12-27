@@ -134,7 +134,7 @@ def street_guess(c, geo, streets):
 def evidence(c, by_uprn, sales, today):
     """What the records say about this exact home, when a certificate can be tied to it."""
     e = by_uprn.get(str(c["uprn"]))
-    if not e:
+    if not e or "|ANNEXE" in e[0]:
         return {}
     key, cert = e
     pc, _, paon = key.partition("|")
@@ -144,6 +144,53 @@ def evidence(c, by_uprn, sales, today):
     if mine:
         out["sold"], out["sold_for"] = mine[-1]["d"][:10], mine[-1]["p"]
     return out
+
+
+BUDGET = 850_000
+CLEARLY_OVER = 1.2                               # estimates run 10-15% out, so allow for that before ruling out
+OFF_MARKET_WORDS = re.compile(r"sold|under offer|sale agreed|for sale|listed", re.I)
+
+
+def on_market(listings, geo):
+    """Agents' map pins for homes that are for sale, under offer or sold. A pin sitting on its
+    postcode's centre could be any house there, so it's left out."""
+    out = []
+    for r in listings:
+        la, lo, pc = r.get("lat"), r.get("lng"), r.get("postcode")
+        if la is None or lo is None or not OFF_MARKET_WORDS.search(r.get("status") or "Listed"):
+            continue
+        mid = geo.get(pc)
+        if mid and km(mid, (la, lo)) < 0.012:
+            continue
+        out.append((r.get("price"), (la, lo)))
+    return grid(out)
+
+
+def worth(ev, pc, street, sales_by_street, run):
+    """Roughly what it would fetch, or None. Its own last sale brought up to date, then similar-sized
+    homes nearby, then the cheaper end of what detached homes on the street have gone for."""
+    vals = []
+    if ev.get("sold_for"):
+        now = run._restate(ev["sold_for"], "detached", int(ev["sold"][:4]))
+        if now:
+            vals.append(now)
+    if ev.get("floor_m2"):
+        got = run.value_from_similar(pc, street, "detached", floor_m2=ev["floor_m2"])
+        if got:
+            vals.append(got["est_mid"])
+    if vals:
+        return min(vals)
+    v = sorted(x for x in sales_by_street.get((street or "", (pc or "").split(" ")[0]), ()) if x)
+    return v[len(v) // 4] if len(v) >= 4 else None
+
+
+def new_id(uprn):
+    """A short code in place of the address number. The app can work out the same code from an old
+    id, so shortlists survive (32-bit FNV-1a; keep in step with sleepers.html)."""
+    h = 2166136261
+    for ch in f"sl_{uprn}":
+        h = ((h ^ ord(ch)) * 16777619) & 0xFFFFFFFF
+    return f"s{h:08x}"
 
 
 def score(c, ev, complete, today):
@@ -168,18 +215,18 @@ def score(c, ev, complete, today):
         if sold and year - sold < 6:
             out = True                                   # bought recently: not sleeping
         elif sold and year - sold >= 15:
-            pts += 12; why.append(f"Last sold {sold}")
+            pts += 12; why.append("No sale on record for 15 years or more")
         elif not sold:
-            pts += 18; why.append("Not sold since at least 2000")
+            pts += 18; why.append("No sale on record since 2000")
         band = ev.get("band") or ""
         if band and band in "EFG":
-            pts += 14; why.append(f"Energy rating {band}")
+            pts += 14; why.append("Poor energy rating")
         elif band == "D":
             pts += 5
         elif band and band in "AB":
             pts -= 10
         if ev.get("cert") and (today - datetime.date.fromisoformat(ev["cert"])).days <= 150 and not (sold and year - sold < 3):
-            pts += 14; why.insert(0, "New energy certificate, so it may be coming to market")
+            pts += 14                                    # a sign it may be sold soon: moves it up, but isn't published
         if (ev.get("form") or "Detached") not in ("Detached", "Not Recorded", ""):
             out = True                                   # a semi or terrace on a big plot: not the brief
     elif complete:
@@ -190,9 +237,9 @@ def score(c, ev, complete, today):
 def build(today=None):
     today = today or datetime.date.today()
     certs = load("epc_region.json.gz", "certs")
-    for k, v in load("epc_seen.json.gz", "certs").items():   # from sweep_epc.py: fresher, with UPRNs
+    for k, v in load("private/epc_seen.json.gz", "certs").items():   # from sweep_epc.py: fresher, with UPRNs
         certs[k] = {**certs.get(k, {}), **{a: b for a, b in v.items() if b}}
-    swept = set(load("epc_seen.json.gz", "checked"))
+    swept = set(load("private/epc_seen.json.gz", "checked"))
     by_uprn = {str(v["uprn"]): (k, v) for k, v in certs.items() if v.get("uprn")}
     whole = len(by_uprn) > 0.5 * len(certs) > 0          # the bulk file itself carries UPRNs
     sales = defaultdict(list)
@@ -205,12 +252,19 @@ def build(today=None):
         geo = {pc: (la, lo) for pc, la, lo in con.execute("select postcode, lat, lng from geocache where lat is not null") if " " in pc}
     except sqlite3.Error:
         pass
-    listed = []
     try:
-        listed = [p for p in json.loads((ROOT / "docs" / "properties.json").read_text())["properties"] if p.get("lat")]
-    except (OSError, ValueError, KeyError):
-        pass
-    rows = []
+        listings = json.loads((ROOT / "agent_listings.json").read_text())
+    except (OSError, ValueError):
+        listings = []
+    market = on_market(listings, geo)
+    import run
+    run._sales_by_district()
+    by_street = defaultdict(list)
+    for pc, v in sales.items():
+        for s in v:
+            if s["t"] == "detached" and s["d"] >= f"{today.year - 8}" and s.get("s"):
+                by_street[(s["s"].title(), pc.split(" ")[0])].append(run._restate(s["p"], "detached", int(s["d"][:4])))
+    rows, left_out = [], Counter()
     for c in candidates(load("plots_waverley.json.gz", "parcels"), load("uprn_coords.json.gz", "uprns"), load("footprints_bowl.json.gz", "buildings"),
                         load("building_polygons.json.gz", "buildings")):
         ev = evidence(c, by_uprn, sales, today)
@@ -220,16 +274,24 @@ def build(today=None):
         if drop:
             continue
         ring = c.pop("ring")
-        on = next((p["id"] for p in listed if inside(p["lat"], p["lng"], ring)), None)
-        rows.append({"id": "sl_" + str(c.pop("uprn")), **c, "score": pts, "why": why, "street": street, "postcode": pc,
-                     "known": {k: v for k, v in ev.items() if v and k != "postcode"} or None, "listed": on, "ring": ring})
+        la, lo = [p[0] for p in ring], [p[1] for p in ring]
+        if any(inside(a, b, ring) for a, b, _ in within(market, [min(la), max(la), min(lo), max(lo)])):
+            left_out["sold or on the market"] += 1
+            continue
+        est = worth(ev, pc, street, by_street, run)
+        if est and est > BUDGET * CLEARLY_OVER:
+            left_out["over budget"] += 1
+            continue
+        # This file is public. The address, its records and any sign of a sale stay out of it.
+        rows.append({"id": new_id(c.pop("uprn")), **c, "score": pts, "why": why, "street": street,
+                     "checked": bool(ev), "priced": bool(est), "ring": ring})
     rows.sort(key=lambda r: -r["score"])
     out = {"generated": today.isoformat(), "school": {"at": list(WEYDON), "reach_km": REACH_KM}, "found": len(rows),
-           "exact": sum(1 for r in rows[:KEEP] if r["known"]), "sleepers": rows[:KEEP]}
+           "exact": sum(1 for r in rows[:KEEP] if r["checked"]), "left_out": dict(left_out), "sleepers": rows[:KEEP]}
     return out
 
 
 if __name__ == "__main__":
     data = build()
     OUT.write_text(json.dumps(data, separators=(",", ":")))
-    print(f"- sleepers: {data['found']} plots fit, kept the best {len(data['sleepers'])}; {data['exact']} tied to an exact address")
+    print(f"- sleepers: {data['found']} plots fit, kept the best {len(data['sleepers'])}; {data['exact']} checked against their records; left out {data['left_out']}")

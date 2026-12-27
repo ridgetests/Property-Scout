@@ -40,7 +40,6 @@
 <nav class="views" aria-label="Show">
   <a class="pill" href="index.html">‹ Homes</a>
   <button class="pill on" data-f="all" aria-pressed="true" onclick="setView('all')">All</button>
-  <button class="pill" data-f="new" aria-pressed="false" onclick="setView('new')">May sell soon</button>
   <button class="pill" data-f="short" aria-pressed="false" onclick="setView('short')">Shortlist</button>
 </nav>
 <div class="toolrow">
@@ -56,7 +55,7 @@
   </select></div>
   <div class="frow"><label for="mp">Plot at least</label>
     <input type="range" id="mp" min="600" max="3000" step="100" value="600" oninput="render(true)"/><span class="fv" id="pv">Any</span></div>
-  <label class="check"><input type="checkbox" id="known" onchange="render(true)"> Only homes tied to an exact address</label>
+  <label class="check"><input type="checkbox" id="known" onchange="render(true)"> Only homes checked against sale and energy records</label>
   <button id="hid" class="hid" onclick="restoreAll()" style="display:none"></button>
 </div>
 <div id="map"></div>
@@ -77,11 +76,14 @@ const read=key=>{ try{ return JSON.parse(LS.getItem(key)||'[]')||[]; }catch(e){ 
 let SHORT=read('ps_sleep_short'), HIDDEN=read('ps_sleep_hidden');
 const el=id=>document.getElementById(id), HOME_PLOT=417;
 const find=id=>ALL.find(x=>x.id===id);
-const soon=x=>/^New energy certificate/.test((x.why||[])[0]||'');
-const name=x=>x.known&&x.known.address?x.known.address:x.street?'On or near '+x.street:'Plot '+x.km+' km from Weydon';
+const name=x=>x.street?'On or near '+x.street:'Plot '+x.km+' km from Weydon';
 const m2=n=>n.toLocaleString()+' m²';
-const unknowns=x=>[x.known?null:'exact address','owner','condition','whether they’d sell'].filter(Boolean);
+const unknowns=x=>['address','owner','condition','whether they’d sell'];
 const day=d=>d?new Date(d).toLocaleDateString('en-GB',{month:'short',year:'numeric'}):null;
+
+// Lists saved before ids stopped carrying the address number: work out the new id (as in make_sleepers.py)
+const newId=o=>{ if(!/^sl_/.test(o)) return o; let h=2166136261; for(const c of o) h=Math.imul(h^c.charCodeAt(0),16777619)>>>0; return 's'+h.toString(16).padStart(8,'0'); };
+if([...SHORT,...HIDDEN].some(x=>/^sl_/.test(x))){ SHORT=SHORT.map(newId); HIDDEN=HIDDEN.map(newId); LS.setItem('ps_sleep_short',JSON.stringify(SHORT)); LS.setItem('ps_sleep_hidden',JSON.stringify(HIDDEN)); }
 
 async function load(){
   try{ const r=await fetch('sleepers.json',{cache:'no-store'}); if(!r.ok) throw 0; META=await r.json(); ALL=META.sleepers||[]; failed=false; }catch(e){ failed=true; }
@@ -91,11 +93,11 @@ async function load(){
 }
 function visible(){
   const min=+el('mp').value, by={fit:(a,b)=>b.score-a.score,dist:(a,b)=>a.km-b.km,size:(a,b)=>b.plot_m2-a.plot_m2}[el('sort').value];
-  return ALL.filter(x=>view==='short'?SHORT.includes(x.id):!HIDDEN.includes(x.id)&&x.plot_m2>=min&&(!el('known').checked||x.known)&&(view!=='new'||soon(x))).sort(by);
+  return ALL.filter(x=>view==='short'?SHORT.includes(x.id):!HIDDEN.includes(x.id)&&x.plot_m2>=min&&(!el('known').checked||x.checked)).sort(by);
 }
 let best3=new Set();
 function pinIcon(x,on){ const d=on?44:Math.round(20+Math.max(0,Math.min(40,x.score-35))*.4);
-  return L.divIcon({className:'',html:`<div class="pin${x.known?'':' uo'}${best3.has(x.id)?' top':''}${on?' on':''}" style="width:${d}px;height:${d}px" aria-label="Fit ${x.score}, ${esc(name(x))}">${x.score}</div>`,iconSize:[d,d],iconAnchor:[d/2,d/2]}); }
+  return L.divIcon({className:'',html:`<div class="pin${x.checked?'':' uo'}${best3.has(x.id)?' top':''}${on?' on':''}" style="width:${d}px;height:${d}px" aria-label="Fit ${x.score}, ${esc(name(x))}">${x.score}</div>`,iconSize:[d,d],iconAnchor:[d/2,d/2]}); }
 function drawPins(){ best3=new Set(markers.map(m=>m.x).sort((a,b)=>b.score-a.score).slice(0,3).map(x=>x.id));
   markers.forEach(m=>{ const on=m.x.id===picked; m.setIcon(pinIcon(m.x,on)); m.setZIndexOffset(on?1e6:m.x.score*4000); }); }
 function pick(id){
@@ -118,13 +120,12 @@ function render(keep){
   if(map){ markers.forEach(m=>map.removeLayer(m)); markers=shown.map(x=>{ const m=L.marker([x.lat,x.lng],{icon:pinIcon(x,false)}).addTo(map).on('click',e=>{ L.DomEvent.stopPropagation(e); pick(x.id===picked?null:x.id); }); m.x=x; return m; });
     if(picked&&!shown.some(x=>x.id===picked)) pick(null); else drawPins(); }
   const none=view==='short'?'Nothing shortlisted yet.<br>Tap Shortlist on any plot to keep it here.'
-    :view==='new'?'No new energy certificates on these plots yet.<br>Scout reads a few more postcodes each night.'
     :'Nothing here with these filters.<br><button class="toolbtn" onclick="clearFilters()">Show all</button>';
   el('list').innerHTML = failed ? '<div class="empty">Couldn’t load the list. Check your connection.<br><button class="toolbtn" onclick="load()">Try again</button></div>'
     : !n ? `<div class="empty">${none}</div>`
     : v.slice(0,showing).map(card).join('')
       + (n>showing?`<button class="more" onclick="showing+=20;render(true)">Show more (${n-showing} left)</button>`:'')
-      + `<p class="sub" style="padding:8px 4px;text-align:center">A sift of public records, not a sign anyone wants to sell. All within 4.35 km of Weydon, last year’s reach for partner primaries.${META.exact?'':' Exact addresses arrive as Scout reads the energy register, a few postcodes a night.'} Plots © HM Land Registry. Buildings and addresses © Ordnance Survey.</p>`;
+      + `<p class="sub" style="padding:8px 4px;text-align:center">A sift of public records, not a sign anyone wants to sell. All within 4.35 km of Weydon, last year’s reach for partner primaries. Homes already sold, for sale or clearly over £850k are left out where Scout can tell. Plots © HM Land Registry. Buildings and addresses © Ordnance Survey.</p>`;
 }
 function card(x){
   const s=SHORT.includes(x.id);
@@ -133,7 +134,7 @@ function card(x){
       <span class="body"><span class="ctop"><span class="price">${m2(x.plot_m2)}<small>plot, ${(x.plot_m2/HOME_PLOT).toFixed(1)}× yours</small></span>
           <span class="sc" style="color:var(--ink)">${x.score}<small>fit</small></span></span>
         <span class="addr" style="display:block">${esc(name(x))}</span>
-        <span class="sub" style="display:block">Weydon ${x.km} km${x.listed?' · for sale now':''}</span></span></button>
+        <span class="sub" style="display:block">Weydon ${x.km} km</span></span></button>
     <div class="facts"><p><b>${esc((x.why||[]).slice(0,3).join('. '))}</b></p><p class="unsure">Not known: ${unknowns(x).join(', ')}</p></div>
     <div class="cact"><button class="${s?'saved':''}" aria-pressed="${s}" onclick="toggleShort('${x.id}')">${s?'★ Shortlisted':'☆ Shortlist'}</button>
       ${view==='short'?'':`<button onclick="hide('${x.id}')">Hide</button>`}</div></article>`;
@@ -158,18 +159,16 @@ Kind regards,
 [Your name]
 [Phone or email]`;
 function openDrawer(id){
-  const x=find(id); if(!x) return; const s=SHORT.includes(x.id), kn=x.known||{};
+  const x=find(id); if(!x) return; const s=SHORT.includes(x.id);
   el('dc').innerHTML=`<div class="dh"><h2>${esc(name(x))}</h2><div class="m">${m2(x.plot_m2)} plot, ${(x.plot_m2/HOME_PLOT).toFixed(1)}× yours</div>
       <div class="s">Weydon ${x.km} km in a straight line · fit ${x.score} of 100</div></div>
     <div class="decide"><div>${above(x)}</div>
       <div><h3>Why this one</h3><p>${esc((x.why||[]).join('. '))}.</p></div>
-      <div><h3>What Scout can’t see</h3><p>${x.known?'':'Which house this is. The pin and outline are exact, the street is a best guess. '}Who owns it, what state it’s in, and whether they’d ever sell.</p></div></div>
+      <div><h3>What Scout can’t see</h3><p>Which house number it is. The outline is exact. ${x.checked?'':'The street is a best guess. '}Who owns it, what state it’s in, and whether they’d ever sell.</p></div></div>
     <div class="kf">${row('Plot',m2(x.plot_m2),(x.plot_m2/4046.86).toFixed(2)+' acres, from the Land Registry outline')}
       ${row('House footprint',x.house_m2?m2(x.house_m2):'Not on the map',x.cover!=null?x.cover+'% of the plot is built on':'')}
-      ${kn.floor_m2?row('Floor area',m2(kn.floor_m2),'from its energy certificate'):''}
-      ${row('Energy rating',kn.band||'Not known yet',kn.cert?'certificate from '+day(kn.cert):'')}
-      ${row('Last sold',kn.sold?day(kn.sold)+(kn.sold_for?' for '+k(kn.sold_for):''):x.known?'Not since at least 2000':'Not known yet')}
-      ${x.listed?row('On the market','Yes, it’s in your homes list'):''}</div>
+${row('Records',x.checked?'Checked':'Not checked yet',x.checked?'past sales and energy certificate':'Scout reads more postcodes each night')}
+      ${row('Likely price',x.priced?'Not clearly over £850k':'No fair guide yet',x.priced?'a rough guide from sales nearby':'')}</div>
     <div class="decide"><div><h3>What to do next</h3><ol>
       <li>Open it in Google Maps to get the address and look at the house.</li>
       <li>Walk or drive past. Tired paintwork and an overgrown garden are good signs.</li>

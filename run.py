@@ -849,6 +849,10 @@ def fetch_constraints(lat, lng, conn=None):
     return res
 
 
+PLANIT_GAP_S = float(os.environ.get("PLANIT_GAP_S") or 3)   # one free volunteer-run service: ask slowly
+_PLANIT_NEXT = [0.0, 0]                                       # earliest next call, and whether we've already waited
+
+
 def fetch_planning_history(lat, lng, krad=0.5, conn=None):
     """Local planning approval rate via PlanIt (free, keyless). Returns approvals vs
     refusals within krad km, last ~12 years - real precedent for 'will they permit'.
@@ -872,8 +876,16 @@ def fetch_planning_history(lat, lng, krad=0.5, conn=None):
     params = {"lat": lat, "lng": lng, "krad": krad, "pg_sz": 100,
               "start_date": start, "end_date": str(date.today())}
     try:
-        r = requests.get("https://www.planit.org.uk/api/applics/json", params=params,
-                         headers={"User-Agent": _UA, "Accept": "application/json"}, timeout=25)
+        for go in (1, 2):
+            time.sleep(max(0.0, _PLANIT_NEXT[0] - time.monotonic()))
+            r = requests.get("https://www.planit.org.uk/api/applics/json", params=params,
+                             headers={"User-Agent": _UA, "Accept": "application/json"}, timeout=25)
+            _PLANIT_NEXT[0] = time.monotonic() + PLANIT_GAP_S
+            if r.status_code != 429 or go == 2 or _PLANIT_NEXT[1]:
+                break
+            _PLANIT_NEXT[1] = 1                            # asked to slow down: wait once a night, then carry on slower
+            wait = r.headers.get("Retry-After") or ""
+            _PLANIT_NEXT[0] = time.monotonic() + min(120, int(wait) if wait.isdigit() else 60)
         r.raise_for_status()
         recs = r.json().get("records", [])
     except Exception as ex:
@@ -1443,6 +1455,17 @@ def plot_check(props):
 CHANGE_DAYS = 21
 
 
+def relisted(o, p):
+    """Is p the home o advertised again under a new link? Same agent, street, postcode and beds,
+    with the map pin in the same spot. Without both pins there's no telling it from a neighbour."""
+    word = lambda x: re.sub(r"[^a-z]", "", (x.get("address") or "").split(",")[0].lower())
+    a, b = o.get("source") or {}, p.get("source") or {}
+    return bool(a.get("name") and a.get("name") == b.get("name") and word(o) and word(o) == word(p)
+                and o.get("postcode") == p.get("postcode") and o.get("beds") == p.get("beds")
+                and o.get("pinned") and p.get("pinned")
+                and _metres((o["lat"], o["lng"]), (p["lat"], p["lng"])) < 3)
+
+
 def note_changes(old, shown, before_gates, today):
     """What changed since the last publish, added to a rolling log: new, back, reduced, raised,
     under offer, and gone (with the reason where the agent's own status gives one)."""
@@ -1451,10 +1474,25 @@ def note_changes(old, shown, before_gates, today):
     if not was:
         return log                          # first ever publish: everything would be "new"
     status = lambda p: ((p.get("enrichment") or {}).get("market") or {}).get("status")
+    # A home on the list today hasn't gone, whatever an earlier night thought.
+    here = {p["id"] for p in shown}
+    returned = {c["id"] for c in log if c["t"] == "gone" and c["id"] in here and c.get("x") == "no longer listed"}
+    log = [c for c in log if not (c["t"] == "gone" and c["id"] in returned)]
     add = lambda kind, p, text="": log.append({"d": today, "t": kind, "id": p["id"], "a": _public_safe(p)["address"], "x": text})
     money = lambda n: f"\u00a3{n:,}"
+    now, everything = {p["id"] for p in shown}, {p["id"]: p for p in before_gates}
+    # The same home advertised afresh under a new link: one price change, not one gone and one new.
+    left, again = [o for pid, o in was.items() if pid not in everything], {}
     for p in shown:
-        o = was.get(p["id"])
+        o = None if p["id"] in was else next((o for o in left if relisted(o, p)), None)
+        if o:
+            again[p["id"]] = o
+            left.remove(o)
+    replaced = {o["id"] for o in again.values()}
+    for p in shown:
+        o = was.get(p["id"]) or again.get(p["id"])
+        if o is None and p["id"] in returned:
+            continue
         if o is None:
             seen = p.get("first_seen")
             if p.get("was_status") in ("Sold STC", "Sale Agreed", "Under Offer") and status(p) == "For Sale":
@@ -1470,9 +1508,8 @@ def note_changes(old, shown, before_gates, today):
             add("offer", p)
         elif status(o) == "Under Offer" and status(p) == "For Sale":
             add("back", p, "the sale fell through")
-    now, everything = {p["id"] for p in shown}, {p["id"]: p for p in before_gates}
     for pid, o in was.items():
-        if pid not in now:
+        if pid not in now and pid not in replaced:
             why = status(everything[pid]) if pid in everything else None
             add("gone", o, why if why in UNAVAILABLE else "no longer listed" if pid not in everything else "no longer fits")
     return log
@@ -2906,21 +2943,36 @@ def fetch_probate_leads(conn):
     return out
 
 
+def same_house(a, b):
+    """Two entries with the same street and postcode: one home, or neighbours?
+    Agents rarely give house numbers, so the words alone can't say. Two adverts from one agent are
+    two homes unless price, beds and pin all match. Two agents may share one home, at a similar price."""
+    if a.get("is_probate") or b.get("is_probate"):
+        return True
+    x, y = a.get("price") or 0, b.get("price") or 0
+    if a.get("beds") and b.get("beds") and a["beds"] != b["beds"]:
+        return False
+    pins = all(p.get("pinned") and p.get("lat") is not None for p in (a, b))
+    gap = _metres((a["lat"], a["lng"]), (b["lat"], b["lng"])) if pins else None
+    sa, sb = a.get("source") or {}, b.get("source") or {}
+    if (sa.get("agent") or sa.get("name")) == (sb.get("agent") or sb.get("name")):
+        return sa.get("url") == sb.get("url") or (x == y and (gap is None or gap < 5))
+    return (not x or not y or abs(x - y) <= 0.10 * max(x, y)) and (gap is None or gap < 60)
+
+
 def _combine(*lists):
     seen = {}
     for lst in lists:
         for p in (lst or []):
             seen[p["id"]] = p
-    # collapse the same physical property (same address + postcode) to its best-scored entry
+    # collapse the same physical property to its best-scored entry
     out = {}
-    for p in seen.values():
-        key = re.sub(r"[^a-z0-9]", "", (p.get("address", "") + "|" + p.get("postcode", "")).lower())
-        if not key or key == "|":
-            key = "id:" + p["id"]
-        cur = out.get(key)
-        if cur is None or p.get("score", 0) > cur.get("score", 0):
-            out[key] = p
-    return sorted(out.values(), key=lambda x: -x.get("score", 0))
+    for p in sorted(seen.values(), key=lambda x: -x.get("score", 0)):
+        key = re.sub(r"[^a-z0-9]", "", (p.get("address", "") + "|" + p.get("postcode", "")).lower()) or "id:" + p["id"]
+        kept = out.setdefault(key, [])
+        if not any(same_house(p, k) for k in kept):
+            kept.append(p)
+    return sorted((p for v in out.values() for p in v), key=lambda x: -x.get("score", 0))
 
 
 # ===========================================================================

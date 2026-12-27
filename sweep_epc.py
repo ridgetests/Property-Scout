@@ -25,7 +25,7 @@ sys.path.insert(0, str(ROOT))
 import make_sleepers as M  # noqa: E402
 from make_epc import _norm_pc, _paon  # noqa: E402
 
-SEEN = ROOT / "epc_seen.json.gz"
+SEEN = ROOT / "private" / "epc_seen.json.gz"         # address by address, so never committed: kept in the Actions cache
 BUDGET = int(os.environ.get("SWEEP_BUDGET") or 40)
 DISTRICTS = {"GU9", "GU10"}
 
@@ -95,6 +95,7 @@ def main():
         seen["checked"][pc] = today
         done += 1
         time.sleep(1.0)
+    SEEN.parent.mkdir(exist_ok=True)
     with gzip.open(SEEN, "wt") as f:
         json.dump(seen, f, separators=(",", ":"))
     left = sum(1 for pc in want if pc not in seen["checked"])
