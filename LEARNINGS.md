@@ -164,3 +164,9 @@ fetches from an external service. Every item here cost real debugging time.*
 - Never use `window.open` for outside pages: in a home-screen app it can leave a blank window behind. Use real `<a target="_blank">` links.
 - Phones may shut Scout down while Google is open. `ps_left` notes what was open and `comeBack` reopens it once.
 - Before chasing a phone bug, check which version is live (`sw.js` cache name). Merging doesn't publish; the morning run does.
+
+## 27 Dec 2026: sharing between two people
+- `docs/together.js` holds all of it; pages call `T.*` and provide `onSync` and `itemInfo`. Off until `docs/sync-config.js` is filled in. Setup is in SHARING.md.
+- Changes go to an outbox first, so nothing is lost with no signal. The database copy wins on reading, then the outbox is laid over it.
+- Each person's like and hide is its own entry, so two people tapping at once can't overwrite each other.
+- The service worker must never cache the shared list.

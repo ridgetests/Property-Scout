@@ -14,7 +14,7 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css"/>
 <link rel="preload" href="fonts/inter-tight.woff2" as="font" type="font/woff2" crossorigin/>
 <link rel="preload" href="fonts/archivo-wide.woff2" as="font" type="font/woff2" crossorigin/>
-<link rel="stylesheet" href="scout.css?v=6"/>
+<link rel="stylesheet" href="scout.css?v=7"/>
 </head>
 <body>
 <div id="lock" class="lock" style="display:none">
@@ -75,7 +75,9 @@
 <div class="toast" id="toast"></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
-<script src="shared.js?v=4"></script>
+<script src="shared.js?v=5"></script>
+<script src="sync-config.js?v=1"></script>
+<script src="together.js?v=1"></script>
 <div class="ov" id="addov" onclick="closeAdd()"></div>
 <div class="addsheet" id="addsheet">
   <h3>Add a place</h3>
@@ -109,8 +111,8 @@ let notes = JSON.parse(LS.getItem('ps_notes')||'{}');
 let manual = JSON.parse(LS.getItem('ps_manual')||'[]');
 shortlist.forEach(x=>{ if(x&&x.note&&!notes[x.id]) notes[x.id]=x.note; });  // migrate old inline notes
 function saveNotes(){ LS.setItem('ps_notes',JSON.stringify(notes)); }
-function saveManual(){ LS.setItem('ps_manual',JSON.stringify(manual)); }
-function saveShort(){ LS.setItem('ps_shortlist',JSON.stringify(shortlist)); }
+function saveManual(){ LS.setItem('ps_manual',JSON.stringify(manual)); T.changed(); }
+function saveShort(){ LS.setItem('ps_shortlist',JSON.stringify(shortlist)); T.changed(); }
 function setNote(id,v){ v=(v||'').trim(); if(v) notes[id]=v; else delete notes[id]; saveNotes(); render&&render(); }
 function allById(id){ return DATA.find(x=>x.id==id) || manual.find(x=>x.id==id) || null; }
 function openById(id){ if(String(id).indexOf('man_')===0) openManual(id); else openDrawer(id); }
@@ -479,7 +481,7 @@ const fromAbove=p=>p.lat==null?'':wideAerial(p,exact(p)||p.plot_source==='pin'?n
 // The other photos load only once you start to swipe, so the list stays quick.
 function fillShots(g,id){ if(g.dataset.full) return; g.dataset.full=1; const ph=photosOf(DATA.find(x=>x.id==id)); g.querySelectorAll('i').forEach((e,i)=>{ e.innerHTML=`<img src="${esc(ph[i+1])}" alt="" onerror="this.remove()">`; }); }
 function noPhoto(img,id){ const p=DATA.find(x=>x.id==id), box=img.parentNode; if(!p||!box) return; box.querySelectorAll('.pcount').forEach(e=>e.remove()); img.outerHTML=fromAbove(p); }
-function shot(p){ const ph=photosOf(p), tags=[isOff(p)?'Off-market':'',offer(p)?'Under offer':'',isNew(p)?'New':''].filter(Boolean);
+function shot(p){ const ph=photosOf(p), tags=[...T.labels('home',p.id),isOff(p)?'Off-market':'',offer(p)?'Under offer':'',isNew(p)?'New':''].filter(Boolean);
   return `<span class="shot">${ph.length?`<span class="cgal" ontouchstart="fillShots(this,'${p.id}')" onscroll="fillShots(this,'${p.id}');this.parentNode.querySelector('.pcount').textContent=Math.round(this.scrollLeft/this.clientWidth)+1+' of ${ph.length}'"><img src="${esc(ph[0])}" loading="lazy" alt="" onerror="noPhoto(this.parentNode,'${p.id}')"/>${ph.slice(1).map(()=>'<i></i>').join('')}</span>`:fromAbove(p)}
     ${tags.length?`<span class="lab">${tags.map(t=>`<span>${t}</span>`).join('')}</span>`:''}<span class="stag">${p.score}</span>
     <span class="pcount">${ph.length>1?ph.length+' photos':ph.length?'1 photo':'Seen from above'}</span></span>`; }
@@ -496,7 +498,7 @@ function card(p){
         <span class="why">${esc(whyText(p))}.</span>
         ${watchText(p)?`<span class="watch">Watch out: ${esc(watchText(p).replace(/^./,c=>c.toLowerCase()).replace(/^japanese/,'Japanese'))}</span>`:''}
         ${guess.length?`<span class="unsure">Not confirmed: ${guess.join(', ')}</span>`:''}
-        ${notes[p.id]?`<span class="unsure">Your note: ${esc(notes[p.id])}</span>`:''}</span></button>
+        ${T.on()?T.lastWord('home',p.id):notes[p.id]?`<span class="unsure">Your note: ${esc(notes[p.id])}</span>`:''}</span></button>
     <button class="star" aria-pressed="${saved}" aria-label="${saved?'Saved':'Save'} ${name}" onclick="toggleSave('${p.id}',true)">${saved?'★':'☆'}</button>
     <div class="cfoot">${agentLine(p)}<button onclick="dismiss('${p.id}')" aria-label="Hide ${name}">Hide</button></div></article>`;
 }
@@ -634,7 +636,7 @@ function openDrawer(id){
     ${work||look?`<section class="sec"><h3>The work it needs</h3>${work?quote(said['needs work']):''}
       ${look?`<p>The photos: ${{dated:'looks dated',mixed:'some of it looks dated',modern:'looks modern'}[look.look]}${(look.rooms||[]).length?', '+look.rooms.join(' and ')+' especially':''}.</p><p class="words">A computer’s first impression from ${look.n} indoor photos. It sees decor, not damp, wiring or structure.</p>`:''}</section>`:''}
     ${p.is_probate?`<section class="sec"><h3>Writing to the executor</h3>${kf.contact||'<p>Their details are in the public notice. Use the button below to open it.</p>'}<p class="words">Change the words to sound like you.</p><pre class="letter">${esc(PROBATE_LETTER)}</pre><button class="ovbtn" onclick="copyText(PROBATE_LETTER)">Copy the letter</button></section>`:kf.contact?`<section class="sec"><h3>Contact</h3>${kf.contact}</section>`:''}
-    <section class="sec"><h3>Your notes</h3><textarea class="notes-ta" rows="2" aria-label="Your notes" placeholder="Access, agent chat, gut feel\u2026" onchange="setNote('${id}',this.value)">${esc(notes[id])}</textarea></section>
+    ${T.on()?T.section('home',id):`<section class="sec"><h3>Your notes</h3><textarea class="notes-ta" rows="2" aria-label="Your notes" placeholder="Access, agent chat, gut feel\u2026" onchange="setNote('${id}',this.value)">${esc(notes[id])}</textarea></section>`}
     <section class="sec"><h3>The land</h3>
       ${p.lat!=null?`<div class="aerialbox" id="abox"><svg class="aersvg" id="aov" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"></svg></div>
       ${exact(p)||p.plot_source==='pin'?'':'<p class="words">The dot is where the agent or postcode puts it, so it may not be the exact house.</p>'}
@@ -699,12 +701,30 @@ async function openHealth(){
           <div class="sub" style="font-size:14px">${a.for_sale} on the books${a.problems.length?'. '+a.problems.map(esc).join('. '):''}</div></div>`;}).join('');
   }catch(e){ b.innerHTML=agentTable()+'<div class="empty">No check has run yet. It appears after the next nightly run.</div>'; }
 }
-function closePanel(){ document.getElementById('panel').classList.remove('open'); if(!isOpen('drawer')()) document.body.classList.remove('locked'); updateCount(); syncBack(); }
+function closePanel(){ NEWS=[]; document.getElementById('panel').classList.remove('open'); if(!isOpen('drawer')()) document.body.classList.remove('locked'); updateCount(); syncBack(); }
+// ---- Saved, when Scout is shared
+const HREF={sleeper:'sleepers.html',barn:'barns.html'};
+function sharedRow(x,line){ const p=x.k==='home'?allById(x.i):null, man=String(x.i).indexOf('man_')===0, name=esc(p?(cleanAddr(p)||p.url||x.n):x.n||x.i), ph=p&&!man?photosOf(p)[0]:'';
+  const facts=line||[x.k==='home'?(p?(p.is_probate?pmf(p):p.price?'£'+p.price.toLocaleString():'No price'):'no longer listed'):x.k==='barn'?'Barn':'Sleeper',p&&offer(p)?'under offer':'',x.talk?x.talk+(x.talk===1?' comment':' comments'):''].filter(Boolean).join(', ');
+  const score=p&&!man?p.score:x.s, inner=`<span class="shot">${ph?`<img src="${esc(ph)}" loading="lazy" alt="" onerror="this.remove()">`:p&&!man&&p.lat!=null?wideAerial(p,undefined,1):''}</span><span><b>${name}</b><span class="sub">${line||esc(facts)}</span></span><span class="n">${score!=null?score:''}</span>`;
+  return `<div class="sl-item">${x.k!=='home'?`<a class="sitem" href="${HREF[x.k]}#open=${encodeURIComponent(x.i)}">${inner}</a>`:`<button class="sitem" ${p?`onclick="closePanel();openById('${esc(x.i)}')"`:'disabled'}>${inner}</button>`}</div>`; }
+let NEWS=[];
+function renderShared(b){ const N=esc(T.theirName()), all=T.everything(), me=T.me(), u=T.them(), has=(x,w)=>x.likes.includes(w);
+  const f=T.fresh(); if(f.length) NEWS=f; T.look();
+  const g=(t,list,row)=>list.length?`<h3 class="kind">${t} (${list.length})</h3>`+list.map(row||(x=>sharedRow(x))).join(''):'';
+  b.innerHTML=g('New from '+N,NEWS,e=>sharedRow(e,[e.liked?N+' likes this':'',e.x?'“'+esc(e.x.length>120?e.x.slice(0,118).trim()+'…':e.x)+'”':''].filter(Boolean).join('. ')+'<br>'+T.when(e.t)))
+    +g('You both like',all.filter(x=>u&&has(x,me)&&has(x,u)))+g(N+' likes',all.filter(x=>u&&!has(x,me)&&has(x,u)))+g('You like',all.filter(x=>has(x,me)&&!(u&&has(x,u))))+g('Commented on',all.filter(x=>!x.likes.length))
+    +(all.length?'':'<div class="empty">Nothing saved yet.<br>Tap the star on any home to share it here.</div>')+T.foot(); }
+window.refreshSaved=()=>{ const a=document.activeElement; if(panelIs('Saved')&&!(a&&a.closest&&a.closest('#doorform')&&!T.on())) renderPanel(); };
+window.itemInfo=(k,id)=>{ if(k!=='home') return {}; const p=allById(id); return p?{n:cleanAddr(p)||p.url,s:p.score,p:p.price}:{}; };
+window.onSync=()=>{ const read=(key,d)=>{ try{ return JSON.parse(LS.getItem(key)||'null')||d; }catch(e){ return d; } };
+  shortlist=read('ps_shortlist',[]); dismissed=new Set(read('ps_dismissed',[])); manual=read('ps_manual',[]); notes=read('ps_notes',{}); if(DATA.length) render(); updateCount(); };
 function renderPanel(){
+  if(T.on()) return renderShared(document.getElementById('sl-body'));
   const b=document.getElementById('sl-body'), other=[['ps_sleep_short','Sleepers','sleepers.html#short'],['ps_barn_short','Barns','barns.html#short']].map(([key,name,href])=>[listOf(key).length,name,href]).filter(x=>x[0])
     .map(([n,name,href])=>`<a class="linkrow" href="${href}"><span>${name} (${n})</span><span aria-hidden="true">›</span></a>`).join('');
-  if(!shortlist.length){ b.innerHTML=other+'<div class="empty">No homes saved yet.<br>Tap the star on any home to keep it here.</div>'; return; }
-  b.innerHTML = other+shortlist.map(s=>{
+  if(!shortlist.length){ b.innerHTML=T.doorway()+other+'<div class="empty">No homes saved yet.<br>Tap the star on any home to keep it here.</div>'; return; }
+  b.innerHTML = T.doorway()+other+shortlist.map(s=>{
     const p = allById(s.id), isMan = String(s.id).indexOf('man_')===0;
     const addr = esc(p ? (cleanAddr(p)||p.url||s.id) : (s.addr||s.id)), price = (p&&p.price!=null) ? p.price : s.price, score = p&&!isMan ? p.score : s.score;
     const was = p&&!p.is_probate&&s.price&&p.price&&p.price!==s.price ? (p.price<s.price?'down ':'up ')+k(Math.abs(p.price-s.price))+' since you saved it' : '';
@@ -718,16 +738,16 @@ function renderPanel(){
 }
 function saveNote(id,v){ setNote(id,v); }
 
-const saveHidden=()=>LS.setItem('ps_dismissed',JSON.stringify([...dismissed]));
+function saveHidden(){ LS.setItem('ps_dismissed',JSON.stringify([...dismissed])); T.changed(); }
 function dismiss(id){ dismissed.add(id); saveHidden(); closeDrawer(); render(); toast('Hidden',()=>{dismissed.delete(id);saveHidden();render();}); }
-function resetHidden(){ dismissed.clear(); LS.removeItem('ps_dismissed'); render(); toast('All brought back'); }
+function resetHidden(){ dismissed.clear(); saveHidden(); render(); toast('All brought back'); }
 
 function manCard(m){
   const saved=shortlist.some(s=>s.id==m.id), host=(m.url||'').replace(/^https?:\/\//,'').replace(/^www\./,'').split('/')[0], name=esc(m.address||'Added place');
   const plot=(m.plot_m2&&HOME_PLOT_M2)?`${(m.plot_m2/HOME_PLOT_M2).toFixed(1)}× your plot`:'';
   return `<article class="card"><button class="open-hit" onclick="openManual('${m.id}')"><span class="cb" style="padding-right:56px">
-      <span class="band">Added by you, not scored</span><span class="price">${m.price?'£'+m.price.toLocaleString():'No price yet'}</span>
-      <span class="addr">${name}</span><span class="meta">${esc([host,plot].filter(Boolean).join(' · '))}</span>${notes[m.id]?`<span class="unsure">Your note: ${esc(notes[m.id])}</span>`:''}</span></button>
+      <span class="band">Added by ${T.on()&&m.by&&m.by!==T.me()?esc(T.nameOf(m.by)):'you'}, not scored${T.labels('home',m.id).map(x=>', '+x.toLowerCase().replace(/^both like/,'you both like it')).join('')}</span><span class="price">${m.price?'£'+m.price.toLocaleString():'No price yet'}</span>
+      <span class="addr">${name}</span><span class="meta">${esc([host,plot].filter(Boolean).join(' · '))}</span>${T.on()?T.lastWord('home',m.id):notes[m.id]?`<span class="unsure">Your note: ${esc(notes[m.id])}</span>`:''}</span></button>
     <button class="star" aria-pressed="${saved}" aria-label="${saved?'Saved':'Save'} ${name}" onclick="toggleSave('${m.id}',true)">${saved?'★':'☆'}</button></article>`;
 }
 function openManual(id){
@@ -743,8 +763,8 @@ function openManual(id){
       ${m.price?`<div class="kfrow"><span>Guide price</span><b>£${m.price.toLocaleString()}</b></div>`:''}
       <div class="kfrow"><span>Status</span><b>Not scored<span class="cmp">Scout can’t score places you add yet</span></b></div>
     </div>
-    <div class="sl">Your notes</div>
-    <textarea class="notes-ta" rows="4" placeholder="Access, agent chat, gut feel…" onchange="setNote('${id}',this.value)">${esc(notes[id])}</textarea>
+    ${T.on()?T.section('home',id):`<div class="sl">Your notes</div>
+    <textarea class="notes-ta" rows="4" placeholder="Access, agent chat, gut feel…" onchange="setNote('${id}',this.value)">${esc(notes[id])}</textarea>`}
     <div class="acts">
       <button onclick="toggleSave('${id}')">${saved?'★ Saved':'☆ Save'}</button>
       <a class="primary" href="${esc(m.url)}" target="_blank" rel="noopener">Open listing</a>

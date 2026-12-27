@@ -1,8 +1,8 @@
 // Service worker — network-first so page updates always reach you when online,
 // with cached fallback for offline (e.g. on the train). Bump CACHE to force a
 // refresh whenever you change the app shell.
-const CACHE = "scout-v12";
-const SHELL = ["./", "./index.html", "./barns.html", "./sleepers.html", "./scout.css?v=6", "./fonts/inter-tight.woff2", "./fonts/archivo-wide.woff2", "./shared.js?v=4", "./icon-180.png", "./icon-192.png"];
+const CACHE = "scout-v13";
+const SHELL = ["./", "./index.html", "./barns.html", "./sleepers.html", "./scout.css?v=7", "./fonts/inter-tight.woff2", "./fonts/archivo-wide.woff2", "./shared.js?v=5", "./sync-config.js?v=1", "./together.js?v=1", "./icon-180.png", "./icon-192.png"];
 
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
@@ -19,6 +19,8 @@ self.addEventListener("activate", e => {
 self.addEventListener("fetch", e => {
   const req = e.request;
   // icons and the plan map rarely change: cache-first. The plan's address carries a version.
+  // The shared list is never cached here: it holds private comments, and goes stale. The page keeps its own copy.
+  if (/googleapis\.com|firebaseio\.com|firebasedatabase\.app/.test(new URL(req.url).hostname) || req.method !== "GET") return;
   const isImage = req.url.endsWith(".png") || req.url.endsWith(".woff2") || req.url.includes("/plan.dat");
   if (isImage) {
     // icons rarely change — cache-first is fine

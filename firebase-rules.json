@@ -1,0 +1,23 @@
+{
+  "rules": {
+    "scout": {
+      ".read": "auth != null && root.child('scout/members/' + auth.uid).exists()",
+      "likes": { "$item": { "$uid": {
+        ".write": "auth != null && auth.uid === $uid && root.child('scout/members/' + auth.uid).exists()",
+        ".validate": "newData.hasChildren(['i', 'k', 't'])"
+      } } },
+      "hides": { "$item": { "$uid": {
+        ".write": "auth != null && auth.uid === $uid && root.child('scout/members/' + auth.uid).exists()",
+        ".validate": "newData.hasChildren(['i', 'k', 't'])"
+      } } },
+      "notes": { "$item": { "$note": {
+        ".write": "auth != null && root.child('scout/members/' + auth.uid).exists() && (!data.exists() || data.child('u').val() === auth.uid)",
+        ".validate": "newData.hasChildren(['i', 'k', 'u', 'x', 't']) && newData.child('u').val() === auth.uid && newData.child('x').isString() && newData.child('x').val().length <= 1000"
+      } } },
+      "added": { "$id": {
+        ".write": "auth != null && root.child('scout/members/' + auth.uid).exists()",
+        ".validate": "newData.hasChildren(['id', 'u', 't'])"
+      } }
+    }
+  }
+}
