@@ -14,7 +14,7 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css"/>
 <link rel="preload" href="fonts/inter-tight.woff2" as="font" type="font/woff2" crossorigin/>
 <link rel="preload" href="fonts/archivo-wide.woff2" as="font" type="font/woff2" crossorigin/>
-<link rel="stylesheet" href="scout.css?v=6"/>
+<link rel="stylesheet" href="scout.css?v=7"/>
 </head>
 <body>
 <div id="lock" class="lock" style="display:none">
@@ -52,7 +52,9 @@
 <div class="toast" id="toast"></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
-<script src="shared.js?v=4"></script>
+<script src="shared.js?v=5"></script>
+<script src="sync-config.js?v=1"></script>
+<script src="together.js?v=1"></script>
 <script>
 // Homes that aren't for sale but fit: one house on a big plot within Weydon's reach. Built by
 // make_sleepers.py from open records. Nothing here says the owner wants to sell.
@@ -76,11 +78,11 @@ async function load(){
   try{ const r=await fetch('sleepers.json',{cache:'no-store'}); if(!r.ok) throw 0; META=await r.json(); ALL=META.sleepers||[]; failed=false; }catch(e){ failed=true; }
   if(!map&&window.L){ map=baseMap(); mapButtons(map,'<button type="button" class="mapbtn" id="abtn" aria-pressed="false" onclick="toggleAerial()">Aerial</button>'); map.on('zoomend',spread); map.on('click',()=>pick(null)); map.fitBounds(L.latLng(SCHOOL_LL).toBounds(9200));
     const mc=el('mapcard'); mc.onclick=()=>picked&&openDrawer(picked); mc.onkeydown=e=>{ if(e.key==='Enter'&&picked) openDrawer(picked); }; }
-  render(); comeBack(openDrawer);
+  render(); comeBack(openDrawer); const h=/^#open=(.+)/.exec(location.hash); if(h){ history.replaceState(null,'',location.pathname); openDrawer(decodeURIComponent(h[1])); }
 }
 function visible(){
   const min=+el('mp').value, by={fit:(a,b)=>b.score-a.score,dist:(a,b)=>a.km-b.km,size:(a,b)=>b.plot_m2-a.plot_m2}[el('sort').value];
-  return ALL.filter(x=>view==='short'?SHORT.includes(x.id):!HIDDEN.includes(x.id)&&x.plot_m2>=min&&(!el('known').checked||x.checked)).sort(by);
+  return ALL.filter(x=>view==='short'?SHORT.includes(x.id)||T.theirs('sleeper',x.id):!HIDDEN.includes(x.id)&&x.plot_m2>=min&&(!el('known').checked||x.checked)).sort(by);
 }
 let best3=new Set();
 const pinSize=(x,on)=>on?44:best3.has(x.id)?36:PIN;
@@ -102,7 +104,7 @@ function render(keep){
   if(!keep) showing=20;
   el('pv').textContent=+el('mp').value<=600?'Any':m2(+el('mp').value);
   const hb=el('hid'); hb.style.display=HIDDEN.length?'block':'none'; hb.textContent='Bring back '+HIDDEN.length+' hidden';
-  document.querySelector('[data-f=short]').textContent='Shortlist'+(SHORT.length?' '+SHORT.length:'');
+  document.querySelector('[data-f=short]').textContent=(T.on()?'Liked':'Shortlist')+(n=>n?' '+n:'')(ALL.filter(x=>SHORT.includes(x.id)||T.theirs('sleeper',x.id)).length);
   const v=visible(), n=v.length, shown=v.slice(0,Math.max(showing,60));
   el('count').textContent=failed?'':(META.found>ALL.length&&view==='all'&&n===ALL.length-HIDDEN.length?'Best '+n+' of '+META.found.toLocaleString():n+(n===1?' plot':' plots'));
   if(map){ markers.forEach(m=>map.removeLayer(m)); markers=shown.map(x=>{ const m=L.marker([x.lat,x.lng],{icon:pinIcon(x,false)}).addTo(map).on('click',e=>{ L.DomEvent.stopPropagation(e); if(!crowd(map,markers,m)) pick(x.id===picked?null:x.id); }); m.x=x; return m; });
@@ -117,10 +119,10 @@ function render(keep){
 }
 function card(x){
   const s=SHORT.includes(x.id);
-  return `<article class="card"><button class="open-hit" onclick="openDrawer('${x.id}')"><span class="shot">${wideAerial(x,x.ring)}<span class="stag">${x.score}</span></span>
+  return `<article class="card"><button class="open-hit" onclick="openDrawer('${x.id}')"><span class="shot">${wideAerial(x,x.ring)}${(l=>l.length?`<span class="lab">${l.map(t=>`<span>${t}</span>`).join('')}</span>`:'')(T.labels('sleeper',x.id))}<span class="stag">${x.score}</span></span>
       <span class="cb"><span class="price">${m2(x.plot_m2)}<small>${(x.plot_m2/HOME_PLOT).toFixed(1)}× your plot</small></span>
         <span class="addr">${esc(name(x))}</span><span class="meta">Weydon ${x.km} km${x.checked?', records checked':''}</span>
-        <span class="why">${esc((x.why||[]).slice(1,4).join('. ')||x.why[0])}.</span></span></button>
+        <span class="why">${esc((x.why||[]).slice(1,4).join('. ')||x.why[0])}.</span>${T.lastWord('sleeper',x.id)}</span></button>
     <button class="star" aria-pressed="${s}" aria-label="${s?'On your shortlist':'Shortlist'}: ${esc(name(x))}" onclick="toggleShort('${x.id}')">${s?'★':'☆'}</button>
     <div class="cfoot"><span class="unsure">House number and owner not known</span>${view==='short'?'':`<button onclick="hide('${x.id}')" aria-label="Hide ${esc(name(x))}">Hide</button>`}</div></article>`;
 }
@@ -145,6 +147,7 @@ function openDrawer(id){
       <div><h4>Records</h4><b>${x.checked?'Checked':'Not yet'}</b><p>${x.checked?'past sales and energy certificate':'Scout reads more each night'}</p></div>
       <div><h4>Likely price</h4><b>${x.priced?'May fit':'Unknown'}</b><p>${x.priced?'not clearly over £850k, going by sales nearby':'no fair guide yet'}</p></div></div>
     <section class="sec"><h3>Why this one</h3><p>${esc((x.why||[]).join('. '))}.</p></section>
+    ${T.on()?T.section('sleeper',x.id):''}
     <section class="sec"><h3>What Scout can’t see</h3><p>Which house number it is. The outline is exact. ${x.checked?'':'The street is a best guess. '}Who owns it, what state it’s in, and whether they’d ever sell.</p></section>
     <section class="sec"><h3>What to do next</h3><ol>
       <li>Open it in Google Maps to get the address and look at the house.</li>
@@ -160,7 +163,9 @@ function openDrawer(id){
 }
 function copyLetter(){ const t=LETTER; (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast('Letter copied'),()=>toast('Press and hold the letter to copy it')); }
 function closeDrawer(){ document.body.classList.remove('locked'); el('ov').classList.remove('open'); el('drawer').classList.remove('open'); syncBack(); }
-const saveLists=()=>{ setTimeout(()=>tabBar(PAGE)); LS.setItem('ps_sleep_short',JSON.stringify(SHORT)); LS.setItem('ps_sleep_hidden',JSON.stringify(HIDDEN)); };
+const saveLists=()=>{ setTimeout(()=>tabBar(PAGE)); LS.setItem('ps_sleep_short',JSON.stringify(SHORT)); LS.setItem('ps_sleep_hidden',JSON.stringify(HIDDEN)); T.changed(); };
+window.itemInfo=(k,id)=>{ const x=k==='sleeper'&&find(id); return x?{n:(x=>name(x))(x),s:x.score||x.fit}:{}; };
+window.onSync=()=>{ SHORT=read('ps_sleep_short'); HIDDEN=read('ps_sleep_hidden'); if(ALL.length) render(); tabBar(PAGE); };
 function toggleShort(id){ const i=SHORT.indexOf(id); if(i>-1){ SHORT.splice(i,1); toast('Removed'); } else { SHORT.push(id); toast('Shortlisted'); } saveLists(); render(true); }
 function hide(id){ const i=SHORT.indexOf(id); if(i>-1) SHORT.splice(i,1); HIDDEN.push(id); saveLists(); closeDrawer(); render(true);
   toast('Hidden',()=>{ HIDDEN=HIDDEN.filter(x=>x!==id); if(i>-1) SHORT.push(id); saveLists(); render(true); }); }

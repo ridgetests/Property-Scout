@@ -129,9 +129,9 @@ const ICON={homes:'<path d="M3 11 12 3l9 8M5 9.5V21h14V9.5M10 21v-6h4v6"/>',slee
 const listOf=key=>{ try{ return JSON.parse(LS.getItem(key)||'[]')||[]; }catch(e){ return []; } };
 function tabBar(on){
   let n=document.querySelector('.tabs'); if(!n){ n=document.createElement('nav'); n.className='tabs'; n.setAttribute('aria-label','Main'); document.body.appendChild(n); }
-  const saved=['ps_shortlist','ps_sleep_short','ps_barn_short'].reduce((t,key)=>t+listOf(key).length,0);
+  const news=typeof T!=='undefined'?T.fresh().length:0, saved=['ps_shortlist','ps_sleep_short','ps_barn_short'].reduce((t,key)=>t+listOf(key).length,0);
   n.innerHTML=[['homes','Homes','index.html'],['sleepers','Sleepers','sleepers.html'],['barns','Barns','barns.html'],['saved','Saved','index.html#saved']].map(([id,name,href])=>
-    `<a href="${href}" ${id===on?'aria-current="page"':''} ${id==='saved'&&saved?`aria-label="Saved, ${saved}"`:''}><svg viewBox="0 0 24 24" aria-hidden="true">${ICON[id]}</svg>${name}${id==='saved'&&saved?`<span class="ct">${saved}</span>`:''}</a>`).join('');
+    `<a href="${href}" ${id===on?'aria-current="page"':''} ${id==='saved'&&(saved||news)?`aria-label="Saved, ${saved}${news?', '+news+' new from '+esc(T.theirName()):''}"`:''}><svg viewBox="0 0 24 24" aria-hidden="true">${ICON[id]}</svg>${name}${id==='saved'&&(news||saved)?`<span class="ct${news?'':' q'}">${news||saved}</span>`:''}</a>`).join('');
   n.onclick=e=>{ const a=e.target.closest('a'); if(a&&window.onTab&&window.onTab(a.getAttribute('href'))) e.preventDefault(); };
 }
 
