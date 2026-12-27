@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default"/>
 <meta name="apple-mobile-web-app-title" content="Scout"/>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css"/>
-<link rel="stylesheet" href="scout.css?v=3"/>
+<link rel="stylesheet" href="scout.css?v=4"/>
 </head>
 <body>
 <div id="lock" class="lock" style="display:none">
@@ -26,47 +26,34 @@
   </div>
 </div>
 <header>
-  <div><h1>PropertyScout</h1><div class="gen" id="gen"></div></div>
-  <button class="addbtn" onclick="openAdd()" aria-label="Add a place">＋</button><button class="star-btn" onclick="openPanel()" aria-label="Saved places">★<span class="ct" id="ct"></span></button>
+  <div><h1>Homes</h1><div class="gen" id="gen"></div></div>
+  <div style="display:flex;align-items:center;gap:2px"><button class="toolbtn" id="tbtn" aria-haspopup="dialog" aria-pressed="false" onclick="openTune()">Priorities</button><button class="addbtn" onclick="openAdd()" aria-label="Add a place">＋</button></div>
 </header>
 
 <nav class="views" aria-label="Show">
-  <button class="pill on" data-f="all" onclick="setFilter('all')">All</button>
   <button class="pill" id="rbtn" aria-pressed="true" onclick="toggleReach()">Weydon only</button>
-  <button class="pill" data-f="off" onclick="setFilter('off')">Off-market</button>
-  <button class="pill" data-f="drop" onclick="setFilter('drop')">Price drops</button>
-  <a class="pill" href="sleepers.html">Sleepers ›</a>
-  <a class="pill" href="barns.html">Barns ›</a>
+  <button class="pill" data-f="off" aria-pressed="false" onclick="setFilter('off')">Off-market</button>
+  <button class="pill" data-f="drop" aria-pressed="false" onclick="setFilter('drop')">Price drops</button>
 </nav>
-<div class="toolrow">
-  <div class="count" id="count" aria-live="polite"></div>
-  <button class="toolbtn" id="fbtn" aria-expanded="false" aria-controls="filters" onclick="toggleFilters()">Filter</button>
-  <button class="toolbtn" id="tbtn" aria-haspopup="dialog" onclick="openTune()">Priorities</button>
-  <button class="toolbtn" id="mbtn" aria-pressed="true" onclick="toggleMap()">Map</button>
-</div>
-<button id="news" class="news" hidden onclick="openNews()"></button>
-<div class="filters" id="filters" hidden>
-  <div class="frow"><label for="sort">Sort by</label>
-  <select id="sort" class="sortsel" onchange="render()">
-    <option value="score">Top score</option>
-    <option value="dist">Nearest</option>
-    <option value="price">Cheapest</option>
-    <option value="days">Longest in Scout</option>
-  </select></div>
-  <div class="frow"><label for="ms">Min score</label>
-    <input type="range" id="ms" min="0" max="100" value="0" oninput="render()"/>
-    <span class="fv" id="mv">0</span></div>
-  <div class="frow"><label for="md">Within</label>
-    <input type="range" id="md" min="1" max="25" value="25" oninput="render()"/>
-    <span class="fv" id="dv">Any</span></div>
-  <div class="frow"><label for="ag">Agent</label>
-  <select id="ag" class="sortsel" onchange="render()"><option value="">All agents</option></select></div>
-  <button class="hid" onclick="openHealth()">Compare agents</button>
-  <button id="hid" class="hid" onclick="resetHidden()" style="display:none"></button>
-</div>
-
 <div id="map"></div>
 <div id="mapcard" hidden role="button" tabindex="0"></div>
+<button id="news" class="news" hidden onclick="openNews()"></button>
+<div class="toolrow">
+  <div class="count" id="count" aria-live="polite">Loading…</div>
+  <select id="sort" class="sortsel" aria-label="Sort by" onchange="render()">
+    <option value="score">Top score</option><option value="dist">Nearest</option><option value="price">Cheapest</option><option value="days">Longest in Scout</option>
+  </select>
+  <button class="toolbtn" id="fbtn" aria-expanded="false" aria-controls="filters" onclick="toggleFilters()">Filter</button>
+</div>
+<div class="filters" id="filters" hidden>
+  <div class="frow"><label for="ms">Min score</label>
+    <input type="range" id="ms" min="0" max="100" value="0" oninput="render()"/><span class="fv" id="mv">0</span></div>
+  <div class="frow"><label for="md">Within</label>
+    <input type="range" id="md" min="1" max="25" value="25" oninput="render()"/><span class="fv" id="dv">Any</span></div>
+  <div class="frow"><label for="ag">Agent</label>
+  <select id="ag" class="sortsel" onchange="render()"><option value="">All agents</option></select></div>
+  <button id="hid" class="hid" onclick="resetHidden()" style="display:none"></button>
+</div>
 <div class="list" id="list"></div>
 <section id="tune" role="dialog" aria-labelledby="ttitle" hidden>
   <h2 id="ttitle">What matters to you</h2>
@@ -76,17 +63,17 @@
 </section>
 
 <div class="overlay" id="ov" onclick="closeDrawer()"></div>
-<div class="drawer" id="drawer"><div class="dhandle" onclick="closeDrawer()"><div class="handle"></div><button class="dback" onclick="event.stopPropagation();closeDrawer()">‹ Back to list</button></div><div id="dc"></div></div>
+<div class="drawer" id="drawer" role="dialog" aria-label="Home"><div class="dbar"><button class="dback" onclick="closeDrawer()">‹ Back to list</button></div><div id="dc"></div></div>
 
 <div class="panel" id="panel">
-  <div class="ph-head"><button onclick="closePanel()" aria-label="Back">←</button><h2 id="ptitle">Saved places</h2></div>
+  <div class="ph-head"><button onclick="closePanel()" aria-label="Back to homes">‹</button><h2 id="ptitle">Saved places</h2></div>
   <div id="sl-body"></div>
 </div>
 
 <div class="toast" id="toast"></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
-<script src="shared.js?v=2"></script>
+<script src="shared.js?v=3"></script>
 <div class="ov" id="addov" onclick="closeAdd()"></div>
 <div class="addsheet" id="addsheet">
   <h3>Add a place</h3>
@@ -123,16 +110,9 @@ function saveNotes(){ LS.setItem('ps_notes',JSON.stringify(notes)); }
 function saveManual(){ LS.setItem('ps_manual',JSON.stringify(manual)); }
 function saveShort(){ LS.setItem('ps_shortlist',JSON.stringify(shortlist)); }
 function setNote(id,v){ v=(v||'').trim(); if(v) notes[id]=v; else delete notes[id]; saveNotes(); render&&render(); }
-function switchTab(el,n){
-  const dc=document.getElementById('dc'); if(!dc) return;
-  dc.querySelectorAll('.tab').forEach((t,i)=>t.classList.toggle('active',i===n));
-  dc.querySelectorAll('.tabpanel').forEach((t,i)=>t.classList.toggle('active',i===n));
-  const dr=document.getElementById('drawer'); if(dr) dr.scrollTop=0;
-}
 function allById(id){ return DATA.find(x=>x.id==id) || manual.find(x=>x.id==id) || null; }
 function openById(id){ if(String(id).indexOf('man_')===0) openManual(id); else openDrawer(id); }
 
-const sc = s => s>=62?'var(--g)':s>=48?'var(--a)':'var(--gr)';
 function hd(p){const t=(p.property_type||'property').replace(/_/g,' ');return p.beds?`${p.beds} bed ${t}`:(t.charAt(0).toUpperCase()+t.slice(1));}
 // Price for display. A price-less listing (agent "price on application", or one we
 // couldn't read) must never render as "£0"/"£0k" — that reads as broken/free.
@@ -164,13 +144,16 @@ const fresh=()=>CHANGES.filter(c=>c.d>seenTo());
 function paintNews(){ const b=document.getElementById('news'), f=fresh(); b.hidden=!f.length||LOADFAIL; if(b.hidden) return;
   const n={}; f.forEach(c=>n[c.t]=(n[c.t]||0)+1);
   const say=[['new','new'],['back','back'],['reduced','reduced'],['offer','under offer'],['gone','gone']].filter(([t])=>n[t]).map(([t,w])=>n[t]+' '+w).join(', ');
-  b.textContent=(seenTo()?'Since you last looked: ':'Lately: ')+(say||f.length+' changes')+' ›'; }
-function openNews(){ const f=fresh().sort((a,b)=>b.d.localeCompare(a.d)||Object.keys(KIND).indexOf(a.t)-Object.keys(KIND).indexOf(b.t));
+  b.innerHTML='<span>'+(seenTo()?'Since you last looked: ':'Lately: ')+(say||f.length+' changes')+'</span><span aria-hidden="true">›</span>'; }
+function openNews(){ const f=fresh().sort((a,b)=>b.d.localeCompare(a.d)), on=c=>DATA.find(x=>x.id===c.id);
+  const line=c=>{ const p=on(c), when=new Date(c.d).toLocaleDateString('en-GB',{day:'numeric',month:'short'}), far=p&&p.in_reach===false?', beyond Weydon’s reach':'';
+    const t=`<b>${esc(p?cleanAddr(p):(c.a||'').replace(/\s+—\s+/g,', '))}</b><i>${p?p.score:''}</i><span class="cmp">${esc([when,p&&!c.x?pmk(p):'',c.x].filter(Boolean).join(', ')+far)}</span>`;
+    return p?`<button class="chg" onclick="closePanel();openDrawer('${p.id}')">${t}</button>`:`<div class="chg">${t}</div>`; };
+  const near=c=>{ const p=on(c); return p&&p.in_reach===false?1:0; }, pts=c=>(on(c)||{}).score||0;
   document.getElementById('ptitle').textContent='What changed';
-  document.getElementById('sl-body').innerHTML=f.map(c=>{ const p=DATA.find(x=>x.id===c.id), when=new Date(c.d).toLocaleDateString('en-GB',{day:'numeric',month:'short'});
-    return `<div class="kf"><div class="kfrow"><span>${KIND[c.t]||c.t}<span class="cmp" style="display:block">${when}</span></span><b>${p?`<a href="#" style="color:inherit" onclick="closePanel();openDrawer('${p.id}');return false">${esc(cleanAddr(p))}</a>`:esc((c.a||'').replace(/\s+—\s+/g,', '))}${c.x?`<span class="cmp">${esc(c.x)}</span>`:''}${p&&p.in_reach===false?'<span class="cmp">Beyond Weydon’s reach</span>':''}</b></div></div>`; }).join('')
-    +'<p class="sub" style="padding:10px 4px">Scout compares each morning’s list with the one before. “Gone” can mean sold, withdrawn, or that it no longer fits.</p>';
-  document.getElementById('panel').classList.add('open');
+  document.getElementById('sl-body').innerHTML=Object.keys(KIND).map(t=>{ const g=f.filter(c=>c.t===t).sort((a,b)=>near(a)-near(b)||pts(b)-pts(a)); return g.length?`<h3 class="kind">${KIND[t]} (${g.length})</h3>`+g.map(line).join(''):''; }).join('')
+    +'<p class="sub" style="padding:14px 16px 24px">Scout compares each morning’s list with the one before. “Gone” can mean sold, withdrawn, or that it no longer fits.</p>';
+  showPanel();
   if(CHANGES.length){ LS.setItem('ps_news',CHANGES.reduce((m,c)=>c.d>m?c.d:m,'')); } paintNews(); }
 // A word for the score, and how far it could move where Scout is guessing.
 const band = s => s>=55?'View this week':s>=45?'Worth a look':s>=35?'Keep an eye on':'Probably not';
@@ -183,7 +166,7 @@ const isOff = p => !!p.is_probate || (p.source&&/^(auction|off-market)$/.test(p.
 const estRange = p => (p.est_low&&p.est_high) ? k(p.est_low)+'–'+k(p.est_high) : null;
 const pmk = p => p.is_probate ? (estRange(p)||'Price unknown') : (p.price ? '£'+p.price.toLocaleString() : 'Price on application');
 const pmf = p => p.is_probate ? (estRange(p)?'Estimated '+estRange(p)+', no asking price':'No asking price') : pmk(p);
-const pct = d => (d>=0?'+':'–')+Math.abs(d)+'%';
+const size = d => Math.abs(d)<3?'about the same as':Math.abs(d)+'% '+(d>0?'bigger than':'smaller than');
 let GEN = new Date();
 // first_seen is when Scout first found it, not when the agent listed it, so say so.
 // Probate leads get a fresh first_seen on every run, so their age is unknown.
@@ -269,12 +252,11 @@ async function load(){
       'Updated '+new Date(j.generated_at).toLocaleDateString('en-GB',{day:'numeric',month:'short'});
     GEN=new Date(j.generated_at); LOADFAIL=false; rescore(); agentOptions();
   }catch(e){ DATA=[]; LOADFAIL=true; }
-  if(!map) initMap(); render(); updateCount();
+  if(!map) initMap(); render(); updateCount(); if(location.hash==='#saved'){ history.replaceState(null,'',location.pathname); openPanel(); }
 }
 let LOADFAIL=false;
 
 function toggleFilters(){ const f=document.getElementById('filters'); f.hidden=!f.hidden; document.getElementById('fbtn').setAttribute('aria-expanded',String(!f.hidden)); }
-function toggleMap(){ const m=document.getElementById('map'); m.hidden=!m.hidden; if(m.hidden) pick(null); document.getElementById('mbtn').setAttribute('aria-pressed',String(!m.hidden)); if(!m.hidden&&map){ map.invalidateSize(); fitMap(); } }
 function fitMap(){ if(!map) return; // open on the two miles or so around your door; everything else is a pinch away
   map.fitBounds(L.latLng(HOME_LL).toBounds(7400)); }
 
@@ -332,21 +314,21 @@ function learnTune(){ const l=learned(); if(!l){ toast('Save 5 homes and hide 5 
 function resetTune(){ W={...W0}; saveTune(); rescore(); drawPins(); paintTune(); }
 function openTune(){
   if(LOADFAIL) return; pick(null);
-  const m=document.getElementById('map'); if(m.hidden) toggleMap();
+  if(map) fullMap(map,false);
   const t=document.getElementById('tune'); t.hidden=false; document.body.classList.add('tuning'); window.scrollTo(0,0);
-  paintTune(); sizeTune(); if(map) fitMap();
+  paintTune(); sizeTune(); if(map) fitMap(); syncBack();
   document.getElementById('w-Potential').focus({preventScroll:true});
 }
 function sizeTune(){ const t=document.getElementById('tune'); if(t.hidden) return;
   document.body.style.setProperty('--rest',(document.querySelector('header').offsetHeight+t.offsetHeight)+'px'); if(map) map.invalidateSize(); }
 function closeTune(){ const t=document.getElementById('tune'); if(t.hidden) return;
-  t.hidden=true; document.body.classList.remove('tuning'); saveTune(); if(map){ map.invalidateSize(); fitMap(); } render(); document.getElementById('tbtn').focus({preventScroll:true}); }
+  t.hidden=true; syncBack(); document.body.classList.remove('tuning'); saveTune(); if(map){ map.invalidateSize(); fitMap(); } render(); document.getElementById('tbtn').focus({preventScroll:true}); }
 document.getElementById('trows').innerHTML=AXES.map(([a])=>`<div class="trow"><label for="w-${a}">${SIGNAL_LABELS[a]}</label><input type="range" id="w-${a}" min="0" max="${WMAX}" step="1" oninput="onTune('${a}',this.value)" onchange="saveTune()"><output for="w-${a}"></output></div>`).join('');
 addEventListener('resize',sizeTune);
 
 function initMap(){
   if(!window.L) return;
-  map=baseMap();
+  map=baseMap(); mapButtons(map); map.on('zoomend',spread);
   map.on('click',()=>pick(null));
   const mc=document.getElementById('mapcard'); mc.onclick=()=>{ if(picked) openDrawer(picked); }; mc.onkeydown=e=>{ if(e.key==='Enter'&&picked) openDrawer(picked); };
 }
@@ -356,8 +338,9 @@ const pinZ=(p,on)=> on?1e6:(p.score||0)*4000;
 let best3=new Set();     // the three best homes on show are drawn solid
 function drawPins(){
   best3=new Set(markers.map(m=>m.p).sort((a,b)=>b.score-a.score).slice(0,3).map(p=>p.id));
-  markers.forEach(m=>{ const on=m.pid===picked; m.setIcon(pinIcon(m.p,on)); m.setZIndexOffset(pinZ(m.p,on)); }); }
-const pinSize=(p,on)=> on?44:Math.round(20+Math.max(0,Math.min(40,(p.score||0)-30))*.35);
+  markers.forEach(m=>{ const on=m.pid===picked; m.setIcon(pinIcon(m.p,on)); m.setZIndexOffset(pinZ(m.p,on)); }); spread(); }
+const pinSize=(p,on)=>on?44:best3.has(p.id)?36:PIN;
+const spread=()=>map&&declutter(map,markers,m=>pinSize(m.p,m.pid===picked),m=>m.p.score,m=>+(m.pid===picked));
 function pinIcon(p,on){ const d=pinSize(p,on); return L.divIcon({className:'',html:`<div class="pin${offer(p)?' uo':''}${best3.has(p.id)?' top':''}${on?' on':''}" style="width:${d}px;height:${d}px" aria-label="Score ${p.score}, ${esc(cleanAddr(p))}">${p.score}</div>`,iconSize:[d,d],iconAnchor:[d/2,d/2]}); }
 // Tap a pin: it turns red, a line measures it from your door, and a card opens under the map.
 function pick(id){
@@ -369,7 +352,7 @@ function pick(id){
   if(d!=null){ const a=L.latLng(HOME_LL), b=L.latLng(p.lat,p.lng);
     dimLayers.push(L.polyline([a,b],{color:RED,weight:1.5,interactive:false}).addTo(map));
     dimLayers.push(L.marker([(a.lat+b.lat)/2,(a.lng+b.lng)/2],{interactive:false,keyboard:false,zIndexOffset:9e5,icon:L.divIcon({className:'',html:`<div class="plab dim" style="width:54px">${d} MI</div>`,iconSize:[54,21],iconAnchor:[27,-8]})}).addTo(map)); }
-  const ph=(/logo|yoast|placeholder/i.test((p.media||{}).photo_url||'')?'':(p.media||{}).photo_url)||(p.media||{}).thumb_url;
+  const ph=photosOf(p)[0]||(p.media||{}).thumb_url;
   mc.innerHTML=`${ph?`<img src="${esc(ph)}" alt="" onerror="this.remove()"/>`:''}<div class="mt"><div class="mn">${esc(cleanAddr(p))}</div>
     <div class="ms">${esc([d!=null?d+' miles '+compass(p)+' of you':'Exact spot not known',p.price?k(p.price):null,offer(p)?'Under offer':null,(p.watch||[])[0]].filter(Boolean).join(' \u00b7 '))}</div><div class="mrow">${agentLine(p)}<span class="mo">Open</span></div></div>
     <div class="msc">${p.score}<small>of 100</small></div>`;
@@ -426,14 +409,15 @@ function render(){
   hb.style.display=dismissed.size?'block':'none'; hb.textContent='Bring back '+dismissed.size+' hidden';
   const v = visible(), L_ = document.getElementById('list');
   const n=TALLY.low+TALLY.far;
-  document.getElementById('count').textContent = LOADFAIL?'':v.length+(v.length===1?' home':' homes')+(document.getElementById('ag').value?' with this agent':'')+(TALLY.reach?', '+TALLY.reach+' beyond Weydon hidden':'')+(n?', '+n+' hidden by filters':'')+(tuned()?', scored your way':'');
+  const also=[document.getElementById('ag').value?'with this agent':'',TALLY.reach?TALLY.reach+' beyond Weydon hidden':'',n?n+' hidden by filters':'',tuned()?'scored your way':''].filter(Boolean).join(', ');
+  document.getElementById('count').innerHTML = LOADFAIL?'':v.length+(v.length===1?' home':' homes')+(also?`<span class="cmp">${also}</span>`:'');
   paintNews();
   const rb=document.getElementById('rbtn'); rb.setAttribute('aria-pressed',String(reachOnly)); rb.classList.toggle('on',reachOnly);
   if(map){
     markers.forEach(m=>map.removeLayer(m)); markers=[];
     v.forEach(p=>{
       if(p.lat&&p.lng){
-        const m=L.marker([p.lat,p.lng],{icon:pinIcon(p,p.id===picked),zIndexOffset:pinZ(p,p.id===picked)}).addTo(map).on('click',e=>{ L.DomEvent.stopPropagation(e); closeTune(); pick(p.id===picked?null:p.id); });
+        const m=L.marker([p.lat,p.lng],{icon:pinIcon(p,p.id===picked),zIndexOffset:pinZ(p,p.id===picked)}).addTo(map).on('click',e=>{ L.DomEvent.stopPropagation(e); closeTune(); if(!crowd(map,markers,m)) pick(p.id===picked?null:p.id); });
         m.pid=p.id; m.p=p; markers.push(m);
       }
     });
@@ -445,7 +429,6 @@ function render(){
     ? '<div class="empty">Couldn’t load the homes. Check your connection.<br><button class="toolbtn" onclick="load()">Try again</button></div>'
     : `<div class="empty">Nothing here with these filters.<br><button class="toolbtn" onclick="clearFilters()">Show all homes</button></div>`;
   L_.innerHTML = manHtml + (v.length?v.map(card).join(''):empty)
-    + (!LOADFAIL&&filter==='all'?'<a class="more" href="sleepers.html">Sleepers: big plots that aren’t for sale ›</a>':'')
     + (!LOADFAIL&&filter==='all'&&TALLY.off?`<p class="sub" style="padding:8px 4px;text-align:center">${TALLY.off} left out: wrong type of home, over ${k(PRICE_CAP)}, or under ${MIN_BEDS} beds.</p>`:'')
     + (!LOADFAIL&&filter==='all'?'<button class="dismisslink" onclick="openHealth()">Agents compared</button>':'');
 }
@@ -487,35 +470,36 @@ function showAgent(n){ closePanel(); document.getElementById('ag').value=n; rend
 function agentOptions(){ const s=document.getElementById('ag'), was=s.value, names=[...new Set(DATA.map(srcName))].sort();
   s.innerHTML='<option value="">All agents</option>'+names.map(n=>`<option value="${esc(n)}">${esc(n==='The Gazette'?'Probate notices':shortName(n))}</option>`).join('');
   s.value=names.includes(was)?was:''; }
+// The agent's photos, or none. A logo is not a photo.
+const photosOf=p=>{ const m=p.media||{}, ok=u=>u&&!/logo|yoast|placeholder/i.test(u); return (m.photos||[]).filter(ok).length?m.photos.filter(ok):ok(m.photo_url)?[m.photo_url]:[]; };
+const fromAbove=p=>p.lat==null?'':wideAerial(p,exact(p)||p.plot_source==='pin'?null:undefined);
+function noPhoto(img,id){ const p=DATA.find(x=>x.id==id), box=img.parentNode; if(!p||!box) return; box.querySelectorAll('.pcount').forEach(e=>e.remove()); img.outerHTML=fromAbove(p); }
+function shot(p){ const ph=photosOf(p), tags=[isOff(p)?'Off-market':'',offer(p)?'Under offer':'',isNew(p)?'New':''].filter(Boolean);
+  return `<span class="shot">${ph.length?`<img src="${esc(ph[0])}" loading="lazy" alt="" onerror="noPhoto(this,'${p.id}')"/>`:fromAbove(p)}
+    ${tags.length?`<span class="lab">${tags.map(t=>`<span>${t}</span>`).join('')}</span>`:''}<span class="stag">${p.score}</span>
+    <span class="pcount">${ph.length>1?ph.length+' photos':ph.length?'1 photo':'Seen from above'}</span></span>`; }
+const isNew=p=>CHANGES.some(c=>c.t==='new'&&c.id===p.id&&(GEN-new Date(c.d))/864e5<3)&&!/first saw/.test((CHANGES.find(c=>c.t==='new'&&c.id===p.id)||{}).x||'');
 function card(p){
-  const m = p.media||{}, aerial = m.thumb_url||'', photo = (/logo|yoast|placeholder/i.test(m.photo_url||'')?'':m.photo_url)||aerial;   // an agent's logo is not a photo
-  const thumb = photo ? `<img src="${esc(photo)}" loading="lazy" alt="" onerror="${m.photo_url&&aerial?`this.onerror=()=>this.remove();this.src='${esc(aerial)}'`:'this.remove()'}"/>` : '';
-  const saved = shortlist.some(s=>s.id==p.id), guess = sureness(p).filter(x=>!x[2]).map(x=>x[0].toLowerCase());
+  const saved = shortlist.some(s=>s.id==p.id), guess = sureness(p).filter(x=>!x[2]).map(x=>x[0].toLowerCase()), name=esc(cleanAddr(p));
   const meta = [hd(p), wey(p)||(mi(p)!=null?mi(p)+' mi':'distance unknown'), ageText(p)].filter(Boolean).join(' · ');
   return `<article class="card">
-    <button class="open-hit" onclick="openDrawer('${p.id}')">
-      <span class="ph">${thumb}</span>
-      <span class="body">
-        ${isOff(p)?`<span class="off">Off-market</span>`:''}${offer(p)?`<span class="off">Under offer</span>`:''}
-        <span class="ctop"><span class="price">${pmk(p)}${p.is_probate?'<small>estimate, no asking price</small>':''}</span>
-          <span class="sc" style="color:${sc(p.score)}">${p.score}<small>score</small></span></span>
-        <span class="addr" style="display:block">${esc(cleanAddr(p))}</span>
-        <span class="sub" style="display:block">${esc(meta)}</span>
-        ${agentLine(p)}
-      </span></button>
-    <div class="facts"><p class="band">${band(p.score)}${rangeText(p)?`<span> · could be ${p.score_range[0]}–${p.score_range[1]}</span>`:''}</p><p><b>${esc(whyText(p))}</b></p>
-      ${watchText(p)?`<p class="watch">Watch out: ${esc(watchText(p).replace(/^./,c=>c.toLowerCase()).replace(/^japanese/,'Japanese'))}</p>`:''}
-      ${guess.length?`<p class="unsure">Not confirmed: ${guess.join(', ')}</p>`:''}
-      ${notes[p.id]?`<p class="unsure">Your note: ${esc(notes[p.id])}</p>`:''}</div>
-    <div class="cact"><button class="${saved?'saved':''}" aria-pressed="${saved}" onclick="toggleSave('${p.id}',true)">${saved?'★ Saved':'☆ Save'}</button>
-      <button onclick="dismiss('${p.id}')" aria-label="Hide ${esc(cleanAddr(p))}">Hide</button></div></article>`;
+    <button class="open-hit" onclick="openDrawer('${p.id}')">${shot(p)}
+      <span class="cb"><span class="band">${band(p.score)}${rangeText(p)?`<span>, could score ${p.score_range[0]}–${p.score_range[1]}</span>`:''}</span>
+        <span class="price">${pmk(p)}${p.is_probate?'<small>estimate</small>':''}</span>
+        <span class="addr">${name}</span><span class="meta">${esc(meta)}</span>
+        <span class="why">${esc(whyText(p))}.</span>
+        ${watchText(p)?`<span class="watch">Watch out: ${esc(watchText(p).replace(/^./,c=>c.toLowerCase()).replace(/^japanese/,'Japanese'))}</span>`:''}
+        ${guess.length?`<span class="unsure">Not confirmed: ${guess.join(', ')}</span>`:''}
+        ${notes[p.id]?`<span class="unsure">Your note: ${esc(notes[p.id])}</span>`:''}</span></button>
+    <button class="star" aria-pressed="${saved}" aria-label="${saved?'Saved':'Save'} ${name}" onclick="toggleSave('${p.id}',true)">${saved?'★':'☆'}</button>
+    <div class="cfoot">${agentLine(p)}<button onclick="dismiss('${p.id}')" aria-label="Hide ${name}">Hide</button></div></article>`;
 }
 
 function keyFacts(p){
   const ov=[], land=[], pv=[], con=[];
   // --- Overview: location, timing, status ---
   ov.push(`<div class="kfrow"><span>Location</span><b>${p.postcode||'\u2014'}${mi(p)!=null?` \u00b7 ${mi(p)} mi from home`:' \u00b7 district only'}</b></div>`);
-  if(p.school_km!=null) ov.push(`<div class="kfrow"><span>Weydon School</span><b>${p.school_km} km in a straight line<span class="cmp">${p.in_reach?'Inside':'Beyond'} ${SCHOOL.reach_km} km, the furthest place offered last year to children at a partner primary. Siblings come first, and it moves each year, so check with admissions.</span></b></div>`);
+  if(p.school_km!=null) ov.push(`<div class="kfrow"><span>Weydon School</span><b>${p.school_km} km in a straight line</b></div><p class="words" style="padding-top:8px">${p.in_reach?'Inside':'Beyond'} ${SCHOOL.reach_km} km, the furthest place offered last year to children at a partner primary. Siblings come first, and it moves each year, so check with admissions.</p>`);
   if(p.market_window) ov.push(`<div class="kfrow"><span>Likely on market</span><b>${p.market_window}</b></div>`);
   if(p.owner_note&&!p.is_probate) ov.push(`<div class="kfrow"><span>Status</span><b>${p.owner_note}</b></div>`);
   // --- Planning & Value: estimated value ---
@@ -534,12 +518,12 @@ function keyFacts(p){
   let interior='Unknown';
   if(hcL.fa&&!floorOdd(p)){
     const cmpBits=[];
-    if(hcL.floor!=null) cmpBits.push(`${pct(hcL.floor)} vs your home (${HOME_FLOOR} m\u00b2)`);
+    if(hcL.floor!=null) cmpBits.push(`${size(hcL.floor)} your home (${HOME_FLOOR} m\u00b2)`);
     if(!floorOK(p)) cmpBits.push(hcL.est?'estimated from the building outline':'may be a neighbour’s');
     const cmp = cmpBits.length?`<span class="cmp">${cmpBits.join(' \u00b7 ')}</span>`:'';
     interior=`${floorOK(p)?'':'Maybe '}${hcL.fa} m\u00b2 (~${Math.round(hcL.fa*10.76)} sq ft)${cmp}`;
   }
-  land.push(`<div class="kfrow"><span>Interior</span><b>${interior}</b></div>`);
+  land.push(`<div class="kfrow"><span>Inside</span><b>${interior}</b></div>`);
   if(p.tenure) land.push(`<div class="kfrow"><span>Tenure</span><b>${esc(p.tenure)}</b></div>`);
   if(p.built) land.push(`<div class="kfrow"><span>Built</span><b>${p.built%10?'':'around '}${p.built}</b></div>`);
   // --- Contact: estate contact / notice ---
@@ -553,18 +537,18 @@ function keyFacts(p){
   // --- Land & Buildings: plot + buildings ---
   let ext='Unknown', extcmp='Check the title plan to confirm it';
   if(p.plot_m2){
-    let pc=''; if(HOME_PLOT_M2){const d=Math.round((p.plot_m2/HOME_PLOT_M2-1)*100); pc=` \u00b7 ${d>=0?'+':''}${d}% vs your plot`;}
+    let pc=''; if(HOME_PLOT_M2){const d=Math.round((p.plot_m2/HOME_PLOT_M2-1)*100); pc=` \u00b7 ${(1+d/100).toFixed(1)}× yours`;}
     ext=`${plotOK(p)?'':'Maybe '}${p.plot_m2.toLocaleString()} m\u00b2${pc}`; extcmp=plotOK(p)?`~${Math.round(p.plot_m2*10.764).toLocaleString()} sq ft \u00b7 ${PLOT_FROM[p.plot_source]||'Land Registry outline'}`:'Measured at the postcode, not this house. Check the title plan.';
   } else if(p.flags && p.flags.indexOf('plot-unverified')>=0){ ext='Unknown'; }
-  land.push(`<div class="kfrow"><span>Exterior / plot</span><b>${ext}<span class="cmp">${extcmp}</span></b></div>`);
+  land.push(`<div class="kfrow"><span>Plot</span><b>${ext}<span class="cmp">${extcmp}</span></b></div>`);
   if(p.footprints){
     const f=p.footprints, extra=f.buildings-1;
-    let bl=`Main ~${f.main_m2} m\u00b2`;
-    if(HOME_FOOTPRINT && f.main_m2) bl+=` (${pct(Math.round((f.main_m2/HOME_FOOTPRINT-1)*100))} vs your ~${HOME_FOOTPRINT} m\u00b2 footprint)`;
-    if(extra>0) bl+=` + ${extra} outbuilding${extra>1?'s':''} (largest ~${f.largest_secondary_m2} m\u00b2)`;
-    const cov=f.coverage_pct!=null?`${f.coverage_pct}% plot coverage`:'';
-    const conv=f.outbuilding==='large'?' \u00b7 possible conversion candidate':'';
-    land.push(`<div class="kfrow"><span>Buildings</span><b>${bl}<span class="cmp">${cov}${conv}</span></b></div>`);
+    let bl=`House about ${f.main_m2} m\u00b2 on the ground`, ftn='';
+    if(HOME_FOOTPRINT && f.main_m2) ftn=`${size(Math.round((f.main_m2/HOME_FOOTPRINT-1)*100))} yours on the ground (${HOME_FOOTPRINT} m\u00b2)`;
+    if(extra>0) ftn+=`${ftn?' \u00b7 ':''}${extra} outbuilding${extra>1?'s':''}, the largest about ${f.largest_secondary_m2} m\u00b2`;
+    const cov=f.coverage_pct!=null?`${ftn?' \u00b7 ':''}${f.coverage_pct}% of the plot is built on`:'';
+    const conv=f.outbuilding==='large'?' \u00b7 the outbuilding might convert':'';
+    land.push(`<div class="kfrow"><span>Buildings</span><b>${bl}<span class="cmp">${ftn}${cov}${conv}</span></b></div>`);
   }
   // --- Planning & Value: constraints + permission ---
   if(p.constraints){
@@ -597,7 +581,7 @@ function setupOverlay(p){
   if(!btn||!HOME_PLOT) return;
   let on=false,tx=0,ty=0,rdeg=0; if(rot)rot.value=0;
   const apply=()=>g.setAttribute('transform',`translate(${tx} ${ty}) rotate(${rdeg} ${GW/2} ${GW/2})`);
-  btn.onclick=()=>{on=!on;g.style.display=on?'block':'none';ctl.style.display=on?'flex':'none';svg.style.touchAction=on?'none':'';btn.textContent=on?'⊖ Hide my plot':'⊕ Overlay my plot to scale';};
+  btn.onclick=()=>{on=!on;g.style.display=on?'block':'none';ctl.style.display=on?'flex':'none';svg.style.touchAction=on?'none':'';btn.textContent=on?'Take my plot off':'Lay my plot over it';};
   if(rot) rot.oninput=()=>{rdeg=+rot.value;apply();};
   let drag=false,sx,sy;
   const toU=d=>{const r=svg.getBoundingClientRect();return d*(GW/r.width);};
@@ -606,98 +590,67 @@ function setupOverlay(p){
   svg.addEventListener('pointerup',()=>{drag=false;});
   apply();
 }
+// Scout's working notes, put plainly.
+function tidy(key,note,p){ const f=p.feasibility, ph=p.planning||{};
+  if(key==='Feasibility') return (ph.decided?`${ph.approved} of ${ph.decided} nearby applications were approved. `:'Few nearby decisions on record. ')+(f!=null&&f<.995?`This takes ${Math.round((1-f)*100)}% off the total.`:'This leaves the total as it is.');
+  return esc(String(note||'').replace(/(\d+)% built \(room to develop\)/,'$1% built on').replace(/^dev angle$|\bdev angle\b/,'scope to develop').replace(/ · /g,', ').replace(/^./,c=>c.toUpperCase())); }
+function scoreRows(p){ return breakdown(p).filter(([key,s])=>key!=='Planning'||s.consented).map(([key,s])=>{
+    const name=SIGNAL_LABELS[key]||key, note=`<p class="note">${tidy(key,s.note,p)}</p>`;
+    if(key==='Feasibility'||s.score==null||s.max==null) return `<div class="row"><span>${name}</span></div>${note}`;
+    return `<div class="row"><span>${name}</span><span class="rnum">${s.score}/${s.max}</span><div class="bw"><div class="bf" style="width:${Math.round(s.score/s.max*100)}%"></div></div></div>${note}`; }).join(''); }
+// The four things to know first. A dashed line under a figure means it isn't confirmed.
+function tiles(p){
+  const t=(name,big,small,sure)=>`<div><h4>${name}</h4><b><span class="${sure?'':'guess'}">${big}</span></b><p>${small}</p></div>`, h=homeCompare(p), x=p.plot_m2&&HOME_PLOT_M2?(p.plot_m2/HOME_PLOT_M2).toFixed(1)+'× yours':'', look=(p.photo_look||{}).look;
+  const nw=(p.watch||[]).includes('needs work');
+  return `<div class="tiles">${t('Plot',p.plot_m2?p.plot_m2.toLocaleString()+' m²':'Unknown',p.plot_m2?[x,plotOK(p)?PLOT_FROM[p.plot_source]||'':'not confirmed'].filter(Boolean).join(', '):'Ask, or check the title plan',!p.plot_m2||plotOK(p))}
+    ${t('Condition',nw?'Needs work':look==='dated'?'Looks dated':look==='mixed'?'Part dated':look==='modern'?'Looks modern':p.doer_upper?'Maybe dated':'Unknown',nw?'says the agent':look?'from '+p.photo_look.n+' photos':p.is_probate?'often so with probate':'look at the photos',nw||!(look||p.doer_upper))}
+    ${t('Inside',h.fa&&!floorOdd(p)?h.fa+' m²':'Unknown',h.fa&&!floorOdd(p)?[h.floor!=null?size(h.floor)+' yours':'',floorOK(p)?'':'not confirmed'].filter(Boolean).join(', '):'Ask for a floor plan',!h.fa||floorOdd(p)||floorOK(p))}
+    ${t('Weydon School',p.school_km!=null?p.school_km+' km':'Unknown',p.school_km==null?'':p.in_reach?'inside last year’s reach':'beyond last year’s reach',true)}</div>`; }
+function gallery(p){ const ph=photosOf(p); if(!ph.length) return `<div class="galwrap" style="margin:0 -16px">${fromAbove(p)}<span class="pcount" style="right:0">Seen from above</span></div>`;
+  return `<div class="galwrap"><div class="gal" tabindex="0" role="group" aria-label="${ph.length} photos" onscroll="this.nextElementSibling.textContent=Math.round(this.scrollLeft/this.clientWidth)+1+' of ${ph.length}'">${ph.map((u,i)=>`<button onclick="openViewer(photosOf(allById('${p.id}')),${i})" aria-label="Photo ${i+1} of ${ph.length}, full screen"><img src="${esc(u)}" loading="${i?'lazy':'eager'}" alt="" onerror="${i?'this.parentNode.remove()':`this.closest('.galwrap').outerHTML=gallery({...DATA.find(x=>x.id=='${p.id}'),media:{}})`}"></button>`).join('')}</div><span class="pcount">1 of ${ph.length}</span></div>`; }
 function openDrawer(id){
   const p = DATA.find(x=>x.id==id); if(!p) return;
-  selected = id;
-  const eq=(p.enrichment&&p.enrichment.equity)||{}, saved=shortlist.find(s=>s.id==id);
-  const sigs = breakdown(p).map(([key,s])=>{
-    // qualitative flags (e.g. Planning) carry a note but no numeric bar — render as a chip row
-    if(s.score==null||s.max==null){
-      const col = s.consented ? 'var(--eq-ink)' : 'var(--muted)';
-      return `<div class="row"><span class="rn">${SIGNAL_LABELS[key]||key}</span>
-        <span style="font-size:12px;font-weight:600;color:${col}">${esc(s.tag||(s.consented?'✓ consent':'potential'))}</span></div>
-        <p class="note">${s.note||''}</p>`;
-    }
-    const pc = Math.round(s.score/s.max*100);
-    return `<div class="row"><span class="rn">${SIGNAL_LABELS[key]||key}</span>
-      <div class="bw"><div class="bf" style="width:${pc}%;background:${sc(pc)}"></div></div>
-      <span class="rnum">${s.score}/${s.max}</span></div>
-      <p class="note">${s.note||''}</p>`;
-  }).join('');
-  let comps = '';
-  if(p.local_comps&&p.local_comps.length){
-    comps = p.local_comps.map(c=>`<div class="comp"><b>${k(c.adj||c.price)}</b><span>${esc(c.addr)}</span><span>${c.adj&&c.adj!==c.price?'sold '+k(c.price)+', ':''}${c.year}</span></div>`).join('');
-  } else {
-    comps = (p.comps||[]).slice(0,3).map(c=>`<div class="comp"><b>${k(c.price)}</b><span>${c.renovated?'renovated · ':''}${c.m2}m²</span></div>`).join('');
-  }
-  const kf = keyFacts(p);
-  const thin = 'More detail arrives with the next engine update.';
-  document.getElementById('dc').innerHTML = `
-    <div class="dh"><h2>${esc(cleanAddr(p))}</h2>
-      <div class="m">${pmf(p)}</div>
-      <div class="s">${[hd(p),wey(p)||(mi(p)!=null?mi(p)+' mi from home':'distance unknown'),ageText(p)].filter(Boolean).map(esc).join(' \u00b7 ')}</div>${agentLine(p)}</div>
-    <div class="tabs">
-      <button class="tab active" onclick="switchTab(this,0)">Overview</button>
-      <button class="tab" onclick="switchTab(this,1)">Land</button>
-      <button class="tab" onclick="switchTab(this,2)">Value</button>
-      <button class="tab" onclick="switchTab(this,3)">Contact</button>
-    </div>
-
-    <div class="tabpanel active">
-      <div class="decide">
-        <div><h3>Why this one</h3><p>${esc(whyBits(p).join('. ')||'Nothing stands out yet')}.</p></div>
-        ${(p.watch||[]).includes('needs work')&&(p.said||{})['needs work']?`<div><h3>The work it needs</h3><p class="words">From the agent’s page: “…${esc(p.said['needs work'])}…”</p></div>`:''}
-        ${p.photo_look?`<div><h3>What the photos suggest</h3><p>${{dated:'Looks dated',mixed:'Some of it looks dated',modern:'Looks modern'}[p.photo_look.look]}${(p.photo_look.rooms||[]).length?', '+p.photo_look.rooms.join(' and ')+' especially':''}.</p><p class="words">A computer’s first impression from ${p.photo_look.n} indoor photos. It sees decor, not damp, wiring or structure.</p></div>`:''}
-        ${watchText(p)?`<div><h3>Watch out for</h3>${p.watch.filter(w=>w!=='needs work').map(w=>`<p class="watch">${esc(w.charAt(0).toUpperCase()+w.slice(1))}</p>${(p.said||{})[w]?`<p class="words">From the agent’s page: “…${esc(p.said[w])}…”</p>`:''}`).join('')}</div>`:''}
-        <div><h3>How sure we are</h3><p><b>${band(p.score)}.</b> ${rangeText(p)?esc(rangeText(p))+'.':'Scored '+p.score+' of 100 on confirmed facts.'}</p><ul>${sureness(p).map(x=>`<li><span>${x[0]}</span><span class="${x[2]?'':'guess'}">${esc(x[1])}</span></li>`).join('')}</ul></div>
-        <div><h3>What to do next</h3><p>${nextStep(p)}</p></div>
-      </div>
-      <div class="sl">Your notes</div>
-      <textarea class="notes-ta" rows="3" placeholder="Access, agent chat, gut feel\u2026" onchange="setNote('${id}',this.value)">${esc(notes[id])}</textarea>
-      <div class="sl">Score: ${p.score} out of 100${tuned()?' on your priorities (Scout’s own is '+p.base+')':''}${p.typology?', '+p.typology.toLowerCase():''}</div>
-      ${p.plot_m2&&!plotOK(p)?'<p class="sub" style="margin:0 0 10px">This score leans on a plot size that isn’t confirmed.</p>':''}
-      ${sigs}
-    </div>
-
-    <div class="tabpanel">
-      <div class="aerialbox" id="abox">
-        <svg class="aersvg" id="aov" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg"></svg>
-      </div>
-      ${HOME_PLOT?`<button class="ovbtn" id="ovbtn">\u2295 Overlay my plot to scale</button>
-      <div class="aerctl" id="aerctl" style="display:none"><input type="range" min="0" max="359" value="0" id="aovrot"><span class="aerhint">Your plot (~${HOME_PLOT_M2} m\u00b2) \u00b7 drag &amp; rotate</span></div>`:''}
-      ${kf.land || `<p class="tabthin">${thin}</p>`}
-    </div>
-
-    <div class="tabpanel">
-      ${eq.equity_gain!=null?`<div class="eqbox"><div class="l">Est. equity gain after works</div>
-        <div class="n">~\u00a3${eq.equity_gain.toLocaleString()}</div>
-        <div class="b">Renovated comp ~\u00a3${(eq.renovated_comp||0).toLocaleString()} \u2212 asking \u00a3${p.price.toLocaleString()} \u2212 works ~\u00a3${(eq.reno_cost_est||0).toLocaleString()}</div></div>`:''}
-      ${kf.planval || `<p class="tabthin">${thin}</p>`}
-      ${comps?`<div class="sl">Sales used</div><div class="comps">${comps}</div>`:''}
-    </div>
-
-    <div class="tabpanel">
-      ${kf.contact || ((p.source_label==='PROBATE'||(p.source&&p.source.name==='The Gazette'))&&p.source&&p.source.url
-        ? `<div class="kf"><div class="kfrow"><span>Executor / solicitor</span><b><a href="${p.source.url}" target="_blank" rel="noopener">Open the probate notice \u2197</a><span class="cmp">Contact details are in the public notice</span></b></div></div>`
-        : `<p class="tabthin">No contact details on file for this lead yet.</p>`)}
-      ${p.is_probate?`<div class="decide"><div><h3>A letter to the executor</h3><p class="words">Change the words to sound like you. The executor’s address is in the notice.</p><pre class="letter">${esc(PROBATE_LETTER)}</pre></div></div><button class="ovbtn" onclick="copyText(PROBATE_LETTER)">Copy the letter</button>`:''}
-      <div class="kf"><div class="kfrow"><span>Source</span><b>${esc((p.source&&(p.source.name||p.source.portal))||'\u2014')}${p.source_label?' \u00b7 '+esc(p.source_label):''}</b></div></div>
-    </div>
-
-    ${p.streetview_url&&exact(p)?`<button class="ovbtn" onclick="window.open('${esc(p.streetview_url)}','_blank')">Street View</button>`:''}
+  const again=selected===id&&isOpen('drawer')(), gal=document.querySelector('#dc .gal'), at=again&&gal?gal.scrollLeft:0; selected = id;
+  const eq=(p.enrichment&&p.enrichment.equity)||{}, saved=shortlist.find(s=>s.id==id), kf = keyFacts(p), said=p.said||{}, look=p.photo_look;
+  const comps = p.local_comps&&p.local_comps.length
+    ? p.local_comps.map(c=>`<div class="comp"><b>${k(c.adj||c.price)}</b><span>${esc(c.addr)}</span><span>${c.adj&&c.adj!==c.price?'sold '+k(c.price)+', ':''}${c.year}</span></div>`).join('')
+    : (p.comps||[]).slice(0,3).map(c=>`<div class="comp"><b>${k(c.price)}</b><span>${c.renovated?'renovated, ':''}${c.m2} m²</span></div>`).join('');
+  const quote=t=>`<p class="words">From the agent’s page: “…${esc(t)}…”</p>`, bad=(p.watch||[]).filter(w=>w!=='needs work'), work=(p.watch||[]).includes('needs work')&&said['needs work'];
+  const list=p.is_probate?'Open notice':(p.source&&p.source.url)?'Open listing':'Find listing';
+  document.getElementById('dc').innerHTML = `${gallery(p)}
+    <div class="dh"><div><div class="m">${pmk(p)}${p.is_probate?'<span class="cmp">Estimate, no asking price</span>':''}</div><h2>${esc(cleanAddr(p))}</h2>
+      <div class="s">${[offer(p)?'Under offer':'',hd(p),mi(p)!=null?mi(p)+' mi '+compass(p)+' of you':'exact spot not known',ageText(p)].filter(Boolean).map(esc).join(' \u00b7 ')}</div>${agentLine(p)}</div>
+      <div class="big">${p.score}<small>${band(p.score)}</small></div></div>
+    ${tiles(p)}
+    <div class="next"><b>What to do next</b><p>${nextStep(p)}</p></div>
+    <section class="sec"><h3>Why this one</h3><p>${esc(whyBits(p).join('. ')||'Nothing stands out yet')}.</p></section>
+    ${bad.length?`<section class="sec"><h3>Watch out for</h3>${bad.map(w=>`<p class="watch">${esc(w.charAt(0).toUpperCase()+w.slice(1))}</p>${said[w]?quote(said[w]):''}`).join('')}</section>`:''}
+    ${work||look?`<section class="sec"><h3>The work it needs</h3>${work?quote(said['needs work']):''}
+      ${look?`<p>The photos: ${{dated:'looks dated',mixed:'some of it looks dated',modern:'looks modern'}[look.look]}${(look.rooms||[]).length?', '+look.rooms.join(' and ')+' especially':''}.</p><p class="words">A computer’s first impression from ${look.n} indoor photos. It sees decor, not damp, wiring or structure.</p>`:''}</section>`:''}
+    ${p.is_probate?`<section class="sec"><h3>Writing to the executor</h3>${kf.contact||'<p>Their details are in the public notice. Use the button below to open it.</p>'}<p class="words">Change the words to sound like you.</p><pre class="letter">${esc(PROBATE_LETTER)}</pre><button class="ovbtn" onclick="copyText(PROBATE_LETTER)">Copy the letter</button></section>`:kf.contact?`<section class="sec"><h3>Contact</h3>${kf.contact}</section>`:''}
+    <section class="sec"><h3>Your notes</h3><textarea class="notes-ta" rows="2" aria-label="Your notes" placeholder="Access, agent chat, gut feel\u2026" onchange="setNote('${id}',this.value)">${esc(notes[id])}</textarea></section>
+    <section class="sec"><h3>The land</h3>
+      ${p.lat!=null?`<div class="aerialbox" id="abox"><svg class="aersvg" id="aov" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"></svg></div>
+      ${exact(p)||p.plot_source==='pin'?'':'<p class="words">The dot is where the agent or postcode puts it, so it may not be the exact house.</p>'}
+      ${HOME_PLOT?`<button class="ovbtn" id="ovbtn">Lay my plot over it</button>
+      <div class="aerctl" id="aerctl" style="display:none"><input type="range" min="0" max="359" value="0" id="aovrot" aria-label="Turn your plot"><span class="aerhint">Drag it, or slide to turn</span></div>`:''}`:''}${kf.land}</section>
+    <section class="sec"><h3>Price and planning</h3>
+      ${eq.equity_gain!=null?`<div class="kf"><div class="kfrow"><span>Possible gain after works</span><b>About \u00a3${eq.equity_gain.toLocaleString()}</b></div></div>`:''}${kf.planval}
+      ${comps?`<details style="margin-top:10px"><summary style="font-size:16px">The sales behind it</summary><div class="comps">${comps}</div></details>`:''}</section>
+    <section class="sec"><h3>Where it is</h3>${kf.overview}
+      ${p.streetview_url&&exact(p)?`<button class="ovbtn" onclick="window.open('${esc(p.streetview_url)}','_blank')">Street View</button>`:''}</section>
+    <details class="sec"><summary>How the ${p.score} adds up</summary>${tuned()?`<p>On your priorities. Scout’s own score is ${p.base}.</p>`:''}
+      ${rangeText(p)?`<p>${esc(rangeText(p))}.</p>`:''}${p.plot_m2&&!plotOK(p)?'<p class="words">It leans on a plot size that isn’t confirmed.</p>':''}${scoreRows(p)}</details>
+    <details class="sec"><summary>What’s confirmed</summary><div class="kf">${sureness(p).map(x=>`<div class="kfrow"><span>${x[0]}</span><b><span class="${x[2]?'':'guess'}">${esc(x[1])}</span></b></div>`).join('')}</div></details>
     <button class="dismisslink" onclick="dismiss('${id}')">Not for me, hide it</button>
-    <div class="acts">
-      <button aria-pressed="${!!saved}" onclick="toggleSave('${id}')">${saved?'★ Saved':'☆ Save'}</button>
-      <button onclick="share('${id}')">Share</button>
-      <button class="primary" onclick="viewListing('${id}')">${p.is_probate?'Open notice':(p.source&&p.source.url)?'Open listing':'Find listing'}</button>
-    </div>`;
-  document.getElementById('ov').classList.add('open');
-  document.body.classList.add('locked');
-  const dr_=document.getElementById('drawer'); if(!dr_.classList.contains('open')) dr_.scrollTop=0;
-  dr_.classList.add('open');
-  setupOverlay(p);
+    <div class="acts"><button aria-pressed="${!!saved}" onclick="toggleSave('${id}')">${saved?'★ Saved':'☆ Save'}</button><button onclick="share('${id}')">Share</button>
+      <button class="primary" onclick="viewListing('${id}')">${list}</button></div>`;
+  showDrawer(); if(at) document.querySelector('#dc .gal').scrollLeft=at;
+  if(p.lat!=null) setupOverlay(p);
 }
-function closeDrawer(){selected=null;document.body.classList.remove('locked');document.getElementById('ov').classList.remove('open');document.getElementById('drawer').classList.remove('open');}
+function showDrawer(){ const d=document.getElementById('drawer'); if(!d.classList.contains('open')) d.scrollTop=0;
+  document.getElementById('ov').classList.add('open'); document.body.classList.add('locked'); d.classList.add('open'); syncBack(); }
+function closeDrawer(){selected=null;document.body.classList.remove('locked');document.getElementById('ov').classList.remove('open');document.getElementById('drawer').classList.remove('open');syncBack();}
 function viewListing(id){
   const p = DATA.find(x=>x.id==id); if(!p) return;
   const u = p.source&&p.source.url;
@@ -716,9 +669,9 @@ function toggleSave(id,fromList){
                     score:(p&&p.score!=null)?p.score:null, ts:Date.now()});
     toast('Saved');
   }
-  saveShort(); updateCount(); render(); if(!fromList) openById(id);
+  saveShort(); updateCount(); render(); if(!fromList) openById(id); if(panelIs('Saved')) renderPanel();
 }
-function updateCount(){ const c=document.getElementById('ct'); c.textContent=shortlist.length; c.style.display=shortlist.length?'flex':'none'; }
+function updateCount(){ tabBar(panelIs('Saved')?'saved':'homes'); }
 
 function share(id){
   const p = DATA.find(x=>x.id==id); if(!p) return;
@@ -728,9 +681,12 @@ function share(id){
   window.open(wa,'_blank'); toast('Opening WhatsApp…');
 }
 
-function setFilter(f){ filter=f; document.querySelectorAll('.views [data-f]').forEach(b=>{b.classList.toggle('on',b.dataset.f===f);b.setAttribute('aria-pressed',String(b.dataset.f===f));}); render(); window.scrollTo(0,0); }
-function openPanel(){ document.getElementById('ptitle').textContent='Saved places'; renderPanel(); document.getElementById('panel').classList.add('open'); }
-const VERDICT={good:['Working','var(--g)'],'catching up':['Catching up','var(--a)'],patchy:['Patchy','var(--a)'],broken:['Not working','#b91c1c'],blocked:['Blocks Scout','#b91c1c']};
+// These work like switches: tap one again to turn it off.
+function setFilter(f){ filter=f===filter?'all':f; document.querySelectorAll('.views [data-f]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.f===filter))); render(); }
+const panelIs=t=>document.getElementById('panel').classList.contains('open')&&document.getElementById('ptitle').textContent===t;
+function showPanel(){ const e=document.getElementById('panel'); e.classList.add('open'); e.scrollTop=0; document.body.classList.add('locked'); updateCount(); syncBack(); }
+function openPanel(){ if(map) fullMap(map,false); document.getElementById('ptitle').textContent='Saved'; renderPanel(); showPanel(); }
+const VERDICT={good:['Working'],'catching up':['Catching up'],patchy:['Patchy',1],broken:['Not working',1],blocked:['Blocks Scout',1]};
 // Where the plot sizes on show came from, and how often a map pin agrees with the size the agent states.
 function plotCheck(){
   if(!DATA.some(p=>p.plot_source!==undefined)) return '';
@@ -739,33 +695,30 @@ function plotCheck(){
 async function openHealth(){
   document.getElementById('ptitle').textContent='Agents';
   const b=document.getElementById('sl-body'); b.innerHTML='<div class="empty">Loading…</div>';
-  document.getElementById('panel').classList.add('open');
+  showPanel();
   try{
     const h=await (await fetch('agent_health.json?t='+Date.now(),{cache:'no-store'})).json(), n=h.agents.filter(a=>a.verdict==='good').length;
     b.innerHTML=agentTable()+`<div class="sl" style="padding:0 16px;margin:0">How well Scout reads each agent</div><p class="sub" style="padding:4px 16px 6px;font-size:15px">${n} of ${h.agents.length} agents working fully. Checked ${new Date(h.generated_at).toLocaleDateString('en-GB',{day:'numeric',month:'short'})}. Counts are for GU9 and GU10.</p>`+plotCheck()
-      +h.agents.map(a=>{const v=VERDICT[a.verdict]||[a.verdict,'var(--muted)'];
-        return `<div class="sl-item"><div style="display:flex;justify-content:space-between;gap:12px;font-size:15px"><b style="display:flex;gap:9px;align-items:center">${logo(a.name)}${esc(a.name)}</b><b style="color:${v[1]};white-space:nowrap">${v[0]}</b></div>
+      +h.agents.map(a=>{const v=VERDICT[a.verdict]||[a.verdict];
+        return `<div class="sl-item"><div style="display:flex;justify-content:space-between;gap:12px;font-size:15px"><b style="display:flex;gap:9px;align-items:center">${logo(a.name)}${esc(a.name)}</b><b class="${v[1]?'watch':''}" style="white-space:nowrap">${v[0]}</b></div>
           <div class="sub" style="font-size:14px">${a.for_sale} on the books${a.problems.length?'. '+a.problems.map(esc).join('. '):''}</div></div>`;}).join('');
   }catch(e){ b.innerHTML=agentTable()+'<div class="empty">No check has run yet. It appears after the next nightly run.</div>'; }
 }
-function closePanel(){ document.getElementById('panel').classList.remove('open'); }
+function closePanel(){ document.getElementById('panel').classList.remove('open'); if(!isOpen('drawer')()) document.body.classList.remove('locked'); updateCount(); syncBack(); }
 function renderPanel(){
-  const b=document.getElementById('sl-body');
-  if(!shortlist.length){ b.innerHTML='<div class="empty">Nothing saved yet.<br>Tap Save on any home to keep it here.</div>'; return; }
-  b.innerHTML = shortlist.map(s=>{
-    const p = allById(s.id);
-    const isMan = String(s.id).indexOf('man_')===0;
-    const addr = esc(p ? (cleanAddr(p)||p.url||s.id) : (s.addr||s.id));
-    const price = (p&&p.price!=null) ? p.price : (s.price!=null?s.price:null);
-    const score = (p&&p.score!=null) ? p.score : (s.score!=null?s.score:null);
-    const gone = p ? '' : ' <span style="color:var(--muted);font-size:11px">(no longer listed)</span>';
-    const scHtml = score!=null ? `<div class="sc" style="color:${sc(score)}">${score}</div>` : '<div class="sc" style="color:var(--muted)">—</div>';
-    return `<div class="sl-item"><div style="display:flex;justify-content:space-between;align-items:flex-start">
-      <div style="flex:1;cursor:pointer" onclick="closePanel();${isMan?`openManual('${s.id}')`:`openDrawer('${s.id}')`}">
-        <div style="font-size:15px;font-weight:600">${addr}${gone}</div>
-        <div style="font-size:13px;color:var(--muted);margin-top:2px">${p&&p.is_probate?pmf(p):price!=null?'£'+price.toLocaleString():'No price'}${isMan?' · Added by you':''}</div></div>
-      ${scHtml}</div>
-      <textarea rows="2" placeholder="Add a note…" onchange="setNote('${s.id}',this.value)">${esc(notes[s.id])}</textarea></div>`;
+  const b=document.getElementById('sl-body'), other=[['ps_sleep_short','Sleepers','sleepers.html#short'],['ps_barn_short','Barns','barns.html#short']].map(([key,name,href])=>[listOf(key).length,name,href]).filter(x=>x[0])
+    .map(([n,name,href])=>`<a class="linkrow" href="${href}"><span>${name} (${n})</span><span aria-hidden="true">›</span></a>`).join('');
+  if(!shortlist.length){ b.innerHTML=other+'<div class="empty">No homes saved yet.<br>Tap the star on any home to keep it here.</div>'; return; }
+  b.innerHTML = other+shortlist.map(s=>{
+    const p = allById(s.id), isMan = String(s.id).indexOf('man_')===0;
+    const addr = esc(p ? (cleanAddr(p)||p.url||s.id) : (s.addr||s.id)), price = (p&&p.price!=null) ? p.price : s.price, score = p&&!isMan ? p.score : s.score;
+    const was = p&&!p.is_probate&&s.price&&p.price&&p.price!==s.price ? (p.price<s.price?'down ':'up ')+k(Math.abs(p.price-s.price))+' since you saved it' : '';
+    const line=[p&&p.is_probate?pmf(p):price?'£'+price.toLocaleString():'No price',was,p&&offer(p)?'under offer':'',isMan?'added by you':'',p?'':'no longer listed'].filter(Boolean).join(', ');
+    const ph=p&&!isMan?photosOf(p)[0]:'';
+    return `<div class="sl-item"><button class="sitem" ${p?`onclick="closePanel();openById('${s.id}')"`:'disabled'}><span class="shot">${ph?`<img src="${esc(ph)}" loading="lazy" alt="" onerror="this.remove()">`:p&&!isMan?wideAerial(p,undefined,1):''}</span>
+        <span><b>${addr}</b><span class="sub">${line}</span></span><span class="n">${score!=null?score:'–'}</span></button>
+      <textarea rows="1" aria-label="Note about ${addr}" placeholder="Add a note…" onchange="setNote('${s.id}',this.value)">${esc(notes[s.id])}</textarea>
+      <button class="hid" onclick="toggleSave('${s.id}',true)">Remove</button></div>`;
   }).join('');
 }
 function saveNote(id,v){ setNote(id,v); }
@@ -775,14 +728,12 @@ function dismiss(id){ dismissed.add(id); saveHidden(); closeDrawer(); render(); 
 function resetHidden(){ dismissed.clear(); LS.removeItem('ps_dismissed'); render(); toast('All brought back'); }
 
 function manCard(m){
-  const saved=shortlist.some(s=>s.id==m.id), host=(m.url||'').replace(/^https?:\/\//,'').replace(/^www\./,'').split('/')[0];
+  const saved=shortlist.some(s=>s.id==m.id), host=(m.url||'').replace(/^https?:\/\//,'').replace(/^www\./,'').split('/')[0], name=esc(m.address||'Added place');
   const plot=(m.plot_m2&&HOME_PLOT_M2)?`${(m.plot_m2/HOME_PLOT_M2).toFixed(1)}× your plot`:'';
-  return `<article class="card"><button class="open-hit" onclick="openManual('${m.id}')"><span class="body">
-      <span class="price">${m.price?'£'+m.price.toLocaleString():'No price yet'}</span>
-      <span class="addr" style="display:block">${esc(m.address||'Added place')}</span>
-      <span class="sub" style="display:block">${esc([host,plot].filter(Boolean).join(' · '))}</span></span></button>
-    <div class="facts"><p class="unsure">Added by you, not scored</p>${notes[m.id]?`<p class="unsure">Your note: ${esc(notes[m.id])}</p>`:''}</div>
-    <div class="cact"><button class="${saved?'saved':''}" aria-pressed="${saved}" onclick="toggleSave('${m.id}',true)">${saved?'★ Saved':'☆ Save'}</button></div></article>`;
+  return `<article class="card"><button class="open-hit" onclick="openManual('${m.id}')"><span class="cb" style="padding-right:56px">
+      <span class="band">Added by you, not scored</span><span class="price">${m.price?'£'+m.price.toLocaleString():'No price yet'}</span>
+      <span class="addr">${name}</span><span class="meta">${esc([host,plot].filter(Boolean).join(' · '))}</span>${notes[m.id]?`<span class="unsure">Your note: ${esc(notes[m.id])}</span>`:''}</span></button>
+    <button class="star" aria-pressed="${saved}" aria-label="${saved?'Saved':'Save'} ${name}" onclick="toggleSave('${m.id}',true)">${saved?'★':'☆'}</button></article>`;
 }
 function openManual(id){
   const m=manual.find(x=>x.id==id); if(!m) return;
@@ -790,9 +741,8 @@ function openManual(id){
   const saved=shortlist.find(s=>s.id==id);
   const ratio=(m.plot_m2&&HOME_PLOT_M2)?`${(m.plot_m2/HOME_PLOT_M2).toFixed(1)}× your plot`:'';
   document.getElementById('dc').innerHTML=`
-    <div class="dh"><h2>${esc(m.address||'Added place')}</h2>
-      <div class="m">${m.price?'£'+m.price.toLocaleString():'price not set'}${m.plot_m2?' · '+m.plot_m2+' m²':''}</div>
-      <div class="s">Manually added · ${new Date(m.ts).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})}</div></div>
+    <div class="dh"><div><div class="m">${m.price?'£'+m.price.toLocaleString():'No price yet'}</div><h2>${esc(m.address||'Added place')}</h2>
+      <div class="s">Added by you, ${new Date(m.ts).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})}</div></div></div>
     <div class="kf" style="margin-top:12px">
       ${m.plot_m2?`<div class="kfrow"><span>Plot</span><b>${m.plot_m2} m²${ratio?'<span class="cmp">'+ratio+'</span>':''}</b></div>`:''}
       ${m.price?`<div class="kfrow"><span>Guide price</span><b>£${m.price.toLocaleString()}</b></div>`:''}
@@ -805,10 +755,7 @@ function openManual(id){
       <button class="primary" onclick="window.open('${esc(m.url)}','_blank')">Open listing</button>
       <button onclick="delManual('${id}')">Remove</button>
     </div>`;
-  document.getElementById('ov').classList.add('open');
-  document.body.classList.add('locked');
-  const dr_=document.getElementById('drawer'); if(!dr_.classList.contains('open')) dr_.scrollTop=0;
-  dr_.classList.add('open');
+  showDrawer();
 }
 function delManual(id){
   manual=manual.filter(x=>x.id!=id); saveManual();
@@ -816,8 +763,8 @@ function delManual(id){
   delete notes[id]; saveNotes();
   closeDrawer(); render(); updateCount(); toast('Removed');
 }
-function openAdd(){ document.getElementById('addov').classList.add('open'); document.getElementById('addsheet').classList.add('open'); }
-function closeAdd(){ document.getElementById('addov').classList.remove('open'); document.getElementById('addsheet').classList.remove('open'); }
+function openAdd(){ document.getElementById('addov').classList.add('open'); document.getElementById('addsheet').classList.add('open'); syncBack(); }
+function closeAdd(){ document.getElementById('addov').classList.remove('open'); document.getElementById('addsheet').classList.remove('open'); syncBack(); }
 function addPlace(){
   const url=(document.getElementById('a-url').value||'').trim();
   if(!/^https?:\/\/\S+\.\S+/i.test(url)){ toast('Paste the full link, starting https://'); return; }
@@ -832,7 +779,9 @@ function addPlace(){
   closeAdd(); render(); toast('Added');
 }
 try{ const vw=JSON.parse(LS.getItem('ps_view')||'null'); if(vw) for(const i of ['ms','md']) document.getElementById(i).value=vw[i]; if(vw) document.getElementById('sort').value=vw.so; }catch(e){}
-document.addEventListener('keydown',e=>{ if(e.key==='Escape'){ closeAdd(); closeDrawer(); closePanel(); closeTune(); } });
+document.addEventListener('keydown',e=>{ if(e.key==='Escape'){ const l=LAYERS.find(x=>x[0]()); if(l) l[1](); } });
+LAYERS=[[viewerOpen,closeViewer],[isOpen('addsheet'),closeAdd],[isOpen('drawer'),closeDrawer],[isOpen('panel'),closePanel],[()=>!document.getElementById('tune').hidden,closeTune],[()=>document.body.classList.contains('mapfull'),()=>fullMap(map,false)]];
+window.onTab=h=>{ if(h==='index.html#saved'){ openPanel(); return true; } if(h==='index.html'){ if(isOpen('panel')()) closePanel(); else { if(map) fullMap(map,false); scrollTo(0,0); } return true; } };
 _gate();
 
 if ("serviceWorker" in navigator) {
