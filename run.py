@@ -3323,36 +3323,55 @@ def fetch_rightmove_leads_safe():
         return []
 
 
-# Rightmove writes agents' names its own way; use Scout's, so their homes group together.
+# The portals write agents' names their own way; use Scout's, so their homes group together.
 _ALERT_AGENTS = {"bourne estate agents": "Bourne", "seymours estate agents": "Seymours (Godalming)", "winkworth": "Winkworth (Farnham)",
                  "strutt & parker": "Strutt & Parker (Farnham)", "purplebricks": "Purplebricks (online / ex-Strike)"}
 
 
+def _alert_agent(name):
+    """Scout's own name for an agent, however the portal writes it."""
+    if name.lower() in _ALERT_AGENTS:
+        return _ALERT_AGENTS[name.lower()]
+    bare = lambda n: re.sub(r"\b(estate agents?|property|limited|ltd)\b|\(.*?\)|\binc\b.*|[^a-z& ]", "", n.lower()).strip()
+    if not _ALERT_KNOWN:
+        try:
+            _ALERT_KNOWN.update({bare(x["source"]): x["source"] for x in json.loads(Path(__file__).with_name("agent_listings.json").read_text())})
+        except (OSError, ValueError, KeyError):
+            _ALERT_KNOWN[""] = ""
+    return _ALERT_KNOWN.get(bare(name)) or name
+
+
+_ALERT_KNOWN: dict = {}
+
+
 def alert_to_property(h):
-    """A home from a Rightmove alert email (fetch_alerts.py) in the shape the engine scores."""
-    name = h.get("agent") or "Agent on Rightmove"
+    """A home from a Rightmove or Zoopla alert email (fetch_alerts.py) in the shape the engine scores."""
+    portal = "Zoopla" if str(h.get("id", "")).startswith("z") else "Rightmove"
+    name = h.get("agent") or f"Agent on {portal}"
     p = agent_to_property({
         "address": h.get("address"), "postcode": h.get("postcode"), "price": h.get("price"), "beds": h.get("beds"),
         "type": h.get("type"), "link": h.get("link"), "image": h.get("photo"), "price_reduced": h.get("reduced"),
         "price_qualifier": h.get("price_qualifier"), "first_seen": h.get("first_seen"), "status": "Listed",
-        "source": _ALERT_AGENTS.get(name.lower(), name)})
+        "source": _alert_agent(name)})
     if p:
-        p["source"]["portal"], p["source_label"] = "alert", "RIGHTMOVE ALERT"
+        p["source"]["portal"], p["source_label"] = "alert", f"{portal.upper()} ALERT"
         p["source"]["seen"] = h.get("seen")
     return p
 
 
 def fetch_alert_leads():
-    """Homes from Rightmove's own alert emails. Guarded: a failure can never break the run."""
+    """Homes from the portals' own alert emails. Guarded: a failure can never break the run."""
     if USE_MOCK:
         return []
     try:
         from fetch_alerts import fetch_alert_listings
-        out = [p for p in (alert_to_property(h) for h in fetch_alert_listings()) if p]
+        homes = fetch_alert_listings()
+        out = [p for p in (alert_to_property(h) for h in homes if h["id"][0] != "z") if p]
+        out += drop_known_alerts([p for p in (alert_to_property(h) for h in homes if h["id"][0] == "z") if p], out)
     except Exception as e:
-        print(f"- Rightmove alerts unavailable: {type(e).__name__}")
+        print(f"- Property alerts unavailable: {type(e).__name__}")
         return []
-    print(f"- {len(out)} home(s) from Rightmove alerts")
+    print(f"- {len(out)} home(s) from property alerts")
     return out
 
 
@@ -3434,7 +3453,7 @@ def main():
     props.extend(rightmove_leads)   # Rightmove/Firecrawl: complete on-market coverage
     new_alerts = drop_known_alerts(alert_leads, props)
     if alert_leads:
-        print(f"- Rightmove alerts: {len(new_alerts)} new to Scout, {len(alert_leads) - len(new_alerts)} already known")
+        print(f"- Property alerts: {len(new_alerts)} new to Scout, {len(alert_leads) - len(new_alerts)} already known")
     before = len(props)
     props = _dedup_sources(props) + new_alerts
     print(f"- {len(props)} listing(s) to process "
