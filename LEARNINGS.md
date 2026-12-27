@@ -159,3 +159,8 @@ fetches from an external service. Every item here cost real debugging time.*
 - Steve chose blend A: wide, heavy Archivo (`--wide`) for prices, scores, headings and key facts; Inter Tight (`--text`) for everything you read. He liked Nike's site; its own fonts are paid.
 - Both are free and served from `docs/fonts`. Archivo is cut to one width and weight, 15 KB instead of 103 KB.
 - Test copies of the site must include `docs/fonts`, or the checks quietly measure the fallback font.
+
+## 27 Dec 2026: outside links and swiping
+- Never use `window.open` for outside pages: in a home-screen app it can leave a blank window behind. Use real `<a target="_blank">` links.
+- Phones may shut Scout down while Google is open. `ps_left` notes what was open and `comeBack` reopens it once.
+- Before chasing a phone bug, check which version is live (`sw.js` cache name). Merging doesn't publish; the morning run does.

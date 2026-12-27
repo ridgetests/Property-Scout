@@ -189,3 +189,14 @@ const viewerOpen=()=>{ const v=document.getElementById('viewer'); return !!v&&!v
 function crowd(map,ms,m){ if(!m.dot||map.getZoom()>=17) return false; const q=map.latLngToLayerPoint(m.getLatLng());
   if(!ms.some(o=>o!==m&&map.latLngToLayerPoint(o.getLatLng()).distanceTo(q)<24)) return false;
   map.setView(m.getLatLng(),Math.min(17,map.getZoom()+2)); return true; }
+
+// ---- Coming back from Google. Phones often shut a web app down while another is open, then start
+// it afresh. So Scout notes what you had open on the way out, and reopens it if it was restarted.
+addEventListener('click',e=>{ const a=e.target.closest&&e.target.closest('a[target=_blank]'), id=window.openId&&window.openId();
+  if(a) LS.setItem('ps_left',JSON.stringify({page:location.pathname.split('/').pop()||'index.html',id:id||null,t:Date.now()})); });
+document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='visible') LS.setItem('ps_left',''); });
+const LEFT=LS.getItem('ps_left');
+function comeBack(open){ let l=null; try{ l=JSON.parse(LEFT||'null'); }catch(e){} LS.setItem('ps_left','');
+  if(!l||Date.now()-l.t>30*6e4) return; const here=location.pathname.split('/').pop()||'index.html';
+  if(l.page!==here){ if(/^(index|sleepers|barns)\.html$/.test(l.page)){ LS.setItem('ps_left',JSON.stringify(l)); location.replace(l.page); } }
+  else if(l.id) open(l.id); }
