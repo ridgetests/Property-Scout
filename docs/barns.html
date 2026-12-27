@@ -12,17 +12,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default"/>
 <meta name="apple-mobile-web-app-title" content="Scout"/>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css"/>
-<link rel="stylesheet" href="scout.css?v=3"/>
-<style>
-  /* only what the homes page doesn't have: square pins for planning records */
-  .pin.sq{border-radius:3px}
-  .more{width:100%;min-height:48px;border:1.5px solid #151515;background:none;font:inherit;font-size:15px;font-weight:600;color:#151515;cursor:pointer}
-  .decide ol{padding-left:20px;display:flex;flex-direction:column;gap:8px}
-  .decide ol li{display:list-item;border:none;padding:0}
-  .decide a,.kfrow a{color:#0066cc}
-  .check{display:flex;align-items:center;gap:10px;min-height:44px;font-size:14px;color:var(--ink)!important;width:auto!important;white-space:normal!important}
-  .check input{width:22px;height:22px;accent-color:var(--ink);flex:none}
-</style>
+<link rel="stylesheet" href="scout.css?v=4"/>
 </head>
 <body>
 <div id="lock" class="lock" style="display:none">
@@ -35,43 +25,36 @@
     <div id="lockerr" class="lockerr" style="display:none">Incorrect passcode</div>
   </div>
 </div>
-<header>
-  <div><h1>PropertyScout</h1><div class="gen">Barns that could become homes</div></div>
-</header>
+<header><div><h1>Barns</h1><div class="gen">Farm buildings that could become homes</div></div></header>
 <nav class="views" aria-label="Show">
-  <a class="pill" href="index.html">‹ Homes</a>
-  <button class="pill on" data-f="barns" aria-pressed="true" onclick="setView('barns')">Barns</button>
-  <button class="pill" data-f="plan" aria-pressed="false" onclick="setView('plan')">Planning</button>
+  <button class="pill" data-f="barns" aria-pressed="true" onclick="setView('barns')">All</button>
   <button class="pill" data-f="short" aria-pressed="false" onclick="setView('short')">Shortlist</button>
+  <button class="pill" data-f="plan" aria-pressed="false" onclick="setView('plan')">Planning nearby</button>
 </nav>
+<div id="map"></div>
+<div id="mapcard" hidden role="button" tabindex="0"></div>
 <div class="toolrow">
   <div class="count" id="count" aria-live="polite">Loading…</div>
+  <select id="sort" class="sortsel" aria-label="Sort by" onchange="render(true)"><option value="fit">Best fit</option><option value="dist">Nearest</option><option value="size">Largest</option><option value="price">Cheapest</option></select>
   <button class="toolbtn" id="fbtn" aria-expanded="false" aria-controls="filters" onclick="toggleFilters()">Filter</button>
-  <button class="toolbtn" id="abtn" aria-pressed="false" onclick="toggleAerial()">Aerial</button>
-  <button class="toolbtn" id="mbtn" aria-pressed="true" onclick="toggleMap()">Map</button>
 </div>
 <div class="filters" id="filters" hidden>
-  <div class="frow"><label for="sort">Sort by</label>
-  <select id="sort" class="sortsel" onchange="render(true)">
-    <option value="fit">Best fit</option><option value="dist">Nearest</option><option value="size">Largest</option><option value="price">Cheapest guide</option>
-  </select></div>
   <div class="frow"><label for="md">Within</label>
     <input type="range" id="md" min="1" max="10" value="10" oninput="render(true)"/><span class="fv" id="dv">Any</span></div>
   <label class="check"><input type="checkbox" id="ruled" onchange="render(true)"> Include barns that are ruled out, such as in the Surrey Hills</label>
   <label class="check"><input type="checkbox" id="farm" onchange="render(true)"> Include planning records that aren’t for homes</label>
   <button id="hid" class="hid" onclick="restoreBarns()" style="display:none"></button>
 </div>
-<div id="map"></div>
-<div id="mapcard" hidden role="button" tabindex="0"></div>
 <div class="list" id="list"></div>
 
 <div class="overlay" id="ov" onclick="closeDrawer()"></div>
-<div class="drawer" id="drawer"><div class="dhandle" onclick="closeDrawer()"><div class="handle"></div><button class="dback" onclick="event.stopPropagation();closeDrawer()">‹ Back to list</button></div><div id="dc"></div></div>
+<div class="drawer" id="drawer" role="dialog" aria-label="Details"><div class="dbar"><button class="dback" onclick="closeDrawer()">‹ Back to list</button></div><div id="dc"></div></div>
 <div class="toast" id="toast"></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
-<script src="shared.js?v=2"></script>
+<script src="shared.js?v=3"></script>
 <script>
+const PAGE='barns';
 let BARNS=[], PLANS=[], view='barns', map, markers=[], picked=null, dimLayers=[], aerialLayer=null, showing=20, failed=false;
 const read=key=>{ try{ return JSON.parse(LS.getItem(key)||'[]')||[]; }catch(e){ return []; } };
 let SHORT=read('ps_barn_short'), HIDDEN=read('ps_barn_dismissed');
@@ -104,13 +87,14 @@ function toPlan(p){ const r=RESULT[p.category]||RESULT.other;
     text:p.description||'', date:p.decided_date, url:/^https?:/.test(p.url||'')?p.url:null, council:p.area_name, ref:(p.name||'').replace(/^[^/]*\//,''), homes:FOR_HOMES.test(p.description||'')}; }
 const day=d=>d?new Date(d).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}):null;
 
+tabBar(PAGE);
 async function load(){
   const get=async(u,need)=>{ try{ const r=await fetch(u); if(!r.ok) throw 0; return await r.json(); }catch(e){ if(need) throw e; return {}; } };
   try{
     const [b,p,h]=await Promise.all([get('barn_candidates.json',true),get('barn_planning.json'),get('building_heights.json')]);
     BARNS=(b.candidates||[]).map(c=>toBarn(c,h.heights||{})); PLANS=(p.leads||[]).filter(x=>x.lat!=null).map(toPlan); failed=false;
   }catch(e){ failed=true; }
-  if(!map&&window.L){ map=baseMap(); map.on('click',()=>pick(null)); fitMap();
+  if(!map&&window.L){ map=baseMap(); mapButtons(map,'<button type="button" class="mapbtn" id="abtn" aria-pressed="false" onclick="toggleAerial()">Aerial</button>'); map.on('zoomend',spread); map.on('click',()=>pick(null)); fitMap();
     const mc=el('mapcard'); mc.onclick=()=>picked&&openDrawer(picked); mc.onkeydown=e=>{ if(e.key==='Enter'&&picked) openDrawer(picked); }; }
   render();
 }
@@ -122,14 +106,15 @@ function visible(){
   // a shortlisted barn always shows on the shortlist, whatever the filters say
   return BARNS.filter(b=>view==='short'?SHORT.includes(b.id):!HIDDEN.includes(b.id)&&near(b)&&(b.ok===true||el('ruled').checked)).sort(by);
 }
+const pinSize=(x,on)=>x.kind==='plan'?(on?40:24):on?44:best3.has(x.id)?36:PIN;
 function pinIcon(x,on){
   if(x.kind==='plan'){ const d=on?40:24; return L.divIcon({className:'',html:`<div class="pin sq${on?' on':''}" style="width:${d}px;height:${d}px" aria-label="${esc(x.result)}, ${esc(x.where)}">${x.mark}</div>`,iconSize:[d,d],iconAnchor:[d/2,d/2]}); }
-  const d=on?44:Math.round(20+Math.max(0,Math.min(40,x.fit-55))*.35);
+  const d=pinSize(x,on);
   return L.divIcon({className:'',html:`<div class="pin${x.ok===true?'':' uo'}${best3.has(x.id)?' top':''}${on?' on':''}" style="width:${d}px;height:${d}px" aria-label="Fit ${x.fit}, ${esc(x.what)}">${x.fit}</div>`,iconSize:[d,d],iconAnchor:[d/2,d/2]}); }
 let best3=new Set();
 const pinZ=(x,on)=>on?1e6:(x.fit||0)*4000;
 function drawPins(){ best3=new Set(markers.map(m=>m.x).filter(x=>x.kind==='barn').sort((a,b)=>b.fit-a.fit).slice(0,3).map(x=>x.id));
-  markers.forEach(m=>{ const on=m.x.id===picked; m.setIcon(pinIcon(m.x,on)); m.setZIndexOffset(pinZ(m.x,on)); }); }
+  markers.forEach(m=>{ const on=m.x.id===picked; m.setIcon(pinIcon(m.x,on)); m.setZIndexOffset(pinZ(m.x,on)); }); spread(); }
 function pick(id){
   if(!map) return; picked=id; dimLayers.forEach(l=>map.removeLayer(l)); dimLayers=[]; drawPins();
   const mc=el('mapcard'), x=id&&find(id); if(!x){ mc.hidden=true; return; }
@@ -137,12 +122,12 @@ function pick(id){
   dimLayers.push(L.polyline([a,b],{color:RED,weight:1.5,interactive:false}).addTo(map));
   dimLayers.push(L.marker([(a.lat+b.lat)/2,(a.lng+b.lng)/2],{interactive:false,keyboard:false,zIndexOffset:9e5,icon:L.divIcon({className:'',html:`<div class="plab dim" style="width:54px">${x.dist} MI</div>`,iconSize:[54,21],iconAnchor:[27,-8]})}).addTo(map));
   const barn=x.kind==='barn', name=barn?`${x.what}, ${x.size.toLocaleString()} m²`:x.where;
-  mc.innerHTML=`<img src="${thumb(x)}" alt="" onerror="this.remove()"/><div class="mt"><div class="mn">${esc(name)}</div>
+  mc.innerHTML=`${wideAerial(x,null,1.05)}<div class="mt"><div class="mn">${esc(name)}</div>
     <div class="ms">${esc(`${x.dist} miles ${compass(x)} of you · ${barn?guide(x):x.result}`)}</div><div class="mo">Open</div></div>
     ${barn?`<div class="msc">${x.fit}<small>fit, of 100</small></div>`:''}`;
   mc.hidden=false; mc.setAttribute('aria-label','Open '+name);
 }
-const thumb=x=>{ const t=tileXY(x.lat,x.lng,18); return tileImg(18,t.x,t.y); };
+const spread=()=>map&&declutter(map,markers,m=>pinSize(m.x,m.x.id===picked),m=>m.x.fit||0,m=>+(m.x.id===picked));
 
 function render(keep){
   if(!keep) showing=20;
@@ -151,97 +136,90 @@ function render(keep){
   document.querySelector('[data-f=short]').textContent='Shortlist'+(SHORT.length?' '+SHORT.length:'');
   const v=visible(), barns=view!=='plan', n=v.length;
   el('count').textContent=failed?'':n+(barns?(n===1?' barn':' barns'):(n===1?' record':' records'));
-  if(map){ markers.forEach(m=>map.removeLayer(m)); markers=v.map(x=>{ const m=L.marker([x.lat,x.lng],{icon:pinIcon(x,false)}).addTo(map).on('click',e=>{ L.DomEvent.stopPropagation(e); pick(x.id===picked?null:x.id); }); m.x=x; return m; });
+  if(map){ markers.forEach(m=>map.removeLayer(m)); markers=v.map(x=>{ const m=L.marker([x.lat,x.lng],{icon:pinIcon(x,false)}).addTo(map).on('click',e=>{ L.DomEvent.stopPropagation(e); if(!crowd(map,markers,m)) pick(x.id===picked?null:x.id); }); m.x=x; return m; });
     if(picked&&!v.some(x=>x.id===picked)) pick(null); else drawPins(); }
   el('list').innerHTML = failed ? '<div class="empty">Couldn’t load the barns. Check your connection.<br><button class="toolbtn" onclick="load()">Try again</button></div>'
-    : !n ? `<div class="empty">${view==='short'?'Nothing shortlisted yet.<br>Tap Shortlist on any barn to keep it here.':'Nothing here with these filters.<br><button class="toolbtn" onclick="clearFilters()">Show all</button>'}</div>`
+    : !n ? `<div class="empty">${view==='short'?'Nothing shortlisted yet.<br>Tap the star on any barn to keep it here.':'Nothing here with these filters.<br><button class="toolbtn" onclick="clearFilters()">Show all</button>'}</div>`
     : v.slice(0,showing).map(barns?barnCard:planCard).join('')
       + (n>showing?`<button class="more" onclick="showing+=20;render(true)">Show more (${n-showing} left)</button>`:'')
       + `<p class="sub" style="padding:8px 4px;text-align:center">${barns?'A first sift from maps and public records, not planning advice.':'From council planning records.'} Buildings © OpenStreetMap contributors. Plots © HM Land Registry. Aerials © Esri.</p>`;
 }
 function barnCard(b){
-  const s=SHORT.includes(b.id), w=watchFor(b);
-  return `<article class="card"><button class="open-hit" onclick="openDrawer('${b.id}')">
-      <span class="ph"><img src="${thumb(b)}" loading="lazy" alt="" onerror="this.remove()"/></span>
-      <span class="body"><span class="ctop"><span class="price">${guide(b)}<small>rough offer guide</small></span>
-          <span class="sc" style="color:var(--ink)">${b.fit}<small>fit</small></span></span>
-        <span class="addr" style="display:block">${esc(b.what)}, ${b.size.toLocaleString()} m²</span>
-        <span class="sub" style="display:block">${b.dist} miles ${compass(b)} of you</span></span></button>
-    <div class="facts"><p><b>${esc(why(b).slice(0,3).join('. '))}</b></p>${w.length?`<p class="watch">Watch out: ${esc(w.join(', '))}</p>`:''}
-      <p class="unsure">Not known: owner, structure, access</p></div>
-    <div class="cact"><button class="${s?'saved':''}" aria-pressed="${s}" onclick="toggleShort('${b.id}')">${s?'★ Shortlisted':'☆ Shortlist'}</button>
-      ${view==='short'?'':`<button onclick="hideBarn('${b.id}')">Hide</button>`}</div></article>`;
+  const s=SHORT.includes(b.id), w=watchFor(b), name=`${esc(b.what)}, ${b.size.toLocaleString()} m²`;
+  return `<article class="card"><button class="open-hit" onclick="openDrawer('${b.id}')"><span class="shot">${wideAerial(b,null)}<span class="stag">${b.fit}</span></span>
+      <span class="cb"><span class="price">${guide(b)}${b.deal?'<small>rough offer guide</small>':''}</span>
+        <span class="addr">${name}</span><span class="meta">${b.dist} miles ${compass(b)} of you</span>
+        <span class="why">${esc(why(b).slice(0,3).join('. '))}.</span>${w.length?`<span class="watch">Watch out: ${esc(w.join(', '))}</span>`:''}</span></button>
+    <button class="star" aria-pressed="${s}" aria-label="${s?'On your shortlist':'Shortlist'}: ${name}" onclick="toggleShort('${b.id}')">${s?'★':'☆'}</button>
+    <div class="cfoot"><span class="unsure">Owner, structure and access not known</span>${view==='short'?'':`<button onclick="hideBarn('${b.id}')" aria-label="Hide ${name}">Hide</button>`}</div></article>`;
 }
 function planCard(p){
-  return `<article class="card"><button class="open-hit" onclick="openDrawer('${esc(p.id)}')">
-      <span class="ph"><img src="${thumb(p)}" loading="lazy" alt="" onerror="this.remove()"/></span>
-      <span class="body"><span class="addr" style="display:block;margin-top:0;font-weight:650">${esc(p.result)}</span>
-        <span class="addr" style="display:block">${esc(p.where)}</span>
-        <span class="sub" style="display:block">${p.dist} miles ${compass(p)} of you${p.date?' · '+day(p.date):''}</span></span></button>
-    <div class="facts"><p>${esc(short(p.text))}</p></div></article>`; }
+  return `<article class="card"><button class="open-hit" onclick="openDrawer('${esc(p.id)}')"><span class="shot" style="aspect-ratio:2/1">${wideAerial(p,null,2)}</span>
+      <span class="cb"><span class="price" style="font-size:19px">${esc(p.result)}</span><span class="addr">${esc(p.where)}</span>
+        <span class="meta">${p.dist} miles ${compass(p)} of you${p.date?' · '+day(p.date):''}</span><span class="why">${esc(short(p.text))}</span></span></button></article>`; }
 const short=t=>t.length>170?t.slice(0,170).replace(/\s+\S*$/,'')+'…':t;
 
-// the building from above, centred, about 200 m across
-function above(x){ const z=18, t=tileXY(x.lat,x.lng,z); let p='';
-  for(let dy=-1;dy<=1;dy++) for(let dx=-1;dx<=1;dx++) p+=`<image href="${tileImg(z,t.x+dx,t.y+dy)}" x="${128-t.fx*256+dx*256}" y="${128-t.fy*256+dy*256}" width="256.5" height="256.5"/>`;
-  return `<svg class="aersvg" viewBox="-50 -50 356 356" role="img" aria-label="The site from above">${p}<circle cx="128" cy="128" r="30" fill="none" stroke="${RED}" stroke-width="3"/></svg>`; }
 const row=(a,b,c)=>`<div class="kfrow"><span>${a}</span><b>${b}${c?`<span class="cmp">${c}</span>`:''}</b></div>`;
 function openDrawer(id){
   const x=find(id); if(!x) return; el('dc').innerHTML=x.kind==='barn'?barnPage(x):planPage(x);
   const d=el('drawer'); if(!d.classList.contains('open')) d.scrollTop=0;
-  el('ov').classList.add('open'); document.body.classList.add('locked'); d.classList.add('open');
+  el('ov').classList.add('open'); document.body.classList.add('locked'); d.classList.add('open'); syncBack();
 }
-function closeDrawer(){ document.body.classList.remove('locked'); el('ov').classList.remove('open'); el('drawer').classList.remove('open'); }
+function closeDrawer(){ document.body.classList.remove('locked'); el('ov').classList.remove('open'); el('drawer').classList.remove('open'); syncBack(); }
 const maps=x=>`https://www.google.com/maps/search/?api=1&query=${x.lat},${x.lng}`, earth=x=>`https://earth.google.com/web/@${x.lat},${x.lng},0a,240d,35y,0h,0t,0r`;
 function barnPage(b){
   const s=SHORT.includes(b.id), w=watchFor(b), d=b.deal;
   const by=PLANS.filter(p=>p.homes).map(p=>[Math.hypot((p.lat-b.lat)*69.2,(p.lng-b.lng)*43.4),p]).filter(q=>q[0]<=.75).sort((p,q)=>p[0]-q[0]).slice(0,4);
-  return `<div class="dh"><h2>${esc(b.what)}, ${b.size.toLocaleString()} m²</h2><div class="m">${guide(b)}${d?', rough offer guide':''}</div>
-      <div class="s">${b.dist} miles ${compass(b)} of you · fit ${b.fit} of 100</div></div>
-    <div class="decide"><div>${above(b)}</div>
-      <div><h3>Why this one</h3><p>${esc(why(b).join('. '))}.</p></div>
-      ${w.length?`<div><h3>Watch out for</h3>${w.map(t=>`<p class="watch">${esc(cap(t))}</p>`).join('')}</div>`:''}
-      <div><h3>Can it become a home?</h3><p>${b.ok===true?`Possibly. It isn’t in an area that rules out Class Q, the rule that lets farm buildings become homes without full planning permission.${b.belt?' It is in the Green Belt, which Class Q allows.':''}`
+  return `<div style="margin:0 -16px">${wideAerial(b,null,1.2)}</div>
+    <div class="dh"><div><div class="m">${guide(b)}${d?'<span class="cmp">Rough offer guide</span>':''}</div><h2>${esc(b.what)}, ${b.size.toLocaleString()} m²</h2>
+      <div class="s">${b.dist} miles ${compass(b)} of you</div></div><div class="big">${b.fit}<small>fit, of 100</small></div></div>
+    <section class="sec"><h3>Why this one</h3><p>${esc(why(b).join('. '))}.</p></section>
+    ${w.length?`<section class="sec"><h3>Watch out for</h3>${w.map(t=>`<p class="watch">${esc(cap(t))}</p>`).join('')}</section>`:''}
+    <section class="sec"><h3>Can it become a home?</h3><p>${b.ok===true?`Possibly. It isn’t in an area that rules out Class Q, the rule that lets farm buildings become homes without full planning permission.${b.belt?' It is in the Green Belt, which Class Q allows.':''}`
         :b.ok===false?`Not under Class Q, the shortcut for farm buildings, because it’s in ${esc(areas(b.bar)||'a protected area')}. It would need full planning permission.`:'Not checked yet. See whether it’s in a protected area first.'}</p>
-        <p class="words">A plan to extend the Surrey Hills went to the government in September 2026, with no date for a decision. It would rule out Class Q on the new land, so check the <a href="https://www.gov.uk/government/publications/surrey-hills-area-of-outstanding-natural-beauty-boundary-variation-submission" target="_blank" rel="noopener">proposed maps</a>.</p></div></div>
+        <p class="words">A plan to extend the Surrey Hills went to the government in September 2026, with no date for a decision. It would rule out Class Q on the new land, so check the <a href="https://www.gov.uk/government/publications/surrey-hills-area-of-outstanding-natural-beauty-boundary-variation-submission" target="_blank" rel="noopener">proposed maps</a>.</p></section>
+    <section class="sec"><h3>The numbers</h3>
     <div class="kf">${row('Building',b.size.toLocaleString()+' m²',b.usable?b.usable.toLocaleString()+' m² could be converted':'')}
       ${row('Homes it could make','About '+b.homes)}${row('Land',b.land?b.land.toLocaleString()+' m²':'Unknown',b.land?(b.land/4046.86).toFixed(1)+' acres in the plot it stands on, which may not all be for sale':'')}
       ${b.height?row('Height',b.height.ridge_m+' m','from laser survey'):''}
-      ${d?row('Worth once converted','About '+k(d.end_k*1000),'at local prices for detached homes')+row('Cost to convert','About '+k(d.cost_k*1000))+row('Rough offer guide',guide(b),'what’s left after costs and a margin. Not a valuation'):''}</div>
-    ${by.length?`<div class="sl">Conversions decided nearby</div><div class="kf">${by.map(([m,p])=>row(esc(p.where.split(',')[0]),esc(p.result),`${m.toFixed(1)} miles away${p.date?', '+day(p.date):''}${p.url?` · <a href="${esc(p.url)}" target="_blank" rel="noopener">council record</a>`:''}`)).join('')}</div>`:''}
-    <div class="decide"><div><h3>What to do next</h3><ol>
+      ${d?row('Worth once converted','About '+k(d.end_k*1000),'at local prices for detached homes')+row('Cost to convert','About '+k(d.cost_k*1000))+row('Rough offer guide',guide(b),'what’s left after costs and a margin. Not a valuation'):''}</div></section>
+    ${by.length?`<section class="sec"><h3>Conversions decided nearby</h3><div class="kf">${by.map(([m,p])=>row(esc(p.where.split(',')[0]),esc(p.result),`${m.toFixed(1)} miles away${p.date?', '+day(p.date):''}${p.url?` · <a href="${esc(p.url)}" target="_blank" rel="noopener">council record</a>`:''}`)).join('')}</div></section>`:''}
+    <section class="sec"><h3>What to do next</h3><ol>
       <li>Look at it on Google Earth. Is it sound, and is there a way in for cars?</li>
       <li>Find the owner. The <a href="https://www.gov.uk/search-property-information-land-registry" target="_blank" rel="noopener">Land Registry</a> sells the title for a small fee.</li>
       <li>Check it was part of a farm on 24 July 2023 and isn’t listed. Class Q depends on both.</li>
       <li>Search the council’s planning site for this spot.</li>
-      <li>Write to the owner to say you’re interested.</li></ol></div></div>
+      <li>Write to the owner to say you’re interested.</li></ol></section>
     <button class="ovbtn" onclick="window.open('${maps(b)}','_blank')">Google Maps</button>
     ${HIDDEN.includes(b.id)?'':`<button class="dismisslink" onclick="hideBarn('${b.id}')">Not for me, hide it</button>`}
     <div class="acts"><button aria-pressed="${s}" onclick="toggleShort('${b.id}');openDrawer('${b.id}')">${s?'★ Shortlisted':'☆ Shortlist'}</button>
       <button class="primary" onclick="window.open('${earth(b)}','_blank')">Google Earth</button></div>`;
 }
 function planPage(p){
-  return `<div class="dh"><h2>${esc(p.where)}</h2><div class="m">${esc(p.result)}</div><div class="s">${p.dist} miles ${compass(p)} of you</div></div>
-    <div class="decide"><div>${above(p)}</div><div><h3>What was asked for</h3><p>${esc(p.text)}${p.text.length>=290?'…':''}</p></div></div>
+  return `<div style="margin:0 -16px">${wideAerial(p,null,1.2)}</div>
+    <div class="dh"><div><div class="m" style="font-size:23px">${esc(p.result)}</div><h2>${esc(p.where)}</h2><div class="s">${p.dist} miles ${compass(p)} of you</div></div></div>
+    <section class="sec"><h3>What was asked for</h3><p>${esc(p.text)}${p.text.length>=290?'…':''}</p></section>
     <div class="kf">${row('Decided',day(p.date)||'Not yet')}${row('Council',esc(p.council||'Unknown'))}${row('Reference',esc(p.ref))}</div>
     <div class="acts"><button onclick="window.open('${earth(p)}','_blank')">Google Earth</button>${p.url?`<button class="primary" onclick="window.open('${esc(p.url)}','_blank')">Council record</button>`:''}</div>`;
 }
-const saveLists=()=>{ LS.setItem('ps_barn_short',JSON.stringify(SHORT)); LS.setItem('ps_barn_dismissed',JSON.stringify(HIDDEN)); };
+const saveLists=()=>{ setTimeout(()=>tabBar(PAGE)); LS.setItem('ps_barn_short',JSON.stringify(SHORT)); LS.setItem('ps_barn_dismissed',JSON.stringify(HIDDEN)); };
 function toggleShort(id){ const i=SHORT.indexOf(id); if(i>-1){ SHORT.splice(i,1); toast('Removed'); } else { SHORT.push(id); toast('Shortlisted'); } saveLists(); render(true); }
 function hideBarn(id){ const i=SHORT.indexOf(id); if(i>-1) SHORT.splice(i,1); HIDDEN.push(id); saveLists(); closeDrawer(); render(true);
   toast('Hidden',()=>{ HIDDEN=HIDDEN.filter(x=>x!==id); if(i>-1) SHORT.push(id); saveLists(); render(true); }); }
 function restoreBarns(){ HIDDEN=[]; saveLists(); render(true); toast('All brought back'); }
-function setView(v){ view=v; document.querySelectorAll('.views [data-f]').forEach(b=>{ b.classList.toggle('on',b.dataset.f===v); b.setAttribute('aria-pressed',String(b.dataset.f===v)); }); pick(null); render(); window.scrollTo(0,0); }
+function setView(v){ view=v; document.querySelectorAll('.views [data-f]').forEach(b=>{ b.setAttribute('aria-pressed',String(b.dataset.f===v)); }); pick(null); render(); window.scrollTo(0,0); }
 function clearFilters(){ el('md').value=10; render(); }
 function toggleFilters(){ const f=el('filters'); f.hidden=!f.hidden; el('fbtn').setAttribute('aria-expanded',String(!f.hidden)); }
-function toggleMap(){ const m=el('map'); m.hidden=!m.hidden; if(m.hidden) pick(null); el('mbtn').setAttribute('aria-pressed',String(!m.hidden)); if(!m.hidden&&map){ map.invalidateSize(); } }
 function fitMap(){ map.fitBounds(L.latLng(HOME_LL).toBounds(7400)); }
 // the site as it looks from the air, under the same pins
-function toggleAerial(){ if(!map) return; if(el('map').hidden) toggleMap();
+function toggleAerial(){ if(!map) return;
   if(aerialLayer){ map.removeLayer(aerialLayer); aerialLayer=null; }
   else aerialLayer=L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:18,zIndex:5}).addTo(map);
   el('abtn').setAttribute('aria-pressed',String(!!aerialLayer)); }
-document.addEventListener('keydown',e=>{ if(e.key==='Escape') closeDrawer(); });
+document.addEventListener('keydown',e=>{ if(e.key==='Escape'){ const l=LAYERS.find(x=>x[0]()); if(l) l[1](); } });
+LAYERS=[[isOpen('drawer'),closeDrawer],[()=>document.body.classList.contains('mapfull'),()=>fullMap(map,false)]];
+window.onTab=h=>{ if(h!==PAGE+'.html') return false; if(map) fullMap(map,false); scrollTo(0,0); return true; };
+if(location.hash==='#short'){ history.replaceState(null,'',location.pathname); setView('short'); }
 _gate();
 </script>
 </body>

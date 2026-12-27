@@ -148,3 +148,9 @@ fetches from an external service. Every item here cost real debugging time.*
 - A true relisting needs the same agent, street, postcode, beds and a pin within 3 m (`relisted`).
 - Sleepers leaves out plots with an agent's pin on them (sold, under offer, for sale) and those estimated 20%+ over budget. On 65 plots agents really priced: 1 of 18 in-budget homes wrongly dropped, 20 of 30 over £1m caught. Small sample.
 - Certificates by address live in `private/` (Actions cache), never in the repo. Losing the cache only means re-reading.
+
+## 27 Dec 2026: third look at the app's design
+- Photos were the biggest waste: 62 of 75 homes had 10 photos and the app showed one, at 92 px. Now they lead the card and open as a gallery.
+- Map numbers may never overlap (`declutter` in shared.js): the best score keeps its number, the rest become dots until you zoom in. Tapping a crowd of dots zooms in.
+- The phone's back button closes the top layer (`LAYERS`, `syncBack`). Any new sheet or panel must be added to `LAYERS` and call `syncBack()`.
+- Red means "look here" and nothing else. No green or amber scores.

@@ -84,7 +84,7 @@ function baseMap(){
   // Weydon School and how far last year's offers reached
   L.circle(SCHOOL_LL,{radius:SCHOOL_REACH_M,color:INK,weight:1.5,dashArray:'2 6',fill:false,interactive:false}).addTo(map);
   lab([SCHOOL_LL[0]+SCHOOL_REACH_M/111320, SCHOOL_LL[1]],'ring reach','WEYDON REACH',104,18).addTo(map);
-  L.marker(SCHOOL_LL,{interactive:false,keyboard:false,zIndexOffset:4e5,icon:L.divIcon({className:'',html:'<div class="school"></div><div class="youlab" style="margin:-22px 0 0 -18px;width:50px">WEYDON</div>',iconSize:[12,12],iconAnchor:[6,6]})}).addTo(map);
+  L.marker(SCHOOL_LL,{interactive:false,keyboard:false,zIndexOffset:0,icon:L.divIcon({className:'',html:'<div class="school"></div><div class="youlab" style="margin:-22px 0 0 -18px;width:50px">WEYDON</div>',iconSize:[12,12],iconAnchor:[6,6]})}).addTo(map);
   L.control.scale({metric:false,imperial:true,position:'bottomleft',maxWidth:110}).addTo(map);
   const N=L.control({position:'topright'}); N.onAdd=()=>{ const d=L.DomUtil.create('div','north'); d.textContent='N'; d.setAttribute('aria-hidden','true'); return d; }; N.addTo(map);
   return map;
@@ -122,3 +122,70 @@ function toast(m,undo){ const t=document.getElementById('toast'); t.textContent=
   if(undo){ const b=document.createElement('button'); b.textContent='Undo'; b.onclick=()=>{undo();t.classList.remove('show');}; t.appendChild(b); }
   t.classList.add('show'); clearTimeout(toastT); toastT=setTimeout(()=>t.classList.remove('show'),undo?6000:2200); }
 
+
+// ---- The bar at the bottom of every page
+const ICON={homes:'<path d="M3 11 12 3l9 8M5 9.5V21h14V9.5M10 21v-6h4v6"/>',sleepers:'<path d="M3 3h18v18H3zM8 13h7v5H8z" /><path d="M8 13l3.5-3L15 13"/>',
+  barns:'<path d="M3 21V9l9-6 9 6v12zM8 21v-8h8v8M8 13l8 8M16 13l-8 8"/>',saved:'<path d="m12 3 2.7 6 6.3.7-4.7 4.3 1.3 6.4L12 17.2l-5.6 3.2 1.3-6.4L3 9.7 9.3 9z"/>'};
+const listOf=key=>{ try{ return JSON.parse(LS.getItem(key)||'[]')||[]; }catch(e){ return []; } };
+function tabBar(on){
+  let n=document.querySelector('.tabs'); if(!n){ n=document.createElement('nav'); n.className='tabs'; n.setAttribute('aria-label','Main'); document.body.appendChild(n); }
+  const saved=['ps_shortlist','ps_sleep_short','ps_barn_short'].reduce((t,key)=>t+listOf(key).length,0);
+  n.innerHTML=[['homes','Homes','index.html'],['sleepers','Sleepers','sleepers.html'],['barns','Barns','barns.html'],['saved','Saved','index.html#saved']].map(([id,name,href])=>
+    `<a href="${href}" ${id===on?'aria-current="page"':''} ${id==='saved'&&saved?`aria-label="Saved, ${saved}"`:''}><svg viewBox="0 0 24 24" aria-hidden="true">${ICON[id]}</svg>${name}${id==='saved'&&saved?`<span class="ct">${saved}</span>`:''}</a>`).join('');
+  n.onclick=e=>{ const a=e.target.closest('a'); if(a&&window.onTab&&window.onTab(a.getAttribute('href'))) e.preventDefault(); };
+}
+
+// ---- The phone's own back button or swipe closes whatever is open, instead of leaving the app.
+// Each page lists its layers, top one first: [is it open?, close it].
+let LAYERS=[], backOn=false, backSkip=false, backT=0;
+function syncBack(){ clearTimeout(backT); backT=setTimeout(()=>{ const any=LAYERS.some(l=>l[0]());
+  if(any&&!backOn){ history.pushState({layer:1},''); backOn=true; }
+  else if(!any&&backOn){ backOn=false; backSkip=true; history.back(); } },0); }
+addEventListener('popstate',()=>{ if(backSkip){ backSkip=false; syncBack(); return; } backOn=false; const l=LAYERS.find(x=>x[0]()); if(l) l[1](); syncBack(); });
+const isOpen=id=>()=>{ const e=document.getElementById(id); return !!e&&e.classList.contains('open'); };
+
+// ---- Pins never sit on top of each other. The best score keeps its number and any it covers
+// shrink to a dot. Zoom in and they open up.
+function declutter(map,ms,size,rank,keep){
+  const put=[], home=map.latLngToLayerPoint(L.latLng(HOME_LL));
+  [...ms].sort((a,b)=>keep(b)-keep(a)||rank(b)-rank(a)).forEach(m=>{ const q=map.latLngToLayerPoint(m.getLatLng()), r=size(m)/2, hit=(x,y,s,f)=>put.some(o=>Math.hypot(o[0]-x,o[1]-y)<(o[2]+s)*f);
+    let dx=0, dy=0; const gap=Math.hypot(q.x-home.x,q.y-home.y);        // step aside for the marker on your own house
+    if(gap<r+9){ const a=gap>1?Math.atan2(q.y-home.y,q.x-home.x):-Math.PI*.75; dx=Math.cos(a)*(r+9)-(q.x-home.x); dy=Math.sin(a)*(r+9)-(q.y-home.y); }
+    m.dot=!keep(m)&&hit(q.x+dx,q.y+dy,r,.94); if(m.dot) dx=dy=0; put.push([q.x+dx,q.y+dy,m.dot?5:r]);
+    m.setZIndexOffset(keep(m)?1e6:m.dot?-1e5+rank(m):rank(m)*4000);
+    const e=m.getElement&&m.getElement(), d=e&&e.querySelector('.pin'); if(d){ d.classList.toggle('dot',m.dot); d.style.transform=dx||dy?`translate(${dx.toFixed(1)}px,${dy.toFixed(1)}px)`:''; } }); }
+const PIN=30;            // big enough for a thumb, dots included
+
+// ---- Full-screen map
+function mapButtons(map,extra){
+  const c=L.control({position:'topleft'}); c.onAdd=()=>{ const d=L.DomUtil.create('div','');
+    d.innerHTML='<button type="button" class="mapbtn" id="fullbtn" aria-pressed="false">Full map</button>'+(extra||''); L.DomEvent.disableClickPropagation(d); return d; }; c.addTo(map);
+  document.getElementById('fullbtn').onclick=()=>fullMap(map); }
+function fullMap(map,on){ const b=document.body, was=b.classList.contains('mapfull'); on=on==null?!was:on; if(on===was) return;
+  const c=map.getCenter(); b.classList.toggle('mapfull',on); const f=document.getElementById('fullbtn'); f.textContent=on?'Back to list':'Full map'; f.setAttribute('aria-pressed',String(on));
+  map.invalidateSize({animate:false}); map.setView(c,map.getZoom()+(on?.5:-.5),{animate:false}); syncBack(); }
+
+// ---- A place from above, filling a wide frame, with its plot outline or a ring drawn on.
+function wideAerial(x,ring,ratio){
+  const z=18, n=2**z, fx=l=>(l+180)/360*n*256, fy=l=>{ const r=l*Math.PI/180; return (1-Math.asinh(Math.tan(r))/Math.PI)/2*n*256; };
+  let cx=fx(x.lng), cy=fy(x.lat), W=320, pts=''; ratio=ratio||1.5;
+  if(ring){ const X=ring.map(p=>fx(p[1])), Y=ring.map(p=>fy(p[0])), x0=Math.min(...X), x1=Math.max(...X), y0=Math.min(...Y), y1=Math.max(...Y);
+    cx=(x0+x1)/2; cy=(y0+y1)/2; W=Math.max(300,(x1-x0)*1.35,(y1-y0)*1.35*ratio); }
+  const H=W/ratio, l=cx-W/2, t=cy-H/2, pc=v=>v.toFixed(3)+'%'; let h='';
+  for(let a=Math.floor(l/256);a*256<l+W;a++) for(let b=Math.floor(t/256);b*256<t+H;b++)
+    h+=`<img loading="lazy" alt="" src="${tileImg(z,a,b)}" style="left:${pc((a*256-l)/W*100)};top:${pc((b*256-t)/H*100)};width:${pc(25650/W)};height:${pc(25650/H)}" onerror="this.remove()">`;
+  if(ring) pts=`<polygon points="${ring.map(p=>(fx(p[1])-l).toFixed(1)+','+(fy(p[0])-t).toFixed(1)).join(' ')}" fill="none" stroke="${RED}" stroke-width="${(W/110).toFixed(1)}"/>`;
+  else if(ring===null) pts=`<circle cx="${W/2}" cy="${H/2}" r="${W*.085}" fill="none" stroke="${RED}" stroke-width="3"/>`;
+  return `<span class="aer" style="aspect-ratio:${ratio}">${h}<svg viewBox="0 0 ${W.toFixed(1)} ${H.toFixed(1)}" preserveAspectRatio="none" aria-hidden="true">${pts}</svg></span>`; }
+
+// ---- Photos, full screen
+function openViewer(list,at){ let v=document.getElementById('viewer'); if(!v){ v=document.createElement('div'); v.id='viewer'; v.hidden=true; v.setAttribute('role','dialog'); v.setAttribute('aria-label','Photos'); document.body.appendChild(v); }
+  v.innerHTML=`<button type="button">Close</button><div class="vs">${list.map((u,i)=>`<div><img src="${esc(u)}" loading="${Math.abs(i-at)<2?'eager':'lazy'}" alt="Photo ${i+1} of ${list.length}"></div>`).join('')}</div><span class="pcount">${at+1} of ${list.length}</span>`;
+  v.hidden=false; const s=v.querySelector('.vs'); s.scrollLeft=at*s.clientWidth; s.onscroll=()=>{ v.querySelector('.pcount').textContent=Math.round(s.scrollLeft/s.clientWidth)+1+' of '+list.length; };
+  v.querySelector('button').onclick=closeViewer; v.querySelector('button').focus({preventScroll:true}); syncBack(); }
+function closeViewer(){ const v=document.getElementById('viewer'); if(v){ v.hidden=true; v.innerHTML=''; } syncBack(); }
+const viewerOpen=()=>{ const v=document.getElementById('viewer'); return !!v&&!v.hidden; };
+// A tap on a crowd of dots can't mean just one of them, so it moves in instead.
+function crowd(map,ms,m){ if(!m.dot||map.getZoom()>=17) return false; const q=map.latLngToLayerPoint(m.getLatLng());
+  if(!ms.some(o=>o!==m&&map.latLngToLayerPoint(o.getLatLng()).distanceTo(q)<24)) return false;
+  map.setView(m.getLatLng(),Math.min(17,map.getZoom()+2)); return true; }
