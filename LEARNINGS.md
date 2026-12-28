@@ -180,3 +180,12 @@ fetches from an external service. Every item here cost real debugging time.*
 - "Allowed but never built" can't be shown from records or aerial photos, so those leads earn no points and say to check.
 - Not used: Waverley's own tree map (public-sector licence), Surrey's council site (turns automated readers away; Open Council Network publishes its decisions), Land Registry's company-owned data (licence bans using it to make offers).
 - Planning records with addresses live in `private/` (Actions cache), like the certificates.
+
+## 28 Dec 2026: checking the live list by hand
+- Curchods leaves the street out ("Farnham, GU9 0RE"), so its homes looked new when Zoopla named the street. The street now comes from past sales in that postcode (`street_of`).
+- Portal alerts give a street but no postcode. They're placed on their street (`street_spot`), not at the middle of GU9, which had hidden their distance to Weydon.
+- An alert must not be matched to another agent's *sold* home at the same price: that hid a real new listing.
+- A plot under 120 m2, or with 3 or more addresses on it, isn't the home's own (`not_its_plot`).
+- Homes for over 55s are left out; a 2-bed in the same postcode is doubted and scored down. Test wording against "built over 60 years ago".
+- Leasehold takes 15% off. Barn-conversion credit only counts in the countryside.
+- GitHub's timer started 7 to 9 hours late. The daily alerts task now starts Scout; the timer is a backup and stands down if Scout has run (`due` job).
