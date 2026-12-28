@@ -1,25 +1,25 @@
 {
- "generated_at": "2026-12-27T11:20:28Z",
+ "generated_at": "2026-12-28T13:01:38Z",
  "agents": [
   {
    "key": "winkworth_farnham",
    "name": "Winkworth (Farnham)",
    "verdict": "patchy",
    "problems": [
-    "type on only 38%"
+    "type on only 40%"
    ],
-   "found": 13,
-   "for_sale": 13,
+   "found": 15,
+   "for_sale": 15,
    "expect": null,
    "unread": 0,
    "complete": {
     "price": 100,
     "beds": 100,
-    "type": 38,
+    "type": 40,
     "status": 100,
     "location": 100
    },
-   "last_ok": "2026-12-27T11:05:05Z"
+   "last_ok": "2026-12-28T12:53:51Z"
   },
   {
    "key": "grantley",
@@ -39,7 +39,27 @@
     "status": 100,
     "location": 100
    },
-   "last_ok": "2026-12-27T11:05:09Z"
+   "last_ok": "2026-12-28T12:54:43Z"
+  },
+  {
+   "key": "trueman_grundy",
+   "name": "Trueman & Grundy",
+   "verdict": "blocked",
+   "problems": [
+    "The site refused Scout"
+   ],
+   "found": 97,
+   "for_sale": 50,
+   "expect": null,
+   "unread": 0,
+   "complete": {
+    "price": 100,
+    "beds": 100,
+    "type": 100,
+    "status": 100,
+    "location": 100
+   },
+   "last_ok": "2026-12-27T11:01:19Z"
   },
   {
    "key": "warren_powell_richards",
@@ -139,15 +159,15 @@
     "status": 100,
     "location": 100
    },
-   "last_ok": "2026-12-27T11:01:19Z"
+   "last_ok": "2026-12-28T12:53:50Z"
   },
   {
    "key": "bourne",
    "name": "Bourne",
    "verdict": "good",
    "problems": [],
-   "found": 320,
-   "for_sale": 39,
+   "found": 328,
+   "for_sale": 40,
    "expect": 65,
    "unread": 0,
    "complete": {
@@ -157,7 +177,7 @@
     "status": 100,
     "location": 100
    },
-   "last_ok": "2026-12-27T11:05:57Z"
+   "last_ok": "2026-12-28T12:56:40Z"
   },
   {
    "key": "curchods",
@@ -175,7 +195,7 @@
     "status": 95,
     "location": 100
    },
-   "last_ok": "2026-12-27T11:01:19Z"
+   "last_ok": "2026-12-28T12:53:50Z"
   },
   {
    "key": "bridges",
@@ -193,25 +213,7 @@
     "status": 96,
     "location": 100
    },
-   "last_ok": "2026-12-27T11:06:38Z"
-  },
-  {
-   "key": "trueman_grundy",
-   "name": "Trueman & Grundy",
-   "verdict": "good",
-   "problems": [],
-   "found": 97,
-   "for_sale": 50,
-   "expect": null,
-   "unread": 0,
-   "complete": {
-    "price": 100,
-    "beds": 100,
-    "type": 100,
-    "status": 100,
-    "location": 100
-   },
-   "last_ok": "2026-12-27T11:01:19Z"
+   "last_ok": "2026-12-28T12:56:52Z"
   },
   {
    "key": "andrew_lodge",
@@ -229,7 +231,7 @@
     "status": 100,
     "location": 100
    },
-   "last_ok": "2026-12-27T11:01:19Z"
+   "last_ok": "2026-12-28T12:53:50Z"
   },
   {
    "key": "mackenzie_smith",
@@ -247,7 +249,7 @@
     "status": 22,
     "location": 100
    },
-   "last_ok": "2026-12-27T11:01:19Z"
+   "last_ok": "2026-12-28T12:53:50Z"
   },
   {
    "key": "strutt_parker_farnham",
@@ -265,7 +267,7 @@
     "status": 60,
     "location": 100
    },
-   "last_ok": "2026-12-27T11:05:32Z"
+   "last_ok": "2026-12-28T12:56:00Z"
   },
   {
    "key": "seymours_godalming",
@@ -283,7 +285,7 @@
     "status": 100,
     "location": 100
    },
-   "last_ok": "2026-12-27T11:01:19Z"
+   "last_ok": "2026-12-28T12:53:50Z"
   },
   {
    "key": "purplebricks",
@@ -301,7 +303,7 @@
     "status": 100,
     "location": 100
    },
-   "last_ok": "2026-12-27T11:05:55Z"
+   "last_ok": "2026-12-28T12:56:22Z"
   },
   {
    "key": "clarke_gammon",
@@ -319,7 +321,7 @@
     "status": 100,
     "location": 100
    },
-   "last_ok": "2026-12-27T11:02:32Z"
+   "last_ok": "2026-12-28T12:53:51Z"
   }
  ]
 }
