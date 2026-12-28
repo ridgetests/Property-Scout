@@ -189,4 +189,4 @@ fetches from an external service. Every item here cost real debugging time.*
 - Homes for over 55s are left out; a 2-bed in the same postcode is doubted and scored down. Test wording against "built over 60 years ago".
 - Leasehold takes 15% off. Barn-conversion credit only counts in the countryside.
 - GitHub's timer started 7 to 9 hours late. The daily alerts task now starts Scout; the timer is a backup and stands down if Scout has run (`due` job).
-- Steve doesn't want Hale, Heath End, Weybourne or Badshot Lea. Left out by map (`NORTH_SIDE`), in Homes and Sleepers, because agents just write "Farnham". Folly Hill and the roads by Farnham Park stay.
+- Steve doesn't want north Farnham: Odiham Road, Folly Hill, the park, Hale, Heath End, Weybourne or Badshot Lea. Left out by map (`NORTH_SIDE`), in Homes and Sleepers, because agents just write "Farnham".
