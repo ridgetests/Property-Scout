@@ -155,6 +155,16 @@ EXCLUDE_DISTRICTS = {"GU11", "GU12", "GU14", "GU51", "GU52"}  # Aldershot/Farnbo
 IN_AREA_OUTWARD = {"GU9", "GU10"}
 EXCLUDE_LOCALITIES = {"Hale", "Badshot Lea", "Heath End", "Weybourne"}  # out-of-area GU9/GU10 sprawl
 
+# Agents mostly write just "Farnham", so the words above miss most of these homes. This is the same area on the
+# map: Hale, Heath End, Weybourne and Badshot Lea. Steve's choice, 28 Dec 2026: leave them out, but keep
+# Folly Hill and the roads by Farnham Park (the notch in the south-west corner).
+NORTH_SIDE = [(51.2265, -0.8000), (51.2265, -0.7450), (51.2600, -0.7450), (51.2600, -0.8120), (51.2333, -0.8120), (51.2333, -0.8000)]
+
+
+def on_north_side(lat, lng):
+    return lat is not None and lng is not None and _in_polygon(lat, lng, NORTH_SIDE)
+
+
 _CAREHOME_RE = re.compile(
     r"(nursing home|care home|rest home|residential home|retirement home|"
     r"residential care|convalescent|care centre|nursing centre|nursing home|"
@@ -1382,6 +1392,9 @@ def apply_gates(props, conn=None):
             dropped_sold += 1
             continue
         if p.get("lat") is not None and not _area_ok(p["lat"], p["lng"], None if p.get("pinned") else p.get("postcode")):
+            dropped_area += 1
+            continue
+        if on_north_side(p.get("lat"), p.get("lng")) and not p.get("approx_location"):
             dropped_area += 1
             continue
         _pcd_parts = (p.get("postcode") or "").split()
