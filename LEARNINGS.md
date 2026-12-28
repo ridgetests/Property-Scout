@@ -170,3 +170,13 @@ fetches from an external service. Every item here cost real debugging time.*
 - Changes go to an outbox first, so nothing is lost with no signal. The database copy wins on reading, then the outbox is laid over it.
 - Each person's like and hide is its own entry, so two people tapping at once can't overwrite each other.
 - The service worker must never cache the shared list.
+
+## 28 Dec 2026: free public records
+- `refresh_public.py` runs after the pipeline and asks each source only when its copy is old: prices 7 days, council 7, planning 14, flood 90. A failure keeps the last copy.
+- **PlanIt's map pins are usually the middle of the postcode, not the house** (about 80% of 5,700 records). Never match them to a plot: go by address (`address_key`). A plot is only claimed once an energy certificate ties that address to a spot.
+- PlanIt can't take `search` and `select` together, and wants about 25s between big requests. A full refresh takes about 10 minutes.
+- Sales register late: a file fetched in May held only two thirds of 2025. Re-read the last three years every time.
+- Scout's energy file stops house names at 14 letters, so sales and planning keys must too, or named houses stop matching.
+- "Allowed but never built" can't be shown from records or aerial photos, so those leads earn no points and say to check.
+- Not used: Waverley's own tree map (public-sector licence), Surrey's council site (turns automated readers away; Open Council Network publishes its decisions), Land Registry's company-owned data (licence bans using it to make offers).
+- Planning records with addresses live in `private/` (Actions cache), like the certificates.

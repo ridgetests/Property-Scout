@@ -100,7 +100,7 @@ const SIGNAL_LABELS = {
   equity_residual:"Equity / residual", plot_size:"Plot size", structural:"Structural potential",
   motivation:"Probate / seller", competition:"Low competition", location:"Location / schools",
   Planning:"Planning", Potential:"Plot and room to extend", Value:"Price against similar",
-  Fit:"Close to Weydon School", Project:"A doer-upper", Edge:"Off-market or planning angle", Country:"Countryside", Feasibility:"Nearby planning", Access:"Access"
+  Fit:"Close to Weydon School", Project:"A doer-upper", Edge:"Off-market or planning angle", Country:"Countryside", Feasibility:"Nearby planning", Access:"Access", Ground:"Water and trees"
 };
 const SRC_LABEL = {auction:"AUCTION","off-market":"OFF-MKT"};
 
@@ -564,6 +564,10 @@ function keyFacts(p){
     if(p.listed_grade) cl += ` (Grade ${p.listed_grade})`;
     pv.push(`<div class="kfrow"><span>Planning</span><b>${cl}<span class="cmp">not every rule is covered, so check with the council</span></b></div>`);
   }
+  // Surface water and protected trees: only looked up where the exact house is known.
+  const g=p.ground||{}, wet=g.water, trees=g.trees;
+  if(wet) pv.push(`<div class="kfrow"><span>Surface water</span><b>${['Very low risk','Low risk','Medium risk','High risk'][wet.house]} at the house<span class="cmp">${wet.plot?wet.plot+'% of the plot is at medium or high risk. ':''}Rain that can’t drain away, from the Environment Agency’s map. <a href="https://www.gov.uk/check-long-term-flood-risk" target="_blank" rel="noopener">Check the address</a></span></b></div>`);
+  if(trees) pv.push(`<div class="kfrow"><span>Protected trees</span><b>${trees.n?'Yes, on record':trees.zone?'Yes, inside a tree order':trees.near?'Some close by':'None found'}<span class="cmp">${trees.n?`${trees.n} application${trees.n>1?'s':''} here to work on protected trees, the latest in ${trees.year}. They can limit where you build`:trees.zone?'It can limit where you build':trees.near?'Owners within about 60 m have asked to work on protected trees. Ask the council about this one':'Scout can only see trees someone has asked to work on, so ask the council'}</span></b></div>`);
   if(p.permission!=null){
     const ph = p.planning||{};
     pv.push(`<div class="kfrow"><span>Nearby decisions</span><b>${ph.decided?`${ph.approved} approved, ${ph.refused} refused`:'Few on record'}<span class="cmp">within 500 m. Not a prediction for this house</span></b></div>`);

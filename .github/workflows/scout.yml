@@ -20,14 +20,7 @@ jobs:
           python-version: "3.12"
       - name: Install dependencies
         run: pip install -r requirements.txt
-      - name: Run pipeline
-        env:
-          HOMEDATA_API_KEY: ${{ secrets.HOMEDATA_API_KEY }}
-          EPC_API_KEY: ${{ secrets.EPC_API_KEY }}
-          GMAIL_USER: ${{ secrets.GMAIL_USER }}                  # inbox kept only for Rightmove alerts
-          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
-        run: python run.py
-      - name: Energy certificates read so far (by address, so kept out of the public repo)
+      - name: Records kept by address (energy certificates, planning), so out of the public repo
         uses: actions/cache/restore@v4
         with:
           path: private
@@ -38,6 +31,17 @@ jobs:
           [ -f private/epc_seen.json.gz ] && exit 0
           mkdir -p private
           git fetch -q --depth 1 origin c3d93a678371c68e6641c23c00b34a438474eefc 2>/dev/null && git show FETCH_HEAD:epc_seen.json.gz > private/epc_seen.json.gz || rm -f private/epc_seen.json.gz
+      - name: Run pipeline
+        env:
+          HOMEDATA_API_KEY: ${{ secrets.HOMEDATA_API_KEY }}
+          EPC_API_KEY: ${{ secrets.EPC_API_KEY }}
+          GMAIL_USER: ${{ secrets.GMAIL_USER }}                  # inbox kept only for Rightmove alerts
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+        run: python run.py
+      - name: Free public records (each asked for only when Scout's copy is old; counts from the next step or run)
+        timeout-minutes: 25
+        continue-on-error: true
+        run: python refresh_public.py
       - name: Off-market ideas (certificate sweep, then the sleeping doer-uppers list)
         env:
           EPC_API_KEY: ${{ secrets.EPC_API_KEY }}
@@ -45,7 +49,7 @@ jobs:
           python sweep_epc.py
           python make_sleepers.py || echo "sleepers list skipped"
       - uses: actions/cache/save@v4
-        if: hashFiles('private/epc_seen.json.gz') != ''
+        if: always() && hashFiles('private/*.gz') != ''
         with:
           path: private
           key: epc-seen-${{ github.run_id }}-${{ github.run_attempt }}
@@ -74,6 +78,7 @@ jobs:
           git add docs/sleepers.json 2>/dev/null || true  # off-market ideas
           git add docs/photo_read.json 2>/dev/null || true  # how dated each home's photos look
           git add alert_listings.json 2>/dev/null || true  # homes from Rightmove alerts
+          git add public_state.json price_paid_region.json.gz flood_region.gz council_news.json 2>/dev/null || true  # free public records
           git commit -m "scout update" || echo "no changes"
           git push || echo "push skipped"
       - name: Upload site

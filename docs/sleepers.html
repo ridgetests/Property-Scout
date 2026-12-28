@@ -30,6 +30,7 @@
 <header><div><h1>Sleepers</h1><div class="gen">Big plots that aren’t for sale, but might be worth a letter</div></div></header>
 <nav class="views" aria-label="Show">
   <button class="pill" data-f="all" aria-pressed="true" onclick="setView('all')">All</button>
+  <button class="pill" data-f="plan" aria-pressed="false" onclick="setView('plan')">Planning</button>
   <button class="pill" data-f="short" aria-pressed="false" onclick="setView('short')">Shortlist</button>
 </nav>
 <div id="map"></div>
@@ -46,6 +47,7 @@
   <button id="hid" class="hid" onclick="restoreAll()" style="display:none"></button>
 </div>
 <div class="list" id="list"></div>
+<div id="council"></div>
 
 <div class="overlay" id="ov" onclick="closeDrawer()"></div>
 <div class="drawer" id="drawer" role="dialog" aria-label="Details"><div class="dbar"><button class="dback" onclick="closeDrawer()">‹ Back to list</button></div><div id="dc"></div></div>
@@ -65,7 +67,8 @@ const read=key=>{ try{ return JSON.parse(LS.getItem(key)||'[]')||[]; }catch(e){ 
 let SHORT=read('ps_sleep_short'), HIDDEN=read('ps_sleep_hidden');
 const el=id=>document.getElementById(id), HOME_PLOT=417;
 const find=id=>ALL.find(x=>x.id===id);
-const name=x=>x.street?'On or near '+x.street:'Plot '+x.km+' km from Weydon';
+const name=x=>x.street?'On or near '+x.street:(x.plan?'Home ':'Plot ')+x.km+' km from Weydon';
+const plotText=x=>x.plot_m2?m2(x.plot_m2):(x.plan.s==='refused'?'Refused ':'Allowed ')+x.plan.y, plotX=x=>x.plot_m2?(x.plot_m2/HOME_PLOT).toFixed(1)+'×':'';
 const m2=n=>n.toLocaleString()+' m²';
 const day=d=>d?new Date(d).toLocaleDateString('en-GB',{month:'short',year:'numeric'}):null;
 
@@ -73,16 +76,19 @@ const day=d=>d?new Date(d).toLocaleDateString('en-GB',{month:'short',year:'numer
 const newId=o=>{ if(!/^sl_/.test(o)) return o; let h=2166136261; for(const c of o) h=Math.imul(h^c.charCodeAt(0),16777619)>>>0; return 's'+h.toString(16).padStart(8,'0'); };
 if([...SHORT,...HIDDEN].some(x=>/^sl_/.test(x))){ SHORT=SHORT.map(newId); HIDDEN=HIDDEN.map(newId); LS.setItem('ps_sleep_short',JSON.stringify(SHORT)); LS.setItem('ps_sleep_hidden',JSON.stringify(HIDDEN)); }
 
+// A planning lead takes on its plot's id once Scout works out which plot it is: carry any star or hide across
+function moved(){ const to={}; ALL.forEach(x=>{ if(x.was&&x.was!==x.id) to[x.was]=x.id; }); if(![...SHORT,...HIDDEN].some(i=>to[i])) return;
+  SHORT=[...new Set(SHORT.map(i=>to[i]||i))]; HIDDEN=[...new Set(HIDDEN.map(i=>to[i]||i))]; saveLists(); }
 tabBar(PAGE);
 async function load(){
-  try{ const r=await fetch('sleepers.json',{cache:'no-store'}); if(!r.ok) throw 0; META=await r.json(); ALL=META.sleepers||[]; failed=false; }catch(e){ failed=true; }
+  try{ const r=await fetch('sleepers.json',{cache:'no-store'}); if(!r.ok) throw 0; META=await r.json(); ALL=META.sleepers||[]; failed=false; moved(); }catch(e){ failed=true; }
   if(!map&&window.L){ map=baseMap(); mapButtons(map,'<button type="button" class="mapbtn" id="abtn" aria-pressed="false" onclick="toggleAerial()">Aerial</button>'); map.on('zoomend',spread); map.on('click',()=>pick(null)); map.fitBounds(L.latLng(SCHOOL_LL).toBounds(9200));
     const mc=el('mapcard'); mc.onclick=()=>picked&&openDrawer(picked); mc.onkeydown=e=>{ if(e.key==='Enter'&&picked) openDrawer(picked); }; }
   render(); comeBack(openDrawer); const h=/^#open=(.+)/.exec(location.hash); if(h){ history.replaceState(null,'',location.pathname); openDrawer(decodeURIComponent(h[1])); }
 }
 function visible(){
-  const min=+el('mp').value, by={fit:(a,b)=>b.score-a.score,dist:(a,b)=>a.km-b.km,size:(a,b)=>b.plot_m2-a.plot_m2}[el('sort').value];
-  return ALL.filter(x=>view==='short'?SHORT.includes(x.id)||T.theirs('sleeper',x.id):!HIDDEN.includes(x.id)&&x.plot_m2>=min&&(!el('known').checked||x.checked)).sort(by);
+  const min=+el('mp').value, by={fit:(a,b)=>b.score-a.score,dist:(a,b)=>a.km-b.km,size:(a,b)=>(b.plot_m2||0)-(a.plot_m2||0)}[el('sort').value];
+  return ALL.filter(x=>view==='short'?SHORT.includes(x.id)||T.theirs('sleeper',x.id):!HIDDEN.includes(x.id)&&(view!=='plan'||x.plan)&&(x.plot_m2||(x.plan?600:0))>=min&&(!el('known').checked||x.checked)).sort(by);
 }
 let best3=new Set();
 const pinSize=(x,on)=>on?44:best3.has(x.id)?36:PIN;
@@ -93,9 +99,9 @@ function drawPins(){ best3=new Set(markers.map(m=>m.x).sort((a,b)=>b.score-a.sco
 function pick(id){
   if(!map) return; picked=id; dimLayers.forEach(l=>map.removeLayer(l)); dimLayers=[]; drawPins();
   const mc=el('mapcard'), x=id&&find(id); if(!x){ mc.hidden=true; return; }
-  dimLayers.push(L.polygon(x.ring,{color:RED,weight:2,fill:false,interactive:false}).addTo(map));
+  if(x.ring) dimLayers.push(L.polygon(x.ring,{color:RED,weight:2,fill:false,interactive:false}).addTo(map));
   mc.innerHTML=`${wideAerial(x,x.ring,1.05)}<div class="mt"><div class="mn">${esc(name(x))}</div>
-    <div class="ms">${esc(`${m2(x.plot_m2)} plot · Weydon ${x.km} km`)}</div><div class="mo">Open</div></div><div class="msc">${x.score}<small>fit, of 100</small></div>`;
+    <div class="ms">${esc(`${x.plot_m2?m2(x.plot_m2)+' plot':'Plot unknown'} · Weydon ${x.km} km`)}</div><div class="mo">Open</div></div><div class="msc">${x.score}<small>fit, of 100</small></div>`;
   mc.hidden=false; mc.setAttribute('aria-label','Open '+name(x));
 }
 const spread=()=>map&&declutter(map,markers,m=>pinSize(m.x,m.x.id===picked),m=>m.x.score,m=>+(m.x.id===picked));
@@ -105,28 +111,35 @@ function render(keep){
   el('pv').textContent=+el('mp').value<=600?'Any':m2(+el('mp').value);
   const hb=el('hid'); hb.style.display=HIDDEN.length?'block':'none'; hb.textContent='Bring back '+HIDDEN.length+' hidden';
   document.querySelector('[data-f=short]').textContent=(T.on()?'Liked':'Shortlist')+(n=>n?' '+n:'')(ALL.filter(x=>SHORT.includes(x.id)||T.theirs('sleeper',x.id)).length);
+  document.querySelector('[data-f=plan]').textContent='Planning'+(n=>n?' '+n:'')(ALL.filter(x=>x.plan&&!HIDDEN.includes(x.id)).length);
+  const c=(META.council||[]).filter(()=>view==='plan');
+  el('council').innerHTML=c.length?`<section class="sec" style="margin:0 16px"><h3>Council news</h3>${c.map(x=>`<p><a href="${esc(x.u)}" target="_blank" rel="noopener">${esc(x.what)}</a><br><span class="words">${esc(x.who)}, seen ${day(x.seen)}</span></p>`).join('')}</section>`:'';
   const v=visible(), n=v.length, shown=v.slice(0,Math.max(showing,60));
-  el('count').textContent=failed?'':(META.found>ALL.length&&view==='all'&&n===ALL.length-HIDDEN.length?'Best '+n+' of '+META.found.toLocaleString():n+(n===1?' plot':' plots'));
+  el('count').textContent=failed?'':(META.found>ALL.length&&view==='all'&&n===ALL.length-HIDDEN.length?'Best '+n+' of '+META.found.toLocaleString():n+(view==='plan'?' lead':' plot')+(n===1?'':'s'));
   if(map){ markers.forEach(m=>map.removeLayer(m)); markers=shown.map(x=>{ const m=L.marker([x.lat,x.lng],{icon:pinIcon(x,false)}).addTo(map).on('click',e=>{ L.DomEvent.stopPropagation(e); if(!crowd(map,markers,m)) pick(x.id===picked?null:x.id); }); m.x=x; return m; });
     if(picked&&!shown.some(x=>x.id===picked)) pick(null); else drawPins(); }
-  const none=view==='short'?'Nothing shortlisted yet.<br>Tap the star on any plot to keep it here.'
+  const none=view==='plan'&&!ALL.some(x=>x.plan)?'No planning leads right now.<br>Scout checks again every fortnight.':view==='short'?'Nothing shortlisted yet.<br>Tap the star on any plot to keep it here.'
     :'Nothing here with these filters.<br><button class="toolbtn" onclick="clearFilters()">Show all</button>';
   el('list').innerHTML = failed ? '<div class="empty">Couldn’t load the list. Check your connection.<br><button class="toolbtn" onclick="load()">Try again</button></div>'
     : !n ? `<div class="empty">${none}</div>`
     : v.slice(0,showing).map(card).join('')
       + (n>showing?`<button class="more" onclick="showing+=20;render(true)">Show more (${n-showing} left)</button>`:'')
-      + `<p class="sub" style="padding:8px 4px;text-align:center">A sift of public records, not a sign anyone wants to sell. All within 4.35 km of Weydon, last year’s reach for partner primaries. Homes already sold, for sale or clearly over £850k are left out where Scout can tell. Plots © HM Land Registry. Buildings and addresses © Ordnance Survey.</p>`;
+      + `<p class="sub" style="padding:8px 4px;text-align:center">A sift of public records, not a sign anyone wants to sell. All within 4.35 km of Weydon, last year’s reach for partner primaries. Homes already sold, for sale or clearly over £850k are left out where Scout can tell. Planning records from PlanIt and the councils. Flood risk © Environment Agency. Plots © HM Land Registry. Buildings and addresses © Ordnance Survey.</p>`;
 }
 function card(x){
   const s=SHORT.includes(x.id);
   return `<article class="card"><button class="open-hit" onclick="openDrawer('${x.id}')"><span class="shot">${wideAerial(x,x.ring)}${(l=>l.length?`<span class="lab">${l.map(t=>`<span>${t}</span>`).join('')}</span>`:'')(T.labels('sleeper',x.id))}<span class="stag">${x.score}</span></span>
-      <span class="cb"><span class="price">${m2(x.plot_m2)}<small>${(x.plot_m2/HOME_PLOT).toFixed(1)}× your plot</small></span>
+      <span class="cb"><span class="price">${plotText(x)}${x.plot_m2?`<small>${plotX(x)} your plot</small>`:''}</span>
         <span class="addr">${esc(name(x))}</span><span class="meta">Weydon ${x.km} km${x.checked?', records checked':''}</span>
         <span class="why">${esc((x.why||[]).slice(1,4).join('. ')||x.why[0])}.</span>${T.lastWord('sleeper',x.id)}</span></button>
     <button class="star" aria-pressed="${s}" aria-label="${s?'On your shortlist':'Shortlist'}: ${esc(name(x))}" onclick="toggleShort('${x.id}')">${s?'★':'☆'}</button>
-    <div class="cfoot"><span class="unsure">House number and owner not known</span>${view==='short'?'':`<button onclick="hide('${x.id}')" aria-label="Hide ${esc(name(x))}">Hide</button>`}</div></article>`;
+    <div class="cfoot"><span class="unsure">${x.plan?'Address is on the application':'House number and owner not known'}</span>${view==='short'?'':`<button onclick="hide('${x.id}')" aria-label="Hide ${esc(name(x))}">Hide</button>`}</div></article>`;
 }
 const maps=x=>`https://www.google.com/maps/search/?api=1&query=${x.lat},${x.lng}`;
+const homes=n=>n===1?'a home':n+' homes';
+const asked=p=>{ const what=p.r&&p.n===1?'knock down the house and build a new one':'build '+homes(p.n)+(p.r?' in place of the house':' here');
+  return p.s==='refused'?`They asked to ${what}. The council said no in ${p.y}${p.tries>1?`, and has refused ${p.tries} times in all`:''}. They may be more open to selling than most, but Scout can’t tell if they still own it. Read why it was refused before you plan any building of your own.`
+    :`They got permission in ${p.y} to ${what}. Scout found no sign on record that they started, and permission usually runs out after three years. It may still have been built, so look at the house first.`; };
 const LETTER=`Dear Owner,
 
 I hope you don’t mind me writing. My family and I live locally and are looking for a long-term home in this part of Farnham. Yours is exactly the kind of house we’d love: we aren’t developers.
@@ -141,23 +154,24 @@ Kind regards,
 function openDrawer(id){
   const x=find(id); if(!x) return; opened=id; const s=SHORT.includes(x.id);
   el('dc').innerHTML=`<div style="margin:0 -16px">${wideAerial(x,x.ring,1.2)}</div>
-    <div class="dh"><div><div class="m">${m2(x.plot_m2)}</div><h2>${esc(name(x))}</h2><div class="s">Weydon ${x.km} km in a straight line</div></div><div class="big">${x.score}<small>fit, of 100</small></div></div>
-    <div class="tiles"><div><h4>Plot</h4><b>${(x.plot_m2/HOME_PLOT).toFixed(1)}× yours</b><p>${(x.plot_m2/4046.86).toFixed(2)} acres, from the Land Registry outline</p></div>
+    <div class="dh"><div><div class="m">${plotText(x)}</div><h2>${esc(name(x))}</h2><div class="s">Weydon ${x.km} km in a straight line</div></div><div class="big">${x.score}<small>fit, of 100</small></div></div>
+    <div class="tiles"><div><h4>Plot</h4><b>${x.plot_m2?plotX(x)+' yours':'Unknown'}</b><p>${x.plot_m2?(x.plot_m2/4046.86).toFixed(2)+' acres, from the Land Registry outline':'the site plan on the application shows it'}</p></div>
       <div><h4>House footprint</h4><b>${x.house_m2?m2(x.house_m2):'Unknown'}</b><p>${x.cover!=null?x.cover+'% of the plot is built on':'not on the map'}</p></div>
       <div><h4>Records</h4><b>${x.checked?'Checked':'Not yet'}</b><p>${x.checked?'past sales and energy certificate':'Scout reads more each night'}</p></div>
       <div><h4>Likely price</h4><b>${x.priced?'May fit':'Unknown'}</b><p>${x.priced?'not clearly over £850k, going by sales nearby':'no fair guide yet'}</p></div></div>
     <section class="sec"><h3>Why this one</h3><p>${esc((x.why||[]).join('. '))}.</p></section>
+    ${x.plan?`<section class="sec"><h3>What the owner asked for</h3><p>${esc(asked(x.plan))}</p><a class="ovbtn" href="${esc(x.plan.u)}" target="_blank" rel="noopener">See the application</a></section>`:''}
     ${T.on()?T.section('sleeper',x.id):''}
-    <section class="sec"><h3>What Scout can’t see</h3><p>Which house number it is. The outline is exact. ${x.checked?'':'The street is a best guess. '}Who owns it, what state it’s in, and whether they’d ever sell.</p></section>
+    <section class="sec"><h3>What Scout can’t see</h3><p>${x.plan?(x.ring?'':'Exactly where it is: the circle marks the postcode, not the house. '):`Which house number it is. The outline is exact. ${x.checked?'':'The street is a best guess. '}`}Who owns it, what state it’s in, and whether they’d ever sell.</p></section>
     <section class="sec"><h3>What to do next</h3><ol>
-      <li>Open it in Google Maps to get the address and look at the house.</li>
+      ${x.plan?'<li>Open the application above. It has the address, the drawings and the council’s reasons.</li>':'<li>Open it in Google Maps to get the address and look at the house.</li>'}
       <li>Walk or drive past. Tired paintwork and an overgrown garden are good signs.</li>
       <li>Find the owner. The <a href="https://www.gov.uk/search-property-information-land-registry" target="_blank" rel="noopener">Land Registry</a> sells the title for a small fee.</li>
       <li>Post a short, friendly letter. Change the words below to sound like you.</li></ol>
       <pre class="letter" id="letter">${esc(LETTER)}</pre><button class="ovbtn" onclick="copyLetter()">Copy the letter</button></section>
     ${HIDDEN.includes(x.id)?'':`<button class="dismisslink" onclick="hide('${x.id}')">Not for me, hide it</button>`}
     <div class="acts"><button aria-pressed="${s}" onclick="toggleShort('${x.id}');openDrawer('${x.id}')">${s?'★ Shortlisted':'☆ Shortlist'}</button>
-      <a class="primary" href="${maps(x)}" target="_blank" rel="noopener">Google Maps</a></div>`;
+      <a class="primary" href="${x.plan&&!x.ring?esc(x.plan.u):maps(x)}" target="_blank" rel="noopener">${x.plan&&!x.ring?'Application':'Google Maps'}</a></div>`;
   const d=el('drawer'); if(!d.classList.contains('open')) d.scrollTop=0;
   el('ov').classList.add('open'); document.body.classList.add('locked'); d.classList.add('open'); syncBack();
 }

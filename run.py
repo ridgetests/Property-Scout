@@ -17,6 +17,7 @@ from __future__ import annotations
 import os, re, json, gzip, sqlite3, hashlib, time, math, html
 from datetime import date, datetime, timezone, timedelta
 from pathlib import Path
+import ground
 
 # ===========================================================================
 # CONFIG
@@ -1225,7 +1226,8 @@ def score_property(p):
     if p.get("school_km") is None:
         lo += 18 * (0.20 - fit); hi += 18 * (0.90 - fit); guess.append("Weydon distance")
     p["guesses"] = guess
-    p["score_factor"] = NO_CARS_FACTOR if no_cars else 1.0
+    wet_cut, wet_why = ground_factor(p)
+    p["score_factor"] = round((NO_CARS_FACTOR if no_cars else 1.0) * wet_cut, 3)
     p["score_range"] = [int(round(max(0, min(100, x * feas)) * p["score_factor"])) for x in (lo, hi)] if guess else None
     p["score"] = int(round(min(100, raw * feas) * p["score_factor"]))
     perm = p.get("permission")
@@ -1277,6 +1279,8 @@ def score_property(p):
         sig["Feasibility"] = {"score": round(feas * 100), "max": 100, "note": note}
     if no_cars:
         sig["Access"] = {"tag": "lowers the score", "note": f"No vehicle access, so the score is cut by {round((1 - NO_CARS_FACTOR) * 100)}%"}
+    if wet_why:
+        sig["Ground"] = {"tag": "lowers the score", "note": f"{', '.join(wet_why).capitalize()}, so the score is cut by {round((1 - wet_cut) * 100)}%"}
     if psig["tags"]:
         sig["Planning"] = {"note": " · ".join(psig["tags"]),
                            "consented": psig["consented"]}
@@ -1304,6 +1308,43 @@ def _area_ok(lat, lng, postcode=None):
     if _in_polygon(lat, lng, AREA_POLYGON):
         return True
     return _outward_only(postcode) and (postcode or "").strip().upper().split()[0] in IN_AREA_OUTWARD
+
+
+def tree_key(p):
+    """'GU9 8AA|12' when the listing gives a full postcode and a house number, else ''."""
+    m, pc = _HOUSE_NO_RE.search(_FOR_SALE_RE.sub("", p.get("address") or "")), p.get("postcode") or ""
+    return f"{pc}|{re.search(r'[0-9]+[a-z]?', m[0], re.I)[0]}".upper() if m and " " in pc else ""
+
+
+def ground_checks(p, parcel):
+    """Surface water and protected trees, only where Scout knows exactly which house it is."""
+    p.pop("ground", None)
+    if not (p.get("plot_source") in ("address", "pin") or p.get("pin_on_house") or plot_is_confirmed(p)):
+        return
+    ring = parcel["r"] if parcel else None
+    wet, trees = ground.water(p.get("lat"), p.get("lng"), ring), ground.trees(p.get("lat"), p.get("lng"), tree_key(p), ring)
+    if wet is not None or trees is not None:
+        p["ground"] = {"water": wet, "trees": trees}
+
+
+GROUND_CUTS = {3: 0.92, 2: 0.96}                 # surface water at the house: high, medium
+WET_PLOT_PCT, WET_PLOT_CUT, TREES_CUT = 25, 0.97, 0.98
+
+
+def ground_factor(p):
+    """How much surface water and protected trees take off the score, and why."""
+    g = p.get("ground") or {}
+    wet, trees = g.get("water") or {}, g.get("trees") or {}
+    f, why = GROUND_CUTS.get(wet.get("house"), 1.0), []
+    if f < 1:
+        why.append(("high" if wet["house"] == 3 else "medium") + " surface water risk at the house")
+    elif (wet.get("plot") or 0) >= WET_PLOT_PCT:
+        f = WET_PLOT_CUT
+        why.append(f"{wet['plot']}% of the plot at risk of surface water")
+    if trees.get("n") or trees.get("zone"):
+        f *= TREES_CUT
+        why.append("protected trees on record")
+    return round(f, 3), why
 
 
 def apply_gates(props, conn=None):
@@ -1391,6 +1432,7 @@ def apply_gates(props, conn=None):
             p["permission"] = perm["estimate"]
             p["permission_label"] = perm["label"]
             p["feasibility"] = max(0.4, perm["estimate"])
+        ground_checks(p, parcel if source else None)
         # A plot/footprint matched from a POSTCODE-CENTROID coordinate is only indicative
         # (it can be the enclosing parcel). Flag it - UNLESS we snapped the property onto
         # its precise UPRN coordinate, in which case the match is this dwelling's own.

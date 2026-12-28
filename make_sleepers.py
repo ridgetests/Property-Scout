@@ -11,6 +11,7 @@ is scraped: it crosses files Scout already holds.
   epc_region.json.gz         energy certificates. When it carries each certificate's UPRN, rating
                              and date (make_epc.py writes them from a fresh download), a plot is tied
                              to its exact address. Without them only the street can be guessed.
+  private/planning.json.gz   who asked to build a home near by (planning_leads.py), and council_news.json
   epc_seen.json.gz           certificates found by sweep_epc.py, newest first (optional)
 
 Writes docs/sleepers.json.   python make_sleepers.py
@@ -30,6 +31,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT))
+import ground  # noqa: E402
 OUT = ROOT / "docs" / "sleepers.json"
 
 WEYDON, REACH_KM = (51.2020, -0.8144), 4.35       # keep in step with run.py
@@ -118,8 +120,31 @@ def candidates(parcels, uprns, prints, shapes=()):
         d = round(km(WEYDON, (la, lo)), 1)
         if d > REACH_KM:
             continue
-        out.append({"uprn": u, "lat": round(la, 6), "lng": round(lo, 6), "plot_m2": p["a"], "house_m2": sizes[0] if sizes else None,
+        out.append({"plot": id(p), "uprn": u, "lat": round(la, 6), "lng": round(lo, 6), "plot_m2": p["a"], "house_m2": sizes[0] if sizes else None,
                     "buildings": len(sizes), "cover": cover, "km": d, "ring": thin(p["r"]), "homes": len(homes)})
+    return out
+
+
+def from_lead(x, certs, uprns, ug, fg, parcels, geo):
+    """Somewhere an owner asked to build a home. The planning record gives the address; the plot is only
+    known once a certificate ties that address to a spot on the map. Until then it sits at its postcode."""
+    pc = x["k"].split("|")[0]
+    u = str((certs.get(x["k"]) or {}).get("uprn") or "")
+    spot = uprns.get(u) or uprns.get(int(u) if u.isdigit() else None)
+    p = spot and min((p for p in parcels if p["b"][0] <= spot[0] <= p["b"][1] and p["b"][2] <= spot[1] <= p["b"][3] and inside(*spot, p["r"])),
+                     key=lambda p: p["a"], default=None)
+    la, lo = spot or geo.get(pc) or x["at"]
+    d = round(km(WEYDON, (la, lo)), 1)
+    if d > REACH_KM:
+        return None
+    out = {"plot": id(p) if p else None, "uprn": u if p else x["k"], "lat": round(la, 6), "lng": round(lo, 6), "plot_m2": None, "house_m2": None,
+           "buildings": 0, "cover": None, "km": d, "ring": None, "homes": 1}
+    if p:
+        if not MIN_PLOT <= p["a"] <= MAX_PLOT or sum(1 for a, b, _ in within(ug, p["b"]) if inside(a, b, p["r"])) > 3:
+            return None
+        sizes = sorted((a for a1, b1, a in within(fg, p["b"]) if inside(a1, b1, p["r"])), reverse=True)
+        out.update(plot_m2=p["a"], ring=thin(p["r"]), buildings=len(sizes), house_m2=sizes[0] if sizes else None,
+                   cover=round(100 * sum(sizes) / p["a"]) if sizes else None)
     return out
 
 
@@ -133,14 +158,18 @@ def street_guess(c, geo, streets):
 
 def evidence(c, by_uprn, sales, today):
     """What the records say about this exact home, when a certificate can be tied to it."""
-    e = by_uprn.get(str(c["uprn"]))
+    return evidence_at(by_uprn.get(str(c["uprn"])), sales)
+
+
+def evidence_at(e, sales):
+    """The same, starting from (postcode|house, certificate)."""
     if not e or "|ANNEXE" in e[0]:
         return {}
     key, cert = e
     pc, _, paon = key.partition("|")
     out = {"address": f"{paon.title()}, {pc}", "postcode": pc, "form": cert.get("form"), "floor_m2": cert.get("fa"),
            "band": (cert.get("rating") or "")[:1].upper() or None, "cert": (cert.get("date") or "")[:10] or None}
-    mine = sorted((s for s in sales.get(pc, ()) if s["n"] == paon), key=lambda s: s["d"])
+    mine = sorted((s for s in sales.get(pc, ()) if s["n"][:14].strip() == paon[:14].strip()), key=lambda s: s["d"])
     if mine:
         out["sold"], out["sold_for"] = mine[-1]["d"][:10], mine[-1]["p"]
     return out
@@ -193,12 +222,15 @@ def new_id(uprn):
     return f"s{h:08x}"
 
 
-def score(c, ev, complete, today):
+def score(c, ev, complete, today, plan=None):
     """0 to 100, with the reasons. Geometry alone can reach about 55; the records do the rest."""
-    x = c["plot_m2"] / HOME_PLOT_M2
-    pts, why, out = 38 * x / (x + 2.2), [f"Plot {x:.1f}× yours"], False
-    if c["plot_m2"] > SWEET_PLOT:
-        pts *= max(0.55, 1 - (c["plot_m2"] - SWEET_PLOT) / 9000)
+    if c["plot_m2"]:
+        x = c["plot_m2"] / HOME_PLOT_M2
+        pts, why, out = 38 * x / (x + 2.2), [f"Plot {x:.1f}× yours"], False
+        if c["plot_m2"] > SWEET_PLOT:
+            pts *= max(0.55, 1 - (c["plot_m2"] - SWEET_PLOT) / 9000)
+    else:
+        pts, why, out = 16, ["Plot not measured yet"], False   # as for a plot 1.6x his: someone thought it had room
     cover = c["cover"] if c["cover"] is not None else 15
     if cover <= 7:
         pts += 9; why.append(f"Only {cover}% built on")
@@ -209,6 +241,15 @@ def score(c, ev, complete, today):
     if c["house_m2"] and c["house_m2"] <= 110:
         pts += 5; why.append("Modest house for the plot")
     pts += 6 * (1 - c["km"] / REACH_KM)
+    if plan and plan["s"] == "refused":
+        pts += 14 if plan["r"] else 10
+        why.insert(1, f"Refused permission in {plan['y']} to " + ("replace the house" if plan["r"] and plan["n"] == 1 else "build " + ("a home" if plan["n"] == 1 else f"{plan['n']} homes")))
+    elif plan:                                           # it may have been built since, so it earns no points
+        why.insert(1, f"Allowed in {plan['y']} to " + ("replace the house" if plan["r"] and plan["n"] == 1 else "build " + ("a home" if plan["n"] == 1 else f"{plan['n']} homes")) + ". Check it wasn’t built")
+    wet = (ground.water(c["lat"], c["lng"]) if c["plot_m2"] else None) or {}
+    if wet.get("house", 0) >= 2:
+        pts -= 8 if wet["house"] == 3 else 4
+        why.append(f"{'High' if wet['house'] == 3 else 'Medium'} surface water risk at the house")
     year = today.year
     if ev:
         sold = int(ev["sold"][:4]) if ev.get("sold") else None
@@ -234,10 +275,29 @@ def score(c, ev, complete, today):
     return max(0, min(100, round(pts))), why, out
 
 
+def plans(today):
+    """Applications to build a home, by address. Nothing if the planning file isn't there."""
+    import planning_leads
+    try:
+        with gzip.open(ROOT / "private" / "planning.json.gz", "rt") as f:
+            return planning_leads.leads(json.load(f), today)
+    except (OSError, ValueError):
+        return []
+
+
+def council_news():
+    try:
+        return json.loads((ROOT / "council_news.json").read_text())
+    except (OSError, ValueError):
+        return []
+
+
 def build(today=None):
     today = today or datetime.date.today()
     certs = load("epc_region.json.gz", "certs")
     for k, v in load("private/epc_seen.json.gz", "certs").items():   # from sweep_epc.py: fresher, with UPRNs
+        pc, _, name = k.partition("|")
+        k = f"{pc}|{name[:14].strip()}"                  # the bulk file stops names at 14 letters
         certs[k] = {**certs.get(k, {}), **{a: b for a, b in v.items() if b}}
     swept = set(load("private/epc_seen.json.gz", "checked"))
     by_uprn = {str(v["uprn"]): (k, v) for k, v in certs.items() if v.get("uprn")}
@@ -265,17 +325,44 @@ def build(today=None):
             if s["t"] == "detached" and s["d"] >= f"{today.year - 8}" and s.get("s"):
                 by_street[(s["s"].title(), pc.split(" ")[0])].append(run._restate(s["p"], "detached", int(s["d"][:4])))
     rows, left_out = [], Counter()
-    for c in candidates(load("plots_waverley.json.gz", "parcels"), load("uprn_coords.json.gz", "uprns"), load("footprints_bowl.json.gz", "buildings"),
-                        load("building_polygons.json.gz", "buildings")):
-        ev = evidence(c, by_uprn, sales, today)
-        pc, street = (ev.get("postcode"), streets.get(ev.get("postcode"))) if ev else street_guess(c, geo, streets)
+    parcels, uprns, prints = load("plots_waverley.json.gz", "parcels"), load("uprn_coords.json.gz", "uprns"), load("footprints_bowl.json.gz", "buildings")
+    found = candidates(parcels, uprns, prints, load("building_polygons.json.gz", "buildings"))
+    asked, by_plot = plans(today), {}
+    ug = grid((u, c) for u, c in uprns.items() if abs(c[0] - WEYDON[0]) < 0.06 and abs(c[1] - WEYDON[1]) < 0.09)
+    fg = grid((f["a"], f["c"]) for f in prints)
+    have = {c["plot"] for c in found}
+    for x in asked:
+        c = from_lead(x, certs, uprns, ug, fg, parcels, geo)
+        if c and c["plot"] in have:
+            by_plot[c["plot"]] = x
+        elif c:
+            found.append({**c, "lead": x})
+    for c in found:
+        x = c.pop("lead", None) or by_plot.get(c["plot"])
+        c.pop("plot")
+        plan = {"s": x["state"], "y": x["year"], "n": x["homes"], "r": x["replaces"], "tries": x["tries"], "u": x["u"]} if x else None
+        if x:                                            # its address is known, so its records can be looked up
+            pc = x["k"].split("|")[0]
+            ev, street = evidence_at((x["k"], certs.get(x["k"]) or {}), sales), streets.get(pc)
+            if x["k"] not in certs and not ev.get("sold"):
+                ev = {}                                  # an address the records don't know: nothing can be read into silence
+        else:
+            ev = evidence(c, by_uprn, sales, today)
+            pc, street = (ev.get("postcode"), streets.get(ev.get("postcode"))) if ev else street_guess(c, geo, streets)
         # "No certificate" only means something where every certificate there has been looked at.
-        pts, why, drop = score(c, ev, whole or pc in swept, today)
+        pts, why, drop = score(c, ev, whole or pc in swept, today, plan)
+        if plan and (ev.get("sold") or "") > x["d"]:
+            left_out["sold since they asked to build"] += 1
+            if not c["plot_m2"]:
+                continue
+            plan, (pts, why, drop) = None, score(c, ev, whole or pc in swept, today)
+        if plan and plan["s"] == "allowed" and (ev.get("cert") or "") > x["d"] and (ev.get("band") or "Z") in "AB":
+            continue                                         # a new home's certificate: it was built
         if drop:
             continue
         ring = c.pop("ring")
-        la, lo = [p[0] for p in ring], [p[1] for p in ring]
-        if any(inside(a, b, ring) for a, b, _ in within(market, [min(la), max(la), min(lo), max(lo)])):
+        la, lo = [p[0] for p in ring or ()], [p[1] for p in ring or ()]
+        if ring and any(inside(a, b, ring) for a, b, _ in within(market, [min(la), max(la), min(lo), max(lo)])):
             left_out["sold or on the market"] += 1
             continue
         est = worth(ev, pc, street, by_street, run)
@@ -284,10 +371,11 @@ def build(today=None):
             continue
         # This file is public. The address, its records and any sign of a sale stay out of it.
         rows.append({"id": new_id(c.pop("uprn")), **c, "score": pts, "why": why, "street": street,
-                     "checked": bool(ev), "priced": bool(est), "ring": ring})
+                     "checked": bool(ev), "priced": bool(est), "ring": ring, **({"plan": plan, "was": new_id(x["k"])} if plan else {})})
     rows.sort(key=lambda r: -r["score"])
     out = {"generated": today.isoformat(), "school": {"at": list(WEYDON), "reach_km": REACH_KM}, "found": len(rows),
-           "exact": sum(1 for r in rows[:KEEP] if r["checked"]), "left_out": dict(left_out), "sleepers": rows[:KEEP]}
+           "exact": sum(1 for r in rows[:KEEP] if r["checked"]), "left_out": dict(left_out),
+           "sleepers": rows[:KEEP] + [r for r in rows[KEEP:] if r.get("plan")], "council": council_news()}
     return out
 
 
