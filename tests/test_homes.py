@@ -42,6 +42,9 @@ wording = {"bungalow, available to the over 55s, situated": True, "exclusively f
 check("homes for over 55s, by their adverts", {t: rec(desc=t)["aged"] for t in wording}, wording)
 check("raw database text is tidied out of quotes", rec(facts={"said": {"leasehold": 'NO ONWARD CHAIN";i:1;s:57:"Leasehold property'}})["said"], {"leasehold": "NO ONWARD CHAIN. Leasehold property"})
 
+spots = {"Upper Hale Road": (51.2329, -0.7926), "Beck Gardens": (51.2339, -0.8050), "Whitmore Green": (51.2300, -0.7836), "Badshot Lea": (51.2278, -0.7615),
+         "Farnham Park Close": (51.2321, -0.8022), "Armsworth Way, Folly Hill": (51.2286, -0.8087), "Ennerdale Grove": (51.2325, -0.8087), "St James Avenue": (51.2199, -0.7897), "Weydon": run.WEYDON}
+check("Hale and its neighbours are left out by map; Folly Hill and the park stay", [n for n, at in spots.items() if run.on_north_side(*at)], list(spots)[:4])
 at = {"lat": 51.2, "lng": -0.8, "pinned": True}
 names = lambda homes: [p["beds"] for p in run.apply_gates([{**p, **at, "enrichment": {"market": {"status": "For Sale"}}} for p in homes])]
 bung = lambda beds, desc="": rec(address="Avon Road, GU9", postcode="GU9 8PG", type="Detached bungalow", beds=beds, desc=desc)

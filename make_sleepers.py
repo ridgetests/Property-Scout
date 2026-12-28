@@ -338,6 +338,9 @@ def build(today=None):
         elif c:
             found.append({**c, "lead": x})
     for c in found:
+        if run.on_north_side(c["lat"], c["lng"]):
+            left_out["north side of Farnham"] += 1
+            continue
         x = c.pop("lead", None) or by_plot.get(c["plot"])
         c.pop("plot")
         plan = {"s": x["state"], "y": x["year"], "n": x["homes"], "r": x["replaces"], "tries": x["tries"], "u": x["u"]} if x else None
