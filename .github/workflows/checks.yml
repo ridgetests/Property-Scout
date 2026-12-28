@@ -21,3 +21,4 @@ jobs:
       - run: python tests/test_sleepers.py
       - run: python tests/test_weydon.py
       - run: python tests/test_public.py
+      - run: python tests/test_homes.py

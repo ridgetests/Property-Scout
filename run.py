@@ -16,6 +16,7 @@ days-on-market), but NO uprn, NO coordinates, NO description. So:
 from __future__ import annotations
 import os, re, json, gzip, sqlite3, hashlib, time, math, html
 from datetime import date, datetime, timezone, timedelta
+from collections import Counter
 from pathlib import Path
 import ground
 
@@ -130,7 +131,10 @@ HOME_FOOTPRINT_M2 = 72                   # home ground-floor footprint (m2) = 14
 # partner primary (Steve's is), and it moves a little each year. Check the year's figure.
 WEYDON = (51.2020, -0.8144)              # the school's main buildings, Weydon Lane
 WEYDON_REACH_KM = 4.35
+RURAL_SETTING = 120                      # plots within about 380 m: fewer than this and it's countryside
 NO_CARS_FACTOR = 0.85                    # a home with no vehicle access keeps this share of its score
+LEASEHOLD_FACTOR = 0.85                  # you'd need the freeholder's say-so to extend, and the land isn't yours
+MAYBE_AGED_FACTOR = 0.5                  # likely only for over 55s, but not certain
 HOME_PLOT_M2 = 417                       # home plot (m2) in the same Land Registry layer used to
                                          # measure every candidate, so comparisons are like for like
 HOME_PLOT_OUTLINE = [[-6.98, 18.9], [-2.09, 7.78], [-1.4, 6.67], [-0.7, 5.56], [0.7, 3.34], [16.05, -11.12], [8.37, -18.9], [2.09, -13.34], [-3.49, -8.9], [-3.49, -7.78], [-11.16, 2.22], [-12.56, 4.45], [-13.26, 5.56], [-13.95, 6.67], [-14.65, 6.67], [-16.05, 8.9]]  # plot shape, centred metres
@@ -548,7 +552,7 @@ def build_reasons(p):
     elif t == "bungalow":
         out.append("Bungalow — extend / remodel")
     elif t == "cottage":
-        out.append("Period cottage — doer-upper")
+        out.append("Period cottage")
     if "sold_as_seen" in flags:
         out.append("Sold as seen — renovation")
     if "cash_buyers_only" in flags:
@@ -983,7 +987,8 @@ def planning_signals(p, planning=None):
     consented = bool(_CONSENTED_RE.search(text))
     # the whole page beats the opening lines, which some agents fill with a slogan
     opportunity = "could extend" in (p.get("plus") or []) or bool(_OPPORTUNITY_RE.search(text))
-    agri = bool(_AGRI_RE.search(text))
+    # A town-centre cottage near an approved barn is no barn: only count it where homes are thin on the ground.
+    agri = bool(_AGRI_RE.search(text)) and (p.get("setting") is None or p["setting"] <= RURAL_SETTING or p.get("property_type") in ("barn", "farm"))
     # Class-Q precedent nearby: barn/agri conversions actually approved in this locality,
     # read from the PlanIt records we already hold (no extra request).
     classq = bool((planning or p.get("planning") or {}).get("classq_approved"))
@@ -1026,6 +1031,21 @@ def plot_is_confirmed(p):
         return bool(p["plot_source"])
     addr = _FOR_SALE_RE.sub("", p.get("address") or "")
     return bool(p.get("precise_location")) and bool(_HOUSE_NO_RE.search(addr))
+
+
+SHARED_PLOT = 3                          # this many addresses on one plot: a block, a close or a scheme
+SMALLEST_PLOT_M2 = 120                   # a detached home can't stand on less, so it's a sliver of garden or verge
+
+
+def not_its_plot(p, parcel):
+    """Why the plot on the map can't be this home's own, or ''."""
+    if parcel["a"] < SMALLEST_PLOT_M2:
+        return "too small for a house"
+    b, pts = parcel["b"], _address_grid()
+    n = sum(b[0] <= la <= b[1] and b[2] <= lo <= b[3] and _pip(la, lo, parcel["r"])
+            for i in range(math.floor(b[0] / 0.001), math.floor(b[1] / 0.001) + 1)
+            for j in range(math.floor(b[2] / 0.001), math.floor(b[3] / 0.001) + 1) for la, lo in pts.get((i, j), ()))
+    return f"shared by {n} addresses" if n >= SHARED_PLOT else ""
 
 
 def own_plot(p, parcel):
@@ -1227,7 +1247,9 @@ def score_property(p):
         lo += 18 * (0.20 - fit); hi += 18 * (0.90 - fit); guess.append("Weydon distance")
     p["guesses"] = guess
     wet_cut, wet_why = ground_factor(p)
-    p["score_factor"] = round((NO_CARS_FACTOR if no_cars else 1.0) * wet_cut, 3)
+    limits = [(f, why) for word, f, why in (("leasehold", LEASEHOLD_FACTOR, "Leasehold"), ("may be over 55s only", MAYBE_AGED_FACTOR, "It may be for over 55s only"))
+              if word in (p.get("watch") or [])]
+    p["score_factor"] = round((NO_CARS_FACTOR if no_cars else 1.0) * wet_cut * math.prod(f for f, _ in limits), 3)
     p["score_range"] = [int(round(max(0, min(100, x * feas)) * p["score_factor"])) for x in (lo, hi)] if guess else None
     p["score"] = int(round(min(100, raw * feas) * p["score_factor"]))
     perm = p.get("permission")
@@ -1279,6 +1301,8 @@ def score_property(p):
         sig["Feasibility"] = {"score": round(feas * 100), "max": 100, "note": note}
     if no_cars:
         sig["Access"] = {"tag": "lowers the score", "note": f"No vehicle access, so the score is cut by {round((1 - NO_CARS_FACTOR) * 100)}%"}
+    if limits:
+        sig["Limits"] = {"tag": "lowers the score", "note": ". ".join(f"{why}, so the score is cut by {round((1 - f) * 100)}%" for f, why in limits)}
     if wet_why:
         sig["Ground"] = {"tag": "lowers the score", "note": f"{', '.join(wet_why).capitalize()}, so the score is cut by {round((1 - wet_cut) * 100)}%"}
     if psig["tags"]:
@@ -1350,7 +1374,9 @@ def ground_factor(p):
 def apply_gates(props, conn=None):
     """Stamp plot size; apply detached + plot-size hard gates (keep unverified plots)."""
     out = []
-    dropped_type = dropped_plot = dropped_area = dropped_offthesis = dropped_sold = 0
+    dropped_type = dropped_plot = dropped_area = dropped_offthesis = dropped_sold = dropped_aged = 0
+    # another agent's advert in the same postcode can say what this one leaves out
+    aged = {p.get("postcode") for p in props if p.get("aged") and " " in (p.get("postcode") or "")}
     for p in props:
         if ((p.get("enrichment") or {}).get("market") or {}).get("status") in UNAVAILABLE:
             dropped_sold += 1
@@ -1368,6 +1394,14 @@ def apply_gates(props, conn=None):
         if _is_carehome(_txt) or _is_excluded_locality(_txt) or _is_known_carehome(p.get("postcode")):
             dropped_area += 1
             continue
+        if not p.get("price") and not p.get("price_poa") and not p.get("is_probate"):
+            dropped_offthesis += 1                       # its page hasn't been read yet: wait for a price
+            continue
+        if p.get("aged"):
+            dropped_aged += 1
+            continue
+        if p.get("postcode") in aged and (p.get("beds") or 9) <= 2 and "may be over 55s only" not in (p.get("watch") or []):
+            p["watch"] = (p.get("watch") or []) + ["may be over 55s only"]
         if DETACHED_ONLY and (_excluded_type(p.get("property_type")) or _addr_is_flat(p.get("address"))):
             dropped_type += 1
             continue
@@ -1382,7 +1416,9 @@ def apply_gates(props, conn=None):
         lat, lng = p.get("lat"), p.get("lng")
         # An approximate (outward-code) location sits at the district centroid, so a parcel
         # lookup there is meaningless -- skip it and let the plot show as unverified.
-        parcel = None if p.get("approx_location") else parcel_for(lat, lng)
+        parcel = None if p.get("approx_location") or p.get("street_located") else parcel_for(lat, lng)
+        if parcel and not p.get("plot_stated") and not_its_plot(p, parcel):
+            parcel = None
         area = parcel["a"] if parcel else None
         # Sanity: a postcode-centroid coordinate often lands inside a big ENCLOSING parcel
         # (a whole estate/field) rather than the property's own plot. Publishing that as
@@ -1420,7 +1456,7 @@ def apply_gates(props, conn=None):
                 _t = (p.get("property_type") or "").lower()
                 _storeys = 1 if any(k in _t for k in ("bungalow", "single storey", "single-storey")) else 2
                 p["floor_area_est_m2"] = round(fb["main_m2"] * _storeys * 0.9)
-        con = fetch_constraints(lat, lng, conn)
+        con = {} if p.get("approx_location") else fetch_constraints(lat, lng, conn)   # not at the middle of a district
         if con:
             p["constraints"] = con["list"]
             if con.get("grade"):
@@ -1443,6 +1479,8 @@ def apply_gates(props, conn=None):
         p["setting"] = _local_density(lat, lng)
         score_property(p)
         out.append(p)
+    if dropped_aged:
+        print(f"- gates: {dropped_aged} for over 55s only")
     if dropped_type or dropped_plot or dropped_area or dropped_offthesis or dropped_sold:
         print(f"- gates: {dropped_sold} already sold, dropped {dropped_area} out-of-area, {dropped_type} non-detached, "
               f"{dropped_offthesis} over £{SEARCH['max_price']//1000}k / under {SEARCH['min_beds']} bed, "
@@ -3251,6 +3289,43 @@ def full_postcode_for(address, outward):
     return hits.pop() if len(hits) == 1 else ""
 
 
+STREET_SPREAD_KM = 1.0                   # a longer road than this can't stand in for one home
+
+
+def street_postcodes(p):
+    """Every postcode on the home's street, from past sales, for a home given only as 'North Avenue, GU9'."""
+    outward, street = (p.get("postcode") or "").strip().upper(), _norm_addr(re.sub(r"^\s*\d+[A-Za-z]?\s+", "", (p.get("address") or "").split(",")[0]))
+    return sorted({r["pc"] for r in _sales_by_district().get(outward, []) if street and _norm_addr(r.get("s")) == street})
+
+
+def street_spot(pcs, coords):
+    """The middle of a street, if the street is short enough for that to mean something."""
+    at = [coords[pc] for pc in pcs if coords.get(pc)]
+    if not at or max(_metres(a, b) for a in at for b in at) > STREET_SPREAD_KM * 1000:
+        return None
+    return sum(a[0] for a in at) / len(at), sum(a[1] for a in at) / len(at)
+
+
+_STREETS: dict = {}
+
+
+def street_of(postcode):
+    """The street a full postcode sits on, from past sales; '' unless nearly all of them agree."""
+    if postcode not in _STREETS:
+        n = Counter(_s for r in _sales_by_district().get((postcode or "").split(" ")[0], []) if r["pc"] == postcode and (_s := (r.get("s") or "").strip()))
+        top = n.most_common(1)
+        _STREETS[postcode] = top[0][0].title().replace("'S", "'s") if top and top[0][1] >= 3 and top[0][1] >= 0.8 * sum(n.values()) else ""
+    return _STREETS[postcode]
+
+
+# Homes only older buyers may live in. The wording is taken from real adverts, Dec 2026.
+_AGED_RE = re.compile(r"\bover[- ]?(?:the )?(?:age of )?[\u2018']?(?:55|60)[\u2019']?s\b|\bover[- ](?:the age of )?(?:55|60)[- ](?:only|development|complex|scheme|community)"
+                      r"|\b(?:aged|age of) (?:over )?(?:55|60)\b|\b(?:55|60)(?:\s?\+| (?:years )?(?:and|or) over| plus\b)"
+                      r"|retirement (?:bungalow|property|home|development|village|flat|apartment|complex|living)", re.I)
+_LEFTOVER_RE = re.compile(r'";(?:i:\d+;)?s:\d+:"')     # one agent's page carries raw database text
+_TOWN_ONLY = {"farnham", "godalming", "haslemere", "hindhead", "bordon", "alton", "guildford"}
+
+
 UNAVAILABLE = {"Withdrawn", "Sold", "Sold STC", "Sale Agreed", "Let Agreed", "To Let"}
 
 
@@ -3277,6 +3352,8 @@ def agent_to_property(rec):
         return None
     if _outward_only(postcode):
         postcode = full_postcode_for(_FOR_SALE_RE.sub("", addr), postcode) or postcode
+    if addr.split(",")[0].strip().lower() in _TOWN_ONLY and street_of(postcode):
+        addr = f"{street_of(postcode)}, {addr}"         # the agent leaves the street out; its postcode has only one
     link = rec.get("link") or ""
     price = int(rec.get("price") or 0)
     t = html.unescape((rec.get("type") or "")).lower()
@@ -3310,7 +3387,9 @@ def agent_to_property(rec):
         "street": addr.split(",")[0].strip() if addr else "",
         "lat": rec.get("lat"), "lng": rec.get("lng"), "pinned": rec.get("lat") is not None, "agent_floor_m2": rec.get("floor_m2"),
         "plot_stated": facts.get("plot_m2"), "tenure": facts.get("tenure"), "built": facts.get("built"),
-        "watch": facts.get("watch") or [], "plus": facts.get("plus") or [], "said": facts.get("said") or {},
+        "watch": facts.get("watch") or [], "plus": facts.get("plus") or [],
+        "said": {k: _LEFTOVER_RE.sub(". ", v) if isinstance(v, str) else v for k, v in (facts.get("said") or {}).items()},
+        "aged": bool(_AGED_RE.search(f"{rec.get('desc') or ''} {facts.get('said') or ''}")),
         "facts_read": bool(facts),
         "property_type": ptype, "beds": int(rec.get("beds") or 0), "price": price,
         "price_poa": price_poa,
@@ -3430,7 +3509,10 @@ def drop_known_alerts(alerts, others):
 
     def same(a, b):
         x, y = a.get("price") or 0, b.get("price") or 0
-        return x == y or ((a["source"].get("agent") == (b.get("source") or {}).get("agent")) and abs(x - y) <= 0.15 * max(x, y))
+        ours = a["source"].get("agent") == (b.get("source") or {}).get("agent")
+        if not ours and ((b.get("enrichment") or {}).get("market") or {}).get("status") in UNAVAILABLE:
+            return False                      # another agent's sold home at the same price is a neighbour
+        return x == y or (ours and abs(x - y) <= 0.15 * max(x, y))
     return [a for a in alerts if not any(same(a, b) for b in known.get(key(a), []))]
 
 
@@ -3518,6 +3600,9 @@ def main():
     cache = load_geocache(conn)
     need = sorted({p["postcode"] for p in props if p["postcode"] and (p.get("lat") is None or p.get("pinned"))
                    and p["postcode"] not in cache})
+    # portal alerts give a street but no postcode: find the street itself, not the middle of the district
+    on_street = {p["id"]: street_postcodes(p) for p in props if p.get("lat") is None and _outward_only(p.get("postcode"))}
+    need = sorted({*need, *(pc for pcs in on_street.values() for pc in pcs if pc not in cache)})
     fresh = geocode(need) if need else {}
     save_geocache(conn, fresh)
     coords = {**cache, **fresh}
@@ -3532,7 +3617,9 @@ def main():
                 p["pin_on_house"] = pin_on_house(p["lat"], p["lng"], at, (p.get("source") or {}).get("agent"))
         if p.get("lat") is not None:
             continue                      # Rightmove gives precise coords -- never overwrite
-        ll = coords.get(p["postcode"]) or _MOCK_COORDS.get(p["postcode"])
+        spot = street_spot(on_street.get(p["id"]) or [], coords)
+        p["street_located"] = bool(spot)
+        ll = spot or coords.get(p["postcode"]) or _MOCK_COORDS.get(p["postcode"])
         if ll:
             p["lat"], p["lng"] = ll
     have = sum(1 for p in props if p["lat"] is not None)
@@ -3550,7 +3637,7 @@ def main():
         # binning every Andrew Lodge listing via the plot-size gate).
         # A map pin from the agent is not a guess, so those homes get a true distance.
         if _outward_only(p.get("postcode")) and not p.get("pinned"):
-            p["approx_location"] = True
+            p["approx_location"] = not p.get("street_located")
             fl = p.setdefault("flags", [])
             if "approx-location" not in fl:
                 fl.append("approx-location")

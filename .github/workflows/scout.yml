@@ -4,6 +4,7 @@ on:
     - cron: "0 4 * * *"
   workflow_dispatch:
 permissions:
+  actions: read
   contents: write
   pages: write
   id-token: write
@@ -11,7 +12,27 @@ concurrency:
   group: pages
   cancel-in-progress: false
 jobs:
+  # The daily alerts task starts Scout at about 8:40. GitHub's own timer, often hours late, is only the backup:
+  # it stands down if Scout has already published today, or is at work now.
+  due:
+    runs-on: ubuntu-latest
+    outputs:
+      go: ${{ steps.look.outputs.go }}
+    steps:
+      - id: look
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          go=yes
+          if [ "$GITHUB_EVENT_NAME" = schedule ]; then
+            n=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/scout.yml/runs?event=workflow_dispatch&created=>=$(date -u +%F)" \
+                --jq '[.workflow_runs[] | select(.conclusion == "success" or .status != "completed")] | length' || echo 0)
+            [ "${n:-0}" -gt 0 ] && go=no
+          fi
+          echo "go=$go" | tee -a "$GITHUB_OUTPUT"
   run:
+    needs: due
+    if: needs.due.outputs.go == 'yes'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4

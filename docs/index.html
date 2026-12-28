@@ -100,7 +100,7 @@ const SIGNAL_LABELS = {
   equity_residual:"Equity / residual", plot_size:"Plot size", structural:"Structural potential",
   motivation:"Probate / seller", competition:"Low competition", location:"Location / schools",
   Planning:"Planning", Potential:"Plot and room to extend", Value:"Price against similar",
-  Fit:"Close to Weydon School", Project:"A doer-upper", Edge:"Off-market or planning angle", Country:"Countryside", Feasibility:"Nearby planning", Access:"Access", Ground:"Water and trees"
+  Fit:"Close to Weydon School", Project:"A doer-upper", Edge:"Off-market or planning angle", Country:"Countryside", Feasibility:"Nearby planning", Access:"Access", Ground:"Water and trees", Limits:"Who can buy it"
 };
 const SRC_LABEL = {auction:"AUCTION","off-market":"OFF-MKT"};
 
@@ -636,7 +636,7 @@ function openDrawer(id){
     ${tiles(p)}
     <div class="next"><b>What to do next</b><p>${nextStep(p)}</p></div>
     <section class="sec"><h3>Why this one</h3><p>${esc(whyBits(p).join('. ')||'Nothing stands out yet')}.</p></section>
-    ${bad.length?`<section class="sec"><h3>Watch out for</h3>${bad.map(w=>`<p class="watch">${esc(w.charAt(0).toUpperCase()+w.slice(1))}</p>${said[w]?quote(said[w]):''}`).join('')}</section>`:''}
+    ${bad.length?`<section class="sec"><h3>Watch out for</h3>${bad.map(w=>`<p class="watch">${esc(w.charAt(0).toUpperCase()+w.slice(1))}</p>${said[w]?quote(said[w]):w==='may be over 55s only'?'<p class="words">Another home in the same postcode was advertised for over 55s. Ask the agent before you go further.</p>':''}`).join('')}</section>`:''}
     ${work||look?`<section class="sec"><h3>The work it needs</h3>${work?quote(said['needs work']):''}
       ${look?`<p>The photos: ${{dated:'looks dated',mixed:'some of it looks dated',modern:'looks modern'}[look.look]}${(look.rooms||[]).length?', '+look.rooms.join(' and ')+' especially':''}.</p><p class="words">A computer’s first impression from ${look.n} indoor photos. It sees decor, not damp, wiring or structure.</p>`:''}</section>`:''}
     ${p.is_probate?`<section class="sec"><h3>Writing to the executor</h3>${kf.contact||'<p>Their details are in the public notice. Use the button below to open it.</p>'}<p class="words">Change the words to sound like you.</p><pre class="letter">${esc(PROBATE_LETTER)}</pre><button class="ovbtn" onclick="copyText(PROBATE_LETTER)">Copy the letter</button></section>`:kf.contact?`<section class="sec"><h3>Contact</h3>${kf.contact}</section>`:''}
