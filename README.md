@@ -59,7 +59,8 @@ files, queried offline. `run.py` reads these from the repo root:
 |---|---|---|---|
 | `plots_waverley.json.gz` | INSPIRE parcel boundaries (plot sizes) | HM Land Registry INSPIRE | yes |
 | `footprints_bowl.json.gz` | building footprints | OS OpenMap Local | yes |
-| `price_paid_region.json.gz` | sold prices (~95k sales) | HM Land Registry Price Paid | yes |
+| `price_paid_region.json.gz` | sold prices (~100k sales) | HM Land Registry Price Paid | yes, refreshed by `refresh_public.py` |
+| `flood_region.gz` | surface water risk, 3.4 m cells | Environment Agency | yes, refreshed by `refresh_public.py` |
 | `epc_region.json.gz` | bulk EPC certs for size-matched comps | EPC register | optional |
 | `uprn_coords.json.gz` | UPRN → precise coordinate | OS Open UPRN | optional |
 

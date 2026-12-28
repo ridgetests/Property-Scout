@@ -100,9 +100,10 @@ except ImportError:
 
 import json  # noqa: E402
 pub = json.load(open(os.path.join(ROOT, "docs", "sleepers.json")))["sleepers"]
-allowed = {"id", "lat", "lng", "plot_m2", "house_m2", "buildings", "cover", "km", "homes", "score", "why", "street", "checked", "priced", "ring"}
+allowed = {"id", "lat", "lng", "plot_m2", "house_m2", "buildings", "cover", "km", "homes", "score", "why", "street", "checked", "priced", "ring", "plan", "was"}
 check("the public file holds no address, record or sign of a sale", (set().union(*pub) - allowed, [w for x in pub for w in x["why"] if "market" in w or "certificate, so it" in w or "Last sold" in w],
                                                                     [x["id"] for x in pub if x["id"].startswith("sl_")]), (set(), [], []))
+check("nor any postcode or house from a planning record", [x["id"] for x in pub if __import__("re").search(r"\bGU\d", json.dumps({k: v for k, v in x.items() if k != "plan"})) or set(x.get("plan") or {}) - {"s", "y", "n", "r", "tries", "u"}], [])
 git_kept = os.popen(f"git -C {ROOT} ls-files private epc_seen.json.gz").read().strip()
 check("certificates by address aren't committed", git_kept, "")
 

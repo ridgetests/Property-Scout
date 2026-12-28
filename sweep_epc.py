@@ -84,6 +84,10 @@ def main():
         pc, _ = M.street_guess(c, near, {})
         if pc:
             want[pc] += 1
+    for x in M.plans(datetime.date.today()):              # a certificate is what ties a planning lead to its plot
+        pc = x["k"].split("|")[0]
+        if pc in want:
+            want[pc] += 100
     seen, today, done = load_seen(), datetime.date.today().isoformat(), 0
     for pc in order(want, seen["checked"], BUDGET):
         if run._dead("epc"):
