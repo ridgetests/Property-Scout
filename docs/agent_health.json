@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-28T13:01:38Z",
+ "generated_at": "2026-12-29T08:49:57Z",
  "agents": [
   {
    "key": "winkworth_farnham",
@@ -19,7 +19,7 @@
     "status": 100,
     "location": 100
    },
-   "last_ok": "2026-12-28T12:53:51Z"
+   "last_ok": "2026-12-29T08:42:13Z"
   },
   {
    "key": "grantley",
@@ -39,7 +39,7 @@
     "status": 100,
     "location": 100
    },
-   "last_ok": "2026-12-28T12:54:43Z"
+   "last_ok": "2026-12-29T08:42:55Z"
   },
   {
    "key": "trueman_grundy",
@@ -159,15 +159,15 @@
     "status": 100,
     "location": 100
    },
-   "last_ok": "2026-12-28T12:53:50Z"
+   "last_ok": "2026-12-29T08:42:02Z"
   },
   {
    "key": "bourne",
    "name": "Bourne",
    "verdict": "good",
    "problems": [],
-   "found": 328,
-   "for_sale": 40,
+   "found": 338,
+   "for_sale": 41,
    "expect": 65,
    "unread": 0,
    "complete": {
@@ -177,7 +177,7 @@
     "status": 100,
     "location": 100
    },
-   "last_ok": "2026-12-28T12:56:40Z"
+   "last_ok": "2026-12-29T08:45:07Z"
   },
   {
    "key": "curchods",
@@ -195,7 +195,7 @@
     "status": 95,
     "location": 100
    },
-   "last_ok": "2026-12-28T12:53:50Z"
+   "last_ok": "2026-12-29T08:42:02Z"
   },
   {
    "key": "bridges",
@@ -213,7 +213,7 @@
     "status": 96,
     "location": 100
    },
-   "last_ok": "2026-12-28T12:56:52Z"
+   "last_ok": "2026-12-29T08:45:17Z"
   },
   {
    "key": "andrew_lodge",
@@ -231,7 +231,7 @@
     "status": 100,
     "location": 100
    },
-   "last_ok": "2026-12-28T12:53:50Z"
+   "last_ok": "2026-12-29T08:42:02Z"
   },
   {
    "key": "mackenzie_smith",
@@ -249,7 +249,7 @@
     "status": 22,
     "location": 100
    },
-   "last_ok": "2026-12-28T12:53:50Z"
+   "last_ok": "2026-12-29T08:42:02Z"
   },
   {
    "key": "strutt_parker_farnham",
@@ -267,7 +267,7 @@
     "status": 60,
     "location": 100
    },
-   "last_ok": "2026-12-28T12:56:00Z"
+   "last_ok": "2026-12-29T08:44:46Z"
   },
   {
    "key": "seymours_godalming",
@@ -285,7 +285,7 @@
     "status": 100,
     "location": 100
    },
-   "last_ok": "2026-12-28T12:53:50Z"
+   "last_ok": "2026-12-29T08:42:02Z"
   },
   {
    "key": "purplebricks",
@@ -303,7 +303,7 @@
     "status": 100,
     "location": 100
    },
-   "last_ok": "2026-12-28T12:56:22Z"
+   "last_ok": "2026-12-29T08:44:52Z"
   },
   {
    "key": "clarke_gammon",
@@ -321,7 +321,7 @@
     "status": 100,
     "location": 100
    },
-   "last_ok": "2026-12-28T12:53:51Z"
+   "last_ok": "2026-12-29T08:42:02Z"
   }
  ]
 }
