@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-29T08:50:32.311028+00:00",
+  "generated_at": "2026-12-30T09:04:18.089826+00:00",
   "count": 49,
   "home_floor_m2": 144,
   "home_footprint_m2": 72,
@@ -665,8 +665,8 @@
         "has_floorplan": false,
         "thumb_url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/17/43792/65229"
       },
-      "first_seen": "2026-12-29",
-      "last_seen": "2026-12-29",
+      "first_seen": "2026-12-30",
+      "last_seen": "2026-12-30",
       "days_on_market": 0,
       "plot_m2": 3605,
       "plot_source": null,
@@ -845,8 +845,8 @@
         "has_floorplan": false,
         "thumb_url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/17/43743/65222"
       },
-      "first_seen": "2026-12-29",
-      "last_seen": "2026-12-29",
+      "first_seen": "2026-12-30",
+      "last_seen": "2026-12-30",
       "days_on_market": 0,
       "plot_m2": null,
       "plot_source": null,
@@ -1019,8 +1019,8 @@
         "has_floorplan": false,
         "thumb_url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/17/43753/65244"
       },
-      "first_seen": "2026-12-29",
-      "last_seen": "2026-12-29",
+      "first_seen": "2026-12-30",
+      "last_seen": "2026-12-30",
       "days_on_market": 0,
       "plot_m2": 3086,
       "plot_source": null,
@@ -1199,8 +1199,8 @@
         "has_floorplan": false,
         "thumb_url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/17/43764/65302"
       },
-      "first_seen": "2026-12-29",
-      "last_seen": "2026-12-29",
+      "first_seen": "2026-12-30",
+      "last_seen": "2026-12-30",
       "days_on_market": 0,
       "plot_m2": null,
       "plot_source": null,
@@ -1373,8 +1373,8 @@
         "has_floorplan": false,
         "thumb_url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/17/43768/65240"
       },
-      "first_seen": "2026-12-29",
-      "last_seen": "2026-12-29",
+      "first_seen": "2026-12-30",
+      "last_seen": "2026-12-30",
       "days_on_market": 0,
       "plot_m2": 808,
       "plot_source": "address",
@@ -1560,8 +1560,8 @@
         "has_floorplan": false,
         "thumb_url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/17/43776/65309"
       },
-      "first_seen": "2026-12-29",
-      "last_seen": "2026-12-29",
+      "first_seen": "2026-12-30",
+      "last_seen": "2026-12-30",
       "days_on_market": 0,
       "plot_m2": null,
       "plot_source": null,
@@ -1839,7 +1839,7 @@
       ],
       "first_seen": "2026-12-25",
       "was_status": "Under Offer",
-      "last_seen": "2026-12-29",
+      "last_seen": "2026-12-30",
       "price_history": [
         {
           "date": "2026-12-25",
@@ -2009,7 +2009,7 @@
       ],
       "first_seen": "2026-12-25",
       "was_status": "For Sale",
-      "last_seen": "2026-12-29",
+      "last_seen": "2026-12-30",
       "price_history": [
         {
           "date": "2026-12-25",
@@ -2172,7 +2172,7 @@
       ],
       "first_seen": "2026-10-30",
       "was_status": "For Sale",
-      "last_seen": "2026-12-29",
+      "last_seen": "2026-12-30",
       "price_history": [
         {
           "date": "2026-10-30",
@@ -2394,7 +2394,7 @@
       ],
       "first_seen": "2026-12-25",
       "was_status": "For Sale",
-      "last_seen": "2026-12-29",
+      "last_seen": "2026-12-30",
       "price_history": [
         {
           "date": "2026-12-25",
@@ -2417,6 +2417,224 @@
       "permission_label": "development-friendly",
       "feasibility": 0.87,
       "setting": 423
+    },
+    {
+      "id": "ag_629cbad87c",
+      "address": "Broad Ha'penny, Boundstone, GU10",
+      "postcode": "GU10 4TF",
+      "street": "Broad Ha'penny",
+      "lat": 51.189217,
+      "lng": -0.808428,
+      "pinned": true,
+      "agent_floor_m2": null,
+      "plot_stated": null,
+      "tenure": "Freehold",
+      "built": null,
+      "watch": [],
+      "plus": [],
+      "said": {},
+      "aged": false,
+      "facts_read": true,
+      "property_type": "detached",
+      "beds": 3,
+      "price": 725000,
+      "price_poa": false,
+      "status": "live",
+      "streetview_url": "",
+      "source": {
+        "portal": "agent",
+        "name": "Andrew Lodge",
+        "url": "https://andrewlodge.net/properties/sale/farnham/farnham/broad-hapenny-boundstone-gu10-2/",
+        "agent": "Andrew Lodge",
+        "uprn": ""
+      },
+      "source_label": "AGENT",
+      "media": {
+        "photo_count": 1,
+        "has_floorplan": false,
+        "thumb_url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/17/43770/65241",
+        "photo_url": "https://tpjcdn.co.uk/wp-andrew-lodge.iomart.thepropertyjungle.com/resize/07722075-7cab-4634-8df4-7a50f77ad279/0/0.jpg",
+        "photos": [
+          "https://tpjcdn.co.uk/wp-andrew-lodge.iomart.thepropertyjungle.com/resize/07722075-7cab-4634-8df4-7a50f77ad279/0/1200.jpg",
+          "https://tpjcdn.co.uk/wp-andrew-lodge.iomart.thepropertyjungle.com/resize/07722075-7cab-4634-8df4-7a50f77ad279/0/0.jpg",
+          "https://tpjcdn.co.uk/wp-andrew-lodge.iomart.thepropertyjungle.com/resize/07722075-7cab-4634-8df4-7a50f77ad279/1/0.jpg",
+          "https://tpjcdn.co.uk/wp-andrew-lodge.iomart.thepropertyjungle.com/resize/07722075-7cab-4634-8df4-7a50f77ad279/2/0.jpg",
+          "https://tpjcdn.co.uk/wp-andrew-lodge.iomart.thepropertyjungle.com/resize/07722075-7cab-4634-8df4-7a50f77ad279/3/0.jpg",
+          "https://tpjcdn.co.uk/wp-andrew-lodge.iomart.thepropertyjungle.com/resize/07722075-7cab-4634-8df4-7a50f77ad279/4/0.jpg",
+          "https://tpjcdn.co.uk/wp-andrew-lodge.iomart.thepropertyjungle.com/resize/07722075-7cab-4634-8df4-7a50f77ad279/5/0.jpg",
+          "https://tpjcdn.co.uk/wp-andrew-lodge.iomart.thepropertyjungle.com/resize/07722075-7cab-4634-8df4-7a50f77ad279/6/0.jpg",
+          "https://tpjcdn.co.uk/wp-andrew-lodge.iomart.thepropertyjungle.com/resize/07722075-7cab-4634-8df4-7a50f77ad279/7/0.jpg",
+          "https://tpjcdn.co.uk/wp-andrew-lodge.iomart.thepropertyjungle.com/resize/07722075-7cab-4634-8df4-7a50f77ad279/8/0.jpg"
+        ]
+      },
+      "description_raw": "A most attractive detached 3 double bedroom mock Tudor family home in a highly sought-after location.",
+      "enrichment": {
+        "market": {
+          "reductions": 0,
+          "is_reduced": false,
+          "status": "For Sale",
+          "dom": null,
+          "added_date": "2026-12-26T10:53:14Z"
+        },
+        "plot": {}
+      },
+      "comps": [],
+      "pin_on_house": true,
+      "dist_mi": 0.2,
+      "est_low": 690000,
+      "est_mid": 765000,
+      "est_high": 920000,
+      "est_basis": "nearby",
+      "est_n": 12,
+      "est_basis_type": "detached",
+      "est_matched_on": "bedrooms",
+      "local_comps": [
+        {
+          "addr": "39A Echo Barn Lane",
+          "price": 920000,
+          "year": "2026",
+          "adj": 920000,
+          "pc": "GU10 4NG"
+        },
+        {
+          "addr": "32 High Street",
+          "price": 765000,
+          "year": "2026",
+          "adj": 765000,
+          "pc": "GU10 4BT"
+        },
+        {
+          "addr": "YEW TREE HOUSE Church Lane",
+          "price": 1130000,
+          "year": "2026",
+          "adj": 1130000,
+          "pc": "GU10 4EN"
+        },
+        {
+          "addr": "51 Boundstone Road",
+          "price": 845000,
+          "year": "2026",
+          "adj": 845000,
+          "pc": "GU10 4AT"
+        },
+        {
+          "addr": "13 Burnt Hill Road",
+          "price": 725000,
+          "year": "2026",
+          "adj": 725000,
+          "pc": "GU10 4RU"
+        },
+        {
+          "addr": "COBBLEWOOD The Avenue",
+          "price": 870000,
+          "year": "2026",
+          "adj": 870000,
+          "pc": "GU10 4BD"
+        }
+      ],
+      "plot_confirmed": false,
+      "value": {
+        "gap": 40000,
+        "pct": 5,
+        "verdict": "fair"
+      },
+      "planning_potential": {
+        "tags": [],
+        "consented": false,
+        "classq": false,
+        "agri": false
+      },
+      "school_km": 1.5,
+      "in_reach": true,
+      "fit": 0.879,
+      "photo_look": {
+        "look": "mixed",
+        "rooms": [],
+        "n": 6
+      },
+      "doer_upper": false,
+      "guesses": [
+        "plot"
+      ],
+      "score_factor": 1.0,
+      "score_range": [
+        40,
+        50
+      ],
+      "score": 42,
+      "typology": "Candidate",
+      "tier": "Low",
+      "signals": {
+        "Potential": {
+          "score": 12,
+          "max": 34,
+          "note": "plot unknown"
+        },
+        "Project": {
+          "score": 7,
+          "max": 16,
+          "note": "photos show some dating"
+        },
+        "Value": {
+          "score": 12,
+          "max": 22,
+          "note": "asking \u00a3725k, similar homes about \u00a3765k"
+        },
+        "Fit": {
+          "score": 16,
+          "max": 18,
+          "note": "1.5 km from Weydon, inside last year\u2019s reach for partner primaries"
+        },
+        "Edge": {
+          "score": 0,
+          "max": 15,
+          "note": "open market"
+        },
+        "Feasibility": {
+          "score": 90,
+          "max": 100,
+          "note": "\u00d70.90 \u00b7 development-friendly \u00b7 85 approved / 9 refused nearby"
+        }
+      },
+      "flags": [
+        "plot-unverified"
+      ],
+      "reasons": [
+        "In your target area"
+      ],
+      "first_seen": "2026-12-26",
+      "was_status": "For Sale",
+      "last_seen": "2026-12-30",
+      "price_history": [
+        {
+          "date": "2026-12-26",
+          "price": 725000
+        }
+      ],
+      "plot_m2": null,
+      "plot_source": null,
+      "constraints": [],
+      "planning": {
+        "n": 100,
+        "approved": 85,
+        "refused": 9,
+        "decided": 94,
+        "rate": 0.9042553191489362,
+        "classq_seen": 1,
+        "classq_approved": 0
+      },
+      "permission": 0.9,
+      "permission_label": "development-friendly",
+      "feasibility": 0.9,
+      "ground": {
+        "water": {
+          "house": 0
+        },
+        "trees": {
+          "near": 19
+        }
+      },
+      "setting": 488
     },
     {
       "id": "ag_6517780a59",
@@ -2569,7 +2787,7 @@
       "flags": [],
       "first_seen": "2026-08-07",
       "was_status": "For Sale",
-      "last_seen": "2026-12-29",
+      "last_seen": "2026-12-30",
       "price_history": [
         {
           "date": "2026-08-07",
@@ -2807,7 +3025,7 @@
       ],
       "first_seen": "2026-12-25",
       "was_status": "Under Offer",
-      "last_seen": "2026-12-29",
+      "last_seen": "2026-12-30",
       "price_history": [
         {
           "date": "2026-12-25",
@@ -3011,7 +3229,7 @@
       ],
       "first_seen": "2026-12-26",
       "was_status": "Listed",
-      "last_seen": "2026-12-29",
+      "last_seen": "2026-12-30",
       "price_history": [
         {
           "date": "2026-12-26",
@@ -3034,220 +3252,6 @@
       "permission_label": "development-friendly",
       "feasibility": 0.92,
       "setting": 579
-    },
-    {
-      "id": "ag_629cbad87c",
-      "address": "Broad Ha'penny, Boundstone, GU10",
-      "postcode": "GU10 4TF",
-      "street": "Broad Ha'penny",
-      "lat": 51.189217,
-      "lng": -0.808428,
-      "pinned": true,
-      "agent_floor_m2": null,
-      "plot_stated": null,
-      "tenure": "Freehold",
-      "built": null,
-      "watch": [],
-      "plus": [],
-      "said": {},
-      "aged": false,
-      "facts_read": true,
-      "property_type": "detached",
-      "beds": 3,
-      "price": 725000,
-      "price_poa": false,
-      "status": "live",
-      "streetview_url": "",
-      "source": {
-        "portal": "agent",
-        "name": "Andrew Lodge",
-        "url": "https://andrewlodge.net/properties/sale/farnham/farnham/broad-hapenny-boundstone-gu10-2/",
-        "agent": "Andrew Lodge",
-        "uprn": ""
-      },
-      "source_label": "AGENT",
-      "media": {
-        "photo_count": 1,
-        "has_floorplan": false,
-        "thumb_url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/17/43770/65241",
-        "photo_url": "https://tpjcdn.co.uk/wp-andrew-lodge.iomart.thepropertyjungle.com/resize/07722075-7cab-4634-8df4-7a50f77ad279/0/0.jpg",
-        "photos": [
-          "https://tpjcdn.co.uk/wp-andrew-lodge.iomart.thepropertyjungle.com/resize/07722075-7cab-4634-8df4-7a50f77ad279/0/1200.jpg",
-          "https://tpjcdn.co.uk/wp-andrew-lodge.iomart.thepropertyjungle.com/resize/07722075-7cab-4634-8df4-7a50f77ad279/0/0.jpg",
-          "https://tpjcdn.co.uk/wp-andrew-lodge.iomart.thepropertyjungle.com/resize/07722075-7cab-4634-8df4-7a50f77ad279/1/0.jpg",
-          "https://tpjcdn.co.uk/wp-andrew-lodge.iomart.thepropertyjungle.com/resize/07722075-7cab-4634-8df4-7a50f77ad279/2/0.jpg",
-          "https://tpjcdn.co.uk/wp-andrew-lodge.iomart.thepropertyjungle.com/resize/07722075-7cab-4634-8df4-7a50f77ad279/3/0.jpg",
-          "https://tpjcdn.co.uk/wp-andrew-lodge.iomart.thepropertyjungle.com/resize/07722075-7cab-4634-8df4-7a50f77ad279/4/0.jpg",
-          "https://tpjcdn.co.uk/wp-andrew-lodge.iomart.thepropertyjungle.com/resize/07722075-7cab-4634-8df4-7a50f77ad279/5/0.jpg",
-          "https://tpjcdn.co.uk/wp-andrew-lodge.iomart.thepropertyjungle.com/resize/07722075-7cab-4634-8df4-7a50f77ad279/6/0.jpg",
-          "https://tpjcdn.co.uk/wp-andrew-lodge.iomart.thepropertyjungle.com/resize/07722075-7cab-4634-8df4-7a50f77ad279/7/0.jpg",
-          "https://tpjcdn.co.uk/wp-andrew-lodge.iomart.thepropertyjungle.com/resize/07722075-7cab-4634-8df4-7a50f77ad279/8/0.jpg"
-        ]
-      },
-      "description_raw": "A most attractive detached 3 double bedroom mock Tudor family home in a highly sought-after location.",
-      "enrichment": {
-        "market": {
-          "reductions": 0,
-          "is_reduced": false,
-          "status": "For Sale",
-          "dom": null,
-          "added_date": "2026-12-26T10:53:14Z"
-        },
-        "plot": {}
-      },
-      "comps": [],
-      "pin_on_house": true,
-      "dist_mi": 0.2,
-      "est_low": 690000,
-      "est_mid": 765000,
-      "est_high": 920000,
-      "est_basis": "nearby",
-      "est_n": 12,
-      "est_basis_type": "detached",
-      "est_matched_on": "bedrooms",
-      "local_comps": [
-        {
-          "addr": "39A Echo Barn Lane",
-          "price": 920000,
-          "year": "2026",
-          "adj": 920000,
-          "pc": "GU10 4NG"
-        },
-        {
-          "addr": "32 High Street",
-          "price": 765000,
-          "year": "2026",
-          "adj": 765000,
-          "pc": "GU10 4BT"
-        },
-        {
-          "addr": "YEW TREE HOUSE Church Lane",
-          "price": 1130000,
-          "year": "2026",
-          "adj": 1130000,
-          "pc": "GU10 4EN"
-        },
-        {
-          "addr": "51 Boundstone Road",
-          "price": 845000,
-          "year": "2026",
-          "adj": 845000,
-          "pc": "GU10 4AT"
-        },
-        {
-          "addr": "13 Burnt Hill Road",
-          "price": 725000,
-          "year": "2026",
-          "adj": 725000,
-          "pc": "GU10 4RU"
-        },
-        {
-          "addr": "COBBLEWOOD The Avenue",
-          "price": 870000,
-          "year": "2026",
-          "adj": 870000,
-          "pc": "GU10 4BD"
-        }
-      ],
-      "plot_confirmed": false,
-      "value": {
-        "gap": 40000,
-        "pct": 5,
-        "verdict": "fair"
-      },
-      "planning_potential": {
-        "tags": [],
-        "consented": false,
-        "classq": false,
-        "agri": false
-      },
-      "school_km": 1.5,
-      "in_reach": true,
-      "fit": 0.879,
-      "photo_look": null,
-      "doer_upper": false,
-      "guesses": [
-        "plot"
-      ],
-      "score_factor": 1.0,
-      "score_range": [
-        39,
-        49
-      ],
-      "score": 41,
-      "typology": "Candidate",
-      "tier": "Low",
-      "signals": {
-        "Potential": {
-          "score": 12,
-          "max": 34,
-          "note": "plot unknown"
-        },
-        "Project": {
-          "score": 6,
-          "max": 16,
-          "note": "no sign either way"
-        },
-        "Value": {
-          "score": 12,
-          "max": 22,
-          "note": "asking \u00a3725k, similar homes about \u00a3765k"
-        },
-        "Fit": {
-          "score": 16,
-          "max": 18,
-          "note": "1.5 km from Weydon, inside last year\u2019s reach for partner primaries"
-        },
-        "Edge": {
-          "score": 0,
-          "max": 15,
-          "note": "open market"
-        },
-        "Feasibility": {
-          "score": 90,
-          "max": 100,
-          "note": "\u00d70.90 \u00b7 development-friendly \u00b7 85 approved / 9 refused nearby"
-        }
-      },
-      "flags": [
-        "plot-unverified"
-      ],
-      "reasons": [
-        "In your target area"
-      ],
-      "first_seen": "2026-12-26",
-      "was_status": "For Sale",
-      "last_seen": "2026-12-29",
-      "price_history": [
-        {
-          "date": "2026-12-26",
-          "price": 725000
-        }
-      ],
-      "plot_m2": null,
-      "plot_source": null,
-      "constraints": [],
-      "planning": {
-        "n": 100,
-        "approved": 85,
-        "refused": 9,
-        "decided": 94,
-        "rate": 0.9042553191489362,
-        "classq_seen": 1,
-        "classq_approved": 0
-      },
-      "permission": 0.9,
-      "permission_label": "development-friendly",
-      "feasibility": 0.9,
-      "ground": {
-        "water": {
-          "house": 0
-        },
-        "trees": {
-          "near": 19
-        }
-      },
-      "setting": 488
     },
     {
       "id": "ag_65dc13b4e6",
@@ -3446,7 +3450,7 @@
       ],
       "first_seen": "2026-10-23",
       "was_status": "For Sale",
-      "last_seen": "2026-12-29",
+      "last_seen": "2026-12-30",
       "price_history": [
         {
           "date": "2026-10-23",
@@ -3665,7 +3669,7 @@
       ],
       "first_seen": "2026-12-25",
       "was_status": "For Sale",
-      "last_seen": "2026-12-29",
+      "last_seen": "2026-12-30",
       "price_history": [
         {
           "date": "2026-12-25",
@@ -3820,7 +3824,7 @@
       ],
       "first_seen": "2026-12-25",
       "was_status": "For Sale",
-      "last_seen": "2026-12-29",
+      "last_seen": "2026-12-30",
       "price_history": [
         {
           "date": "2026-12-25",
@@ -3998,7 +4002,7 @@
       ],
       "first_seen": "2026-12-25",
       "was_status": "For Sale",
-      "last_seen": "2026-12-29",
+      "last_seen": "2026-12-30",
       "price_history": [
         {
           "date": "2026-12-25",
@@ -4172,7 +4176,7 @@
       "flags": [],
       "first_seen": "2026-11-20",
       "was_status": "For Sale",
-      "last_seen": "2026-12-29",
+      "last_seen": "2026-12-30",
       "price_history": [
         {
           "date": "2026-11-20",
@@ -4389,7 +4393,7 @@
       ],
       "first_seen": "2026-11-26",
       "was_status": "For Sale",
-      "last_seen": "2026-12-29",
+      "last_seen": "2026-12-30",
       "price_history": [
         {
           "date": "2026-11-26",
@@ -4543,7 +4547,7 @@
       ],
       "first_seen": "2026-12-25",
       "was_status": "For Sale",
-      "last_seen": "2026-12-29",
+      "last_seen": "2026-12-30",
       "price_history": [
         {
           "date": "2026-12-25",
@@ -4715,7 +4719,7 @@
       ],
       "first_seen": "2026-12-25",
       "was_status": "For Sale",
-      "last_seen": "2026-12-29",
+      "last_seen": "2026-12-30",
       "price_history": [
         {
           "date": "2026-12-25",
@@ -4895,7 +4899,7 @@
       ],
       "first_seen": "2026-12-25",
       "was_status": "For Sale",
-      "last_seen": "2026-12-29",
+      "last_seen": "2026-12-30",
       "price_history": [
         {
           "date": "2026-12-25",
@@ -5054,7 +5058,7 @@
       ],
       "first_seen": "2026-12-25",
       "was_status": "For Sale",
-      "last_seen": "2026-12-29",
+      "last_seen": "2026-12-30",
       "price_history": [
         {
           "date": "2026-12-25",
@@ -5222,7 +5226,7 @@
       ],
       "first_seen": "2026-12-25",
       "was_status": "Under Offer",
-      "last_seen": "2026-12-29",
+      "last_seen": "2026-12-30",
       "price_history": [
         {
           "date": "2026-12-25",
@@ -5385,7 +5389,7 @@
       ],
       "first_seen": "2026-10-24",
       "was_status": "For Sale",
-      "last_seen": "2026-12-29",
+      "last_seen": "2026-12-30",
       "price_history": [
         {
           "date": "2026-10-24",
@@ -5548,7 +5552,7 @@
       ],
       "first_seen": "2026-12-25",
       "was_status": "For Sale",
-      "last_seen": "2026-12-29",
+      "last_seen": "2026-12-30",
       "price_history": [
         {
           "date": "2026-12-25",
@@ -5711,7 +5715,7 @@
       ],
       "first_seen": "2026-12-25",
       "was_status": "For Sale",
-      "last_seen": "2026-12-29",
+      "last_seen": "2026-12-30",
       "price_history": [
         {
           "date": "2026-12-25",
@@ -5880,7 +5884,7 @@
       ],
       "first_seen": "2026-12-25",
       "was_status": "For Sale",
-      "last_seen": "2026-12-29",
+      "last_seen": "2026-12-30",
       "price_history": [
         {
           "date": "2026-12-25",
@@ -6045,7 +6049,7 @@
       ],
       "first_seen": "2026-11-16",
       "was_status": "For Sale",
-      "last_seen": "2026-12-29",
+      "last_seen": "2026-12-30",
       "price_history": [
         {
           "date": "2026-11-16",
@@ -6225,7 +6229,7 @@
       ],
       "first_seen": "2026-12-25",
       "was_status": "Under Offer",
-      "last_seen": "2026-12-29",
+      "last_seen": "2026-12-30",
       "price_history": [
         {
           "date": "2026-12-25",
@@ -6440,7 +6444,7 @@
       ],
       "first_seen": "2026-12-25",
       "was_status": "Under Offer",
-      "last_seen": "2026-12-29",
+      "last_seen": "2026-12-30",
       "price_history": [
         {
           "date": "2026-12-25",
@@ -6596,7 +6600,7 @@
       ],
       "first_seen": "2026-12-25",
       "was_status": "Under Offer",
-      "last_seen": "2026-12-29",
+      "last_seen": "2026-12-30",
       "price_history": [
         {
           "date": "2026-12-25",
@@ -6818,7 +6822,7 @@
       ],
       "first_seen": "2026-12-25",
       "was_status": "For Sale",
-      "last_seen": "2026-12-29",
+      "last_seen": "2026-12-30",
       "price_history": [
         {
           "date": "2026-12-25",
@@ -7037,7 +7041,7 @@
       ],
       "first_seen": "2026-12-25",
       "was_status": "For Sale",
-      "last_seen": "2026-12-29",
+      "last_seen": "2026-12-30",
       "price_history": [
         {
           "date": "2026-12-25",
@@ -7206,7 +7210,7 @@
       ],
       "first_seen": "2026-08-08",
       "was_status": "Listed",
-      "last_seen": "2026-12-29",
+      "last_seen": "2026-12-30",
       "price_history": [
         {
           "date": "2026-08-08",
@@ -7377,7 +7381,7 @@
       ],
       "first_seen": "2026-08-22",
       "was_status": "Listed",
-      "last_seen": "2026-12-29",
+      "last_seen": "2026-12-30",
       "price_history": [
         {
           "date": "2026-08-22",
@@ -7537,7 +7541,7 @@
       ],
       "first_seen": "2026-12-27",
       "was_status": "For Sale",
-      "last_seen": "2026-12-29",
+      "last_seen": "2026-12-30",
       "price_history": [
         {
           "date": "2026-12-27",
@@ -7636,7 +7640,11 @@
       "school_km": 4.6,
       "in_reach": false,
       "fit": 0.413,
-      "photo_look": null,
+      "photo_look": {
+        "look": "modern",
+        "rooms": [],
+        "n": 6
+      },
       "doer_upper": false,
       "guesses": [
         "plot",
@@ -7690,7 +7698,7 @@
       ],
       "first_seen": "2026-12-25",
       "was_status": "For Sale",
-      "last_seen": "2026-12-29",
+      "last_seen": "2026-12-30",
       "price_history": [
         {
           "date": "2026-12-25",
@@ -7852,7 +7860,7 @@
       ],
       "first_seen": "2026-12-25",
       "was_status": "For Sale",
-      "last_seen": "2026-12-29",
+      "last_seen": "2026-12-30",
       "price_history": [
         {
           "date": "2026-12-25",
@@ -8065,7 +8073,7 @@
       ],
       "first_seen": "2026-12-25",
       "was_status": "For Sale",
-      "last_seen": "2026-12-29",
+      "last_seen": "2026-12-30",
       "price_history": [
         {
           "date": "2026-12-25",
@@ -8227,7 +8235,7 @@
       ],
       "first_seen": "2026-12-25",
       "was_status": "For Sale",
-      "last_seen": "2026-12-29",
+      "last_seen": "2026-12-30",
       "price_history": [
         {
           "date": "2026-12-25",
@@ -8249,6 +8257,165 @@
       "permission": 0.86,
       "permission_label": "development-friendly",
       "feasibility": 0.86,
+      "setting": 0
+    },
+    {
+      "id": "ag_f58d1b3ca1",
+      "address": "Heath Close, Hindhead, Surrey, GU26",
+      "postcode": "GU26",
+      "street": "Heath Close",
+      "lat": 51.127236,
+      "lng": -0.753536,
+      "pinned": true,
+      "agent_floor_m2": null,
+      "plot_stated": null,
+      "tenure": "Freehold",
+      "built": null,
+      "watch": [
+        "private road"
+      ],
+      "plus": [
+        "no chain"
+      ],
+      "said": {
+        "private road": "sit checker.ofcom.org.uk Private Drive: Private drive to Firswo",
+        "no chain": "e amenities Offered with no onward chain Full property descriptio"
+      },
+      "aged": false,
+      "facts_read": true,
+      "property_type": "bungalow",
+      "beds": 3,
+      "price": 549000,
+      "price_poa": false,
+      "status": "live",
+      "streetview_url": "",
+      "source": {
+        "portal": "agent",
+        "name": "Seymours (Godalming)",
+        "url": "https://seymours-estates.co.uk/property/heath-close-hindhead-surrey-gu26-gra240227/",
+        "agent": "Seymours (Godalming)",
+        "uprn": ""
+      },
+      "source_label": "AGENT",
+      "media": {
+        "photo_count": 1,
+        "has_floorplan": false,
+        "thumb_url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/17/43806/65261",
+        "photo_url": "https://api.seymours.gatsby.propertystream.co.uk/content/uploads/2024/08/GRA240227_02.jpg",
+        "photos": [
+          "https://api.seymours.gatsby.propertystream.co.uk/content/uploads/2024/08/GRA240227_02.jpg",
+          "https://api.seymours.gatsby.propertystream.co.uk/content/uploads/2024/08/GRA240227_01-1024x677.jpg",
+          "https://api.seymours.gatsby.propertystream.co.uk/content/uploads/2024/08/GRA240227_04-1024x677.jpg",
+          "https://api.seymours.gatsby.propertystream.co.uk/content/uploads/2024/08/GRA240227_05.jpg",
+          "https://api.seymours.gatsby.propertystream.co.uk/content/uploads/2024/08/GRA240227_08.jpg",
+          "https://api.seymours.gatsby.propertystream.co.uk/content/uploads/2024/08/GRA240227_12.jpg",
+          "https://api.seymours.gatsby.propertystream.co.uk/content/uploads/2024/08/GRA240227_16.jpg",
+          "https://api.seymours.gatsby.propertystream.co.uk/content/uploads/2024/08/GRA240227_15.jpg",
+          "https://api.seymours.gatsby.propertystream.co.uk/content/uploads/2024/08/GRA240227_21-1.jpg",
+          "https://api.seymours.gatsby.propertystream.co.uk/content/uploads/2024/08/GRA240227_10-1.jpg"
+        ]
+      },
+      "description_raw": "Spacious detached bungalow on a quiet cul de sac within level surrounding gardens with driveway parking and double garage. Offered with no onward chain. \u2022 A charming detached bungalow which has clearly been a well loved home \u2022 Mature hedging alongside the road offers a high...",
+      "enrichment": {
+        "market": {
+          "reductions": 0,
+          "is_reduced": false,
+          "status": "For Sale",
+          "dom": null,
+          "added_date": "2026-12-18T11:20:04Z"
+        },
+        "plot": {}
+      },
+      "comps": [],
+      "pin_on_house": false,
+      "dist_mi": 5.0,
+      "plot_confirmed": false,
+      "value": null,
+      "planning_potential": {
+        "tags": [],
+        "consented": false,
+        "classq": true,
+        "agri": false
+      },
+      "school_km": 9.3,
+      "in_reach": false,
+      "fit": 0.0,
+      "photo_look": null,
+      "doer_upper": false,
+      "guesses": [
+        "plot",
+        "price"
+      ],
+      "score_factor": 1.0,
+      "score_range": [
+        18,
+        35
+      ],
+      "score": 22,
+      "typology": "Candidate",
+      "tier": "Low",
+      "signals": {
+        "Potential": {
+          "score": 12,
+          "max": 34,
+          "note": "plot unknown"
+        },
+        "Project": {
+          "score": 6,
+          "max": 16,
+          "note": "no sign either way"
+        },
+        "Value": {
+          "score": 9,
+          "max": 22,
+          "note": "no fair comparison yet"
+        },
+        "Fit": {
+          "score": 0,
+          "max": 18,
+          "note": "9.3 km from Weydon, beyond last year\u2019s reach for partner primaries (4.35 km)"
+        },
+        "Edge": {
+          "score": 0,
+          "max": 15,
+          "note": "open market"
+        },
+        "Feasibility": {
+          "score": 85,
+          "max": 100,
+          "note": "\u00d70.85 \u00b7 development-friendly \u00b7 80 approved / 14 refused nearby \u00b7 4 Class-Q approved nearby"
+        }
+      },
+      "flags": [
+        "plot-unverified"
+      ],
+      "reasons": [
+        "Bungalow \u2014 extend / remodel"
+      ],
+      "first_seen": "2026-12-29",
+      "was_status": null,
+      "last_seen": "2026-12-30",
+      "price_history": [
+        {
+          "date": "2026-12-29",
+          "price": 549000
+        }
+      ],
+      "plot_m2": null,
+      "plot_source": null,
+      "constraints": [],
+      "planning": {
+        "n": 100,
+        "approved": 80,
+        "refused": 14,
+        "decided": 94,
+        "rate": 0.851063829787234,
+        "classq_seen": 6,
+        "classq_approved": 4
+      },
+      "permission": 0.85,
+      "permission_label": "development-friendly",
+      "feasibility": 0.85,
       "setting": 0
     },
     {
@@ -8326,7 +8493,11 @@
       "school_km": 12.9,
       "in_reach": false,
       "fit": 0.0,
-      "photo_look": null,
+      "photo_look": {
+        "look": "modern",
+        "rooms": [],
+        "n": 6
+      },
       "doer_upper": false,
       "guesses": [
         "plot",
@@ -8334,10 +8505,10 @@
       ],
       "score_factor": 1.0,
       "score_range": [
-        18,
-        34
+        15,
+        31
       ],
-      "score": 22,
+      "score": 19,
       "typology": "Candidate",
       "tier": "Low",
       "signals": {
@@ -8347,9 +8518,9 @@
           "note": "plot unknown"
         },
         "Project": {
-          "score": 6,
+          "score": 2,
           "max": 16,
-          "note": "no sign either way"
+          "note": "photos look modern"
         },
         "Value": {
           "score": 9,
@@ -8380,7 +8551,7 @@
       ],
       "first_seen": "2026-12-25",
       "was_status": "For Sale",
-      "last_seen": "2026-12-29",
+      "last_seen": "2026-12-30",
       "price_history": [
         {
           "date": "2026-12-25",
@@ -8402,462 +8573,6 @@
       "permission": 0.83,
       "permission_label": "development-friendly",
       "feasibility": 0.83,
-      "setting": 0
-    },
-    {
-      "id": "ag_0cef16caf9",
-      "address": "Tilford Road, Hindhead, Surrey, GU26",
-      "postcode": "GU26",
-      "street": "Tilford Road",
-      "lat": 51.123739,
-      "lng": -0.744098,
-      "pinned": true,
-      "agent_floor_m2": null,
-      "plot_stated": null,
-      "tenure": "Freehold",
-      "built": null,
-      "watch": [],
-      "plus": [
-        "no chain"
-      ],
-      "said": {
-        "no chain": "hed garage. Offered with no onward chain. A well screened private"
-      },
-      "aged": false,
-      "facts_read": true,
-      "property_type": "detached",
-      "beds": 3,
-      "price": 735000,
-      "price_poa": false,
-      "status": "live",
-      "streetview_url": "",
-      "source": {
-        "portal": "agent",
-        "name": "Seymours (Godalming)",
-        "url": "https://seymours-estates.co.uk/property/tilford-road-hindhead-surrey-gu26-has260094/",
-        "agent": "Seymours (Godalming)",
-        "uprn": ""
-      },
-      "source_label": "AGENT",
-      "media": {
-        "photo_count": 1,
-        "has_floorplan": false,
-        "thumb_url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/17/43808/65265",
-        "photo_url": "https://api.seymours.gatsby.propertystream.co.uk/content/uploads/2026/04/HAS260094_24-1.jpg",
-        "photos": [
-          "https://api.seymours.gatsby.propertystream.co.uk/content/uploads/2026/04/HAS260094_24-1.jpg",
-          "https://api.seymours.gatsby.propertystream.co.uk/content/uploads/2026/04/HAS260094_43-1-1024x683.jpg",
-          "https://api.seymours.gatsby.propertystream.co.uk/content/uploads/2026/04/HAS260094_46-1-1024x683.jpg",
-          "https://api.seymours.gatsby.propertystream.co.uk/content/uploads/2026/04/HAS260094_27-1.jpg",
-          "https://api.seymours.gatsby.propertystream.co.uk/content/uploads/2026/04/HAS260094_32-1.jpg",
-          "https://api.seymours.gatsby.propertystream.co.uk/content/uploads/2026/04/HAS260094_20-1.jpg",
-          "https://api.seymours.gatsby.propertystream.co.uk/content/uploads/2026/04/HAS260094_39-1.jpg",
-          "https://api.seymours.gatsby.propertystream.co.uk/content/uploads/2026/04/HAS260094_35.jpg",
-          "https://api.seymours.gatsby.propertystream.co.uk/content/uploads/2026/04/HAS260094_10.jpg",
-          "https://api.seymours.gatsby.propertystream.co.uk/content/uploads/2026/04/HAS260094_13.jpg"
-        ]
-      },
-      "description_raw": "Attractive tile hung detached three bedroom home in level grounds with driveway parking and detached garage. Offered with no onward chain. A well screened private front garden opens up to driveway parking for 2 \u2013 4 cars in addition to a detached single garage with shingle roof...",
-      "enrichment": {
-        "market": {
-          "reductions": 0,
-          "is_reduced": false,
-          "status": "For Sale",
-          "dom": null,
-          "added_date": "2026-12-25T14:23:00Z"
-        },
-        "plot": {}
-      },
-      "comps": [],
-      "pin_on_house": false,
-      "dist_mi": 5.4,
-      "plot_confirmed": false,
-      "value": null,
-      "planning_potential": {
-        "tags": [],
-        "consented": false,
-        "classq": true,
-        "agri": false
-      },
-      "school_km": 10.0,
-      "in_reach": false,
-      "fit": 0.0,
-      "photo_look": null,
-      "doer_upper": false,
-      "guesses": [
-        "plot",
-        "price"
-      ],
-      "score_factor": 1.0,
-      "score_range": [
-        19,
-        35
-      ],
-      "score": 23,
-      "typology": "Candidate",
-      "tier": "Low",
-      "signals": {
-        "Potential": {
-          "score": 12,
-          "max": 34,
-          "note": "plot unknown"
-        },
-        "Project": {
-          "score": 6,
-          "max": 16,
-          "note": "no sign either way"
-        },
-        "Value": {
-          "score": 9,
-          "max": 22,
-          "note": "no fair comparison yet"
-        },
-        "Fit": {
-          "score": 0,
-          "max": 18,
-          "note": "10.0 km from Weydon, beyond last year\u2019s reach for partner primaries (4.35 km)"
-        },
-        "Edge": {
-          "score": 0,
-          "max": 15,
-          "note": "open market"
-        },
-        "Feasibility": {
-          "score": 86,
-          "max": 100,
-          "note": "\u00d70.86 \u00b7 development-friendly \u00b7 77 approved / 13 refused nearby \u00b7 6 Class-Q approved nearby"
-        }
-      },
-      "flags": [
-        "plot-unverified"
-      ],
-      "reasons": [
-        "In your target area"
-      ],
-      "first_seen": "2026-12-25",
-      "was_status": "For Sale",
-      "last_seen": "2026-12-29",
-      "price_history": [
-        {
-          "date": "2026-12-25",
-          "price": 735000
-        }
-      ],
-      "plot_m2": null,
-      "plot_source": null,
-      "constraints": [],
-      "planning": {
-        "n": 100,
-        "approved": 77,
-        "refused": 13,
-        "decided": 90,
-        "rate": 0.8555555555555555,
-        "classq_seen": 6,
-        "classq_approved": 6
-      },
-      "permission": 0.86,
-      "permission_label": "development-friendly",
-      "feasibility": 0.86,
-      "setting": 0
-    },
-    {
-      "id": "ag_f58d1b3ca1",
-      "address": "Heath Close, Hindhead, Surrey, GU26",
-      "postcode": "GU26",
-      "street": "Heath Close",
-      "lat": 51.127232,
-      "lng": -0.753517,
-      "pinned": false,
-      "agent_floor_m2": null,
-      "plot_stated": null,
-      "tenure": null,
-      "built": null,
-      "watch": [],
-      "plus": [],
-      "said": {},
-      "aged": false,
-      "facts_read": false,
-      "property_type": "house",
-      "beds": 3,
-      "price": 549000,
-      "price_poa": false,
-      "status": "live",
-      "streetview_url": "",
-      "source": {
-        "portal": "agent",
-        "name": "Seymours (Godalming)",
-        "url": "https://seymours-estates.co.uk/property/heath-close-hindhead-surrey-gu26-gra240227/",
-        "agent": "Seymours (Godalming)",
-        "uprn": ""
-      },
-      "source_label": "AGENT",
-      "media": {
-        "photo_count": 1,
-        "has_floorplan": false,
-        "thumb_url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/17/43806/65261",
-        "photo_url": "https://wp.seymours-estates.co.uk/content/uploads/2026/12/seymours-logo-blue.jpeg",
-        "photos": []
-      },
-      "description_raw": "Independent, partner-owned estate agents serving Surrey and South West London.",
-      "enrichment": {
-        "market": {
-          "reductions": 0,
-          "is_reduced": false,
-          "status": null,
-          "dom": null,
-          "added_date": "2026-12-18T11:20:04Z"
-        },
-        "plot": {}
-      },
-      "comps": [],
-      "street_located": true,
-      "approx_location": false,
-      "flags": [
-        "plot-unverified"
-      ],
-      "dist_mi": 5.0,
-      "plot_confirmed": false,
-      "value": null,
-      "planning_potential": {
-        "tags": [],
-        "consented": false,
-        "classq": true,
-        "agri": false
-      },
-      "school_km": 9.3,
-      "in_reach": false,
-      "fit": 0.0,
-      "photo_look": null,
-      "doer_upper": false,
-      "guesses": [
-        "plot",
-        "price"
-      ],
-      "score_factor": 1.0,
-      "score_range": [
-        18,
-        35
-      ],
-      "score": 22,
-      "typology": "Candidate",
-      "tier": "Low",
-      "signals": {
-        "Potential": {
-          "score": 12,
-          "max": 34,
-          "note": "plot unknown"
-        },
-        "Project": {
-          "score": 6,
-          "max": 16,
-          "note": "no sign either way"
-        },
-        "Value": {
-          "score": 9,
-          "max": 22,
-          "note": "no fair comparison yet"
-        },
-        "Fit": {
-          "score": 0,
-          "max": 18,
-          "note": "9.3 km from Weydon, beyond last year\u2019s reach for partner primaries (4.35 km)"
-        },
-        "Edge": {
-          "score": 0,
-          "max": 15,
-          "note": "open market"
-        },
-        "Feasibility": {
-          "score": 85,
-          "max": 100,
-          "note": "\u00d70.85 \u00b7 development-friendly \u00b7 80 approved / 14 refused nearby \u00b7 4 Class-Q approved nearby"
-        }
-      },
-      "reasons": [
-        "In your target area"
-      ],
-      "first_seen": "2026-12-29",
-      "last_seen": "2026-12-29",
-      "price_history": [
-        {
-          "date": "2026-12-29",
-          "price": 549000
-        }
-      ],
-      "plot_m2": null,
-      "plot_source": null,
-      "constraints": [],
-      "planning": {
-        "n": 100,
-        "approved": 80,
-        "refused": 14,
-        "decided": 94,
-        "rate": 0.851063829787234,
-        "classq_seen": 6,
-        "classq_approved": 4
-      },
-      "permission": 0.85,
-      "permission_label": "development-friendly",
-      "feasibility": 0.85,
-      "setting": 0
-    },
-    {
-      "id": "ag_f03aca4d4a",
-      "address": "The Street, Compton, Guildford, Surrey, GU3",
-      "postcode": "GU3",
-      "street": "The Street",
-      "lat": 51.21669,
-      "lng": -0.634905,
-      "pinned": true,
-      "agent_floor_m2": null,
-      "plot_stated": null,
-      "tenure": "Freehold",
-      "built": null,
-      "watch": [],
-      "plus": [
-        "no chain"
-      ],
-      "said": {
-        "no chain": "ad brochure Key Features No onward chain Sitting room with brick-"
-      },
-      "aged": false,
-      "facts_read": true,
-      "property_type": "house",
-      "beds": 3,
-      "price": 600000,
-      "price_poa": false,
-      "status": "live",
-      "streetview_url": "",
-      "source": {
-        "portal": "agent",
-        "name": "Seymours (Godalming)",
-        "url": "https://seymours-estates.co.uk/property/the-street-compton-guildford-surrey-gu3-god250527/",
-        "agent": "Seymours (Godalming)",
-        "uprn": ""
-      },
-      "source_label": "AGENT",
-      "media": {
-        "photo_count": 1,
-        "has_floorplan": false,
-        "thumb_url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/17/43754/65304",
-        "photo_url": "https://api.seymours.gatsby.propertystream.co.uk/content/uploads/2025/09/GOD250527_27-1.jpg",
-        "photos": [
-          "https://api.seymours.gatsby.propertystream.co.uk/content/uploads/2025/09/GOD250527_27-1.jpg",
-          "https://api.seymours.gatsby.propertystream.co.uk/content/uploads/2025/09/GOD250527_87-1-1024x683.jpg",
-          "https://api.seymours.gatsby.propertystream.co.uk/content/uploads/2025/09/GOD250527_88-1-1024x683.jpg",
-          "https://api.seymours.gatsby.propertystream.co.uk/content/uploads/2025/09/GOD250527_15-1.jpg",
-          "https://api.seymours.gatsby.propertystream.co.uk/content/uploads/2025/09/GOD250527_84-1.jpg",
-          "https://api.seymours.gatsby.propertystream.co.uk/content/uploads/2025/09/GOD250527_86-1.jpg",
-          "https://api.seymours.gatsby.propertystream.co.uk/content/uploads/2025/09/GOD250527_85-1.jpg",
-          "https://api.seymours.gatsby.propertystream.co.uk/content/uploads/2025/09/GOD250527_80-1.jpg",
-          "https://api.seymours.gatsby.propertystream.co.uk/content/uploads/2025/09/GOD250527_01-1.jpg",
-          "https://api.seymours.gatsby.propertystream.co.uk/content/uploads/2025/09/GOD250527_81-1.jpg"
-        ]
-      },
-      "description_raw": "Tucked away in the heart of Compton, this attractive period cottage immediately captures the imagination with its gabled rooflines, leaded light windows and traditional timber framing. A winding gravel path and landscaped front garden create a welcoming first impression, while...",
-      "enrichment": {
-        "market": {
-          "reductions": 0,
-          "is_reduced": false,
-          "status": "For Sale",
-          "dom": null,
-          "added_date": "2026-12-29T08:42:02Z"
-        },
-        "plot": {}
-      },
-      "comps": [],
-      "pin_on_house": false,
-      "dist_mi": 7.6,
-      "plot_confirmed": false,
-      "value": null,
-      "planning_potential": {
-        "tags": [],
-        "consented": false,
-        "classq": false,
-        "agri": false
-      },
-      "school_km": 12.6,
-      "in_reach": false,
-      "fit": 0.0,
-      "photo_look": null,
-      "doer_upper": false,
-      "guesses": [
-        "plot",
-        "price"
-      ],
-      "score_factor": 1.0,
-      "score_range": [
-        9,
-        16
-      ],
-      "score": 11,
-      "typology": "Candidate",
-      "tier": "Low",
-      "signals": {
-        "Potential": {
-          "score": 12,
-          "max": 34,
-          "note": "plot unknown"
-        },
-        "Project": {
-          "score": 6,
-          "max": 16,
-          "note": "no sign either way"
-        },
-        "Value": {
-          "score": 9,
-          "max": 22,
-          "note": "no fair comparison yet"
-        },
-        "Fit": {
-          "score": 0,
-          "max": 18,
-          "note": "12.6 km from Weydon, beyond last year\u2019s reach for partner primaries (4.35 km)"
-        },
-        "Edge": {
-          "score": 0,
-          "max": 15,
-          "note": "open market"
-        },
-        "Feasibility": {
-          "score": 40,
-          "max": 100,
-          "note": "\u00d70.40 \u00b7 restricted \u00b7 82 approved / 11 refused nearby"
-        }
-      },
-      "flags": [
-        "plot-unverified"
-      ],
-      "reasons": [
-        "In your target area"
-      ],
-      "first_seen": "2026-12-29",
-      "last_seen": "2026-12-29",
-      "price_history": [
-        {
-          "date": "2026-12-29",
-          "price": 600000
-        }
-      ],
-      "plot_m2": null,
-      "plot_source": null,
-      "constraints": [
-        "AONB",
-        "Conservation Area",
-        "Green Belt"
-      ],
-      "planning": {
-        "n": 100,
-        "approved": 82,
-        "refused": 11,
-        "decided": 93,
-        "rate": 0.8817204301075269,
-        "classq_seen": 0,
-        "classq_approved": 0
-      },
-      "permission": 0.35,
-      "permission_label": "restricted",
-      "feasibility": 0.4,
       "setting": 0
     },
     {
@@ -8999,7 +8714,7 @@
       ],
       "first_seen": "2026-11-26",
       "was_status": "For Sale",
-      "last_seen": "2026-12-29",
+      "last_seen": "2026-12-30",
       "price_history": [
         {
           "date": "2026-11-26",
@@ -9022,6 +8737,166 @@
       "permission_label": "development-friendly",
       "feasibility": 0.76,
       "setting": 24
+    },
+    {
+      "id": "ag_0cef16caf9",
+      "address": "Tilford Road, Hindhead, Surrey, GU26",
+      "postcode": "GU26",
+      "street": "Tilford Road",
+      "lat": 51.123739,
+      "lng": -0.744098,
+      "pinned": true,
+      "agent_floor_m2": null,
+      "plot_stated": null,
+      "tenure": "Freehold",
+      "built": null,
+      "watch": [],
+      "plus": [
+        "no chain"
+      ],
+      "said": {
+        "no chain": "hed garage. Offered with no onward chain. A well screened private"
+      },
+      "aged": false,
+      "facts_read": true,
+      "property_type": "detached",
+      "beds": 3,
+      "price": 735000,
+      "price_poa": false,
+      "status": "live",
+      "streetview_url": "",
+      "source": {
+        "portal": "agent",
+        "name": "Seymours (Godalming)",
+        "url": "https://seymours-estates.co.uk/property/tilford-road-hindhead-surrey-gu26-has260094/",
+        "agent": "Seymours (Godalming)",
+        "uprn": ""
+      },
+      "source_label": "AGENT",
+      "media": {
+        "photo_count": 1,
+        "has_floorplan": false,
+        "thumb_url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/17/43808/65265",
+        "photo_url": "https://api.seymours.gatsby.propertystream.co.uk/content/uploads/2026/04/HAS260094_24-1.jpg",
+        "photos": [
+          "https://api.seymours.gatsby.propertystream.co.uk/content/uploads/2026/04/HAS260094_24-1.jpg",
+          "https://api.seymours.gatsby.propertystream.co.uk/content/uploads/2026/04/HAS260094_43-1-1024x683.jpg",
+          "https://api.seymours.gatsby.propertystream.co.uk/content/uploads/2026/04/HAS260094_46-1-1024x683.jpg",
+          "https://api.seymours.gatsby.propertystream.co.uk/content/uploads/2026/04/HAS260094_27-1.jpg",
+          "https://api.seymours.gatsby.propertystream.co.uk/content/uploads/2026/04/HAS260094_32-1.jpg",
+          "https://api.seymours.gatsby.propertystream.co.uk/content/uploads/2026/04/HAS260094_20-1.jpg",
+          "https://api.seymours.gatsby.propertystream.co.uk/content/uploads/2026/04/HAS260094_39-1.jpg",
+          "https://api.seymours.gatsby.propertystream.co.uk/content/uploads/2026/04/HAS260094_35.jpg",
+          "https://api.seymours.gatsby.propertystream.co.uk/content/uploads/2026/04/HAS260094_10.jpg",
+          "https://api.seymours.gatsby.propertystream.co.uk/content/uploads/2026/04/HAS260094_13.jpg"
+        ]
+      },
+      "description_raw": "Attractive tile hung detached three bedroom home in level grounds with driveway parking and detached garage. Offered with no onward chain. A well screened private front garden opens up to driveway parking for 2 \u2013 4 cars in addition to a detached single garage with shingle roof...",
+      "enrichment": {
+        "market": {
+          "reductions": 0,
+          "is_reduced": false,
+          "status": "For Sale",
+          "dom": null,
+          "added_date": "2026-12-25T14:23:00Z"
+        },
+        "plot": {}
+      },
+      "comps": [],
+      "pin_on_house": false,
+      "dist_mi": 5.4,
+      "plot_confirmed": false,
+      "value": null,
+      "planning_potential": {
+        "tags": [],
+        "consented": false,
+        "classq": true,
+        "agri": false
+      },
+      "school_km": 10.0,
+      "in_reach": false,
+      "fit": 0.0,
+      "photo_look": {
+        "look": "modern",
+        "rooms": [],
+        "n": 5
+      },
+      "doer_upper": false,
+      "guesses": [
+        "plot",
+        "price"
+      ],
+      "score_factor": 1.0,
+      "score_range": [
+        16,
+        32
+      ],
+      "score": 20,
+      "typology": "Candidate",
+      "tier": "Low",
+      "signals": {
+        "Potential": {
+          "score": 12,
+          "max": 34,
+          "note": "plot unknown"
+        },
+        "Project": {
+          "score": 2,
+          "max": 16,
+          "note": "photos look modern"
+        },
+        "Value": {
+          "score": 9,
+          "max": 22,
+          "note": "no fair comparison yet"
+        },
+        "Fit": {
+          "score": 0,
+          "max": 18,
+          "note": "10.0 km from Weydon, beyond last year\u2019s reach for partner primaries (4.35 km)"
+        },
+        "Edge": {
+          "score": 0,
+          "max": 15,
+          "note": "open market"
+        },
+        "Feasibility": {
+          "score": 86,
+          "max": 100,
+          "note": "\u00d70.86 \u00b7 development-friendly \u00b7 77 approved / 13 refused nearby \u00b7 6 Class-Q approved nearby"
+        }
+      },
+      "flags": [
+        "plot-unverified"
+      ],
+      "reasons": [
+        "In your target area"
+      ],
+      "first_seen": "2026-12-25",
+      "was_status": "For Sale",
+      "last_seen": "2026-12-30",
+      "price_history": [
+        {
+          "date": "2026-12-25",
+          "price": 735000
+        }
+      ],
+      "plot_m2": null,
+      "plot_source": null,
+      "constraints": [],
+      "planning": {
+        "n": 100,
+        "approved": 77,
+        "refused": 13,
+        "decided": 90,
+        "rate": 0.8555555555555555,
+        "classq_seen": 6,
+        "classq_approved": 6
+      },
+      "permission": 0.86,
+      "permission_label": "development-friendly",
+      "feasibility": 0.86,
+      "setting": 0
     },
     {
       "id": "ag_8bb028a8e9",
@@ -9213,7 +9088,7 @@
       ],
       "first_seen": "2026-12-25",
       "was_status": "For Sale",
-      "last_seen": "2026-12-29",
+      "last_seen": "2026-12-30",
       "price_history": [
         {
           "date": "2026-12-25",
@@ -9245,6 +9120,170 @@
       "permission_label": "development-friendly",
       "feasibility": 0.77,
       "setting": 341
+    },
+    {
+      "id": "ag_f03aca4d4a",
+      "address": "The Street, Compton, Guildford, Surrey, GU3",
+      "postcode": "GU3",
+      "street": "The Street",
+      "lat": 51.21669,
+      "lng": -0.634905,
+      "pinned": true,
+      "agent_floor_m2": null,
+      "plot_stated": null,
+      "tenure": "Freehold",
+      "built": null,
+      "watch": [],
+      "plus": [
+        "no chain"
+      ],
+      "said": {
+        "no chain": "ad brochure Key Features No onward chain Sitting room with brick-"
+      },
+      "aged": false,
+      "facts_read": true,
+      "property_type": "house",
+      "beds": 3,
+      "price": 600000,
+      "price_poa": false,
+      "status": "live",
+      "streetview_url": "",
+      "source": {
+        "portal": "agent",
+        "name": "Seymours (Godalming)",
+        "url": "https://seymours-estates.co.uk/property/the-street-compton-guildford-surrey-gu3-god250527/",
+        "agent": "Seymours (Godalming)",
+        "uprn": ""
+      },
+      "source_label": "AGENT",
+      "media": {
+        "photo_count": 1,
+        "has_floorplan": false,
+        "thumb_url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/17/43754/65304",
+        "photo_url": "https://api.seymours.gatsby.propertystream.co.uk/content/uploads/2025/09/GOD250527_27-1.jpg",
+        "photos": [
+          "https://api.seymours.gatsby.propertystream.co.uk/content/uploads/2025/09/GOD250527_27-1.jpg",
+          "https://api.seymours.gatsby.propertystream.co.uk/content/uploads/2025/09/GOD250527_87-1-1024x683.jpg",
+          "https://api.seymours.gatsby.propertystream.co.uk/content/uploads/2025/09/GOD250527_88-1-1024x683.jpg",
+          "https://api.seymours.gatsby.propertystream.co.uk/content/uploads/2025/09/GOD250527_15-1.jpg",
+          "https://api.seymours.gatsby.propertystream.co.uk/content/uploads/2025/09/GOD250527_84-1.jpg",
+          "https://api.seymours.gatsby.propertystream.co.uk/content/uploads/2025/09/GOD250527_86-1.jpg",
+          "https://api.seymours.gatsby.propertystream.co.uk/content/uploads/2025/09/GOD250527_85-1.jpg",
+          "https://api.seymours.gatsby.propertystream.co.uk/content/uploads/2025/09/GOD250527_80-1.jpg",
+          "https://api.seymours.gatsby.propertystream.co.uk/content/uploads/2025/09/GOD250527_01-1.jpg",
+          "https://api.seymours.gatsby.propertystream.co.uk/content/uploads/2025/09/GOD250527_81-1.jpg"
+        ]
+      },
+      "description_raw": "Tucked away in the heart of Compton, this attractive period cottage immediately captures the imagination with its gabled rooflines, leaded light windows and traditional timber framing. A winding gravel path and landscaped front garden create a welcoming first impression, while...",
+      "enrichment": {
+        "market": {
+          "reductions": 0,
+          "is_reduced": false,
+          "status": "For Sale",
+          "dom": null,
+          "added_date": "2026-12-29T08:42:02Z"
+        },
+        "plot": {}
+      },
+      "comps": [],
+      "pin_on_house": false,
+      "dist_mi": 7.6,
+      "plot_confirmed": false,
+      "value": null,
+      "planning_potential": {
+        "tags": [],
+        "consented": false,
+        "classq": false,
+        "agri": false
+      },
+      "school_km": 12.6,
+      "in_reach": false,
+      "fit": 0.0,
+      "photo_look": {
+        "look": "modern",
+        "rooms": [],
+        "n": 7
+      },
+      "doer_upper": false,
+      "guesses": [
+        "plot",
+        "price"
+      ],
+      "score_factor": 1.0,
+      "score_range": [
+        7,
+        15
+      ],
+      "score": 9,
+      "typology": "Candidate",
+      "tier": "Low",
+      "signals": {
+        "Potential": {
+          "score": 12,
+          "max": 34,
+          "note": "plot unknown"
+        },
+        "Project": {
+          "score": 2,
+          "max": 16,
+          "note": "photos look modern"
+        },
+        "Value": {
+          "score": 9,
+          "max": 22,
+          "note": "no fair comparison yet"
+        },
+        "Fit": {
+          "score": 0,
+          "max": 18,
+          "note": "12.6 km from Weydon, beyond last year\u2019s reach for partner primaries (4.35 km)"
+        },
+        "Edge": {
+          "score": 0,
+          "max": 15,
+          "note": "open market"
+        },
+        "Feasibility": {
+          "score": 40,
+          "max": 100,
+          "note": "\u00d70.40 \u00b7 restricted \u00b7 82 approved / 11 refused nearby"
+        }
+      },
+      "flags": [
+        "plot-unverified"
+      ],
+      "reasons": [
+        "In your target area"
+      ],
+      "first_seen": "2026-12-29",
+      "was_status": "For Sale",
+      "last_seen": "2026-12-30",
+      "price_history": [
+        {
+          "date": "2026-12-29",
+          "price": 600000
+        }
+      ],
+      "plot_m2": null,
+      "plot_source": null,
+      "constraints": [
+        "AONB",
+        "Conservation Area",
+        "Green Belt"
+      ],
+      "planning": {
+        "n": 100,
+        "approved": 82,
+        "refused": 11,
+        "decided": 93,
+        "rate": 0.8817204301075269,
+        "classq_seen": 0,
+        "classq_approved": 0
+      },
+      "permission": 0.35,
+      "permission_label": "restricted",
+      "feasibility": 0.4,
+      "setting": 0
     },
     {
       "id": "ag_fa8be87d92",
@@ -9388,7 +9427,7 @@
       ],
       "first_seen": "2026-12-25",
       "was_status": "For Sale",
-      "last_seen": "2026-12-29",
+      "last_seen": "2026-12-30",
       "price_history": [
         {
           "date": "2026-12-25",
