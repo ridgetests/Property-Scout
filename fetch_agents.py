@@ -21,8 +21,7 @@ For each agent it:
   2. Finds the agent's property URLs from their XML sitemap (or a listing page),
      handling sitemap-index files and .gz sitemaps.
   3. Diffs those URLs against a saved snapshot (agents_state.json) so it only
-     fetches NEW or CHANGED pages -- after the first run that is a handful a day,
-     not hundreds. A per-run fetch budget caps even the first run.
+     fetches NEW or CHANGED pages. A daily limit per agent caps even the first run.
   4. Extracts the fields from each detail page: JSON-LD (schema.org) first,
      then OpenGraph/meta tags, then plain-text regex -- so it degrades
      gracefully across different agent website software.
@@ -109,7 +108,9 @@ USER_AGENT = os.environ.get(
 
 DEFAULT_CRAWL_DELAY = float(os.environ.get("AGENTS_CRAWL_DELAY", "10"))   # seconds, floor
 REQUEST_TIMEOUT = float(os.environ.get("AGENTS_TIMEOUT", "30"))          # seconds (retried x3 w/ backoff)
-MAX_DETAIL_FETCHES_PER_AGENT = int(os.environ.get("AGENTS_MAX_FETCHES", "80"))
+# Home pages read from one agent in a day, however many times Scout runs. It was 80 a run until
+# Trueman & Grundy refused us the day after we read 61 of theirs in 12 minutes.
+MAX_DETAIL_FETCHES_PER_AGENT = int(os.environ.get("AGENTS_MAX_FETCHES", "10"))
 MAX_URLS_PER_AGENT = int(os.environ.get("AGENTS_MAX_URLS", "600"))        # sitemap safety cap
 MAX_LISTING_PAGES = int(os.environ.get("AGENTS_MAX_LISTING_PAGES", "6"))  # listing-mode page cap
 # (was 25 -- real local agents stop after ~3 pages via the no-new-links guard; only a
@@ -1073,7 +1074,9 @@ FACTS_REREADS = 15       # at most this many of those per agent per run
 LISTED_FILE = os.environ.get("LISTED_FILE", "docs/properties.json")   # what Scout is showing now
 MAX_REREADS_PER_AGENT = int(os.environ.get("AGENTS_MAX_REREADS", "40"))
 MAX_OUTSIDE_PATCH = int(os.environ.get("AGENTS_MAX_OUTSIDE", "10"))  # per agent per run
-RECHECK_DAYS = 4        # re-read a patch home this often, so "sold" is noticed
+OUTSIDE_SHARE = 2       # of the day's pages, kept for homes outside the patch when there are any
+LISTED_SHARE = 3        # and for homes on Scout's list that are due another look
+RECHECK_DAYS = 4        # re-read a patch home this often if the day's pages allow, so "sold" is noticed
 KEEP_UNSEEN_DAYS = 7    # drop a home its agent hasn't listed (or let us see) for this long
 OFFICE_HOMES = 8        # this many homes on one postcode = the agent's office
 BLOCK_REST_DAYS = 3     # after a site refuses us, leave it alone this long
@@ -1627,17 +1630,26 @@ def run_agent(fetcher: Fetcher, agent: dict, state: dict, listed: frozenset = fr
             continue
         ranked.append((rank, (rec or {}).get("read_at") or "", [-n for n in ref(e) or ()], e))   # newest first
     ranked.sort(key=lambda x: x[:3])
-    patch_q = [e for r, _, _, e in ranked if r < 5]
-    outside = [e for r, _, _, e in ranked if r >= 5][:MAX_OUTSIDE_PATCH]
-    note["queue"] = len(patch_q)
+    today = now[:10]
+    if note.get("day") != today:
+        note.update(day=today, day_tried=0)
+    budget = max(0, MAX_DETAIL_FETCHES_PER_AGENT - note["day_tried"])
 
-    budget = MAX_DETAIL_FETCHES_PER_AGENT
+    outside = [e for r, _, _, e in ranked if r >= 5][:MAX_OUTSIDE_PATCH]
+    # New homes first, then the ones on Scout's list, then the rest; neither can crowd the other out.
+    shown = [e for r, _, _, e in ranked if r == -1]
+    new = [e for r, _, _, e in ranked if r == 0]
+    first = max(0, budget - min(LISTED_SHARE, len(shown)) - min(OUTSIDE_SHARE, len(outside)))
+    patch_q = new[:first] + shown + new[first:] + [e for r, _, _, e in ranked if 0 < r < 5]
+    note["queue"] = len(patch_q)
+    room = max(0, budget - min(OUTSIDE_SHARE, len(outside)))
+    queue = patch_q[:room] + outside + patch_q[room:]
     fetched = tried = 0
-    for e in patch_q + outside:
+    for e in queue:
         if fetcher.is_dead(e["loc"]):
             break
         if tried >= budget:
-            fetcher.log(f"{name}: hit per-run fetch budget ({budget}); rest backfills next run")
+            fetcher.log(f"{name}: read its {MAX_DETAIL_FETCHES_PER_AGENT} pages for today; the rest wait")
             break
         tried += 1
         resp = fetcher.get(e["loc"])
@@ -1656,7 +1668,7 @@ def run_agent(fetcher: Fetcher, agent: dict, state: dict, listed: frozenset = fr
         rec["first_seen"] = rec.get("first_seen") or now
         listings[e["loc"]] = rec
         fetched += 1
-    note.update(tried=tried, read=fetched)
+    note.update(tried=tried, read=fetched, day_tried=note["day_tried"] + tried)
     if fetcher._dead_domains:
         note.update(outcome="blocked", blocked_at=now)
 
