@@ -190,3 +190,9 @@ fetches from an external service. Every item here cost real debugging time.*
 - Leasehold takes 15% off. Barn-conversion credit only counts in the countryside.
 - GitHub's timer started 7 to 9 hours late. The daily alerts task now starts Scout; the timer is a backup and stands down if Scout has run (`due` job).
 - Steve doesn't want north Farnham: Odiham Road, Folly Hill, the park, Hale, Heath End, Weybourne or Badshot Lea. Left out by map (`NORTH_SIDE`), in Homes and Sleepers, because agents just write "Farnham".
+
+## 30 Dec 2026: reading agents' sites more gently
+- Trueman & Grundy refused us (403, even robots.txt) on 28 Dec, the day after we read 61 pages in 12 minutes. Not proven to be the cause. On 30 Dec we read 78 from Bridges and 63 from Andrew Lodge.
+- Now at most 10 home pages per agent per day, across all runs that day. New homes first; 3 kept for homes on Scout's list, 2 for homes outside the patch.
+- Tried out over three pretend weeks (2 new homes a day at every agent): new homes read the same day, listed homes at least every 4 days, any other patch home within about 15.
+- No VPNs or proxies to get round a refusal. Use the portal and agent alert emails, or ask the agent.

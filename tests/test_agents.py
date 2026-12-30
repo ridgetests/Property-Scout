@@ -61,7 +61,8 @@ URLS = {  # real addresses of homes (True) and pages that are not homes (False)
                ("https://bourneestateagents.com/property/woking-surrey-wok260544/", False)],
 }
 fails = []
-f.MAX_DETAIL_FETCHES_PER_AGENT = 40     # the pretend sites below are sized for this
+daily_limit = f.MAX_DETAIL_FETCHES_PER_AGENT
+f.MAX_DETAIL_FETCHES_PER_AGENT, f.OUTSIDE_SHARE, f.LISTED_SHARE = 40, 0, 40     # the pretend sites below are sized for this
 
 
 def check(name, got, want):
@@ -133,6 +134,10 @@ def ago(days):
     return (datetime.datetime.utcnow() - datetime.timedelta(days=days)).replace(microsecond=0).isoformat() + "Z"
 
 
+def next_day(st):
+    st["agents"]["k"].pop("day", None)
+
+
 agent = {"key": "k", "name": "K", "prefer": "farnham", "detail_patterns": [r"/home/"], "expect": 50}
 far = [{"loc": f"https://x/home/woking-{i}", "lastmod": "1"} for i in range(500)]
 near = [{"loc": f"https://x/home/farnham-{i}", "lastmod": "1"} for i in range(60)]
@@ -141,6 +146,7 @@ state = {}
 site = Site()
 f.run_agent(site, agent, state)
 check("reads the patch first", all("farnham" in u for u in site.reads) and len(site.reads) == f.MAX_DETAIL_FETCHES_PER_AGENT, True)
+next_day(state)
 site = Site()
 f.run_agent(site, agent, state)
 check("then finishes the patch, few others", (sum("farnham" in u for u in site.reads), sum("woking" in u for u in site.reads)),
@@ -157,6 +163,7 @@ h = f.agent_health(state, [agent])["agents"][0]
 check("health: all found and complete", (h["found"], h["unread"], h["verdict"]), (60, 0, "good"))
 for r in state["listings"].values():
     r["read_at"] = ago(f.RECHECK_DAYS + 1)
+next_day(state)
 site = Site()
 f.run_agent(site, agent, state)
 check("re-reads old patch homes", sum("farnham" in u for u in site.reads), f.MAX_DETAIL_FETCHES_PER_AGENT)
@@ -176,16 +183,35 @@ many = "".join(f'<img src="https://cdn.co/i/properties/FAR260055/images/{s}/FAR2
        + '<img src="https://cdn.co/i/properties/FAR260055/images/952x620/FAR260055_floorplan.webp"><img src="https://cdn.co/i/properties/OTH111111/images/952x620/OTH111111_01.webp">'
 check("this home's photos, one of each size, no floor plan", [u[-10:] for u in f.photos(many, "https://a.co/sale/far260055/")], ["55_06.webp", "55_14.webp", "55_02.webp"])
 
-# homes on Scout's own list come first, even outside the patch; known sold ones come last
+# new homes come first, then those on Scout's own list, even outside the patch; known sold ones come last
 f.gather_candidate_urls = lambda *_: far + near + [{"loc": "https://x/home/farnham-new", "lastmod": "1"}]
 shown, sold = "https://x/home/woking-3", "https://x/home/farnham-5"
 state["listings"][shown].update(read_at=ago(0), fv=0) if shown in state["listings"] else state["listings"].update({shown: {**state["listings"][sold], "read_at": ago(0), "fv": 0}})
 state["listings"][sold].update(status="Sold", v=1)
+next_day(state)
 site = Site()
 f.run_agent(site, agent, state, frozenset([shown]))
-check("homes on Scout's list are read first", site.reads[0], shown)
-check("new homes come next, sold ones last", (site.reads[1], sold in site.reads[:50]), ("https://x/home/farnham-new", False))
+check("new homes are read first", site.reads[0], "https://x/home/farnham-new")
+check("homes on Scout's list come next, sold ones last", (site.reads[1], sold in site.reads[:50]), (shown, False))
 state["listings"].pop("https://x/home/farnham-new", None)
+
+check("the limit is 10 homes per agent per day", daily_limit, 10)
+# the daily limit: shared between new homes, homes on the list and homes further out, however often Scout runs
+f.MAX_DETAIL_FETCHES_PER_AGENT, f.OUTSIDE_SHARE, f.LISTED_SHARE = 10, 2, 3
+f.gather_candidate_urls = lambda *_: far + near
+on_list = [e["loc"] for e in near[:5]]
+day = {"listings": {u: {"agent": "k", "postcode": "GU9 8AA", "status": "For Sale", "v": f.PARSER_V, "fv": f.FACTS_V,
+                        "lastmod": "1", "read_at": ago(f.RECHECK_DAYS + 1)} for u in on_list}}
+site = Site()
+f.run_agent(site, agent, day, frozenset(on_list))
+check("ten pages: five new, three on the list, two further out",
+      (len(site.reads), sum(u in on_list for u in site.reads[5:8]), sum("woking" in u for u in site.reads), site.reads[0] in on_list), (10, 3, 2, False))
+site = Site()
+f.run_agent(site, agent, day, frozenset(on_list))
+check("a second run the same day reads no more", len(site.reads), 0)
+next_day(day)
+f.run_agent(site, agent, day, frozenset(on_list))
+check("the next day carries on", len(site.reads), 10)
 
 f.gather_candidate_urls = lambda *_: []
 site = Site(refuse=True)
