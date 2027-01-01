@@ -1,25 +1,45 @@
 {
- "generated_at": "2026-12-31T08:48:20Z",
+ "generated_at": "2027-01-01T08:48:03Z",
  "agents": [
   {
-   "key": "winkworth_farnham",
-   "name": "Winkworth (Farnham)",
-   "verdict": "patchy",
+   "key": "clarke_gammon",
+   "name": "Clarke Gammon",
+   "verdict": "broken",
    "problems": [
-    "type on only 40%"
+    "No homes found on the site"
    ],
-   "found": 15,
-   "for_sale": 15,
+   "found": 3,
+   "for_sale": 2,
    "expect": null,
    "unread": 0,
    "complete": {
     "price": 100,
     "beds": 100,
-    "type": 40,
+    "type": 100,
     "status": 100,
     "location": 100
    },
-   "last_ok": "2026-12-31T08:44:01Z"
+   "last_ok": "2026-12-31T08:42:09Z"
+  },
+  {
+   "key": "winkworth_farnham",
+   "name": "Winkworth (Farnham)",
+   "verdict": "patchy",
+   "problems": [
+    "type on only 43%"
+   ],
+   "found": 14,
+   "for_sale": 14,
+   "expect": null,
+   "unread": 0,
+   "complete": {
+    "price": 100,
+    "beds": 100,
+    "type": 43,
+    "status": 100,
+    "location": 100
+   },
+   "last_ok": "2027-01-01T08:44:19Z"
   },
   {
    "key": "grantley",
@@ -39,18 +59,18 @@
     "status": 100,
     "location": 100
    },
-   "last_ok": "2026-12-31T08:44:22Z"
+   "last_ok": "2027-01-01T08:44:33Z"
   },
   {
-   "key": "trueman_grundy",
-   "name": "Trueman & Grundy",
+   "key": "bourne",
+   "name": "Bourne",
    "verdict": "blocked",
    "problems": [
     "The site refused Scout"
    ],
-   "found": 97,
-   "for_sale": 50,
-   "expect": null,
+   "found": 354,
+   "for_sale": 41,
+   "expect": 65,
    "unread": 0,
    "complete": {
     "price": 100,
@@ -59,7 +79,7 @@
     "status": 100,
     "location": 100
    },
-   "last_ok": "2026-12-27T11:01:19Z"
+   "last_ok": "2026-12-31T08:45:22Z"
   },
   {
    "key": "warren_powell_richards",
@@ -159,25 +179,7 @@
     "status": 100,
     "location": 100
    },
-   "last_ok": "2026-12-31T08:42:09Z"
-  },
-  {
-   "key": "bourne",
-   "name": "Bourne",
-   "verdict": "good",
-   "problems": [],
-   "found": 354,
-   "for_sale": 41,
-   "expect": 65,
-   "unread": 0,
-   "complete": {
-    "price": 100,
-    "beds": 100,
-    "type": 100,
-    "status": 100,
-    "location": 100
-   },
-   "last_ok": "2026-12-31T08:45:22Z"
+   "last_ok": "2027-01-01T08:42:19Z"
   },
   {
    "key": "curchods",
@@ -195,7 +197,7 @@
     "status": 95,
     "location": 100
    },
-   "last_ok": "2026-12-31T08:42:09Z"
+   "last_ok": "2027-01-01T08:42:19Z"
   },
   {
    "key": "bridges",
@@ -213,7 +215,25 @@
     "status": 96,
     "location": 100
    },
-   "last_ok": "2026-12-31T08:45:24Z"
+   "last_ok": "2027-01-01T08:45:24Z"
+  },
+  {
+   "key": "trueman_grundy",
+   "name": "Trueman & Grundy",
+   "verdict": "good",
+   "problems": [],
+   "found": 96,
+   "for_sale": 49,
+   "expect": null,
+   "unread": 0,
+   "complete": {
+    "price": 100,
+    "beds": 100,
+    "type": 100,
+    "status": 100,
+    "location": 100
+   },
+   "last_ok": "2027-01-01T08:42:19Z"
   },
   {
    "key": "andrew_lodge",
@@ -231,7 +251,7 @@
     "status": 100,
     "location": 100
    },
-   "last_ok": "2026-12-31T08:42:09Z"
+   "last_ok": "2027-01-01T08:42:19Z"
   },
   {
    "key": "mackenzie_smith",
@@ -249,7 +269,7 @@
     "status": 22,
     "location": 100
    },
-   "last_ok": "2026-12-31T08:42:09Z"
+   "last_ok": "2027-01-01T08:42:19Z"
   },
   {
    "key": "strutt_parker_farnham",
@@ -267,7 +287,7 @@
     "status": 60,
     "location": 100
    },
-   "last_ok": "2026-12-31T08:44:49Z"
+   "last_ok": "2027-01-01T08:45:01Z"
   },
   {
    "key": "seymours_godalming",
@@ -285,7 +305,7 @@
     "status": 100,
     "location": 100
    },
-   "last_ok": "2026-12-31T08:42:09Z"
+   "last_ok": "2027-01-01T08:42:19Z"
   },
   {
    "key": "purplebricks",
@@ -303,25 +323,7 @@
     "status": 100,
     "location": 100
    },
-   "last_ok": "2026-12-31T08:45:21Z"
-  },
-  {
-   "key": "clarke_gammon",
-   "name": "Clarke Gammon",
-   "verdict": "good",
-   "problems": [],
-   "found": 3,
-   "for_sale": 2,
-   "expect": null,
-   "unread": 0,
-   "complete": {
-    "price": 100,
-    "beds": 100,
-    "type": 100,
-    "status": 100,
-    "location": 100
-   },
-   "last_ok": "2026-12-31T08:42:09Z"
+   "last_ok": "2027-01-01T08:45:22Z"
   }
  ]
 }

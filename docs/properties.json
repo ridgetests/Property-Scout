@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-31T08:48:35.756321+00:00",
-  "count": 49,
+  "generated_at": "2027-01-01T08:48:18.961314+00:00",
+  "count": 47,
   "home_floor_m2": 144,
   "home_footprint_m2": 72,
   "home_plot_m2": 417,
@@ -84,7 +84,7 @@
     "agree": 1,
     "sources": {
       "not confirmed": 15,
-      "unknown": 26,
+      "unknown": 24,
       "address": 1,
       "agent": 3,
       "pin": 4
@@ -566,6 +566,20 @@
       "id": "ag_5a195c14d1",
       "a": "Farnham, GU9 9GF",
       "x": "no longer fits"
+    },
+    {
+      "d": "2027-01-01",
+      "t": "gone",
+      "id": "ag_9e5907b9d4",
+      "a": "Frensham Road, Lower Bourne, Farnham, Surrey, GU10 3PY",
+      "x": "no longer listed"
+    },
+    {
+      "d": "2027-01-01",
+      "t": "gone",
+      "id": "ag_754e52bce0",
+      "a": "Holmes Field Court Main Road, Bentley, Farnham, GU10",
+      "x": "no longer listed"
     }
   ],
   "properties": [
@@ -583,7 +597,7 @@
       "dist_mi": 3.3,
       "score": 43,
       "reasons": [
-        "Est. on market Jan 2027\u2013Jun 2027",
+        "Likely to market soon (by ~Jun 2027)",
         "~\u00a3270k\u2013\u00a3330k Farnham-area est"
       ],
       "flags": [
@@ -597,7 +611,7 @@
       "floor_area_m2": null,
       "built_form": "",
       "epc_rating": "",
-      "market_window": "Est. on market Jan 2027\u2013Jun 2027",
+      "market_window": "Likely to market soon (by ~Jun 2027)",
       "est_low": 270000,
       "est_high": 330000,
       "est_mid": 300000,
@@ -665,8 +679,8 @@
         "has_floorplan": false,
         "thumb_url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/17/43792/65229"
       },
-      "first_seen": "2026-12-31",
-      "last_seen": "2026-12-31",
+      "first_seen": "2027-01-01",
+      "last_seen": "2027-01-01",
       "days_on_market": 0,
       "plot_m2": 3605,
       "plot_source": null,
@@ -845,8 +859,8 @@
         "has_floorplan": false,
         "thumb_url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/17/43743/65222"
       },
-      "first_seen": "2026-12-31",
-      "last_seen": "2026-12-31",
+      "first_seen": "2027-01-01",
+      "last_seen": "2027-01-01",
       "days_on_market": 0,
       "plot_m2": null,
       "plot_source": null,
@@ -1019,8 +1033,8 @@
         "has_floorplan": false,
         "thumb_url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/17/43753/65244"
       },
-      "first_seen": "2026-12-31",
-      "last_seen": "2026-12-31",
+      "first_seen": "2027-01-01",
+      "last_seen": "2027-01-01",
       "days_on_market": 0,
       "plot_m2": 3086,
       "plot_source": null,
@@ -1199,8 +1213,8 @@
         "has_floorplan": false,
         "thumb_url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/17/43764/65302"
       },
-      "first_seen": "2026-12-31",
-      "last_seen": "2026-12-31",
+      "first_seen": "2027-01-01",
+      "last_seen": "2027-01-01",
       "days_on_market": 0,
       "plot_m2": null,
       "plot_source": null,
@@ -1373,8 +1387,8 @@
         "has_floorplan": false,
         "thumb_url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/17/43768/65240"
       },
-      "first_seen": "2026-12-31",
-      "last_seen": "2026-12-31",
+      "first_seen": "2027-01-01",
+      "last_seen": "2027-01-01",
       "days_on_market": 0,
       "plot_m2": 808,
       "plot_source": "address",
@@ -1560,8 +1574,8 @@
         "has_floorplan": false,
         "thumb_url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/17/43776/65309"
       },
-      "first_seen": "2026-12-31",
-      "last_seen": "2026-12-31",
+      "first_seen": "2027-01-01",
+      "last_seen": "2027-01-01",
       "days_on_market": 0,
       "plot_m2": null,
       "plot_source": null,
@@ -1655,9 +1669,9 @@
         "generous plot"
       ],
       "said": {
+        "no chain": "e Bedrooms Detached Home No Onward Chain Generous plot Stunning G",
         "could extend": "opular Schools Fantastic Scope To Extend EPC: D (67) Council Tax",
-        "generous plot": "droom detached home on a generous plot on the south side of Far",
-        "no chain": "e Bedrooms Detached Home No Onward Chain Generous plot Stunning G"
+        "generous plot": "droom detached home on a generous plot on the south side of Far"
       },
       "aged": false,
       "facts_read": true,
@@ -1707,11 +1721,11 @@
       "comps": [],
       "pin_on_house": false,
       "dist_mi": 0.3,
-      "est_low": 698478,
-      "est_mid": 731107,
-      "est_high": 860988,
+      "est_low": 676304,
+      "est_mid": 725000,
+      "est_high": 774759,
       "est_basis": "same street",
-      "est_n": 12,
+      "est_n": 10,
       "est_basis_type": "detached",
       "est_matched_on": "bedrooms",
       "local_comps": [
@@ -1760,8 +1774,8 @@
       ],
       "plot_confirmed": false,
       "value": {
-        "gap": 31107,
-        "pct": 4,
+        "gap": 25000,
+        "pct": 3,
         "verdict": "fair"
       },
       "planning_potential": {
@@ -1812,7 +1826,7 @@
         "Value": {
           "score": 12,
           "max": 22,
-          "note": "asking \u00a3700k, similar homes about \u00a3731k"
+          "note": "asking \u00a3700k, similar homes about \u00a3725k"
         },
         "Fit": {
           "score": 17,
@@ -1839,7 +1853,7 @@
       ],
       "first_seen": "2026-12-25",
       "was_status": "Under Offer",
-      "last_seen": "2026-12-31",
+      "last_seen": "2027-01-01",
       "price_history": [
         {
           "date": "2026-12-25",
@@ -2009,7 +2023,7 @@
       ],
       "first_seen": "2026-12-25",
       "was_status": "For Sale",
-      "last_seen": "2026-12-31",
+      "last_seen": "2027-01-01",
       "price_history": [
         {
           "date": "2026-12-25",
@@ -2172,7 +2186,7 @@
       ],
       "first_seen": "2026-10-30",
       "was_status": "For Sale",
-      "last_seen": "2026-12-31",
+      "last_seen": "2027-01-01",
       "price_history": [
         {
           "date": "2026-10-30",
@@ -2394,7 +2408,7 @@
       ],
       "first_seen": "2026-12-25",
       "was_status": "For Sale",
-      "last_seen": "2026-12-31",
+      "last_seen": "2027-01-01",
       "price_history": [
         {
           "date": "2026-12-25",
@@ -2604,7 +2618,7 @@
       ],
       "first_seen": "2026-12-26",
       "was_status": "For Sale",
-      "last_seen": "2026-12-31",
+      "last_seen": "2027-01-01",
       "price_history": [
         {
           "date": "2026-12-26",
@@ -2656,11 +2670,11 @@
         "could extend"
       ],
       "said": {
+        "plot": "throom Sitting room Dining room Kitchen 0.45 acre plot",
         "built": "d cottage dating back to the 1700s offering consi",
-        "could extend": "period cottage offering scope for improvement/enlargement subject to planning perm",
-        "needs work": "period cottage offering scope for improvement/enlargement subject to p",
         "no vehicle access": "ease note - the property does not have vehicular access and can only be accessed",
-        "plot": "throom Sitting room Dining room Kitchen 0.45 acre plot"
+        "needs work": "period cottage offering scope for improvement/enlargement subject to p",
+        "could extend": "period cottage offering scope for improvement/enlargement subject to planning perm"
       },
       "aged": false,
       "facts_read": true,
@@ -2787,7 +2801,7 @@
       "flags": [],
       "first_seen": "2026-08-07",
       "was_status": "For Sale",
-      "last_seen": "2026-12-31",
+      "last_seen": "2027-01-01",
       "price_history": [
         {
           "date": "2026-08-07",
@@ -2831,6 +2845,240 @@
         }
       },
       "setting": 536
+    },
+    {
+      "id": "ag_c18c4013b3",
+      "address": "Hogs Back, Seale, GU10",
+      "postcode": "GU10 1JU",
+      "street": "Hogs Back",
+      "lat": 51.225239,
+      "lng": -0.733645,
+      "pinned": true,
+      "agent_floor_m2": null,
+      "plot_stated": null,
+      "tenure": "Freehold",
+      "built": 1930,
+      "watch": [
+        "needs work"
+      ],
+      "plus": [
+        "could extend",
+        "generous plot"
+      ],
+      "said": {
+        "built": "charming 1930s built 3 bedroom deta",
+        "needs work": "rous plot with excellent potential for improvement and extension stpp, clos",
+        "could extend": "rous plot with excellent potential for improvement and extension stpp, close to the popul",
+        "generous plot": "family home, occupying a generous plot with excellent potential"
+      },
+      "aged": false,
+      "facts_read": true,
+      "property_type": "detached",
+      "beds": 3,
+      "price": 750000,
+      "price_poa": false,
+      "status": "live",
+      "streetview_url": "",
+      "source": {
+        "portal": "agent",
+        "name": "Andrew Lodge",
+        "url": "https://andrewlodge.net/properties/sale/farnham/farnham/hogs-back-seale-gu10/",
+        "agent": "Andrew Lodge",
+        "uprn": ""
+      },
+      "source_label": "AGENT",
+      "media": {
+        "photo_count": 1,
+        "has_floorplan": false,
+        "thumb_url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/17/43749/65268",
+        "photo_url": "https://tpjcdn.co.uk/wp-andrew-lodge.iomart.thepropertyjungle.com/resize/ae7601e0-c6aa-4a84-bf25-17f5d8c28d3d/0/0.jpg",
+        "photos": [
+          "https://tpjcdn.co.uk/wp-andrew-lodge.iomart.thepropertyjungle.com/resize/ae7601e0-c6aa-4a84-bf25-17f5d8c28d3d/0/1200.jpg",
+          "https://tpjcdn.co.uk/wp-andrew-lodge.iomart.thepropertyjungle.com/resize/ae7601e0-c6aa-4a84-bf25-17f5d8c28d3d/0/0.jpg",
+          "https://tpjcdn.co.uk/wp-andrew-lodge.iomart.thepropertyjungle.com/resize/ae7601e0-c6aa-4a84-bf25-17f5d8c28d3d/1/0.jpg",
+          "https://tpjcdn.co.uk/wp-andrew-lodge.iomart.thepropertyjungle.com/resize/ae7601e0-c6aa-4a84-bf25-17f5d8c28d3d/2/0.jpg",
+          "https://tpjcdn.co.uk/wp-andrew-lodge.iomart.thepropertyjungle.com/resize/ae7601e0-c6aa-4a84-bf25-17f5d8c28d3d/3/0.jpg",
+          "https://tpjcdn.co.uk/wp-andrew-lodge.iomart.thepropertyjungle.com/resize/ae7601e0-c6aa-4a84-bf25-17f5d8c28d3d/4/0.jpg",
+          "https://tpjcdn.co.uk/wp-andrew-lodge.iomart.thepropertyjungle.com/resize/ae7601e0-c6aa-4a84-bf25-17f5d8c28d3d/5/0.jpg",
+          "https://tpjcdn.co.uk/wp-andrew-lodge.iomart.thepropertyjungle.com/resize/ae7601e0-c6aa-4a84-bf25-17f5d8c28d3d/6/0.jpg",
+          "https://tpjcdn.co.uk/wp-andrew-lodge.iomart.thepropertyjungle.com/resize/ae7601e0-c6aa-4a84-bf25-17f5d8c28d3d/7/0.jpg",
+          "https://tpjcdn.co.uk/wp-andrew-lodge.iomart.thepropertyjungle.com/resize/ae7601e0-c6aa-4a84-bf25-17f5d8c28d3d/8/0.jpg"
+        ]
+      },
+      "description_raw": "A charming 1930s built 3 bedroom detached chalet-style family home, occupying a generous plot with excellent potential for improvement and extension stpp, close to the popular village of Seale.",
+      "enrichment": {
+        "market": {
+          "reductions": 0,
+          "is_reduced": false,
+          "status": "For Sale",
+          "dom": null,
+          "added_date": "2026-11-20T12:41:02Z"
+        },
+        "plot": {}
+      },
+      "comps": [],
+      "pin_on_house": true,
+      "dist_mi": 3.9,
+      "est_low": 765000,
+      "est_mid": 845000,
+      "est_high": 1130000,
+      "est_basis": "GU10",
+      "est_n": 12,
+      "est_basis_type": "detached",
+      "est_matched_on": "bedrooms",
+      "local_comps": [
+        {
+          "addr": "39A Echo Barn Lane",
+          "price": 920000,
+          "year": "2026",
+          "adj": 920000,
+          "pc": "GU10 4NG"
+        },
+        {
+          "addr": "32 High Street",
+          "price": 765000,
+          "year": "2026",
+          "adj": 765000,
+          "pc": "GU10 4BT"
+        },
+        {
+          "addr": "YEW TREE HOUSE Church Lane",
+          "price": 1130000,
+          "year": "2026",
+          "adj": 1130000,
+          "pc": "GU10 4EN"
+        },
+        {
+          "addr": "51 Boundstone Road",
+          "price": 845000,
+          "year": "2026",
+          "adj": 845000,
+          "pc": "GU10 4AT"
+        },
+        {
+          "addr": "13 Burnt Hill Road",
+          "price": 725000,
+          "year": "2026",
+          "adj": 725000,
+          "pc": "GU10 4RU"
+        },
+        {
+          "addr": "COBBLEWOOD The Avenue",
+          "price": 870000,
+          "year": "2026",
+          "adj": 870000,
+          "pc": "GU10 4BD"
+        }
+      ],
+      "plot_confirmed": true,
+      "value": {
+        "gap": 95000,
+        "pct": 11,
+        "verdict": "fair"
+      },
+      "planning_potential": {
+        "tags": [
+          "Development angle"
+        ],
+        "consented": false,
+        "classq": false,
+        "agri": false
+      },
+      "school_km": 6.2,
+      "in_reach": false,
+      "fit": 0.172,
+      "photo_look": {
+        "look": "mixed",
+        "rooms": [],
+        "n": 6
+      },
+      "doer_upper": true,
+      "guesses": [],
+      "score_factor": 1.0,
+      "score_range": null,
+      "score": 46,
+      "typology": "Development play",
+      "tier": "Low",
+      "reasons": [
+        "Marketed development potential",
+        "In your target area"
+      ],
+      "signals": {
+        "Potential": {
+          "score": 21,
+          "max": 34,
+          "note": "1,030 m\u00b2 plot (2.5\u00d7 your home)"
+        },
+        "Project": {
+          "score": 14,
+          "max": 16,
+          "note": "needs work, says the agent"
+        },
+        "Value": {
+          "score": 13,
+          "max": 22,
+          "note": "asking \u00a3750k, similar homes about \u00a3845k"
+        },
+        "Fit": {
+          "score": 3,
+          "max": 18,
+          "note": "6.2 km from Weydon, beyond last year\u2019s reach for partner primaries (4.35 km)"
+        },
+        "Edge": {
+          "score": 4,
+          "max": 15,
+          "note": "dev angle"
+        },
+        "Feasibility": {
+          "score": 82,
+          "max": 100,
+          "note": "\u00d70.82 \u00b7 development-friendly \u00b7 72 approved / 16 refused nearby"
+        },
+        "Planning": {
+          "note": "Development angle",
+          "consented": false
+        }
+      },
+      "flags": [],
+      "first_seen": "2026-11-20",
+      "was_status": "For Sale",
+      "last_seen": "2027-01-01",
+      "price_history": [
+        {
+          "date": "2026-11-20",
+          "price": 750000
+        }
+      ],
+      "plot_m2": 1030,
+      "plot_source": "pin",
+      "footprints": {
+        "main_m2": 187,
+        "buildings": 1,
+        "largest_secondary_m2": 0,
+        "coverage_pct": 18
+      },
+      "floor_area_est_m2": 337,
+      "constraints": [],
+      "planning": {
+        "n": 100,
+        "approved": 72,
+        "refused": 16,
+        "decided": 88,
+        "rate": 0.8181818181818182,
+        "classq_seen": 0,
+        "classq_approved": 0
+      },
+      "permission": 0.82,
+      "permission_label": "development-friendly",
+      "feasibility": 0.82,
+      "ground": {
+        "water": {
+          "house": 0,
+          "plot": 0
+        },
+        "trees": null
+      },
+      "setting": 160
     },
     {
       "id": "ag_cd73ad6bec",
@@ -3025,7 +3273,7 @@
       ],
       "first_seen": "2026-12-25",
       "was_status": "Under Offer",
-      "last_seen": "2026-12-31",
+      "last_seen": "2027-01-01",
       "price_history": [
         {
           "date": "2026-12-25",
@@ -3113,11 +3361,11 @@
         "plot-unverified"
       ],
       "dist_mi": 0.7,
-      "est_low": 763758,
-      "est_mid": 766020,
+      "est_low": 697215,
+      "est_mid": 765000,
       "est_high": 1029695,
       "est_basis": "same street",
-      "est_n": 8,
+      "est_n": 7,
       "est_basis_type": "detached",
       "est_matched_on": "bedrooms",
       "local_comps": [
@@ -3166,7 +3414,7 @@
       ],
       "plot_confirmed": false,
       "value": {
-        "gap": 41020,
+        "gap": 40000,
         "pct": 5,
         "verdict": "fair"
       },
@@ -3206,7 +3454,7 @@
         "Value": {
           "score": 12,
           "max": 22,
-          "note": "asking \u00a3725k, similar homes about \u00a3766k"
+          "note": "asking \u00a3725k, similar homes about \u00a3765k"
         },
         "Fit": {
           "score": 17,
@@ -3229,7 +3477,7 @@
       ],
       "first_seen": "2026-12-26",
       "was_status": "Listed",
-      "last_seen": "2026-12-31",
+      "last_seen": "2027-01-01",
       "price_history": [
         {
           "date": "2026-12-26",
@@ -3450,7 +3698,7 @@
       ],
       "first_seen": "2026-10-23",
       "was_status": "For Sale",
-      "last_seen": "2026-12-31",
+      "last_seen": "2027-01-01",
       "price_history": [
         {
           "date": "2026-10-23",
@@ -3544,10 +3792,10 @@
       "pin_on_house": false,
       "dist_mi": 2.4,
       "est_low": 737282,
-      "est_mid": 799772,
-      "est_high": 805800,
+      "est_mid": 798892,
+      "est_high": 799772,
       "est_basis": "same street",
-      "est_n": 6,
+      "est_n": 5,
       "est_basis_type": "detached",
       "est_matched_on": "bedrooms",
       "local_comps": [
@@ -3585,18 +3833,11 @@
           "year": "2019",
           "adj": 543944,
           "pc": "GU10 4LN"
-        },
-        {
-          "addr": "ECHELFORD Back Lane",
-          "price": 773000,
-          "year": "2018",
-          "adj": 931251,
-          "pc": "GU10 4LW"
         }
       ],
       "plot_confirmed": false,
       "value": {
-        "gap": -50228,
+        "gap": -51108,
         "pct": -6,
         "verdict": "fair"
       },
@@ -3642,7 +3883,7 @@
         "Value": {
           "score": 10,
           "max": 22,
-          "note": "asking \u00a3850k, similar homes about \u00a3800k"
+          "note": "asking \u00a3850k, similar homes about \u00a3799k"
         },
         "Fit": {
           "score": 12,
@@ -3669,7 +3910,7 @@
       ],
       "first_seen": "2026-12-25",
       "was_status": "For Sale",
-      "last_seen": "2026-12-31",
+      "last_seen": "2027-01-01",
       "price_history": [
         {
           "date": "2026-12-25",
@@ -3824,7 +4065,7 @@
       ],
       "first_seen": "2026-12-25",
       "was_status": "For Sale",
-      "last_seen": "2026-12-31",
+      "last_seen": "2027-01-01",
       "price_history": [
         {
           "date": "2026-12-25",
@@ -3920,8 +4161,8 @@
       "description_raw": "A delightful two-bedroom bungalow in a popular, tucked-away development close to Farnham town and station.",
       "enrichment": {
         "market": {
-          "reductions": 1,
-          "is_reduced": true,
+          "reductions": 0,
+          "is_reduced": false,
           "status": "For Sale",
           "dom": null,
           "added_date": "2026-12-25T14:23:00Z"
@@ -3950,10 +4191,10 @@
       ],
       "score_factor": 0.5,
       "score_range": [
-        18,
-        27
+        16,
+        25
       ],
-      "score": 20,
+      "score": 18,
       "typology": "Candidate",
       "tier": "Low",
       "signals": {
@@ -3978,9 +4219,9 @@
           "note": "1.4 km from Weydon, inside last year\u2019s reach for partner primaries"
         },
         "Edge": {
-          "score": 4,
+          "score": 0,
           "max": 15,
-          "note": "reduced"
+          "note": "open market"
         },
         "Feasibility": {
           "score": 87,
@@ -3993,16 +4234,14 @@
         }
       },
       "flags": [
-        "price_reduced",
         "plot-unverified"
       ],
       "reasons": [
-        "Bungalow \u2014 extend / remodel",
-        "Recently reduced"
+        "Bungalow \u2014 extend / remodel"
       ],
       "first_seen": "2026-12-25",
       "was_status": "For Sale",
-      "last_seen": "2026-12-31",
+      "last_seen": "2027-01-01",
       "price_history": [
         {
           "date": "2026-12-25",
@@ -4029,393 +4268,6 @@
       "permission_label": "development-friendly",
       "feasibility": 0.87,
       "setting": 614
-    },
-    {
-      "id": "ag_c18c4013b3",
-      "address": "Hogs Back, Seale, GU10",
-      "postcode": "GU10 1JU",
-      "street": "Hogs Back",
-      "lat": 51.225239,
-      "lng": -0.733645,
-      "pinned": true,
-      "agent_floor_m2": null,
-      "plot_stated": null,
-      "tenure": "Freehold",
-      "built": 1930,
-      "watch": [
-        "needs work"
-      ],
-      "plus": [
-        "could extend",
-        "generous plot"
-      ],
-      "said": {
-        "built": "charming 1930s built 3 bedroom deta",
-        "could extend": "rous plot with excellent potential for improvement and extension stpp, close to the popul",
-        "generous plot": "family home, occupying a generous plot with excellent potential",
-        "needs work": "rous plot with excellent potential for improvement and extension stpp, clos"
-      },
-      "aged": false,
-      "facts_read": true,
-      "property_type": "detached",
-      "beds": 3,
-      "price": 750000,
-      "price_poa": false,
-      "status": "live",
-      "streetview_url": "",
-      "source": {
-        "portal": "agent",
-        "name": "Andrew Lodge",
-        "url": "https://andrewlodge.net/properties/sale/farnham/farnham/hogs-back-seale-gu10/",
-        "agent": "Andrew Lodge",
-        "uprn": ""
-      },
-      "source_label": "AGENT",
-      "media": {
-        "photo_count": 1,
-        "has_floorplan": false,
-        "thumb_url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/17/43749/65268",
-        "photo_url": "https://tpjcdn.co.uk/wp-andrew-lodge.iomart.thepropertyjungle.com/resize/ae7601e0-c6aa-4a84-bf25-17f5d8c28d3d/0/0.jpg",
-        "photos": [
-          "https://tpjcdn.co.uk/wp-andrew-lodge.iomart.thepropertyjungle.com/resize/ae7601e0-c6aa-4a84-bf25-17f5d8c28d3d/0/1200.jpg",
-          "https://tpjcdn.co.uk/wp-andrew-lodge.iomart.thepropertyjungle.com/resize/ae7601e0-c6aa-4a84-bf25-17f5d8c28d3d/0/0.jpg",
-          "https://tpjcdn.co.uk/wp-andrew-lodge.iomart.thepropertyjungle.com/resize/ae7601e0-c6aa-4a84-bf25-17f5d8c28d3d/1/0.jpg",
-          "https://tpjcdn.co.uk/wp-andrew-lodge.iomart.thepropertyjungle.com/resize/ae7601e0-c6aa-4a84-bf25-17f5d8c28d3d/2/0.jpg",
-          "https://tpjcdn.co.uk/wp-andrew-lodge.iomart.thepropertyjungle.com/resize/ae7601e0-c6aa-4a84-bf25-17f5d8c28d3d/3/0.jpg",
-          "https://tpjcdn.co.uk/wp-andrew-lodge.iomart.thepropertyjungle.com/resize/ae7601e0-c6aa-4a84-bf25-17f5d8c28d3d/4/0.jpg",
-          "https://tpjcdn.co.uk/wp-andrew-lodge.iomart.thepropertyjungle.com/resize/ae7601e0-c6aa-4a84-bf25-17f5d8c28d3d/5/0.jpg",
-          "https://tpjcdn.co.uk/wp-andrew-lodge.iomart.thepropertyjungle.com/resize/ae7601e0-c6aa-4a84-bf25-17f5d8c28d3d/6/0.jpg",
-          "https://tpjcdn.co.uk/wp-andrew-lodge.iomart.thepropertyjungle.com/resize/ae7601e0-c6aa-4a84-bf25-17f5d8c28d3d/7/0.jpg",
-          "https://tpjcdn.co.uk/wp-andrew-lodge.iomart.thepropertyjungle.com/resize/ae7601e0-c6aa-4a84-bf25-17f5d8c28d3d/8/0.jpg"
-        ]
-      },
-      "description_raw": "A charming 1930s built 3 bedroom detached chalet-style family home, occupying a generous plot with excellent potential for improvement and extension stpp, close to the popular village of Seale.",
-      "enrichment": {
-        "market": {
-          "reductions": 0,
-          "is_reduced": false,
-          "status": "For Sale",
-          "dom": null,
-          "added_date": "2026-11-20T12:41:02Z"
-        },
-        "plot": {}
-      },
-      "comps": [],
-      "pin_on_house": true,
-      "dist_mi": 3.9,
-      "plot_confirmed": true,
-      "value": null,
-      "planning_potential": {
-        "tags": [
-          "Development angle"
-        ],
-        "consented": false,
-        "classq": false,
-        "agri": false
-      },
-      "school_km": 6.2,
-      "in_reach": false,
-      "fit": 0.172,
-      "photo_look": {
-        "look": "mixed",
-        "rooms": [],
-        "n": 6
-      },
-      "doer_upper": true,
-      "guesses": [
-        "price"
-      ],
-      "score_factor": 1.0,
-      "score_range": [
-        40,
-        47
-      ],
-      "score": 42,
-      "typology": "Development play",
-      "tier": "Low",
-      "reasons": [
-        "Marketed development potential",
-        "In your target area"
-      ],
-      "signals": {
-        "Potential": {
-          "score": 21,
-          "max": 34,
-          "note": "1,030 m\u00b2 plot (2.5\u00d7 your home)"
-        },
-        "Project": {
-          "score": 14,
-          "max": 16,
-          "note": "needs work, says the agent"
-        },
-        "Value": {
-          "score": 9,
-          "max": 22,
-          "note": "no fair comparison yet"
-        },
-        "Fit": {
-          "score": 3,
-          "max": 18,
-          "note": "6.2 km from Weydon, beyond last year\u2019s reach for partner primaries (4.35 km)"
-        },
-        "Edge": {
-          "score": 4,
-          "max": 15,
-          "note": "dev angle"
-        },
-        "Feasibility": {
-          "score": 82,
-          "max": 100,
-          "note": "\u00d70.82 \u00b7 development-friendly \u00b7 72 approved / 16 refused nearby"
-        },
-        "Planning": {
-          "note": "Development angle",
-          "consented": false
-        }
-      },
-      "flags": [],
-      "first_seen": "2026-11-20",
-      "was_status": "For Sale",
-      "last_seen": "2026-12-31",
-      "price_history": [
-        {
-          "date": "2026-11-20",
-          "price": 750000
-        }
-      ],
-      "plot_m2": 1030,
-      "plot_source": "pin",
-      "footprints": {
-        "main_m2": 187,
-        "buildings": 1,
-        "largest_secondary_m2": 0,
-        "coverage_pct": 18
-      },
-      "floor_area_est_m2": 337,
-      "constraints": [],
-      "planning": {
-        "n": 100,
-        "approved": 72,
-        "refused": 16,
-        "decided": 88,
-        "rate": 0.8181818181818182,
-        "classq_seen": 0,
-        "classq_approved": 0
-      },
-      "permission": 0.82,
-      "permission_label": "development-friendly",
-      "feasibility": 0.82,
-      "ground": {
-        "water": {
-          "house": 0,
-          "plot": 0
-        },
-        "trees": null
-      },
-      "setting": 160
-    },
-    {
-      "id": "ag_9e5907b9d4",
-      "address": "Frensham Road, Lower Bourne, Farnham, Surrey, GU10 3PY",
-      "postcode": "GU10 3PY",
-      "street": "Frensham Road",
-      "lat": 51.196353,
-      "lng": -0.789896,
-      "pinned": false,
-      "agent_floor_m2": null,
-      "plot_stated": null,
-      "tenure": "Freehold",
-      "built": null,
-      "watch": [],
-      "plus": [],
-      "said": {},
-      "aged": false,
-      "facts_read": true,
-      "property_type": "detached",
-      "beds": 3,
-      "price": 625000,
-      "price_poa": false,
-      "status": "live",
-      "streetview_url": "",
-      "source": {
-        "portal": "agent",
-        "name": "Trueman & Grundy",
-        "url": "https://truemanandgrundy.co.uk/property/frensham-road-lower-bourne-farnham/",
-        "agent": "Trueman & Grundy",
-        "uprn": ""
-      },
-      "source_label": "AGENT",
-      "media": {
-        "photo_count": 1,
-        "has_floorplan": false,
-        "thumb_url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/17/43766/65248",
-        "photo_url": "https://alto2-live.s3.amazonaws.com/qqvQNkbZ9C-bvn4fIV8juFEWq-4/uxExMLHxuMEXwm7gn7fqPlu0PRI/Photo/[3]/KY1aglBs2E2F4TOe6H9Rsw.jpg",
-        "photos": [
-          "https://alto2-live.s3.amazonaws.com/qqvQNkbZ9C-bvn4fIV8juFEWq-4/uxExMLHxuMEXwm7gn7fqPlu0PRI/Photo/[3]/KY1aglBs2E2F4TOe6H9Rsw.jpg",
-          "https://alto2-live.s3.amazonaws.com/qqvQNkbZ9C-bvn4fIV8juFEWq-4/uxExMLHxuMEXwm7gn7fqPlu0PRI/Photo/[3]/1yCCXr7690OxP3NcBArcjw.jpg",
-          "https://alto2-live.s3.amazonaws.com/qqvQNkbZ9C-bvn4fIV8juFEWq-4/uxExMLHxuMEXwm7gn7fqPlu0PRI/Photo/[3]/qqL4GCQkF0K7U93iIa2efQ.jpg",
-          "https://alto2-live.s3.amazonaws.com/qqvQNkbZ9C-bvn4fIV8juFEWq-4/uxExMLHxuMEXwm7gn7fqPlu0PRI/Photo/[3]/oV8vnPKowE2k-08W2dkVCw.jpg",
-          "https://alto2-live.s3.amazonaws.com/qqvQNkbZ9C-bvn4fIV8juFEWq-4/uxExMLHxuMEXwm7gn7fqPlu0PRI/Photo/[3]/basGeWhDfki-N7oAZlTESw.jpg",
-          "https://alto2-live.s3.amazonaws.com/qqvQNkbZ9C-bvn4fIV8juFEWq-4/uxExMLHxuMEXwm7gn7fqPlu0PRI/Photo/[3]/obE2P4zhR02KytS_OJoVXQ.jpg",
-          "https://alto2-live.s3.amazonaws.com/qqvQNkbZ9C-bvn4fIV8juFEWq-4/uxExMLHxuMEXwm7gn7fqPlu0PRI/Photo/[3]/9MZsyqr9GUyOa-5K9lVbOw.jpg",
-          "https://alto2-live.s3.amazonaws.com/qqvQNkbZ9C-bvn4fIV8juFEWq-4/uxExMLHxuMEXwm7gn7fqPlu0PRI/Photo/[3]/2SEoJqF_2keymx_RTlHW2w.jpg",
-          "https://alto2-live.s3.amazonaws.com/qqvQNkbZ9C-bvn4fIV8juFEWq-4/uxExMLHxuMEXwm7gn7fqPlu0PRI/Photo/[3]/p0OodAxyB0G-0_92dGWkjg.jpg",
-          "https://alto2-live.s3.amazonaws.com/qqvQNkbZ9C-bvn4fIV8juFEWq-4/uxExMLHxuMEXwm7gn7fqPlu0PRI/Photo/[3]/q6tt3aP8yES0rx13ziVU6Q.jpg"
-        ]
-      },
-      "description_raw": "A well presented 3 bedroom detached character family house with 2 reception rooms, garden and parking located in the heart of the Bourne.Situated close to the local amenities in the Bourne including South Farnham Infant school, chemist, convenience store, public house, recreation ground and Bourne woods.",
-      "enrichment": {
-        "market": {
-          "reductions": 0,
-          "is_reduced": false,
-          "status": "For Sale",
-          "dom": null,
-          "added_date": "2026-11-26T13:51:40Z"
-        },
-        "plot": {}
-      },
-      "comps": [],
-      "street_located": false,
-      "dist_mi": 0.7,
-      "est_low": 583685,
-      "est_mid": 673006,
-      "est_high": 752952,
-      "est_basis": "same street",
-      "est_n": 5,
-      "est_basis_type": "detached",
-      "est_matched_on": "bedrooms",
-      "local_comps": [
-        {
-          "addr": "23 Frensham Road",
-          "price": 385000,
-          "year": "2025",
-          "adj": 382500,
-          "pc": "GU10 3PH"
-        },
-        {
-          "addr": "PRIORY GABLES Frensham Road",
-          "price": 695000,
-          "year": "2023",
-          "adj": 673006,
-          "pc": "GU10 3DP"
-        },
-        {
-          "addr": "74A Frensham Road",
-          "price": 1085000,
-          "year": "2022",
-          "adj": 1106700,
-          "pc": "GU10 3QF"
-        },
-        {
-          "addr": "74A Frensham Road",
-          "price": 470000,
-          "year": "2019",
-          "adj": 583685,
-          "pc": "GU10 3QF"
-        },
-        {
-          "addr": "62B Frensham Road",
-          "price": 625000,
-          "year": "2018",
-          "adj": 752952,
-          "pc": "GU10 3QA"
-        }
-      ],
-      "plot_confirmed": false,
-      "value": {
-        "gap": 48006,
-        "pct": 7,
-        "verdict": "fair"
-      },
-      "planning_potential": {
-        "tags": [],
-        "consented": false,
-        "classq": true,
-        "agri": false
-      },
-      "school_km": 1.8,
-      "in_reach": true,
-      "fit": 0.855,
-      "photo_look": {
-        "look": "modern",
-        "rooms": [],
-        "n": 8
-      },
-      "doer_upper": false,
-      "guesses": [
-        "plot"
-      ],
-      "score_factor": 1.0,
-      "score_range": [
-        36,
-        46
-      ],
-      "score": 38,
-      "typology": "Candidate",
-      "tier": "Low",
-      "signals": {
-        "Potential": {
-          "score": 12,
-          "max": 34,
-          "note": "plot unknown"
-        },
-        "Project": {
-          "score": 2,
-          "max": 16,
-          "note": "photos look modern"
-        },
-        "Value": {
-          "score": 13,
-          "max": 22,
-          "note": "asking \u00a3625k, similar homes about \u00a3673k"
-        },
-        "Fit": {
-          "score": 15,
-          "max": 18,
-          "note": "1.8 km from Weydon, inside last year\u2019s reach for partner primaries"
-        },
-        "Edge": {
-          "score": 0,
-          "max": 15,
-          "note": "open market"
-        },
-        "Feasibility": {
-          "score": 90,
-          "max": 100,
-          "note": "\u00d70.90 \u00b7 development-friendly \u00b7 79 approved / 9 refused nearby \u00b7 2 Class-Q approved nearby"
-        }
-      },
-      "flags": [
-        "plot-unverified"
-      ],
-      "reasons": [
-        "In your target area"
-      ],
-      "first_seen": "2026-11-26",
-      "was_status": "For Sale",
-      "last_seen": "2026-12-31",
-      "price_history": [
-        {
-          "date": "2026-11-26",
-          "price": 625000
-        }
-      ],
-      "plot_m2": null,
-      "plot_source": null,
-      "constraints": [],
-      "planning": {
-        "n": 100,
-        "approved": 79,
-        "refused": 9,
-        "decided": 88,
-        "rate": 0.8977272727272727,
-        "classq_seen": 4,
-        "classq_approved": 2
-      },
-      "permission": 0.9,
-      "permission_label": "development-friendly",
-      "feasibility": 0.9,
-      "setting": 407
     },
     {
       "id": "ag_e3bdb6c51a",
@@ -4547,7 +4399,7 @@
       ],
       "first_seen": "2026-12-25",
       "was_status": "For Sale",
-      "last_seen": "2026-12-31",
+      "last_seen": "2027-01-01",
       "price_history": [
         {
           "date": "2026-12-25",
@@ -4719,7 +4571,7 @@
       ],
       "first_seen": "2026-12-25",
       "was_status": "For Sale",
-      "last_seen": "2026-12-31",
+      "last_seen": "2027-01-01",
       "price_history": [
         {
           "date": "2026-12-25",
@@ -4770,9 +4622,9 @@
         "could extend"
       ],
       "said": {
-        "could extend": "ing Driveway parking and scope to extend (STPP) Charming three be",
         "needs work": "ns and offering exciting scope to modernise and extend, subject to t",
-        "no chain": "ad brochure Key Features No Chain Heart of sought-after Wi"
+        "no chain": "ad brochure Key Features No Chain Heart of sought-after Wi",
+        "could extend": "ing Driveway parking and scope to extend (STPP) Charming three be"
       },
       "aged": false,
       "facts_read": true,
@@ -4899,7 +4751,7 @@
       ],
       "first_seen": "2026-12-25",
       "was_status": "For Sale",
-      "last_seen": "2026-12-31",
+      "last_seen": "2027-01-01",
       "price_history": [
         {
           "date": "2026-12-25",
@@ -5058,7 +4910,7 @@
       ],
       "first_seen": "2026-12-25",
       "was_status": "For Sale",
-      "last_seen": "2026-12-31",
+      "last_seen": "2027-01-01",
       "price_history": [
         {
           "date": "2026-12-25",
@@ -5226,7 +5078,7 @@
       ],
       "first_seen": "2026-12-25",
       "was_status": "Under Offer",
-      "last_seen": "2026-12-31",
+      "last_seen": "2027-01-01",
       "price_history": [
         {
           "date": "2026-12-25",
@@ -5389,7 +5241,7 @@
       ],
       "first_seen": "2026-10-24",
       "was_status": "For Sale",
-      "last_seen": "2026-12-31",
+      "last_seen": "2027-01-01",
       "price_history": [
         {
           "date": "2026-10-24",
@@ -5552,7 +5404,7 @@
       ],
       "first_seen": "2026-12-25",
       "was_status": "For Sale",
-      "last_seen": "2026-12-31",
+      "last_seen": "2027-01-01",
       "price_history": [
         {
           "date": "2026-12-25",
@@ -5715,7 +5567,7 @@
       ],
       "first_seen": "2026-12-25",
       "was_status": "For Sale",
-      "last_seen": "2026-12-31",
+      "last_seen": "2027-01-01",
       "price_history": [
         {
           "date": "2026-12-25",
@@ -5763,11 +5615,11 @@
         "solar panels"
       ],
       "said": {
-        "estate charge": "Private Road: There is a residents management company set up for The Meadows.",
-        "needs work": "ed gardens, now offering scope for some modernisation \u2022 Situated within a quie",
-        "no chain": "e of Churt. Offered with no onward chain. \u2022 A well loved family h",
         "plot": "h no onward chain Situated in a plot of 0.24 acres with",
+        "needs work": "ed gardens, now offering scope for some modernisation \u2022 Situated within a quie",
+        "estate charge": "Private Road: There is a residents management company set up for The Meadows.",
         "private road": "Situated within a quiet private road within walking distance",
+        "no chain": "e of Churt. Offered with no onward chain. \u2022 A well loved family h",
         "solar panels": ". Additionally there are solar panels to the roof Broadband an"
       },
       "aged": false,
@@ -5884,7 +5736,7 @@
       ],
       "first_seen": "2026-12-25",
       "was_status": "For Sale",
-      "last_seen": "2026-12-31",
+      "last_seen": "2027-01-01",
       "price_history": [
         {
           "date": "2026-12-25",
@@ -6049,7 +5901,7 @@
       ],
       "first_seen": "2026-11-16",
       "was_status": "For Sale",
-      "last_seen": "2026-12-31",
+      "last_seen": "2027-01-01",
       "price_history": [
         {
           "date": "2026-11-16",
@@ -6229,7 +6081,7 @@
       ],
       "first_seen": "2026-12-25",
       "was_status": "Under Offer",
-      "last_seen": "2026-12-31",
+      "last_seen": "2027-01-01",
       "price_history": [
         {
           "date": "2026-12-25",
@@ -6444,7 +6296,7 @@
       ],
       "first_seen": "2026-12-25",
       "was_status": "Under Offer",
-      "last_seen": "2026-12-31",
+      "last_seen": "2027-01-01",
       "price_history": [
         {
           "date": "2026-12-25",
@@ -6600,7 +6452,7 @@
       ],
       "first_seen": "2026-12-25",
       "was_status": "Under Offer",
-      "last_seen": "2026-12-31",
+      "last_seen": "2027-01-01",
       "price_history": [
         {
           "date": "2026-12-25",
@@ -6822,7 +6674,7 @@
       ],
       "first_seen": "2026-12-25",
       "was_status": "For Sale",
-      "last_seen": "2026-12-31",
+      "last_seen": "2027-01-01",
       "price_history": [
         {
           "date": "2026-12-25",
@@ -7041,7 +6893,7 @@
       ],
       "first_seen": "2026-12-25",
       "was_status": "For Sale",
-      "last_seen": "2026-12-31",
+      "last_seen": "2027-01-01",
       "price_history": [
         {
           "date": "2026-12-25",
@@ -7083,8 +6935,8 @@
         "could extend"
       ],
       "said": {
-        "could extend": "with no onward chain and scope to extend (STPP). Situated in the",
-        "no chain": "ealth of potential, with no onward chain and scope to extend (STP"
+        "no chain": "ealth of potential, with no onward chain and scope to extend (STP",
+        "could extend": "with no onward chain and scope to extend (STPP). Situated in the"
       },
       "aged": false,
       "facts_read": true,
@@ -7210,7 +7062,7 @@
       ],
       "first_seen": "2026-08-08",
       "was_status": "Listed",
-      "last_seen": "2026-12-31",
+      "last_seen": "2027-01-01",
       "price_history": [
         {
           "date": "2026-08-08",
@@ -7381,7 +7233,7 @@
       ],
       "first_seen": "2026-08-22",
       "was_status": "Listed",
-      "last_seen": "2026-12-31",
+      "last_seen": "2027-01-01",
       "price_history": [
         {
           "date": "2026-08-22",
@@ -7544,7 +7396,7 @@
       ],
       "first_seen": "2026-12-29",
       "was_status": "For Sale",
-      "last_seen": "2026-12-31",
+      "last_seen": "2027-01-01",
       "price_history": [
         {
           "date": "2026-12-29",
@@ -7704,7 +7556,7 @@
       ],
       "first_seen": "2026-12-27",
       "was_status": "For Sale",
-      "last_seen": "2026-12-31",
+      "last_seen": "2027-01-01",
       "price_history": [
         {
           "date": "2026-12-27",
@@ -7861,7 +7713,7 @@
       ],
       "first_seen": "2026-12-25",
       "was_status": "For Sale",
-      "last_seen": "2026-12-31",
+      "last_seen": "2027-01-01",
       "price_history": [
         {
           "date": "2026-12-25",
@@ -7886,168 +7738,6 @@
       "permission_label": "mixed",
       "feasibility": 0.59,
       "setting": 124
-    },
-    {
-      "id": "ag_754e52bce0",
-      "address": "Holmes Field Court Main Road, Bentley, Farnham, GU10",
-      "postcode": "GU10 5DF",
-      "street": "Holmes Field Court Main Road",
-      "lat": 51.188053,
-      "lng": -0.887394,
-      "pinned": true,
-      "agent_floor_m2": null,
-      "plot_stated": null,
-      "tenure": "Freehold",
-      "built": null,
-      "watch": [],
-      "plus": [
-        "no chain"
-      ],
-      "said": {
-        "no chain": "tion and local amenities No onward chain Material Information Uti"
-      },
-      "aged": false,
-      "facts_read": true,
-      "property_type": "house",
-      "beds": 2,
-      "price": 475000,
-      "price_poa": false,
-      "status": "live",
-      "streetview_url": "",
-      "source": {
-        "portal": "agent",
-        "name": "Winkworth (Farnham)",
-        "url": "https://www.winkworth.co.uk/properties/for-sale/holmes-field-court-main-road-bentley-farnham-gu10/FAR260219",
-        "agent": "Winkworth (Farnham)",
-        "uprn": ""
-      },
-      "source_label": "AGENT",
-      "media": {
-        "photo_count": 1,
-        "has_floorplan": false,
-        "thumb_url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/17/43770/65212",
-        "photo_url": "https://www.winkworth.co.uk/getContentAsset/fd5b4bf9-8986-4f16-8072-d6ac1bcc0d14/9289da90-1e8c-43d3-a5eb-3e6d62a07c65/FAR260219_26-jpg.jpg?language=en",
-        "photos": [
-          "https://www.winkworth.co.uk/getContentAsset/fd5b4bf9-8986-4f16-8072-d6ac1bcc0d14/9289da90-1e8c-43d3-a5eb-3e6d62a07c65/FAR260219_26-jpg.jpg",
-          "https://www.winkworth.co.uk/getContentAsset/0e31a35c-65d0-4a8c-900a-411a4889d2f5/9289da90-1e8c-43d3-a5eb-3e6d62a07c65/FAR260219_13-jpg.jpg",
-          "https://www.winkworth.co.uk/getContentAsset/535a315a-162e-4964-95a4-c9947bb9d469/9289da90-1e8c-43d3-a5eb-3e6d62a07c65/FAR260219_16-jpg.jpg",
-          "https://www.winkworth.co.uk/getContentAsset/47ff8c4b-acdf-4a0a-95cb-a33013a9f363/9289da90-1e8c-43d3-a5eb-3e6d62a07c65/FAR260219_15-jpg.jpg",
-          "https://www.winkworth.co.uk/getContentAsset/900dc7ac-3fd4-473c-aa2f-73b764a4a9ca/9289da90-1e8c-43d3-a5eb-3e6d62a07c65/FAR260219_17-jpg.jpg",
-          "https://www.winkworth.co.uk/getContentAsset/372faa7a-e29e-4819-9f2e-1d5d88e49c5c/9289da90-1e8c-43d3-a5eb-3e6d62a07c65/FAR260219_05-jpg.jpg",
-          "https://www.winkworth.co.uk/getContentAsset/bea85066-1bd1-4e09-af9b-56f69844d222/9289da90-1e8c-43d3-a5eb-3e6d62a07c65/FAR260219_06-jpg.jpg",
-          "https://www.winkworth.co.uk/getContentAsset/2bd9bfc1-af05-429b-920c-9305f350b710/9289da90-1e8c-43d3-a5eb-3e6d62a07c65/FAR260219_09-jpg.jpg",
-          "https://www.winkworth.co.uk/getContentAsset/fb6895b9-6bf1-48f6-b736-7a30777b2765/9289da90-1e8c-43d3-a5eb-3e6d62a07c65/FAR260219_07-jpg.jpg",
-          "https://www.winkworth.co.uk/getContentAsset/f26d4ac5-a679-4b82-a3c8-d2c1a890aae9/9289da90-1e8c-43d3-a5eb-3e6d62a07c65/FAR260219_20-jpg.jpg"
-        ]
-      },
-      "description_raw": "\u00a3475,000 Freehold Ref : FAR260219 2 bedroom house Beautifully presented home in sought-after Bentley village with driveway parking and a spacious garden. Located within an attractive and sought-after modern development of just nine properties in the desirable village of Bentley, this beautifully presented two bedroom home built by local developer Compton Homes, offers stylish contemporary living, private driveway parking and an impressive rear garden. Upon entering, a welcoming entrance hall provides access to the main living area and staircase to the first floor. The real focal point of the h",
-      "enrichment": {
-        "market": {
-          "reductions": 0,
-          "is_reduced": false,
-          "status": "For Sale",
-          "dom": null,
-          "added_date": "2026-12-25T14:30:39Z"
-        },
-        "plot": {}
-      },
-      "comps": [],
-      "pin_on_house": false,
-      "dist_mi": 3.6,
-      "plot_confirmed": false,
-      "value": null,
-      "planning_potential": {
-        "tags": [],
-        "consented": false,
-        "classq": false,
-        "agri": false
-      },
-      "school_km": 5.3,
-      "in_reach": false,
-      "fit": 0.307,
-      "photo_look": {
-        "look": "modern",
-        "rooms": [],
-        "n": 8
-      },
-      "doer_upper": false,
-      "guesses": [
-        "plot",
-        "price"
-      ],
-      "score_factor": 1.0,
-      "score_range": [
-        21,
-        37
-      ],
-      "score": 25,
-      "typology": "Candidate",
-      "tier": "Low",
-      "signals": {
-        "Potential": {
-          "score": 12,
-          "max": 34,
-          "note": "plot unknown"
-        },
-        "Project": {
-          "score": 2,
-          "max": 16,
-          "note": "photos look modern"
-        },
-        "Value": {
-          "score": 9,
-          "max": 22,
-          "note": "no fair comparison yet"
-        },
-        "Fit": {
-          "score": 6,
-          "max": 18,
-          "note": "5.3 km from Weydon, beyond last year\u2019s reach for partner primaries (4.35 km)"
-        },
-        "Edge": {
-          "score": 0,
-          "max": 15,
-          "note": "open market"
-        },
-        "Feasibility": {
-          "score": 86,
-          "max": 100,
-          "note": "\u00d70.86 \u00b7 development-friendly \u00b7 48 approved / 3 refused nearby"
-        }
-      },
-      "flags": [
-        "plot-unverified"
-      ],
-      "reasons": [
-        "In your target area"
-      ],
-      "first_seen": "2026-12-25",
-      "was_status": "For Sale",
-      "last_seen": "2026-12-31",
-      "price_history": [
-        {
-          "date": "2026-12-25",
-          "price": 475000
-        }
-      ],
-      "plot_m2": null,
-      "plot_source": null,
-      "constraints": [
-        "Conservation Area"
-      ],
-      "planning": {
-        "n": 65,
-        "approved": 48,
-        "refused": 3,
-        "decided": 51,
-        "rate": 0.9411764705882353,
-        "classq_seen": 0,
-        "classq_approved": 0
-      },
-      "permission": 0.86,
-      "permission_label": "development-friendly",
-      "feasibility": 0.86,
-      "setting": 0
     },
     {
       "id": "ag_bbb80cb972",
@@ -8236,7 +7926,7 @@
       ],
       "first_seen": "2026-12-25",
       "was_status": "For Sale",
-      "last_seen": "2026-12-31",
+      "last_seen": "2027-01-01",
       "price_history": [
         {
           "date": "2026-12-25",
@@ -8398,7 +8088,7 @@
       ],
       "first_seen": "2026-12-25",
       "was_status": "For Sale",
-      "last_seen": "2026-12-31",
+      "last_seen": "2027-01-01",
       "price_history": [
         {
           "date": "2026-12-25",
@@ -8555,7 +8245,7 @@
       ],
       "first_seen": "2026-12-25",
       "was_status": "For Sale",
-      "last_seen": "2026-12-31",
+      "last_seen": "2027-01-01",
       "price_history": [
         {
           "date": "2026-12-25",
@@ -8718,7 +8408,7 @@
       ],
       "first_seen": "2026-11-26",
       "was_status": "For Sale",
-      "last_seen": "2026-12-31",
+      "last_seen": "2027-01-01",
       "price_history": [
         {
           "date": "2026-11-26",
@@ -8878,7 +8568,7 @@
       ],
       "first_seen": "2026-12-25",
       "was_status": "For Sale",
-      "last_seen": "2026-12-31",
+      "last_seen": "2027-01-01",
       "price_history": [
         {
           "date": "2026-12-25",
@@ -9092,7 +8782,7 @@
       ],
       "first_seen": "2026-12-25",
       "was_status": "For Sale",
-      "last_seen": "2026-12-31",
+      "last_seen": "2027-01-01",
       "price_history": [
         {
           "date": "2026-12-25",
@@ -9261,7 +8951,7 @@
       ],
       "first_seen": "2026-12-29",
       "was_status": "For Sale",
-      "last_seen": "2026-12-31",
+      "last_seen": "2027-01-01",
       "price_history": [
         {
           "date": "2026-12-29",
@@ -9307,8 +8997,8 @@
       ],
       "plus": [],
       "said": {
-        "covenant": "natural beauty There are covenants/restrictions affecting t",
-        "leasehold": "icles. Share of Freehold Leasehold 999 years Unexpired Year"
+        "leasehold": "icles. Share of Freehold Leasehold 999 years Unexpired Year",
+        "covenant": "natural beauty There are covenants/restrictions affecting t"
       },
       "aged": false,
       "facts_read": true,
@@ -9431,7 +9121,7 @@
       ],
       "first_seen": "2026-12-25",
       "was_status": "For Sale",
-      "last_seen": "2026-12-31",
+      "last_seen": "2027-01-01",
       "price_history": [
         {
           "date": "2026-12-25",
