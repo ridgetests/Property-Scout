@@ -1,45 +1,25 @@
 {
- "generated_at": "2027-01-01T08:48:03Z",
+ "generated_at": "2027-01-02T08:47:34Z",
  "agents": [
-  {
-   "key": "clarke_gammon",
-   "name": "Clarke Gammon",
-   "verdict": "broken",
-   "problems": [
-    "No homes found on the site"
-   ],
-   "found": 3,
-   "for_sale": 2,
-   "expect": null,
-   "unread": 0,
-   "complete": {
-    "price": 100,
-    "beds": 100,
-    "type": 100,
-    "status": 100,
-    "location": 100
-   },
-   "last_ok": "2026-12-31T08:42:09Z"
-  },
   {
    "key": "winkworth_farnham",
    "name": "Winkworth (Farnham)",
    "verdict": "patchy",
    "problems": [
-    "type on only 43%"
+    "type on only 40%"
    ],
-   "found": 14,
-   "for_sale": 14,
+   "found": 15,
+   "for_sale": 15,
    "expect": null,
    "unread": 0,
    "complete": {
     "price": 100,
     "beds": 100,
-    "type": 43,
+    "type": 40,
     "status": 100,
     "location": 100
    },
-   "last_ok": "2027-01-01T08:44:19Z"
+   "last_ok": "2027-01-02T08:43:58Z"
   },
   {
    "key": "grantley",
@@ -59,7 +39,7 @@
     "status": 100,
     "location": 100
    },
-   "last_ok": "2027-01-01T08:44:33Z"
+   "last_ok": "2027-01-02T08:44:27Z"
   },
   {
    "key": "bourne",
@@ -179,7 +159,7 @@
     "status": 100,
     "location": 100
    },
-   "last_ok": "2027-01-01T08:42:19Z"
+   "last_ok": "2027-01-02T08:41:46Z"
   },
   {
    "key": "curchods",
@@ -197,7 +177,7 @@
     "status": 95,
     "location": 100
    },
-   "last_ok": "2027-01-01T08:42:19Z"
+   "last_ok": "2027-01-02T08:41:46Z"
   },
   {
    "key": "bridges",
@@ -215,7 +195,7 @@
     "status": 96,
     "location": 100
    },
-   "last_ok": "2027-01-01T08:45:24Z"
+   "last_ok": "2027-01-02T08:45:22Z"
   },
   {
    "key": "trueman_grundy",
@@ -233,7 +213,7 @@
     "status": 100,
     "location": 100
    },
-   "last_ok": "2027-01-01T08:42:19Z"
+   "last_ok": "2027-01-02T08:41:46Z"
   },
   {
    "key": "andrew_lodge",
@@ -251,7 +231,7 @@
     "status": 100,
     "location": 100
    },
-   "last_ok": "2027-01-01T08:42:19Z"
+   "last_ok": "2027-01-02T08:41:46Z"
   },
   {
    "key": "mackenzie_smith",
@@ -269,7 +249,7 @@
     "status": 22,
     "location": 100
    },
-   "last_ok": "2027-01-01T08:42:19Z"
+   "last_ok": "2027-01-02T08:41:46Z"
   },
   {
    "key": "strutt_parker_farnham",
@@ -287,7 +267,7 @@
     "status": 60,
     "location": 100
    },
-   "last_ok": "2027-01-01T08:45:01Z"
+   "last_ok": "2027-01-02T08:45:01Z"
   },
   {
    "key": "seymours_godalming",
@@ -305,7 +285,7 @@
     "status": 100,
     "location": 100
    },
-   "last_ok": "2027-01-01T08:42:19Z"
+   "last_ok": "2027-01-02T08:41:46Z"
   },
   {
    "key": "purplebricks",
@@ -323,7 +303,25 @@
     "status": 100,
     "location": 100
    },
-   "last_ok": "2027-01-01T08:45:22Z"
+   "last_ok": "2027-01-02T08:45:12Z"
+  },
+  {
+   "key": "clarke_gammon",
+   "name": "Clarke Gammon",
+   "verdict": "good",
+   "problems": [],
+   "found": 3,
+   "for_sale": 2,
+   "expect": null,
+   "unread": 0,
+   "complete": {
+    "price": 100,
+    "beds": 100,
+    "type": 100,
+    "status": 100,
+    "location": 100
+   },
+   "last_ok": "2027-01-02T08:43:35Z"
   }
  ]
 }

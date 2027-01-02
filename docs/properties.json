@@ -1,6 +1,6 @@
 {
-  "generated_at": "2027-01-01T08:48:18.961314+00:00",
-  "count": 47,
+  "generated_at": "2027-01-02T08:47:51.208311+00:00",
+  "count": 48,
   "home_floor_m2": 144,
   "home_footprint_m2": 72,
   "home_plot_m2": 417,
@@ -84,7 +84,7 @@
     "agree": 1,
     "sources": {
       "not confirmed": 15,
-      "unknown": 24,
+      "unknown": 25,
       "address": 1,
       "agent": 3,
       "pin": 4
@@ -573,13 +573,6 @@
       "id": "ag_9e5907b9d4",
       "a": "Frensham Road, Lower Bourne, Farnham, Surrey, GU10 3PY",
       "x": "no longer listed"
-    },
-    {
-      "d": "2027-01-01",
-      "t": "gone",
-      "id": "ag_754e52bce0",
-      "a": "Holmes Field Court Main Road, Bentley, Farnham, GU10",
-      "x": "no longer listed"
     }
   ],
   "properties": [
@@ -679,8 +672,8 @@
         "has_floorplan": false,
         "thumb_url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/17/43792/65229"
       },
-      "first_seen": "2027-01-01",
-      "last_seen": "2027-01-01",
+      "first_seen": "2027-01-02",
+      "last_seen": "2027-01-02",
       "days_on_market": 0,
       "plot_m2": 3605,
       "plot_source": null,
@@ -859,8 +852,8 @@
         "has_floorplan": false,
         "thumb_url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/17/43743/65222"
       },
-      "first_seen": "2027-01-01",
-      "last_seen": "2027-01-01",
+      "first_seen": "2027-01-02",
+      "last_seen": "2027-01-02",
       "days_on_market": 0,
       "plot_m2": null,
       "plot_source": null,
@@ -1033,8 +1026,8 @@
         "has_floorplan": false,
         "thumb_url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/17/43753/65244"
       },
-      "first_seen": "2027-01-01",
-      "last_seen": "2027-01-01",
+      "first_seen": "2027-01-02",
+      "last_seen": "2027-01-02",
       "days_on_market": 0,
       "plot_m2": 3086,
       "plot_source": null,
@@ -1213,8 +1206,8 @@
         "has_floorplan": false,
         "thumb_url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/17/43764/65302"
       },
-      "first_seen": "2027-01-01",
-      "last_seen": "2027-01-01",
+      "first_seen": "2027-01-02",
+      "last_seen": "2027-01-02",
       "days_on_market": 0,
       "plot_m2": null,
       "plot_source": null,
@@ -1387,8 +1380,8 @@
         "has_floorplan": false,
         "thumb_url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/17/43768/65240"
       },
-      "first_seen": "2027-01-01",
-      "last_seen": "2027-01-01",
+      "first_seen": "2027-01-02",
+      "last_seen": "2027-01-02",
       "days_on_market": 0,
       "plot_m2": 808,
       "plot_source": "address",
@@ -1574,8 +1567,8 @@
         "has_floorplan": false,
         "thumb_url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/17/43776/65309"
       },
-      "first_seen": "2027-01-01",
-      "last_seen": "2027-01-01",
+      "first_seen": "2027-01-02",
+      "last_seen": "2027-01-02",
       "days_on_market": 0,
       "plot_m2": null,
       "plot_source": null,
@@ -1669,9 +1662,9 @@
         "generous plot"
       ],
       "said": {
-        "no chain": "e Bedrooms Detached Home No Onward Chain Generous plot Stunning G",
         "could extend": "opular Schools Fantastic Scope To Extend EPC: D (67) Council Tax",
-        "generous plot": "droom detached home on a generous plot on the south side of Far"
+        "generous plot": "droom detached home on a generous plot on the south side of Far",
+        "no chain": "e Bedrooms Detached Home No Onward Chain Generous plot Stunning G"
       },
       "aged": false,
       "facts_read": true,
@@ -1853,7 +1846,7 @@
       ],
       "first_seen": "2026-12-25",
       "was_status": "Under Offer",
-      "last_seen": "2027-01-01",
+      "last_seen": "2027-01-02",
       "price_history": [
         {
           "date": "2026-12-25",
@@ -2023,7 +2016,7 @@
       ],
       "first_seen": "2026-12-25",
       "was_status": "For Sale",
-      "last_seen": "2027-01-01",
+      "last_seen": "2027-01-02",
       "price_history": [
         {
           "date": "2026-12-25",
@@ -2186,7 +2179,7 @@
       ],
       "first_seen": "2026-10-30",
       "was_status": "For Sale",
-      "last_seen": "2027-01-01",
+      "last_seen": "2027-01-02",
       "price_history": [
         {
           "date": "2026-10-30",
@@ -2408,7 +2401,7 @@
       ],
       "first_seen": "2026-12-25",
       "was_status": "For Sale",
-      "last_seen": "2027-01-01",
+      "last_seen": "2027-01-02",
       "price_history": [
         {
           "date": "2026-12-25",
@@ -2618,7 +2611,7 @@
       ],
       "first_seen": "2026-12-26",
       "was_status": "For Sale",
-      "last_seen": "2027-01-01",
+      "last_seen": "2027-01-02",
       "price_history": [
         {
           "date": "2026-12-26",
@@ -2670,11 +2663,11 @@
         "could extend"
       ],
       "said": {
-        "plot": "throom Sitting room Dining room Kitchen 0.45 acre plot",
         "built": "d cottage dating back to the 1700s offering consi",
-        "no vehicle access": "ease note - the property does not have vehicular access and can only be accessed",
+        "could extend": "period cottage offering scope for improvement/enlargement subject to planning perm",
         "needs work": "period cottage offering scope for improvement/enlargement subject to p",
-        "could extend": "period cottage offering scope for improvement/enlargement subject to planning perm"
+        "no vehicle access": "ease note - the property does not have vehicular access and can only be accessed",
+        "plot": "throom Sitting room Dining room Kitchen 0.45 acre plot"
       },
       "aged": false,
       "facts_read": true,
@@ -2801,7 +2794,7 @@
       "flags": [],
       "first_seen": "2026-08-07",
       "was_status": "For Sale",
-      "last_seen": "2027-01-01",
+      "last_seen": "2027-01-02",
       "price_history": [
         {
           "date": "2026-08-07",
@@ -2867,9 +2860,9 @@
       ],
       "said": {
         "built": "charming 1930s built 3 bedroom deta",
-        "needs work": "rous plot with excellent potential for improvement and extension stpp, clos",
         "could extend": "rous plot with excellent potential for improvement and extension stpp, close to the popul",
-        "generous plot": "family home, occupying a generous plot with excellent potential"
+        "generous plot": "family home, occupying a generous plot with excellent potential",
+        "needs work": "rous plot with excellent potential for improvement and extension stpp, clos"
       },
       "aged": false,
       "facts_read": true,
@@ -3042,7 +3035,7 @@
       "flags": [],
       "first_seen": "2026-11-20",
       "was_status": "For Sale",
-      "last_seen": "2027-01-01",
+      "last_seen": "2027-01-02",
       "price_history": [
         {
           "date": "2026-11-20",
@@ -3273,7 +3266,7 @@
       ],
       "first_seen": "2026-12-25",
       "was_status": "Under Offer",
-      "last_seen": "2027-01-01",
+      "last_seen": "2027-01-02",
       "price_history": [
         {
           "date": "2026-12-25",
@@ -3477,7 +3470,7 @@
       ],
       "first_seen": "2026-12-26",
       "was_status": "Listed",
-      "last_seen": "2027-01-01",
+      "last_seen": "2027-01-02",
       "price_history": [
         {
           "date": "2026-12-26",
@@ -3698,7 +3691,7 @@
       ],
       "first_seen": "2026-10-23",
       "was_status": "For Sale",
-      "last_seen": "2027-01-01",
+      "last_seen": "2027-01-02",
       "price_history": [
         {
           "date": "2026-10-23",
@@ -3910,7 +3903,7 @@
       ],
       "first_seen": "2026-12-25",
       "was_status": "For Sale",
-      "last_seen": "2027-01-01",
+      "last_seen": "2027-01-02",
       "price_history": [
         {
           "date": "2026-12-25",
@@ -4065,7 +4058,7 @@
       ],
       "first_seen": "2026-12-25",
       "was_status": "For Sale",
-      "last_seen": "2027-01-01",
+      "last_seen": "2027-01-02",
       "price_history": [
         {
           "date": "2026-12-25",
@@ -4241,7 +4234,7 @@
       ],
       "first_seen": "2026-12-25",
       "was_status": "For Sale",
-      "last_seen": "2027-01-01",
+      "last_seen": "2027-01-02",
       "price_history": [
         {
           "date": "2026-12-25",
@@ -4399,7 +4392,7 @@
       ],
       "first_seen": "2026-12-25",
       "was_status": "For Sale",
-      "last_seen": "2027-01-01",
+      "last_seen": "2027-01-02",
       "price_history": [
         {
           "date": "2026-12-25",
@@ -4571,7 +4564,7 @@
       ],
       "first_seen": "2026-12-25",
       "was_status": "For Sale",
-      "last_seen": "2027-01-01",
+      "last_seen": "2027-01-02",
       "price_history": [
         {
           "date": "2026-12-25",
@@ -4622,9 +4615,9 @@
         "could extend"
       ],
       "said": {
+        "could extend": "ing Driveway parking and scope to extend (STPP) Charming three be",
         "needs work": "ns and offering exciting scope to modernise and extend, subject to t",
-        "no chain": "ad brochure Key Features No Chain Heart of sought-after Wi",
-        "could extend": "ing Driveway parking and scope to extend (STPP) Charming three be"
+        "no chain": "ad brochure Key Features No Chain Heart of sought-after Wi"
       },
       "aged": false,
       "facts_read": true,
@@ -4751,7 +4744,7 @@
       ],
       "first_seen": "2026-12-25",
       "was_status": "For Sale",
-      "last_seen": "2027-01-01",
+      "last_seen": "2027-01-02",
       "price_history": [
         {
           "date": "2026-12-25",
@@ -4910,7 +4903,7 @@
       ],
       "first_seen": "2026-12-25",
       "was_status": "For Sale",
-      "last_seen": "2027-01-01",
+      "last_seen": "2027-01-02",
       "price_history": [
         {
           "date": "2026-12-25",
@@ -5078,7 +5071,7 @@
       ],
       "first_seen": "2026-12-25",
       "was_status": "Under Offer",
-      "last_seen": "2027-01-01",
+      "last_seen": "2027-01-02",
       "price_history": [
         {
           "date": "2026-12-25",
@@ -5241,7 +5234,7 @@
       ],
       "first_seen": "2026-10-24",
       "was_status": "For Sale",
-      "last_seen": "2027-01-01",
+      "last_seen": "2027-01-02",
       "price_history": [
         {
           "date": "2026-10-24",
@@ -5404,7 +5397,7 @@
       ],
       "first_seen": "2026-12-25",
       "was_status": "For Sale",
-      "last_seen": "2027-01-01",
+      "last_seen": "2027-01-02",
       "price_history": [
         {
           "date": "2026-12-25",
@@ -5567,7 +5560,7 @@
       ],
       "first_seen": "2026-12-25",
       "was_status": "For Sale",
-      "last_seen": "2027-01-01",
+      "last_seen": "2027-01-02",
       "price_history": [
         {
           "date": "2026-12-25",
@@ -5615,11 +5608,11 @@
         "solar panels"
       ],
       "said": {
-        "plot": "h no onward chain Situated in a plot of 0.24 acres with",
-        "needs work": "ed gardens, now offering scope for some modernisation \u2022 Situated within a quie",
         "estate charge": "Private Road: There is a residents management company set up for The Meadows.",
-        "private road": "Situated within a quiet private road within walking distance",
+        "needs work": "ed gardens, now offering scope for some modernisation \u2022 Situated within a quie",
         "no chain": "e of Churt. Offered with no onward chain. \u2022 A well loved family h",
+        "plot": "h no onward chain Situated in a plot of 0.24 acres with",
+        "private road": "Situated within a quiet private road within walking distance",
         "solar panels": ". Additionally there are solar panels to the roof Broadband an"
       },
       "aged": false,
@@ -5736,7 +5729,7 @@
       ],
       "first_seen": "2026-12-25",
       "was_status": "For Sale",
-      "last_seen": "2027-01-01",
+      "last_seen": "2027-01-02",
       "price_history": [
         {
           "date": "2026-12-25",
@@ -5901,7 +5894,7 @@
       ],
       "first_seen": "2026-11-16",
       "was_status": "For Sale",
-      "last_seen": "2027-01-01",
+      "last_seen": "2027-01-02",
       "price_history": [
         {
           "date": "2026-11-16",
@@ -6081,7 +6074,7 @@
       ],
       "first_seen": "2026-12-25",
       "was_status": "Under Offer",
-      "last_seen": "2027-01-01",
+      "last_seen": "2027-01-02",
       "price_history": [
         {
           "date": "2026-12-25",
@@ -6296,7 +6289,7 @@
       ],
       "first_seen": "2026-12-25",
       "was_status": "Under Offer",
-      "last_seen": "2027-01-01",
+      "last_seen": "2027-01-02",
       "price_history": [
         {
           "date": "2026-12-25",
@@ -6452,7 +6445,7 @@
       ],
       "first_seen": "2026-12-25",
       "was_status": "Under Offer",
-      "last_seen": "2027-01-01",
+      "last_seen": "2027-01-02",
       "price_history": [
         {
           "date": "2026-12-25",
@@ -6674,7 +6667,7 @@
       ],
       "first_seen": "2026-12-25",
       "was_status": "For Sale",
-      "last_seen": "2027-01-01",
+      "last_seen": "2027-01-02",
       "price_history": [
         {
           "date": "2026-12-25",
@@ -6893,7 +6886,7 @@
       ],
       "first_seen": "2026-12-25",
       "was_status": "For Sale",
-      "last_seen": "2027-01-01",
+      "last_seen": "2027-01-02",
       "price_history": [
         {
           "date": "2026-12-25",
@@ -6918,6 +6911,164 @@
       "setting": 1
     },
     {
+      "id": "ag_754e52bce0",
+      "address": "Holmes Field Court Main Road, Bentley, Farnham, GU10",
+      "postcode": "GU10 5DF",
+      "street": "Holmes Field Court Main Road",
+      "lat": 51.188053,
+      "lng": -0.887394,
+      "pinned": true,
+      "agent_floor_m2": null,
+      "plot_stated": null,
+      "tenure": "Freehold",
+      "built": null,
+      "watch": [],
+      "plus": [
+        "no chain"
+      ],
+      "said": {
+        "no chain": "tion and local amenities No onward chain Material Information Uti"
+      },
+      "aged": false,
+      "facts_read": true,
+      "property_type": "house",
+      "beds": 2,
+      "price": 475000,
+      "price_poa": false,
+      "status": "live",
+      "streetview_url": "",
+      "source": {
+        "portal": "agent",
+        "name": "Winkworth (Farnham)",
+        "url": "https://www.winkworth.co.uk/properties/for-sale/holmes-field-court-main-road-bentley-farnham-gu10/FAR260219",
+        "agent": "Winkworth (Farnham)",
+        "uprn": ""
+      },
+      "source_label": "AGENT",
+      "media": {
+        "photo_count": 1,
+        "has_floorplan": false,
+        "thumb_url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/17/43770/65212",
+        "photo_url": "https://www.winkworth.co.uk/getContentAsset/fd5b4bf9-8986-4f16-8072-d6ac1bcc0d14/9289da90-1e8c-43d3-a5eb-3e6d62a07c65/FAR260219_26-jpg.jpg?language=en",
+        "photos": [
+          "https://www.winkworth.co.uk/getContentAsset/fd5b4bf9-8986-4f16-8072-d6ac1bcc0d14/9289da90-1e8c-43d3-a5eb-3e6d62a07c65/FAR260219_26-jpg.jpg",
+          "https://www.winkworth.co.uk/getContentAsset/0e31a35c-65d0-4a8c-900a-411a4889d2f5/9289da90-1e8c-43d3-a5eb-3e6d62a07c65/FAR260219_13-jpg.jpg",
+          "https://www.winkworth.co.uk/getContentAsset/535a315a-162e-4964-95a4-c9947bb9d469/9289da90-1e8c-43d3-a5eb-3e6d62a07c65/FAR260219_16-jpg.jpg",
+          "https://www.winkworth.co.uk/getContentAsset/47ff8c4b-acdf-4a0a-95cb-a33013a9f363/9289da90-1e8c-43d3-a5eb-3e6d62a07c65/FAR260219_15-jpg.jpg",
+          "https://www.winkworth.co.uk/getContentAsset/900dc7ac-3fd4-473c-aa2f-73b764a4a9ca/9289da90-1e8c-43d3-a5eb-3e6d62a07c65/FAR260219_17-jpg.jpg",
+          "https://www.winkworth.co.uk/getContentAsset/372faa7a-e29e-4819-9f2e-1d5d88e49c5c/9289da90-1e8c-43d3-a5eb-3e6d62a07c65/FAR260219_05-jpg.jpg",
+          "https://www.winkworth.co.uk/getContentAsset/bea85066-1bd1-4e09-af9b-56f69844d222/9289da90-1e8c-43d3-a5eb-3e6d62a07c65/FAR260219_06-jpg.jpg",
+          "https://www.winkworth.co.uk/getContentAsset/2bd9bfc1-af05-429b-920c-9305f350b710/9289da90-1e8c-43d3-a5eb-3e6d62a07c65/FAR260219_09-jpg.jpg",
+          "https://www.winkworth.co.uk/getContentAsset/fb6895b9-6bf1-48f6-b736-7a30777b2765/9289da90-1e8c-43d3-a5eb-3e6d62a07c65/FAR260219_07-jpg.jpg",
+          "https://www.winkworth.co.uk/getContentAsset/f26d4ac5-a679-4b82-a3c8-d2c1a890aae9/9289da90-1e8c-43d3-a5eb-3e6d62a07c65/FAR260219_20-jpg.jpg"
+        ]
+      },
+      "description_raw": "\u00a3475,000 Freehold Ref : FAR260219 2 bedroom house Beautifully presented home in sought-after Bentley village with driveway parking and a spacious garden. Located within an attractive and sought-after modern development of just nine properties in the desirable village of Bentley, this beautifully presented two bedroom home built by local developer Compton Homes, offers stylish contemporary living, private driveway parking and an impressive rear garden. Upon entering, a welcoming entrance hall provides access to the main living area and staircase to the first floor. The real focal point of the h",
+      "enrichment": {
+        "market": {
+          "reductions": 0,
+          "is_reduced": false,
+          "status": "For Sale",
+          "dom": null,
+          "added_date": "2026-12-25T14:30:39Z"
+        },
+        "plot": {}
+      },
+      "comps": [],
+      "pin_on_house": false,
+      "dist_mi": 3.6,
+      "plot_confirmed": false,
+      "value": null,
+      "planning_potential": {
+        "tags": [],
+        "consented": false,
+        "classq": false,
+        "agri": false
+      },
+      "school_km": 5.3,
+      "in_reach": false,
+      "fit": 0.307,
+      "photo_look": null,
+      "doer_upper": false,
+      "guesses": [
+        "plot",
+        "price"
+      ],
+      "score_factor": 1.0,
+      "score_range": [
+        23,
+        40
+      ],
+      "score": 27,
+      "typology": "Candidate",
+      "tier": "Low",
+      "signals": {
+        "Potential": {
+          "score": 12,
+          "max": 34,
+          "note": "plot unknown"
+        },
+        "Project": {
+          "score": 6,
+          "max": 16,
+          "note": "no sign either way"
+        },
+        "Value": {
+          "score": 9,
+          "max": 22,
+          "note": "no fair comparison yet"
+        },
+        "Fit": {
+          "score": 6,
+          "max": 18,
+          "note": "5.3 km from Weydon, beyond last year\u2019s reach for partner primaries (4.35 km)"
+        },
+        "Edge": {
+          "score": 0,
+          "max": 15,
+          "note": "open market"
+        },
+        "Feasibility": {
+          "score": 86,
+          "max": 100,
+          "note": "\u00d70.86 \u00b7 development-friendly \u00b7 48 approved / 3 refused nearby"
+        }
+      },
+      "flags": [
+        "plot-unverified"
+      ],
+      "reasons": [
+        "In your target area"
+      ],
+      "first_seen": "2026-12-25",
+      "was_status": "For Sale",
+      "last_seen": "2027-01-02",
+      "price_history": [
+        {
+          "date": "2026-12-25",
+          "price": 475000
+        }
+      ],
+      "plot_m2": null,
+      "plot_source": null,
+      "constraints": [
+        "Conservation Area"
+      ],
+      "planning": {
+        "n": 65,
+        "approved": 48,
+        "refused": 3,
+        "decided": 51,
+        "rate": 0.9411764705882353,
+        "classq_seen": 0,
+        "classq_approved": 0
+      },
+      "permission": 0.86,
+      "permission_label": "development-friendly",
+      "feasibility": 0.86,
+      "setting": 0
+    },
+    {
       "id": "ag_fc8269496f",
       "address": "Westwood Lane, Normandy, Guildford, Surrey, GU3 2ES",
       "postcode": "GU3 2ES",
@@ -6935,8 +7086,8 @@
         "could extend"
       ],
       "said": {
-        "no chain": "ealth of potential, with no onward chain and scope to extend (STP",
-        "could extend": "with no onward chain and scope to extend (STPP). Situated in the"
+        "could extend": "with no onward chain and scope to extend (STPP). Situated in the",
+        "no chain": "ealth of potential, with no onward chain and scope to extend (STP"
       },
       "aged": false,
       "facts_read": true,
@@ -7062,7 +7213,7 @@
       ],
       "first_seen": "2026-08-08",
       "was_status": "Listed",
-      "last_seen": "2027-01-01",
+      "last_seen": "2027-01-02",
       "price_history": [
         {
           "date": "2026-08-08",
@@ -7233,7 +7384,7 @@
       ],
       "first_seen": "2026-08-22",
       "was_status": "Listed",
-      "last_seen": "2027-01-01",
+      "last_seen": "2027-01-02",
       "price_history": [
         {
           "date": "2026-08-22",
@@ -7396,7 +7547,7 @@
       ],
       "first_seen": "2026-12-29",
       "was_status": "For Sale",
-      "last_seen": "2027-01-01",
+      "last_seen": "2027-01-02",
       "price_history": [
         {
           "date": "2026-12-29",
@@ -7556,7 +7707,7 @@
       ],
       "first_seen": "2026-12-27",
       "was_status": "For Sale",
-      "last_seen": "2027-01-01",
+      "last_seen": "2027-01-02",
       "price_history": [
         {
           "date": "2026-12-27",
@@ -7713,7 +7864,7 @@
       ],
       "first_seen": "2026-12-25",
       "was_status": "For Sale",
-      "last_seen": "2027-01-01",
+      "last_seen": "2027-01-02",
       "price_history": [
         {
           "date": "2026-12-25",
@@ -7926,7 +8077,7 @@
       ],
       "first_seen": "2026-12-25",
       "was_status": "For Sale",
-      "last_seen": "2027-01-01",
+      "last_seen": "2027-01-02",
       "price_history": [
         {
           "date": "2026-12-25",
@@ -8088,7 +8239,7 @@
       ],
       "first_seen": "2026-12-25",
       "was_status": "For Sale",
-      "last_seen": "2027-01-01",
+      "last_seen": "2027-01-02",
       "price_history": [
         {
           "date": "2026-12-25",
@@ -8245,7 +8396,7 @@
       ],
       "first_seen": "2026-12-25",
       "was_status": "For Sale",
-      "last_seen": "2027-01-01",
+      "last_seen": "2027-01-02",
       "price_history": [
         {
           "date": "2026-12-25",
@@ -8408,7 +8559,7 @@
       ],
       "first_seen": "2026-11-26",
       "was_status": "For Sale",
-      "last_seen": "2027-01-01",
+      "last_seen": "2027-01-02",
       "price_history": [
         {
           "date": "2026-11-26",
@@ -8568,7 +8719,7 @@
       ],
       "first_seen": "2026-12-25",
       "was_status": "For Sale",
-      "last_seen": "2027-01-01",
+      "last_seen": "2027-01-02",
       "price_history": [
         {
           "date": "2026-12-25",
@@ -8782,7 +8933,7 @@
       ],
       "first_seen": "2026-12-25",
       "was_status": "For Sale",
-      "last_seen": "2027-01-01",
+      "last_seen": "2027-01-02",
       "price_history": [
         {
           "date": "2026-12-25",
@@ -8951,7 +9102,7 @@
       ],
       "first_seen": "2026-12-29",
       "was_status": "For Sale",
-      "last_seen": "2027-01-01",
+      "last_seen": "2027-01-02",
       "price_history": [
         {
           "date": "2026-12-29",
@@ -8997,8 +9148,8 @@
       ],
       "plus": [],
       "said": {
-        "leasehold": "icles. Share of Freehold Leasehold 999 years Unexpired Year",
-        "covenant": "natural beauty There are covenants/restrictions affecting t"
+        "covenant": "natural beauty There are covenants/restrictions affecting t",
+        "leasehold": "icles. Share of Freehold Leasehold 999 years Unexpired Year"
       },
       "aged": false,
       "facts_read": true,
@@ -9121,7 +9272,7 @@
       ],
       "first_seen": "2026-12-25",
       "was_status": "For Sale",
-      "last_seen": "2027-01-01",
+      "last_seen": "2027-01-02",
       "price_history": [
         {
           "date": "2026-12-25",
